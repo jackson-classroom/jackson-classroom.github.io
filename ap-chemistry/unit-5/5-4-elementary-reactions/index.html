@@ -8,6 +8,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/ap-chemistry/topic.css">
+<style>
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0}
+.mini svg{display:block;width:100%;max-width:240px;height:auto;margin:8px auto 4px}
+.mini .f{font-family:var(--body);font-size:16px;color:var(--ink);margin:8px 0 0}
+.mini.rare{border-style:dashed}
+table.data{max-width:620px}
+table.data td:first-child{font-family:var(--body);font-size:16px;letter-spacing:0;color:var(--ink);white-space:nowrap}
+table.data td{white-space:nowrap}
+.law{font-size:clamp(18px,2.6vw,21px);font-weight:500}
+/* rate-law builder */
+.rl{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;font-size:20px;margin:6px 0 0}
+.rl .term{white-space:nowrap}
+input.ans.exp{width:46px;font-size:14px;padding:3px 6px;vertical-align:super;margin-left:1px}
+.calc select.ans{width:auto;min-width:170px;font-family:var(--mono);font-size:14px;padding:7px 9px;border:1px solid var(--line);border-radius:3px;background:#fff;color:var(--ink)}
+.calc select.ans.ok{border-color:var(--ok);background:var(--ok-bg)}
+.calc select.ans.no{border-color:var(--no);background:var(--no-bg)}
+.step{font-size:16px;color:var(--ink2);margin:12px 0 0}
+</style>
 </head>
 <body>
 
@@ -24,31 +42,278 @@
   <div class="eyebrow">AP Chemistry · Unit 5 Kinetics · Topic 5.4</div>
   <h1><em>Elementary</em> Reactions</h1>
   <p class="lede">An elementary reaction happens in a single collision or event. That’s why, for elementary steps only, you can write the rate law straight from the coefficients.</p>
+  <p class="lo-line"><b>Learning objective 5.4.A</b> Represent an elementary reaction as a rate law expression using stoichiometry.</p>
 
   <div class="board" aria-label="Key ideas in this topic">
-    <div class="idea"><span class="code">Q1</span><span class="lq">What happens in one step?</span><span class="d">Elementary reactions as single molecular events</span></div>
-    <div class="idea"><span class="code">Q2</span><span class="lq">How many particles are involved?</span><span class="d">Unimolecular, bimolecular, and termolecular steps</span></div>
-    <div class="idea"><span class="code">Q3</span><span class="lq">Can I read the rate law from the equation?</span><span class="d">Yes, but only for an elementary step</span></div>
-    <div class="board-foot"><span><b>Unit 5</b> Kinetics · 7–9% of the AP Exam</span><span><b>Before this</b> <a href="/ap-chemistry/unit-5/5-3-concentration-changes-over-time/">5.3 Concentration Changes Over Time</a></span></div>
+    <a class="idea" href="#step"><span class="code">Q1</span><span class="lq">What happens in one step?</span><span class="d">Elementary reactions as single molecular events</span></a>
+    <a class="idea" href="#molecularity"><span class="code">Q2</span><span class="lq">How many particles are involved?</span><span class="d">Unimolecular, bimolecular, and termolecular steps</span></a>
+    <a class="idea" href="#ratelaw"><span class="code">Q3</span><span class="lq">Can I read the rate law from the equation?</span><span class="d">Yes, but only for an elementary step</span></a>
+    <div class="board-foot"><span><b>Unit 5</b> Kinetics · 7–9% of the AP Exam</span><span><b>Before this</b> <a href="/ap-chemistry/unit-5/5-6-reaction-energy-profile/">5.6 Reaction Energy Profile</a></span></div>
   </div>
+
+  <nav class="jump" aria-label="Jump to a section">
+    <a href="#step">One step</a>
+    <a href="#molecularity">Molecularity</a>
+    <a href="#ratelaw">Rate laws for elementary steps</a>
+    <a href="#build">Write the rate law</a>
+    <a href="#check">Check yourself</a>
+  </nav>
 </header>
 
-<section id="tools">
-  <div class="sec-head"><span class="tag plain">Coming soon</span><h2>Tools and practice</h2></div>
-  <div class="soon-card"><p>Interactive tools, worked examples, and AP-style practice for Topic 5.4 aren’t posted yet. The three questions above are the ones this topic answers.</p></div>
+<!-- =========================================================
+     ONE STEP
+     ========================================================= -->
+<section id="step">
+  <div class="sec-head"><span class="tag">5.4.A</span><h2>What happens in one step?</h2></div>
+  <p>Topics 5.5 and 5.6 followed a single collision. A reaction that happens in exactly one event like that is an <b>elementary reaction</b>, also called an <b>elementary step</b>. Its equation tells you exactly which particles meet.</p>
+  <div class="eqline"><span data-eq="NO(g) + O3(g) -> NO2(g) + O2(g)"></span></div>
+  <p>This one is elementary: one NO molecule hits one O<sub>3</sub> molecule, an O atom moves across, and NO<sub>2</sub> and O<sub>2</sub> fly apart.</p>
+  <p>Most equations you write aren’t like that. An overall equation such as <span data-eq="2H2(g) + O2(g) -> 2H2O(g)"></span> gives the starting materials and the final products in the right ratio, but two H<sub>2</sub> molecules and an O<sub>2</sub> molecule don’t all crash together at once to make water. The reaction happens through a series of elementary steps, called a <b>mechanism</b>. That’s <a href="/ap-chemistry/unit-5/5-7-introduction-to-reaction-mechanisms/">Topic 5.7</a>.</p>
+  <div class="note"><b>You can’t tell by looking.</b> Nothing about an equation shows whether it’s elementary. A question will tell you (“this elementary reaction,” “one step of the mechanism”), or you’ll be given the mechanism.</div>
+</section>
+
+<!-- =========================================================
+     MOLECULARITY
+     ========================================================= -->
+<section id="molecularity">
+  <div class="sec-head"><span class="tag">5.4.A.2</span><h2>How many particles are involved?</h2></div>
+  <p>The <b>molecularity</b> of an elementary step is the number of reactant particles that come together in it. Add up the coefficients on the reactant side.</p>
+  <div class="grid3">
+    <div class="mini"><div class="n">1 particle</div><h4>Unimolecular</h4><div id="pic-1"></div><p>One particle falls apart or rearranges.</p><p class="f"><span data-eq="N2O5(g) -> NO2(g) + NO3(g)"></span></p></div>
+    <div class="mini"><div class="n">2 particles</div><h4>Bimolecular</h4><div id="pic-2"></div><p>Two particles collide. By far the most common kind.</p><p class="f"><span data-eq="NO(g) + O3(g) -> NO2(g) + O2(g)"></span></p></div>
+    <div class="mini rare"><div class="n">3 particles</div><h4>Termolecular</h4><div id="pic-3"></div><p>Three particles collide at the same instant. Rare.</p><p class="f"><span data-eq="O(g) + O2(g) + N2(g) -> O3(g) + N2(g)"></span></p></div>
+  </div>
+  <div class="def">
+    <span class="ek">5.4.A.2</span>
+    <div class="term">Three at once is rare</div>
+    <p>Elementary reactions involving the simultaneous collision of three particles are rare.</p>
+  </div>
+  <p>Two people bumping into each other in a crowded hallway happens all the time. Three people bumping into each other at exactly the same instant almost never does. And for a step to work, all three particles also need enough energy and the right orientation. So termolecular steps are uncommon, and steps with four or more particles don’t happen at all.</p>
+  <p>The termolecular example above is how ozone forms high in the atmosphere. N<sub>2</sub> comes out unchanged, but it’s still needed: it carries away the extra energy so the new O<sub>3</sub> molecule doesn’t immediately fall apart.</p>
+</section>
+
+<!-- =========================================================
+     RATE LAWS FOR ELEMENTARY STEPS
+     ========================================================= -->
+<section id="ratelaw">
+  <div class="sec-head"><span class="tag">5.4.A.1</span><h2>Can I read the rate law from the equation?</h2></div>
+  <div class="def">
+    <span class="ek">5.4.A.1</span>
+    <div class="term">Rate law from stoichiometry</div>
+    <p>The rate law of an elementary reaction can be inferred from the stoichiometry of the molecules participating in a collision.</p>
+  </div>
+  <p>The rate of an elementary step depends on how often the right particles collide (<a href="/ap-chemistry/unit-5/5-5-collision-model/">Topic 5.5</a>). For NO + O<sub>3</sub>, double [NO] and each O<sub>3</sub> meets twice as many NO molecules, so the rate doubles. The same goes for [O<sub>3</sub>]. So:</p>
+  <div class="chain"><span class="law">rate = <i>k</i>[NO][O<sub>3</sub>]</span></div>
+  <p>For <span data-eq="2NO2(g) -> NO3(g) + NO(g)"></span>, two NO<sub>2</sub> molecules have to meet. Double [NO<sub>2</sub>] and there are twice as many molecules, each with twice as many partners to hit, so the collisions go up 2 × 2 = 4 times. The rate law is rate = <i>k</i>[NO<sub>2</sub>]<sup>2</sup>.</p>
+  <p><b>For an elementary step, each reactant’s coefficient becomes its exponent in the rate law.</b></p>
+  <div class="tablewrap"><table class="bca data">
+    <tr><th>Elementary step</th><th>Molecularity</th><th>Rate law</th><th>Overall order</th></tr>
+    <tr><td>A → products</td><td>Unimolecular</td><td>rate = <i>k</i>[A]</td><td>1</td></tr>
+    <tr><td>A + B → products</td><td>Bimolecular</td><td>rate = <i>k</i>[A][B]</td><td>2</td></tr>
+    <tr><td>2A → products</td><td>Bimolecular</td><td>rate = <i>k</i>[A]<sup>2</sup></td><td>2</td></tr>
+    <tr><td>A + B + C → products</td><td>Termolecular</td><td>rate = <i>k</i>[A][B][C]</td><td>3</td></tr>
+    <tr><td>2A + B → products</td><td>Termolecular</td><td>rate = <i>k</i>[A]<sup>2</sup>[B]</td><td>3</td></tr>
+  </table></div>
+  <p>For an elementary step, the overall order always equals the molecularity.</p>
+
+  <h3>Only for elementary steps</h3>
+  <p>This is the trap. For an <b>overall</b> reaction, the coefficients tell you nothing about the rate law. Take the reaction from Topics 5.5 and 5.6:</p>
+  <div class="eqline"><span data-eq="NO2(g) + CO(g) -> NO(g) + CO2(g)"></span></div>
+  <div class="grid2">
+    <div class="mini"><div class="n">At high temperature</div><h4>rate = <i>k</i>[NO<sub>2</sub>][CO]</h4><p>The reaction happens in one collision, so the rate law matches the equation.</p></div>
+    <div class="mini keep"><div class="n">Below about 225 °C</div><h4>rate = <i>k</i>[NO<sub>2</sub>]<sup>2</sup></h4><p>Experiments show the rate doesn’t depend on [CO] at all, and it depends on [NO<sub>2</sub>] squared. Same equation, different rate law.</p></div>
+  </div>
+  <p>At low temperature the reaction goes through two elementary steps instead of one, and the rate law follows the steps, not the overall equation. To get the rate law of an overall reaction you need experimental data (<a href="/ap-chemistry/unit-5/5-2-introduction-to-rate-law/">Topics 5.2</a> and <a href="/ap-chemistry/unit-5/5-3-concentration-changes-over-time/">5.3</a>). Working out which steps could produce that rate law is where Topics 5.7 and 5.8 are headed.</p>
+  <div class="note"><b>Check the wording.</b> “The elementary reaction…” or “a step in the mechanism…” means you can write the rate law from the coefficients. “The reaction…” on its own means you can’t, unless you’re given data.</div>
+</section>
+
+<!-- =========================================================
+     INTERACTIVE: WRITE THE RATE LAW
+     ========================================================= -->
+<section id="build">
+  <div class="sec-head"><span class="tag">Interactive</span><h2>Write the rate law</h2></div>
+  <p>A new elementary step each time. Choose its molecularity and fill in each exponent. Use 0 if a species doesn’t belong in the rate law.</p>
+  <div class="card">
+    <div class="card-label"><span>Elementary steps</span><span class="score" id="b-score">0 solved</span></div>
+    <p class="prompt" id="b-q"></p>
+    <div class="calc">
+      <label for="b-mol">1. Molecularity</label>
+      <span><select class="ans" id="b-mol"><option value="">Choose…</option><option value="1">Unimolecular</option><option value="2">Bimolecular</option><option value="3">Termolecular</option></select></span>
+    </div>
+    <p class="step">2. Rate law</p>
+    <div class="rl" id="b-rl"></div>
+    <div class="fb" id="b-fb" aria-live="polite"></div>
+    <div class="btn-row">
+      <button type="button" id="b-check">Check</button>
+      <button type="button" class="ghost" id="b-show">Show the answer</button>
+      <button type="button" class="ghost" id="b-new">New step →</button>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     PRACTICE
+     ========================================================= -->
+<section id="check">
+  <div class="sec-head"><span class="tag plain">AP practice</span><h2>Check yourself</h2></div>
+  <p>Six multiple-choice questions written in AP style, then one written response.</p>
+  <p class="score" id="mc-score" style="margin:0"></p>
+  <div class="card" id="mc"></div>
+  <div class="card" id="frq"></div>
 
   <div class="next">
-    <div><p class="nt">Up next: 5.5 Collision Model</p><p>Effective collisions · activation energy · orientation and temperature</p></div>
-    <a href="/ap-chemistry/unit-5/5-5-collision-model/">Go to 5.5 →</a>
+    <div><p class="nt">Up next: 5.7 Introduction to Reaction Mechanisms</p><p>Mechanisms as a series of elementary steps · reaction intermediates · adding steps to get the overall reaction</p></div>
+    <a href="/ap-chemistry/unit-5/5-7-introduction-to-reaction-mechanisms/">Go to 5.7 →</a>
   </div>
 </section>
 
 <footer>
-  <p>Topic 5.4 Elementary Reactions, following the AP Chemistry course framework.</p>
+  <p>Topic 5.4 Elementary Reactions, following the AP Chemistry course framework (Learning Objective 5.4.A). Practice questions are original and written in AP style, and the rate-law builder picks a new elementary step every time.</p>
   <p><a href="/ap-chemistry/unit-5/">← Unit 5 — Kinetics</a></p>
 </footer>
 
 </div><!-- /wrap -->
 
+<script src="/ap-chemistry/topic.js"></script>
+<script src="/ap-chemistry/particles.js"></script>
+<script>
+/* ---------- molecularity pictures ---------- */
+(function(){
+  // arrow pointing from (x1, y1) to (x2, y2)
+  function arrow(x1, y1, x2, y2){
+    var a = Math.atan2(y2 - y1, x2 - x1), c = Math.cos(a), s = Math.sin(a);
+    var bx = x2 - 9 * c, by = y2 - 9 * s;
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + bx.toFixed(1) + '" y2="' + by.toFixed(1) + '" stroke="#5B6577" stroke-width="2.5" stroke-linecap="round"/>' +
+      '<path d="M' + x2 + " " + y2 + " L" + (bx - 5 * s).toFixed(1) + " " + (by + 5 * c).toFixed(1) + " L" + (bx + 5 * s).toFixed(1) + " " + (by - 5 * c).toFixed(1) + ' Z" fill="#5B6577"/>';
+  }
+  function svg(inner, aria){ return '<svg viewBox="0 0 240 100" role="img" aria-label="' + aria + '">' + inner + "</svg>"; }
+  var P = PART.particle;
+  document.getElementById("pic-1").innerHTML = svg(P("XY3", 120, 54, 0) + arrow(100, 36, 80, 16) + arrow(140, 36, 160, 16) + arrow(120, 79, 120, 99),
+    "One molecule with arrows pointing outward, falling apart.");
+  document.getElementById("pic-2").innerHTML = svg(P("X2", 50, 52, 0) + P("Y2", 190, 52, 0) + arrow(74, 52, 106, 52) + arrow(166, 52, 134, 52),
+    "Two molecules moving toward each other.");
+  document.getElementById("pic-3").innerHTML = svg(P("X2", 40, 66, 0) + P("Y2", 200, 66, 0) + P("XY", 120, 18, 90) + arrow(64, 64, 100, 58) + arrow(176, 64, 140, 58) + arrow(120, 40, 120, 62),
+    "Three molecules converging on the same point at once.");
+})();
+
+/* ---------- rate-law builder ---------- */
+(function(){
+  var NAMES = {1:"unimolecular", 2:"bimolecular", 3:"termolecular"};
+  var BANK = [
+    "NO(g) + O3(g) -> NO2(g) + O2(g)",
+    "2NO2(g) -> NO3(g) + NO(g)",
+    "NO3(g) + CO(g) -> NO2(g) + CO2(g)",
+    "N2O5(g) -> NO2(g) + NO3(g)",
+    "Cl(g) + O3(g) -> ClO(g) + O2(g)",
+    "O(g) + O2(g) + N2(g) -> O3(g) + N2(g)",
+    "Br2(g) -> 2Br(g)",
+    "H(g) + Br2(g) -> HBr(g) + Br(g)",
+    "2I(g) + H2(g) -> 2HI(g)",
+    "NO2Cl(g) + Cl(g) -> NO2(g) + Cl2(g)",
+    "2NO(g) -> N2O2(g)",
+    "N2O2(g) + O2(g) -> 2NO2(g)",
+    "NO2Cl(g) -> NO2(g) + Cl(g)"
+  ];
+  var S, solved = 0, done, last;
+  var q = document.getElementById("b-q"), sel = document.getElementById("b-mol"), rl = document.getElementById("b-rl"), fb = document.getElementById("b-fb");
+  function f(p){ return APC.term({n:1, f:p.f, z:"", st:""}); }
+  function mark(el, ok){ el.classList.toggle("ok", ok); el.classList.toggle("no", !ok); }
+  function load(){
+    var eq; do { eq = BANK[Math.floor(Math.random() * BANK.length)]; } while(eq === last);
+    last = eq;
+    var reac = eq.split(" -> ")[0].split(" + ").map(APC.parse);
+    S = {eq:eq, sp:reac, mol:reac.reduce(function(m, p){ return m + p.n; }, 0)};
+    done = false;
+    q.innerHTML = "The elementary step " + APC.fmt(eq);
+    rl.innerHTML = "<span>rate = <i>k</i></span>" + S.sp.map(function(p, i){
+      return '<span class="term">[' + f(p) + ']<input class="ans exp" id="b-e' + i + '" inputmode="numeric" autocomplete="off" aria-label="Exponent on ' + p.f + '"></span>';
+    }).join("");
+    sel.value = ""; sel.className = "ans"; fb.className = "fb";
+  }
+  function answer(){
+    return "<p>Molecularity: " + (S.sp.length > 1 ? S.sp.map(function(p){ return p.n; }).join(" + ") + " = " : "") + S.mol + " reactant particle" + (S.mol > 1 ? "s" : "") + " in the collision, so it’s <b>" + NAMES[S.mol] + "</b>.</p>" +
+      "<p>Rate law: <b>rate = <i>k</i>" + S.sp.map(function(p){ return "[" + f(p) + "]" + (p.n > 1 ? "<sup>" + p.n + "</sup>" : ""); }).join("") + "</b>. Each coefficient becomes an exponent.</p>";
+  }
+  document.getElementById("b-check").addEventListener("click", function(){
+    var ins = S.sp.map(function(p, i){ return document.getElementById("b-e" + i); });
+    var v = ins.map(function(el){ return el.value.trim() === "" ? NaN : APC.num(el.value); });
+    var okM = +sel.value === S.mol, okE = S.sp.map(function(p, i){ return v[i] === p.n; });
+    mark(sel, okM); okE.forEach(function(o, i){ mark(ins[i], o); });
+    if(okM && okE.every(Boolean)){
+      if(!done){ solved++; document.getElementById("b-score").textContent = solved + " solved"; }
+      done = true;
+      fb.className = "fb show good"; fb.innerHTML = "<p><b>Right.</b></p>" + answer(); return;
+    }
+    var m = [];
+    if(!okM) m.push(sel.value === "" ? "Choose a molecularity." :
+      "Molecularity counts the reactant particles that collide. Add up the coefficients on the left side of the arrow.");
+    S.sp.forEach(function(p, i){
+      if(okE[i]) return;
+      if(isNaN(v[i])) m.push("Fill in the exponent on [" + f(p) + "]. Use 0 if you think it doesn’t belong.");
+      else if(v[i] === 0 && S.eq.split(" -> ")[1].indexOf(p.f + "(") >= 0) m.push(f(p) + " comes out unchanged, but it’s one of the particles in the collision, so it belongs in the rate law.");
+      else if(p.n > 1 && v[i] === 1) m.push("The coefficient of " + f(p) + " is " + p.n + ": " + p.n + " of those particles are in the collision, so [" + f(p) + "] is raised to the power " + p.n + ".");
+      else m.push("For an elementary step, the exponent on [" + f(p) + "] is its coefficient in the step.");
+    });
+    fb.className = "fb show bad"; fb.innerHTML = "<p><b>Not yet.</b></p>" + m.map(function(s){ return "<p>" + s + "</p>"; }).join("");
+  });
+  document.getElementById("b-show").addEventListener("click", function(){
+    done = true;
+    sel.value = String(S.mol); mark(sel, true);
+    S.sp.forEach(function(p, i){ var el = document.getElementById("b-e" + i); el.value = p.n; mark(el, true); });
+    fb.className = "fb show hint"; fb.innerHTML = "<p>Here’s the answer. Try the next one on your own.</p>" + answer();
+  });
+  document.getElementById("b-new").addEventListener("click", load);
+  load();
+})();
+
+/* ---------- practice ---------- */
+APC.mc(document.getElementById("mc"), document.getElementById("mc-score"), [
+ {q:"What is the rate law for the elementary reaction [[NO(g) + O3(g) -> NO2(g) + O2(g)]] ?",
+  c:["rate = <i>k</i>[NO][O<sub>3</sub>]", "rate = <i>k</i>[NO<sub>2</sub>][O<sub>2</sub>]", "rate = <i>k</i>[NO]<sup>2</sup>[O<sub>3</sub>]",
+     "It can’t be determined without experimental data."],
+  a:0,
+  e:"The reaction is elementary, so the rate law comes straight from the reactant coefficients, which are both 1. (D) would be right for an overall reaction, but not for an elementary one. Products don’t appear in the rate law (B)."},
+
+ {q:"What is the molecularity of the elementary step [[2NO2(g) -> NO3(g) + NO(g)]] ?",
+  c:["Unimolecular, because only one kind of molecule reacts", "Bimolecular, because two NO<sub>2</sub> molecules collide",
+     "Termolecular, because three molecules are involved in all", "Zero, because the step has no catalyst"],
+  a:1,
+  e:"Molecularity counts the reactant particles in the collision. Two NO<sub>2</sub> molecules collide, so the step is bimolecular, even though they’re the same kind of molecule. Products aren’t counted (C)."},
+
+ {q:"For the elementary step 2A + B → C, [A] is doubled while [B] is kept the same. By what factor does the rate change?",
+  c:["It stays the same.", "It doubles.", "It increases by a factor of 4.", "It increases by a factor of 8."],
+  a:2,
+  e:"The rate law is rate = <i>k</i>[A]<sup>2</sup>[B]. Doubling [A] multiplies the rate by 2<sup>2</sup> = 4."},
+
+ {q:"Which of the following best explains why elementary steps involving three particles are rare?",
+  c:["Three particles are rarely in the same place at the same instant, with enough energy and the right orientation.",
+     "Three particles together always have less energy than the activation energy.",
+     "Rate laws can’t have more than two concentration terms.",
+     "Reactions with three reactant particles are always endothermic."],
+  a:0,
+  e:"A termolecular step needs three particles to collide at the same moment, which is far less likely than two colliding. Termolecular steps do exist, and their rate laws have three concentration terms (C)."},
+
+ {q:"Ozone forms in the upper atmosphere in the elementary step [[O(g) + O2(g) + N2(g) -> O3(g) + N2(g)]]. What is the rate law for this step?",
+  c:["rate = <i>k</i>[O][O<sub>2</sub>]", "rate = <i>k</i>[O][O<sub>2</sub>][N<sub>2</sub>]", "rate = <i>k</i>[O<sub>3</sub>][N<sub>2</sub>]", "rate = <i>k</i>[O<sub>3</sub>]"],
+  a:1,
+  e:"N<sub>2</sub> comes out unchanged, but it’s one of the three particles in the collision. It carries away the extra energy so the new O<sub>3</sub> doesn’t fall apart. All three reactant concentrations appear."},
+
+ {q:"The overall reaction [[2NO(g) + 2H2(g) -> N2(g) + 2H2O(g)]] is found by experiment to have the rate law rate = <i>k</i>[NO]<sup>2</sup>[H<sub>2</sub>]. Which of the following is the best conclusion?",
+  c:["The reaction happens in a single elementary step.",
+     "The reaction doesn’t happen in a single elementary step, because the rate law doesn’t match the coefficients.",
+     "The experiment must be wrong, because the exponent on [H<sub>2</sub>] has to be 2.",
+     "The reaction is termolecular, because the rate law has three concentration factors."],
+  a:1,
+  e:"If the reaction happened in one step, the rate law would be <i>k</i>[NO]<sup>2</sup>[H<sub>2</sub>]<sup>2</sup>, and it would need four molecules to collide at once. Experimental rate laws aren’t wrong just because they don’t match an overall equation (C). Molecularity describes an elementary step, not an overall reaction (D)."}
+]);
+
+APC.frq(document.getElementById("frq"), [
+ {q:"<p>The reaction [[NO2(g) + CO(g) -> NO(g) + CO2(g)]] has different rate laws at different temperatures.</p>" +
+    '<div class="tablewrap"><table class="bca data"><tr><th>Temperature</th><th>Experimental rate law</th></tr>' +
+    "<tr><td>Above about 225 °C</td><td>rate = <i>k</i>[NO<sub>2</sub>][CO]</td></tr><tr><td>Below about 225 °C</td><td>rate = <i>k</i>[NO<sub>2</sub>]<sup>2</sup></td></tr></table></div>" +
+    "<p>(a) Is the high-temperature rate law consistent with the reaction happening in a single elementary step? Justify your answer.</p><p>(b) Explain how the low-temperature rate law shows that the reaction can’t be a single elementary step at low temperature.</p><p>(c) At low temperature, the first step is proposed to be [[2NO2(g) -> NO3(g) + NO(g)]]. Identify the molecularity of this step and write its rate law.</p><p>(d) The second step is proposed to be [[NO3(g) + CO(g) -> NO2(g) + CO2(g)]]. Write the rate law for this step.</p>",
+  m:"<p><b>(a)</b> <b>Yes.</b> If the reaction were one elementary step, its rate law would come from the coefficients: rate = <i>k</i>[NO<sub>2</sub>][CO]. That matches the experimental rate law. (Matching is consistent with a single step. It doesn’t prove it.)</p><p><b>(b)</b> A single elementary step would give rate = <i>k</i>[NO<sub>2</sub>][CO]. The experimental rate law has no [CO] and has [NO<sub>2</sub>] squared, so it doesn’t match the coefficients of the equation, and the reaction must happen in more than one step.</p><p><b>(c)</b> Two NO<sub>2</sub> molecules collide, so the step is <b>bimolecular</b>. Rate = <b><i>k</i>[NO<sub>2</sub>]<sup>2</sup></b>.</p><p><b>(d)</b> Rate = <b><i>k</i>[NO<sub>3</sub>][CO]</b>.</p><p class='note'><b>Looking ahead:</b> add the two steps together and NO<sub>3</sub> and one NO<sub>2</sub> cancel, leaving the overall equation. The first step’s rate law matches the low-temperature experiment. Topics 5.7 and 5.8 explain why that matters.</p>"}
+]);
+</script>
 </body>
 </html>
