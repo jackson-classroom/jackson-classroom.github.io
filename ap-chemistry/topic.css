@@ -70,6 +70,14 @@ p{margin:14px 0}
 .next .nt{font-family:var(--display);font-weight:700;font-size:24px;line-height:1.2;color:#fff;margin:0 0 4px}
 .next a{font-family:var(--mono);font-size:13px;text-decoration:none;background:#F7F8FA;color:var(--ink);border-radius:3px;padding:10px 16px;white-space:nowrap}
 .next a:hover{background:var(--acc-lite)}
+/* Two ways to go on: <div class="next two"> with a <div class="route"> for each option.
+   Used where the class order (related topics together) and the AP order split. */
+.next.two{display:block}
+.next.two .nt{margin:0}
+.next .route{display:flex;justify-content:space-between;gap:12px 14px;align-items:center;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.16);margin:14px 0 0;padding:14px 0 0}
+.next .route .rtag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#A9C4E8}
+.next .route .rt{font-family:var(--display);font-weight:600;font-size:19px;line-height:1.25;color:#fff;margin:4px 0 2px}
+.next .route .why{font-size:15px}
 
 footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:14.5px}
 
