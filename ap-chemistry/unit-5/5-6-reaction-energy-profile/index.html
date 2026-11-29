@@ -8,6 +8,32 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/ap-chemistry/topic.css">
+<style>
+.plot{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line-soft);border-radius:3px}
+.plot.wide{min-width:460px}
+.plot.qfig{max-width:440px;min-width:300px;margin:12px 0}
+.plot text{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:13px;fill:#3A4558}
+.plot .tick{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;fill:#5B6577}
+.plot .lab{font-weight:600}
+.ctls{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 26px;margin:16px 0 0}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-size:15.5px;color:var(--ink2)}
+.ctl label b{font-family:var(--mono);font-size:13.5px;font-weight:500;color:var(--ink)}
+.ctl input[type=range]{width:100%;margin:8px 0 0;accent-color:var(--acc)}
+.law{font-size:clamp(19px,2.8vw,23px);font-weight:500;white-space:nowrap}
+.law sup{font-size:.62em}
+.law sup sub{font-size:.8em}
+table.data{max-width:680px}
+table.data td:first-child{font-family:var(--body);font-size:15px;letter-spacing:0;color:var(--ink);white-space:normal;text-align:left}
+table.data td{white-space:nowrap}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0}
+.mini.ea{border-top:3px solid #1D5FA8}
+.mini.dh{border-top:3px solid #A8670F}
+.mini.rv{border-top:3px solid #2E6B47}
+.mini .n.sym{text-transform:none;letter-spacing:0;font-family:var(--body);font-size:16px;color:var(--acc-dk)}
+.mini .f{font-family:var(--mono);font-size:13.5px;color:var(--ink);margin:8px 0 0}
+#trainer input.ans{width:140px}
+.qtext .plot.qfig{margin:12px 0}
+</style>
 </head>
 <body>
 
@@ -24,18 +50,193 @@
   <div class="eyebrow">AP Chemistry · Unit 5 Kinetics · Topic 5.6</div>
   <h1>Reaction <em>Energy Profile</em></h1>
   <p class="lede">A reaction energy profile tracks energy as reactants turn into products. The height of the hill is the activation energy, and the top of the hill is the transition state.</p>
+  <p class="lo-line"><b>Learning objective 5.6.A</b> Represent an activation energy on a potential energy diagram.</p>
 
   <div class="board" aria-label="Key ideas in this topic">
-    <div class="idea"><span class="code">Q1</span><span class="lq">What’s at the top of the hill?</span><span class="d">The transition state</span></div>
-    <div class="idea"><span class="code">Q2</span><span class="lq">How high is the hill?</span><span class="d">Activation energy and its effect on rate</span></div>
-    <div class="idea"><span class="code">Q3</span><span class="lq">Where are ΔH and E<sub>a</sub>?</span><span class="d">Reading both from an energy profile</span></div>
+    <a class="idea" href="#ts"><span class="code">Q1</span><span class="lq">What’s at the top of the hill?</span><span class="d">The transition state</span></a>
+    <a class="idea" href="#ea"><span class="code">Q2</span><span class="lq">How high is the hill?</span><span class="d">Activation energy and its effect on rate</span></a>
+    <a class="idea" href="#read"><span class="code">Q3</span><span class="lq">Where are ΔH and E<sub>a</sub>?</span><span class="d">Reading both from an energy profile</span></a>
     <div class="board-foot"><span><b>Unit 5</b> Kinetics · 7–9% of the AP Exam</span><span><b>Before this</b> <a href="/ap-chemistry/unit-5/5-5-collision-model/">5.5 Collision Model</a></span></div>
   </div>
+
+  <nav class="jump" aria-label="Jump to a section">
+    <a href="#profile">The energy profile</a>
+    <a href="#ts">Transition state</a>
+    <a href="#ea">Activation energy</a>
+    <a href="#read">Reading ΔH and Eₐ</a>
+    <a href="#arrhenius">The Arrhenius equation</a>
+    <a href="#explore">Shape the hill</a>
+    <a href="#trainer">Read the profile</a>
+    <a href="#check">Check yourself</a>
+  </nav>
 </header>
 
-<section id="tools">
-  <div class="sec-head"><span class="tag plain">Coming soon</span><h2>Tools and practice</h2></div>
-  <div class="soon-card"><p>Interactive tools, worked examples, and AP-style practice for Topic 5.6 aren’t posted yet. The three questions above are the ones this topic answers.</p></div>
+<!-- =========================================================
+     5.6.A.1–2  THE ENERGY PROFILE
+     ========================================================= -->
+<section id="profile">
+  <div class="sec-head"><span class="tag">5.6.A.1–2</span><h2>What is an energy profile?</h2></div>
+  <div class="def">
+    <span class="ek">5.6.A.1</span>
+    <div class="term">Bonds break and form</div>
+    <p>Elementary reactions typically involve the breaking of some bonds and the forming of new ones.</p>
+  </div>
+  <div class="def">
+    <span class="ek">5.6.A.2</span>
+    <div class="term">The reaction coordinate</div>
+    <p>The reaction coordinate is the axis along which the complex set of motions involved in rearranging reactants to form products can be plotted.</p>
+  </div>
+  <p>A lot happens during one collision. Atoms push toward each other, bonds stretch and bend, and the molecules tumble. An energy profile boils all of that down to a single line.</p>
+  <ul>
+    <li>The <i>x</i>-axis is the <b>reaction coordinate</b>: how far the atoms have gotten in rearranging from reactants into products. Reactants are on the left, products on the right. It isn’t time, and it isn’t a distance you could measure with a ruler. It’s progress.</li>
+    <li>The <i>y</i>-axis is <b>potential energy</b>, the energy stored in the arrangement of the atoms and their bonds.</li>
+  </ul>
+  <p>Here’s the profile for the reaction from <a href="/ap-chemistry/unit-5/5-5-collision-model/">Topic 5.5</a>, <span data-eq="CO(g) + NO2(g) -> CO2(g) + NO(g)"></span>, which happens in a single collision at high temperature.</p>
+  <div class="tablewrap"><svg class="plot wide" id="fig-path" viewBox="0 0 560 400" role="img" aria-label="Energy profile for CO plus NO2 forming CO2 plus NO. The line starts on a flat reactant level, where CO and NO2 are drawn side by side, rises to a peak where the transition state is drawn with dashed partial bonds between C and O and between O and N, then drops to a much lower product level, where CO2 and NO are drawn."></svg></div>
+  <ol>
+    <li><b>Reactants.</b> CO and NO<sub>2</sub> head toward each other with the C atom of CO facing an O atom of NO<sub>2</sub>.</li>
+    <li><b>Uphill.</b> As they push together, their electron clouds repel and the N–O bond starts to stretch. The kinetic energy of the collision is turned into potential energy, so the line climbs.</li>
+    <li><b>The top.</b> The N–O bond is half broken and the new C–O bond is half formed. This is the transition state.</li>
+    <li><b>Downhill.</b> The C–O bond finishes forming, CO<sub>2</sub> and NO fly apart, and potential energy turns back into kinetic energy.</li>
+  </ol>
+</section>
+
+<!-- =========================================================
+     5.6.A.3  THE TRANSITION STATE
+     ========================================================= -->
+<section id="ts">
+  <div class="sec-head"><span class="tag">5.6.A.3</span><h2>What’s at the top of the hill?</h2></div>
+  <div class="def">
+    <span class="ek">5.6.A.3</span>
+    <div class="term">From reactants, through a transition state, to products</div>
+    <p>The energy profile gives the energy along the reaction coordinate, which typically proceeds from reactants, through a transition state, to products. The energy difference between the reactants and the transition state is the activation energy for the forward reaction.</p>
+  </div>
+  <p>The <b>transition state</b> is the arrangement of atoms at the very top of the hill, the highest potential energy anywhere along the path. Old bonds are partly broken and new ones are partly formed. It’s also called the <b>activated complex</b>, and it’s often written in square brackets with a double dagger, with dashed lines for the partial bonds: [O=C···O···N=O]<sup>‡</sup>.</p>
+  <ul>
+    <li><b>It can’t be isolated.</b> It lasts about as long as a single molecular vibration, far too short to collect or put in a bottle.</li>
+    <li><b>It can go either way.</b> From the top, the atoms can carry on to products or fall back to reactants.</li>
+    <li><b>One step, one peak.</b> An elementary reaction has exactly one transition state.</li>
+  </ul>
+  <div class="note"><b>A transition state is not an intermediate.</b> In <a href="/ap-chemistry/unit-5/5-10-multistep-reaction-energy-profile/">Topic 5.10</a> you’ll see profiles with more than one hill. The dip between two hills is an intermediate, a real species that lasts much longer. A transition state is always a peak, never a dip.</div>
+</section>
+
+<!-- =========================================================
+     5.6.A.3  ACTIVATION ENERGY
+     ========================================================= -->
+<section id="ea">
+  <div class="sec-head"><span class="tag">5.6.A.3</span><h2>How high is the hill?</h2></div>
+  <p>The <b>activation energy</b>, <i>E</i><sub>a</sub>, is the height of the hill measured from the reactants:</p>
+  <div class="chain"><span class="law"><i>E</i><sub>a</sub> = <i>E</i><sub>transition state</sub> − <i>E</i><sub>reactants</sub></span></div>
+  <p>Think of rolling a ball over a hill. Roll it too slowly and it gets partway up, then rolls back. That’s a collision with less energy than <i>E</i><sub>a</sub>: the particles bounce apart unchanged, as in Topic 5.5. Roll it fast enough and it makes it over the top and down the other side.</p>
+  <p><b>A higher hill means a slower reaction.</b> At a given temperature, the higher the activation energy, the smaller the fraction of collisions with enough energy to reach the transition state. On the Maxwell–Boltzmann graph from Topic 5.5, the <i>E</i><sub>a</sub> line sits farther out in the tail.</p>
+  <div class="note"><b>Downhill doesn’t mean fast.</b> How far the products are below the reactants has nothing to do with how fast the reaction goes. Burning paper releases a lot of energy, but a sheet of paper can sit in air for years without catching fire, because the hill in between is high. A match gives some molecules enough energy to get over it, and the energy they release lifts more molecules over.</div>
+</section>
+
+<!-- =========================================================
+     5.6.A.3  READING ΔH AND Ea
+     ========================================================= -->
+<section id="read">
+  <div class="sec-head"><span class="tag">5.6.A.3</span><h2>Where are ΔH and E<sub>a</sub>?</h2></div>
+  <p>You can read three energy differences off any energy profile. Each one is a vertical distance between two levels.</p>
+  <div class="tablewrap"><svg class="plot wide" id="fig-arrows" viewBox="0 0 560 360" role="img" aria-label="The same energy profile with three vertical arrows. A blue arrow labeled Ea runs from the reactant level up to the peak. A green arrow labeled Ea reverse runs from the product level up to the peak. An amber arrow labeled delta H runs from the reactant level down to the product level."></svg></div>
+  <div class="grid3">
+    <div class="mini ea"><div class="n">Activation energy</div><h4>Reactants up to the top</h4><p class="f">E<sub>a</sub> = TS − reactants</p><p>Always positive. This is the hill the forward reaction has to climb.</p></div>
+    <div class="mini dh"><div class="n">Enthalpy change</div><h4>Reactants to products</h4><p class="f">ΔH = products − reactants</p><p>Negative if the products are lower (<b>exothermic</b>, energy released). Positive if they’re higher (<b>endothermic</b>, energy absorbed).</p></div>
+    <div class="mini rv"><div class="n">Reverse activation energy</div><h4>Products up to the top</h4><p class="f">E<sub>a,rev</sub> = TS − products = E<sub>a</sub> − ΔH</p><p>The reverse reaction climbs the same hill from the other side.</p></div>
+  </div>
+  <p>Unit 6 (<a href="/ap-chemistry/unit-6/6-1-endothermic-and-exothermic-processes/">Topics 6.1</a> and <a href="/ap-chemistry/unit-6/6-2-energy-diagrams/">6.2</a>) picks up exothermic and endothermic reactions in more detail.</p>
+
+  <h3>Worked example</h3>
+  <p>For <span data-eq="CO(g) + NO2(g) -> CO2(g) + NO(g)"></span>, the transition state is 132 kJ/mol above the reactants, and the products are 226 kJ/mol below the reactants.</p>
+  <div class="chain"><span>Forward:</span><span><i>E</i><sub>a</sub> = <b>132 kJ/mol</b></span></div>
+  <div class="chain"><span>Enthalpy change:</span><span>Δ<i>H</i> = <b>−226 kJ/mol</b></span><span class="x">exothermic, since the products are lower</span></div>
+  <div class="chain"><span>Reverse:</span><span><i>E</i><sub>a,rev</sub> = <i>E</i><sub>a</sub> − Δ<i>H</i> = 132 − (−226) = <b>358 kJ/mol</b></span></div>
+  <p>The reverse reaction, <span data-eq="CO2(g) + NO(g) -> CO(g) + NO2(g)"></span>, has a much higher hill to climb, so at the same temperature its rate constant is far smaller.</p>
+  <div class="note"><b>Watch the signs.</b> Δ<i>H</i> can be negative, but an activation energy never is: either way, you climb to the top. And since the transition state is above both reactants and products, an endothermic reaction’s <i>E</i><sub>a</sub> must be at least as large as its Δ<i>H</i>.</div>
+</section>
+
+<!-- =========================================================
+     5.6.A.4  THE ARRHENIUS EQUATION
+     ========================================================= -->
+<section id="arrhenius">
+  <div class="sec-head"><span class="tag">5.6.A.4</span><h2>How does temperature fit in?</h2></div>
+  <div class="def">
+    <span class="ek">5.6.A.4</span>
+    <div class="term">The Arrhenius equation</div>
+    <p>The Arrhenius equation relates the temperature dependence of the rate of an elementary reaction to the activation energy needed by molecular collisions to reach the transition state.</p>
+  </div>
+  <div class="chain"><span class="law"><i>k</i> = <i>A</i> e<sup>−<i>E</i><sub>a</sub>/<i>RT</i></sup></span></div>
+  <div class="grid3">
+    <div class="mini"><div class="n sym"><i>k</i></div><h4>The rate constant</h4><p>The same <i>k</i> as in a rate law from <a href="/ap-chemistry/unit-5/5-2-introduction-to-rate-law/">Topic 5.2</a>.</p></div>
+    <div class="mini"><div class="n sym"><i>A</i></div><h4>The frequency factor</h4><p>How often the particles collide with an orientation that could work.</p></div>
+    <div class="mini"><div class="n sym">e<sup>−<i>E</i><sub>a</sub>/<i>RT</i></sup></div><h4>The energy factor</h4><p>A measure of the fraction of collisions with at least <i>E</i><sub>a</sub>, the shaded area from Topic 5.5. It’s always less than 1.</p></div>
+  </div>
+  <p>So the equation is the collision model in one line. Reading it:</p>
+  <ul>
+    <li><b>A larger <i>E</i><sub>a</sub> gives a smaller <i>k</i>.</b> A higher hill means a slower reaction.</li>
+    <li><b>A higher <i>T</i> gives a larger <i>k</i>.</b> That’s why reactions speed up when they’re heated.</li>
+    <li><b>Concentration isn’t in it.</b> Adding more reactant raises the rate through the rate law, but <i>k</i> stays the same.</li>
+  </ul>
+  <div class="note"><b>No calculations.</b> The AP Exam doesn’t ask you to calculate with the Arrhenius equation. Use it to explain which way <i>k</i> changes, and why.</div>
+</section>
+
+<!-- =========================================================
+     INTERACTIVE: SHAPE THE HILL
+     ========================================================= -->
+<section id="explore">
+  <div class="sec-head"><span class="tag">Interactive</span><h2>Shape the hill</h2></div>
+  <p>Set the activation energy and the enthalpy change. The profile redraws, and the table reads off all three values. Energies are measured from the reactants, which are set at 0.</p>
+  <div class="card">
+    <div class="card-label"><span>Energy profile for one elementary reaction</span></div>
+    <div class="tablewrap"><svg class="plot wide" id="x-plot" viewBox="0 0 560 360" role="img" aria-label="Energy profile drawn from the activation energy and enthalpy change chosen with the sliders, with arrows for the forward activation energy, the enthalpy change, and the reverse activation energy."></svg></div>
+    <div class="ctls">
+      <div class="ctl"><label for="x-ea"><span>Activation energy, <i>E</i><sub>a</sub></span><b id="x-eav"></b></label><input type="range" id="x-ea" min="20" max="250" step="10" value="120"></div>
+      <div class="ctl"><label for="x-dh"><span>Enthalpy change, Δ<i>H</i></span><b id="x-dhv"></b></label><input type="range" id="x-dh" min="-200" max="150" step="10" value="-80"></div>
+    </div>
+    <div class="fb hint" id="x-note" aria-live="polite"></div>
+    <div class="tablewrap"><table class="bca data" id="x-table" aria-live="polite"></table></div>
+  </div>
+  <p>Things to try:</p>
+  <ul>
+    <li>Make Δ<i>H</i> positive, then try to drag <i>E</i><sub>a</sub> below it. The slider won’t go, because the transition state can’t be lower than the products.</li>
+    <li>Leave <i>E</i><sub>a</sub> alone and change Δ<i>H</i>. The hill the forward reaction climbs stays the same height, so its rate constant doesn’t change. Only the reverse hill moves.</li>
+    <li>Set Δ<i>H</i> to 0. The forward and reverse activation energies are equal.</li>
+  </ul>
+</section>
+
+<!-- =========================================================
+     TRAINER: READ THE PROFILE
+     ========================================================= -->
+<section id="trainer">
+  <div class="sec-head"><span class="tag">Interactive</span><h2>Read the profile</h2></div>
+  <p>A new energy profile each time. Read the energies off the graph and enter the three values in kJ/mol. Give Δ<i>H</i> a sign.</p>
+  <div class="card">
+    <div class="card-label"><span>Energy differences from a graph</span><span class="score" id="t-score">0 solved</span></div>
+    <div class="tablewrap"><svg class="plot wide" id="t-plot" viewBox="0 0 560 340" role="img" aria-label="An energy profile on a grid, with potential energy in kilojoules per mole on the vertical axis. Reactants, the transition state, and products are each at a gridline."></svg></div>
+    <p class="readout" id="t-desc"></p>
+    <div class="calc">
+      <label for="t1">1. Activation energy of the forward reaction, <i>E</i><sub>a</sub></label><span><input class="ans" id="t1" inputmode="text" autocomplete="off"><span class="unit">kJ/mol</span></span>
+      <label for="t2">2. Enthalpy change, Δ<i>H</i>, with its sign</label><span><input class="ans" id="t2" inputmode="text" autocomplete="off"><span class="unit">kJ/mol</span></span>
+      <label for="t3">3. Activation energy of the reverse reaction</label><span><input class="ans" id="t3" inputmode="text" autocomplete="off"><span class="unit">kJ/mol</span></span>
+    </div>
+    <div class="fb" id="t-fb" aria-live="polite"></div>
+    <div class="btn-row">
+      <button type="button" id="t-check">Check</button>
+      <button type="button" class="ghost" id="t-show">Show the solution</button>
+      <button type="button" class="ghost" id="t-new">New profile →</button>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     PRACTICE
+     ========================================================= -->
+<section id="check">
+  <div class="sec-head"><span class="tag plain">AP practice</span><h2>Check yourself</h2></div>
+  <p>Eight multiple-choice questions written in AP style, with numbers you can handle without a calculator, then two written responses.</p>
+  <p class="score" id="mc-score" style="margin:0"></p>
+  <div class="card" id="mc"></div>
+  <div class="card" id="frq"></div>
 
   <div class="next">
     <div><p class="nt">Up next: 5.7 Introduction to Reaction Mechanisms</p><p>Mechanisms as a series of elementary steps · reaction intermediates · adding steps to get the overall reaction</p></div>
@@ -44,11 +245,292 @@
 </section>
 
 <footer>
-  <p>Topic 5.6 Reaction Energy Profile, following the AP Chemistry course framework.</p>
+  <p>Topic 5.6 Reaction Energy Profile, following the AP Chemistry course framework (Learning Objective 5.6.A). The CO + NO<sub>2</sub> values (an activation energy of 132 kJ/mol and an energy change of −226 kJ/mol) are the standard textbook values for this reaction. Practice questions are original and written in AP style, and the trainer draws a new profile every time.</p>
   <p><a href="/ap-chemistry/unit-5/">← Unit 5 — Kinetics</a></p>
 </footer>
 
 </div><!-- /wrap -->
 
+<script src="/ap-chemistry/topic.js"></script>
+<script src="/ap-chemistry/particles.js"></script>
+<script>
+/* ---------- helpers ---------- */
+var BLUE = "#1D5FA8", AMBER = "#A8670F", GREEN = "#2E6B47", INK = "#151D2E";
+var EA = "<i>E</i><sub>a</sub>", DH = "Δ<i>H</i>";
+function ri(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+function neg(x){ return x < 0 ? "−" + Math.abs(x) : String(x); }
+function sgn(x){ return x > 0 ? "+" + x : neg(x); }
+function mark(input, ok){ input.classList.toggle("ok", ok); input.classList.toggle("no", !ok); }
+// SVG text pieces
+function sEa(rest){ return '<tspan style="font-style:italic">E</tspan><tspan dy="4" font-size="10">a</tspan>' + (rest ? '<tspan dy="-4">' + rest + "</tspan>" : ""); }
+var sDH = 'Δ<tspan style="font-style:italic">H</tspan>';
+
+/* ---------- the energy profile ----------
+   prof(o) returns the inside of an SVG.
+   o: {W, H, R, TS, P (energies), ymin, ymax, tick, lstep (grid and label steps; omit for no numbers),
+       guides:[{E, f1, f2}], arrows:[{f, a, b, t, c, dx, ty}], rl, pl (plateau labels), plx (where pl is centered),
+       extra:fn(X, Y)}
+   Positions along the reaction coordinate are fractions of the plot width. */
+var XA = .03, XB = .22, XP = .48, XC = .72, XD = .93;
+function prof(o){
+  var W = o.W || 560, H = o.H || 360, L = o.tick ? 64 : 40, R = 16, T = 14, B = 40;
+  var lo = o.ymin, hi = o.ymax, h = "";
+  function X(f){ return L + f * (W - L - R); }
+  function Y(E){ return T + (hi - E) / (hi - lo) * (H - T - B); }
+  var y0 = H - B, yR = Y(o.R), yT = Y(o.TS), yP = Y(o.P);
+  if(o.tick){
+    for(var e = Math.ceil(lo / o.tick) * o.tick; e <= hi + 1e-9; e += o.tick){
+      h += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(e).toFixed(1) + '" y2="' + Y(e).toFixed(1) + '" stroke="#E4E8EE"/>';
+      if(Math.round(e) % (o.lstep || o.tick) === 0) h += '<text class="tick" x="' + (L - 8) + '" y="' + (Y(e) + 4).toFixed(1) + '" text-anchor="end">' + neg(Math.round(e)) + "</text>";
+    }
+  }
+  h += '<line x1="' + L + '" y1="' + y0 + '" x2="' + (W - R) + '" y2="' + y0 + '" stroke="#5B6577" stroke-width="1.5"/>' +
+       '<line x1="' + L + '" y1="' + y0 + '" x2="' + L + '" y2="' + T + '" stroke="#5B6577" stroke-width="1.5"/>';
+  if(!o.tick) h += '<path d="M' + (W - R + 2) + " " + y0 + ' l-9 -4.5 v9 Z" fill="#5B6577"/><path d="M' + L + " " + (T - 2) + ' l-4.5 9 h9 Z" fill="#5B6577"/>';
+  h += '<text x="' + (L + (W - L - R) / 2) + '" y="' + (H - 12) + '" text-anchor="middle">Reaction coordinate</text>' +
+       '<text transform="translate(' + (o.tick ? 16 : L - 14) + " " + (T + (y0 - T) / 2) + ') rotate(-90)" text-anchor="middle">Potential energy' + (o.tick ? " (kJ/mol)" : "") + "</text>";
+  (o.guides || []).forEach(function(g){
+    h += '<line x1="' + X(g.f1).toFixed(1) + '" x2="' + X(g.f2).toFixed(1) + '" y1="' + Y(g.E).toFixed(1) + '" y2="' + Y(g.E).toFixed(1) + '" stroke="#8A94A6" stroke-width="1.25" stroke-dasharray="4 4"/>';
+  });
+  var w = W - L - R;
+  h += '<path d="M' + X(XA) + " " + yR + " H" + X(XB) + " C" + X(XB + .13) + " " + yR + " " + X(XP - .11) + " " + yT + " " + X(XP) + " " + yT +
+       " C" + X(XP + .11) + " " + yT + " " + X(XC - .13) + " " + yP + " " + X(XC) + " " + yP + " H" + X(XD) +
+       '" fill="none" stroke="' + INK + '" stroke-width="2.75" stroke-linejoin="round" stroke-linecap="round"/>';
+  (o.arrows || []).forEach(function(a){
+    var x = X(a.f), y1 = Y(a.a), y2 = Y(a.b), d = y2 > y1 ? 1 : -1, c = a.c || INK;
+    if(Math.abs(y2 - y1) >= 4){
+      h += '<line x1="' + (x - 5).toFixed(1) + '" x2="' + (x + 5).toFixed(1) + '" y1="' + y1.toFixed(1) + '" y2="' + y1.toFixed(1) + '" stroke="' + c + '" stroke-width="2"/>' +
+           '<line x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + y1.toFixed(1) + '" y2="' + (y2 - d * 8).toFixed(1) + '" stroke="' + c + '" stroke-width="2"/>' +
+           '<path d="M' + x.toFixed(1) + " " + y2.toFixed(1) + " l-5 " + (-d * 10) + " h10 Z" + '" fill="' + c + '"/>';
+    }
+    if(a.t){
+      var dx = a.dx == null ? -8 : a.dx, ty = a.ty == null ? (y1 + y2) / 2 + 4 : Y(a.ty);
+      h += '<text class="lab" x="' + (x + dx).toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="' + (dx < 0 ? "end" : "start") + '" style="fill:' + c + '">' + a.t + "</text>";
+    }
+  });
+  if(o.rl) h += '<text x="' + X((XA + XB) / 2) + '" y="' + (yR + 20).toFixed(1) + '" text-anchor="middle">' + o.rl + "</text>";
+  if(o.pl) h += '<text x="' + X(o.plx || (XC + XD) / 2) + '" y="' + (yP + 20).toFixed(1) + '" text-anchor="middle">' + o.pl + "</text>";
+  if(o.extra) h += o.extra(X, Y);
+  return h;
+}
+/* The usual three arrows: Ea at the peak, Ea(reverse) over the products, ΔH at the far right.
+   names: {ea, dh, rev} as SVG text, or null to leave that label off. Small arrows get their
+   label moved up beside the peak so it doesn't sit on the curve. */
+function three(R, TS, P, names, scale){
+  var small = function(a, b){ return Math.abs(a - b) * scale < 34; };
+  return {
+    guides:[{E:R, f1:XB, f2:.995}, {E:TS, f1:XP, f2:.9}, {E:P, f1:XD, f2:.995}],
+    arrows:[
+      {f:XP, a:R, b:TS, t:names.ea, c:BLUE, ty:small(R, TS) ? TS + 6 / scale : null},
+      {f:.85, a:P, b:TS, t:names.rev, c:GREEN, ty:small(P, TS) ? TS + 6 / scale : null},
+      {f:.975, a:R, b:P, t:names.dh, c:AMBER}
+    ]
+  };
+}
+
+/* ---------- figure: the path, with the molecules drawn along it ---------- */
+(function(){
+  function atom(el, x, y){ var e = PART.EL[el]; return '<circle cx="' + x + '" cy="' + y + '" r="' + e.r + '" fill="' + e.f + '" stroke="' + (e.s || "rgba(0,0,0,.35)") + '" stroke-width="1"/>'; }
+  function grp(x, y, inner){ return '<g transform="translate(' + x.toFixed(1) + " " + y.toFixed(1) + ') scale(.8)">' + inner + "</g>"; }
+  var dash = function(x1, x2){ return '<line x1="' + x1 + '" x2="' + x2 + '" y1="0" y2="0" stroke="#3A4558" stroke-width="3" stroke-dasharray="3 3"/>'; };
+  var tsInner = dash(-44, -6) + dash(-6, 32) +
+    atom("O", -58, 0) + atom("C", -44, 0) + atom("O", -6, 0) + atom("O", 42, -10) + atom("N", 32, 0) +
+    '<text x="-90" y="16" style="font-size:46px;font-weight:300" fill="#5B6577">[</text>' +
+    '<text x="60" y="16" style="font-size:46px;font-weight:300" fill="#5B6577">]</text>' +
+    '<text x="78" y="-14" style="font-size:22px" fill="#5B6577">‡</text>';
+  document.getElementById("fig-path").innerHTML = prof({W:560, H:400, R:0, TS:132, P:-226, ymin:-310, ymax:230, rl:"Reactants", pl:"Products",
+    extra:function(X, Y){
+      return grp(X((XA + XB) / 2), Y(0) - 30, PART.particle("CO", -22, 0, 180) + PART.particle("NO2", 26, 0, 30.26)) +
+        grp(X(XP), Y(132) - 38, tsInner) +
+        '<text class="lab" x="' + (X(XP) + 82) + '" y="' + (Y(132) - 34) + '">Transition state</text>' +
+        grp(X((XC + XD) / 2), Y(-226) - 30, PART.particle("CO2", -26, 0, 0) + PART.particle("NO", 30, 0, 0));
+    }});
+})();
+
+/* ---------- figure: the three arrows ---------- */
+(function(){
+  var lo = -280, hi = 180, sc = (360 - 14 - 40) / (hi - lo), a = three(0, 132, -226, {ea:sEa(), dh:sDH, rev:sEa(" (reverse)")}, sc);
+  document.getElementById("fig-arrows").innerHTML = prof({R:0, TS:132, P:-226, ymin:lo, ymax:hi, rl:"CO + NO<tspan dy='3' font-size='9'>2</tspan>",
+    pl:"CO<tspan dy='3' font-size='9'>2</tspan><tspan dy='-3'> + NO</tspan>", guides:a.guides, arrows:a.arrows});
+})();
+
+/* ---------- explorer ---------- */
+(function(){
+  var se = document.getElementById("x-ea"), sd = document.getElementById("x-dh"), svg = document.getElementById("x-plot"),
+      table = document.getElementById("x-table"), note = document.getElementById("x-note");
+  var LO = -260, HI = 270, SC = (360 - 14 - 40) / (HI - LO);
+  function draw(moved){
+    var ea = +se.value, dh = +sd.value, fixed = false;
+    if(ea < dh + 20){ ea = dh + 20; se.value = ea; fixed = true; }
+    var ts = ea, p = dh, rev = ea - dh;
+    document.getElementById("x-eav").textContent = ea + " kJ/mol";
+    document.getElementById("x-dhv").textContent = sgn(dh) + " kJ/mol";
+    var a = three(0, ts, p, {ea:sEa(), dh:Math.abs(dh) >= 10 ? sDH : null, rev:sEa(" (reverse)")}, SC);
+    svg.innerHTML = prof({R:0, TS:ts, P:p, ymin:LO, ymax:HI, tick:50, lstep:50, rl:"Reactants", pl:"Products", guides:a.guides, arrows:a.arrows});
+    if(fixed){
+      note.className = "fb show hint";
+      note.innerHTML = "This reaction is endothermic, so the transition state has to be above the products: " + EA + " can’t be smaller than " + DH + ". " + EA + " has been set to " + ea + " kJ/mol.";
+    } else note.className = "fb hint";
+    table.innerHTML = "<tr><th>Quantity</th><th>Read it as</th><th>Value</th></tr>" +
+      "<tr><td>Activation energy, " + EA + "</td><td>transition state − reactants</td><td>" + ea + " kJ/mol</td></tr>" +
+      "<tr><td>Enthalpy change, " + DH + "</td><td>products − reactants</td><td>" + sgn(dh) + " kJ/mol" +
+        (dh < 0 ? " (exothermic)" : dh > 0 ? " (endothermic)" : "") + "</td></tr>" +
+      "<tr><td>Activation energy of the reverse reaction</td><td>" + EA + " − " + DH + "</td><td>" + rev + " kJ/mol</td></tr>";
+  }
+  se.addEventListener("input", function(){ draw("ea"); });
+  sd.addEventListener("input", function(){ draw("dh"); });
+  draw();
+})();
+
+/* ---------- trainer ---------- */
+(function(){
+  var P, solved = 0, done, last = "";
+  var svg = document.getElementById("t-plot"), fb = document.getElementById("t-fb"),
+      ins = [document.getElementById("t1"), document.getElementById("t2"), document.getElementById("t3")];
+  function make(){
+    var r, ts, p, key;
+    do {
+      r = 25 * ri(1, 9); p = 25 * ri(1, 9); ts = 25 * ri(3, 11); key = r + "," + ts + "," + p;
+    } while(p === r || ts - Math.max(r, p) < 50 || key === last);
+    last = key;
+    return {r:r, ts:ts, p:p, ea:ts - r, dh:p - r, rev:ts - p};
+  }
+  function load(){
+    P = make(); done = false;
+    svg.innerHTML = prof({W:560, H:340, R:P.r, TS:P.ts, P:P.p, ymin:0, ymax:300, tick:25, lstep:50, rl:"Reactants", pl:"Products"});
+    ins.forEach(function(i){ i.value = ""; i.className = "ans"; });
+    fb.className = "fb";
+  }
+  function solution(){
+    return '<div class="chain"><span>' + EA + " = TS − reactants = " + P.ts + " − " + P.r + " = <b>" + P.ea + " kJ/mol</b></span></div>" +
+      '<div class="chain"><span>' + DH + " = products − reactants = " + P.p + " − " + P.r + " = <b>" + sgn(P.dh) + " kJ/mol</b></span><span class=\"x\">" +
+        (P.dh < 0 ? "exothermic" : "endothermic") + "</span></div>" +
+      '<div class="chain"><span>' + EA + ",rev = TS − products = " + P.ts + " − " + P.p + " = <b>" + P.rev + " kJ/mol</b></span></div>";
+  }
+  function is(v, w){ return isFinite(v) && Math.abs(v - w) < 0.5; }
+  document.getElementById("t-check").addEventListener("click", function(){
+    var v = ins.map(function(i){ return APC.num(i.value); }), want = [P.ea, P.dh, P.rev],
+        ok = v.map(function(x, k){ return is(x, want[k]); });
+    ok.forEach(function(o, k){ mark(ins[k], o); });
+    if(ok[0] && ok[1] && ok[2]){
+      if(!done){ solved++; document.getElementById("t-score").textContent = solved + " solved"; }
+      done = true;
+      fb.className = "fb show good"; fb.innerHTML = "<p><b>Right.</b></p>" + solution(); return;
+    }
+    var m = [];
+    if(!ok[0]){
+      if(!isFinite(v[0])) m.push("Answer 1 is empty or isn’t a number I can read.");
+      else if(is(v[0], P.ts)) m.push("Answer 1 is the energy of the transition state measured from zero. " + EA + " is measured from the reactants, so subtract their energy.");
+      else if(is(v[0], P.rev)) m.push("Answer 1 is measured from the products. The forward reaction starts from the reactants.");
+      else m.push("Answer 1: find the energy of the reactants and of the top of the hill, and subtract.");
+    }
+    if(!ok[1]){
+      if(!isFinite(v[1])) m.push("Answer 2 is empty or isn’t a number I can read.");
+      else if(is(v[1], -P.dh)) m.push("Answer 2 has the right size but the wrong sign. " + DH + " is products minus reactants, and the products are " + (P.dh < 0 ? "lower, so it’s negative." : "higher, so it’s positive."));
+      else if(is(v[1], P.p)) m.push("Answer 2 is the energy of the products measured from zero. " + DH + " is measured from the reactants.");
+      else m.push("Answer 2: " + DH + " is the energy of the products minus the energy of the reactants.");
+    }
+    if(!ok[2]){
+      if(!isFinite(v[2])) m.push("Answer 3 is empty or isn’t a number I can read.");
+      else if(is(v[2], P.ea)) m.push("Answer 3 is the forward activation energy. The reverse reaction starts from the products.");
+      else if(is(v[2], P.ts)) m.push("Answer 3 is the energy of the transition state measured from zero. Measure from the products instead.");
+      else m.push("Answer 3: the reverse reaction climbs from the products to the top of the hill.");
+    }
+    fb.className = "fb show bad"; fb.innerHTML = "<p><b>Not yet.</b></p>" + m.map(function(s){ return "<p>" + s + "</p>"; }).join("");
+  });
+  document.getElementById("t-show").addEventListener("click", function(){
+    done = true;
+    ins[0].value = P.ea; ins[1].value = P.dh; ins[2].value = P.rev;
+    ins.forEach(function(i){ mark(i, true); });
+    fb.className = "fb show hint"; fb.innerHTML = "<p>Here’s the solution. Try the next one on your own.</p>" + solution();
+  });
+  document.getElementById("t-new").addEventListener("click", load);
+  load();
+})();
+
+/* ---------- practice ---------- */
+var LETTERS = (function(){
+  var lo = -130, hi = 150, sc = (260 - 14 - 40) / (hi - lo);
+  var o = {W:440, H:260, R:0, TS:110, P:-70, ymin:lo, ymax:hi, rl:"Reactants", pl:"Products", plx:.85,
+    guides:[{E:0, f1:XB, f2:.995}, {E:110, f1:XP, f2:.9}, {E:-70, f1:XD, f2:.995}],
+    arrows:[{f:XP, a:0, b:110, t:"X"}, {f:.975, a:0, b:-70, t:"W"}, {f:.87, a:-70, b:110, t:"Y"}, {f:.745, a:lo, b:-70, t:"Z"}]};
+  return '<svg class="plot qfig" viewBox="0 0 440 260" role="img" aria-label="Energy profile with four vertical arrows. X runs from the reactant level up to the peak. Y runs from the product level up to the peak. W runs from the reactant level down to the product level. Z runs from the bottom of the graph up to the product level.">' + prof(o) + "</svg>";
+})();
+function profFig(o, aria){
+  return '<svg class="plot qfig" viewBox="0 0 440 280" role="img" aria-label="' + aria + '">' + prof(o) + "</svg>";
+}
+
+APC.mc(document.getElementById("mc"), document.getElementById("mc-score"), [
+ {q:"On a reaction energy profile, the horizontal axis, the reaction coordinate, represents",
+  c:["the time since the reactants were mixed",
+     "the progress of the rearrangement of atoms from reactants to products",
+     "the temperature of the reaction mixture",
+     "the kinetic energy of the colliding particles"],
+  a:1,
+  e:"The reaction coordinate tracks how far the atoms have gotten in turning from reactants into products. It isn’t time: the profile shows a single collision, not a whole sample reacting over minutes."},
+
+ {q:"The energy profile for an elementary reaction is shown, with four arrows labeled W, X, Y, and Z." + LETTERS +
+    "Which arrow represents the activation energy of the forward reaction?",
+  c:["W", "X", "Y", "Z"],
+  a:1,
+  e:"X runs from the reactants up to the transition state. W is " + DH + ", Y is the activation energy of the reverse reaction, and Z is the energy of the products measured from the bottom of the graph, which has no meaning on its own."},
+
+ {q:"In the energy profile in the previous question, which arrow represents the activation energy of the reverse reaction?",
+  c:["W", "X", "Y", "Z"],
+  a:2,
+  e:"The reverse reaction starts from the products, so its activation energy runs from the product level up to the transition state. That’s Y."},
+
+ {q:"Which of the following is true of the transition state of an elementary reaction?",
+  c:["It is the highest-energy arrangement of atoms along the reaction coordinate, with some bonds partly broken and others partly formed.",
+     "It can be isolated and stored if the reaction mixture is cooled quickly.",
+     "It is lower in energy than both the reactants and the products.",
+     "It forms only in exothermic reactions."],
+  a:0,
+  e:"The transition state sits at the top of the hill. It lasts about as long as one molecular vibration, so it can’t be isolated (B), and every elementary reaction has one, exothermic or endothermic (D)."},
+
+ {q:"For an elementary reaction, " + EA + " = 85 kJ/mol and " + DH + " = −40 kJ/mol. What is the activation energy of the reverse reaction?",
+  c:["40 kJ/mol", "45 kJ/mol", "85 kJ/mol", "125 kJ/mol"],
+  a:3,
+  e:EA + ",rev = " + EA + " − " + DH + " = 85 − (−40) = 125 kJ/mol. The products are 40 kJ/mol below the reactants, so climbing back to the top from the products takes 40 kJ/mol more. (B) subtracts the wrong way."},
+
+ {q:"Two elementary reactions between gases are run at the same temperature, with the same collision frequency and the same fraction of collisions having a suitable orientation. Reaction 1 has " + DH + " = −400 kJ/mol and " + EA + " = 150 kJ/mol. Reaction 2 has " + DH + " = +20 kJ/mol and " + EA + " = 40 kJ/mol. Which reaction is faster?",
+  c:["Reaction 1, because it releases more energy",
+     "Reaction 1, because its products are lower in energy",
+     "Reaction 2, because a greater fraction of its collisions have enough energy to reach the transition state",
+     "Neither, because the two reactions are at the same temperature"],
+  a:2,
+  e:"Rate depends on the height of the hill, not on how far downhill the products are. Reaction 2’s hill is much lower, so far more of its collisions get over it."},
+
+ {q:"The rate constant of an elementary reaction follows the Arrhenius equation, <i>k</i> = <i>A</i>e<sup>−<i>E</i><sub>a</sub>/<i>RT</i></sup>. Which of the following changes increases the value of <i>k</i>?",
+  c:["Increasing the concentration of one of the reactants",
+     "Increasing the temperature",
+     "Switching to a pathway with a higher activation energy",
+     "Decreasing the temperature"],
+  a:1,
+  e:"A larger <i>T</i> makes −" + EA + "/<i>RT</i> less negative, so <i>k</i> gets bigger. Concentration isn’t in the equation: more concentrated reactants raise the rate through the rate law, but <i>k</i> stays the same (A)."},
+
+ {q:"Which of the following must be true for an endothermic elementary reaction?",
+  c:["The activation energy of the forward reaction is greater than the activation energy of the reverse reaction.",
+     "The activation energy of the forward reaction is less than " + DH + ".",
+     "The transition state is lower in energy than the products.",
+     "The reaction cannot happen without a catalyst."],
+  a:0,
+  e:EA + ",rev = " + EA + " − " + DH + ", and " + DH + " is positive, so the reverse hill is shorter. The transition state is above both the reactants and the products, so (B) and (C) are impossible."}
+]);
+
+APC.frq(document.getElementById("frq"), [
+ {q:"<p>The energy profile for the elementary reaction A + B → C + D is shown.</p>" +
+    profFig({W:440, H:280, R:100, TS:250, P:50, ymin:0, ymax:300, tick:25, lstep:50, rl:"A + B", pl:"C + D"},
+      "Energy profile on a grid from 0 to 300 kilojoules per mole. The reactants A plus B are at 100, the peak is at 250, and the products C plus D are at 50.") +
+    "<p>(a) Determine the activation energy of the forward reaction.</p><p>(b) Determine " + DH + " for the reaction, and state whether the reaction is exothermic or endothermic.</p><p>(c) Determine the activation energy of the reverse reaction.</p><p>(d) Describe what is happening to the bonds at the highest point on the profile, and explain why the species there can’t be isolated.</p><p>(e) A student says, “This reaction must be fast, because it’s exothermic.” Do you agree? Justify your answer.</p>",
+  m:"<p><b>(a)</b> " + EA + " = 250 − 100 = <b>150 kJ/mol</b>.</p><p><b>(b)</b> " + DH + " = 50 − 100 = <b>−50 kJ/mol</b>. The products are lower in energy than the reactants, so the reaction is <b>exothermic</b>.</p><p><b>(c)</b> " + EA + ",rev = 250 − 50 = <b>200 kJ/mol</b>.</p><p><b>(d)</b> The highest point is the transition state. Bonds in the reactants are partly broken and bonds in the products are partly formed. It’s the highest-energy arrangement along the path, so it immediately goes on to products or falls back to reactants. It lasts only about as long as one molecular vibration.</p><p><b>(e)</b> <b>Disagree.</b> The rate depends on the activation energy, not on " + DH + ". An activation energy of 150 kJ/mol is large, so at room temperature only a tiny fraction of collisions have enough energy to reach the transition state, and the reaction could be slow.</p>"},
+
+ {q:"<p>Nitrogen monoxide reacts with ozone in a single elementary step: [[NO(g) + O3(g) -> NO2(g) + O2(g)]]. The activation energy is about 12 kJ/mol, and " + DH + " is about −200 kJ/mol.</p><p>(a) On paper, sketch an energy profile for the reaction. Label the reactants, the products, the transition state, " + EA + ", and " + DH + ".</p><p>(b) Calculate the activation energy of the reverse reaction, [[NO2(g) + O2(g) -> NO(g) + O3(g)]].</p><p>(c) At room temperature the forward reaction is fast and the reverse reaction is extremely slow. Explain why, using the energy profile and the collision model.</p><p>(d) The temperature is raised. Using the Arrhenius equation, <i>k</i> = <i>A</i>e<sup>−<i>E</i><sub>a</sub>/<i>RT</i></sup>, explain how this affects the rate constant of the forward reaction.</p>",
+  m:"<p><b>(a)</b> The reactants sit on a level, a very small hill rises to the transition state, and the line then falls a long way to a product level far below the reactants. " + EA + " is the short arrow from the reactants up to the peak, and " + DH + " is the long arrow from the reactants down to the products.</p>" +
+    profFig((function(){ var a = three(0, 12, -200, {ea:sEa(), dh:sDH, rev:null}, (280 - 54) / 290); return {W:440, H:280, R:0, TS:12, P:-200, ymin:-240, ymax:50, rl:"NO + O<tspan dy='3' font-size='9'>3</tspan>", pl:"NO<tspan dy='3' font-size='9'>2</tspan><tspan dy='-3'> + O</tspan><tspan dy='3' font-size='9'>2</tspan>", guides:a.guides, arrows:[a.arrows[0], a.arrows[2]], extra:function(X, Y){ return '<text class="lab" x="' + (X(XP) + 10) + '" y="' + (Y(12) - 8) + '">Transition state</text>'; }}; })(),
+      "Sketch of the energy profile: a small hill just above the reactant level, then a long drop to products far below.") +
+    "<p><b>(b)</b> " + EA + ",rev = " + EA + " − " + DH + " = 12 − (−200) = <b>about 212 kJ/mol</b>.</p><p><b>(c)</b> The forward reaction’s hill is only about 12 kJ/mol high, so a large fraction of NO–O<sub>3</sub> collisions have enough energy to reach the transition state. The reverse reaction has to climb about 212 kJ/mol from the products, so only a tiny fraction of NO<sub>2</sub>–O<sub>2</sub> collisions have enough energy, and almost none of them react.</p><p><b>(d)</b> A higher <i>T</i> makes the exponent −" + EA + "/<i>RT</i> less negative, so e<sup>−<i>E</i><sub>a</sub>/<i>RT</i></sup> and <i>k</i> both increase. In terms of collisions, a greater fraction of collisions have energy equal to or greater than the activation energy.</p>"}
+]);
+</script>
 </body>
 </html>
