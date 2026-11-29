@@ -8,6 +8,31 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/ap-chemistry/topic.css">
+<style>
+.plot{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line-soft);border-radius:3px}
+.plot.wide{min-width:460px}
+.plot.qfig{max-width:440px;min-width:300px;margin:12px 0}
+.plot text{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:13px;fill:#3A4558}
+.plot .lab{font-weight:600}
+.ctls{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 26px;margin:16px 0 0}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-size:15.5px;color:var(--ink2)}
+.ctl label b{font-family:var(--mono);font-size:13.5px;font-weight:500;color:var(--ink)}
+.ctl input[type=range]{width:100%;margin:8px 0 0;accent-color:var(--acc)}
+.key{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:7px}
+.keys{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14.5px;color:var(--ink2);margin:0 0 10px}
+.readout{font-size:15.5px;color:var(--ink2);margin:12px 0 0}
+.readout b{font-family:var(--mono);font-weight:500;font-size:14px;color:var(--ink)}
+table.data{max-width:640px}
+table.data td:first-child{font-family:var(--body);font-size:15px;letter-spacing:0;color:var(--ink2);white-space:normal}
+table.data td.big{background:var(--ok-bg);color:#1C4A30;font-weight:600}
+table.data td.up{color:var(--ok);font-weight:600}
+.crow{margin:26px 0 0}
+.crow .eqlab{margin:0}
+.crow .bxa{margin:8px 0 4px}
+.crow .figcap{margin:4px 0 0}
+.pick4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+@media (max-width:700px){ .pick4{grid-template-columns:1fr 1fr} }
+</style>
 </head>
 <body>
 
@@ -24,18 +49,193 @@
   <div class="eyebrow">AP Chemistry · Unit 5 Kinetics · Topic 5.5</div>
   <h1><em>Collision</em> Model</h1>
   <p class="lede">Particles have to collide to react, but most collisions do nothing. A collision only leads to a reaction if it has enough energy and the right orientation.</p>
+  <p class="lo-line"><b>Learning objective 5.5.A</b> Explain the relationship between the rate of an elementary reaction and the frequency, energy, and orientation of particle collisions.</p>
 
   <div class="board" aria-label="Key ideas in this topic">
-    <div class="idea"><span class="code">Q1</span><span class="lq">Why don’t all collisions work?</span><span class="d">Enough energy and the right orientation</span></div>
-    <div class="idea"><span class="code">Q2</span><span class="lq">Why does heating speed things up?</span><span class="d">More collisions, and more of them with enough energy</span></div>
-    <div class="idea"><span class="code">Q3</span><span class="lq">What fraction of collisions can react?</span><span class="d">A Maxwell–Boltzmann distribution with the activation energy marked</span></div>
-    <div class="board-foot"><span><b>Unit 5</b> Kinetics · 7–9% of the AP Exam</span><span><b>Before this</b> <a href="/ap-chemistry/unit-5/5-4-elementary-reactions/">5.4 Elementary Reactions</a></span></div>
+    <a class="idea" href="#effective"><span class="code">Q1</span><span class="lq">Why don’t all collisions work?</span><span class="d">Enough energy and the right orientation</span></a>
+    <a class="idea" href="#temperature"><span class="code">Q2</span><span class="lq">Why does heating speed things up?</span><span class="d">More collisions, and more of them with enough energy</span></a>
+    <a class="idea" href="#spread"><span class="code">Q3</span><span class="lq">What fraction of collisions can react?</span><span class="d">A Maxwell–Boltzmann distribution with the activation energy marked</span></a>
+    <div class="board-foot"><span><b>Unit 5</b> Kinetics · 7–9% of the AP Exam</span><span><b>Before this</b> <a href="/ap-chemistry/unit-5/5-3-concentration-changes-over-time/">5.3 Concentration Changes Over Time</a></span></div>
   </div>
+
+  <nav class="jump" aria-label="Jump to a section">
+    <a href="#collide">Collisions start reactions</a>
+    <a href="#effective">Energy and orientation</a>
+    <a href="#spread">A spread of energies</a>
+    <a href="#temperature">Temperature</a>
+    <a href="#explore">Explore the curve</a>
+    <a href="#sort">What does it change?</a>
+    <a href="#check">Check yourself</a>
+  </nav>
 </header>
 
-<section id="tools">
-  <div class="sec-head"><span class="tag plain">Coming soon</span><h2>Tools and practice</h2></div>
-  <div class="soon-card"><p>Interactive tools, worked examples, and AP-style practice for Topic 5.5 aren’t posted yet. The three questions above are the ones this topic answers.</p></div>
+<!-- =========================================================
+     5.5.A.1  COLLISIONS START REACTIONS
+     ========================================================= -->
+<section id="collide">
+  <div class="sec-head"><span class="tag">5.5.A.1</span><h2>Why do particles have to collide?</h2></div>
+  <div class="def">
+    <span class="ek">5.5.A.1</span>
+    <div class="term">No collision, no reaction</div>
+    <p>For an elementary reaction to successfully produce products, reactants must successfully collide to initiate bond-breaking and bond-making events.</p>
+  </div>
+  <p>A reaction breaks some bonds and makes new ones. For that to happen, the atoms involved have to get right up against each other, and in a gas or a solution the way that happens is a collision.</p>
+  <p>An <b>elementary reaction</b> happens in a single event. For two reactant particles, that event is one collision: the particles meet, and products come away. Many reactions are really a series of elementary steps, and <a href="/ap-chemistry/unit-5/5-4-elementary-reactions/">Topic 5.4</a> and <a href="/ap-chemistry/unit-5/5-7-introduction-to-reaction-mechanisms/">Topic 5.7</a> pick that up. This page is about what happens in one step.</p>
+  <p>So the rate of an elementary reaction comes down to two questions. How often do the reactant particles collide, and what fraction of those collisions actually work?</p>
+  <div class="chain">
+    <span><b>rate</b></span><span>=</span>
+    <span>collisions per second</span><span class="x">×</span>
+    <span>fraction of collisions that succeed</span>
+  </div>
+  <p>The first part, the <b>collision frequency</b>, is where concentration comes in. Double the concentration of one reactant and each particle of the other reactant runs into it twice as often. That’s why higher concentrations give faster reactions (<a href="/ap-chemistry/unit-5/5-1-reaction-rates/">Topic 5.1</a>). The rest of this page is about the second part.</p>
+</section>
+
+<!-- =========================================================
+     5.5.A.2  ENERGY AND ORIENTATION
+     ========================================================= -->
+<section id="effective">
+  <div class="sec-head"><span class="tag">5.5.A.2</span><h2>Why don’t all collisions work?</h2></div>
+  <div class="def">
+    <span class="ek">5.5.A.2</span>
+    <div class="term">Effective collisions</div>
+    <p>In most reactions, only a small fraction of the collisions leads to a reaction. Successful collisions have both sufficient energy to overcome the activation energy requirements and orientations that allow the bonds to rearrange in the required manner.</p>
+  </div>
+  <p>In a gas at room temperature and normal pressure, each molecule collides with others billions of times every second. If every collision led to a reaction, every reaction between gases would be over in a split second. Most are much slower than that, because nearly all collisions are duds: the particles bounce apart unchanged. A collision that does make products is an <b>effective collision</b>, and it needs two things.</p>
+  <div class="grid2">
+    <div class="mini"><div class="n">Requirement 1</div><h4>Enough energy</h4><p>Bonds in the reactants have to start breaking before new ones can form, and that takes energy. It comes from the kinetic energy of the colliding particles. The minimum energy a collision needs is the <b>activation energy</b>, <i>E</i><sub>a</sub>. A gentler collision just bounces.</p></div>
+    <div class="mini"><div class="n">Requirement 2</div><h4>The right orientation</h4><p>The particles have to meet with the atoms that will bond to each other facing each other. If one particle hits the wrong end of the other, the new bond can’t form, no matter how hard the hit.</p></div>
+  </div>
+
+  <h3>Three collisions between the same two molecules</h3>
+  <p>At high temperature, carbon monoxide and nitrogen dioxide react in a single collision: <span data-eq="CO(g) + NO2(g) -> CO2(g) + NO(g)"></span>. One O atom moves from NO<sub>2</sub> to CO, so the collision has to bring an O atom of NO<sub>2</sub> against the C atom of CO. Longer arrows mean faster molecules.</p>
+  <div id="fig-coll"></div>
+  <p id="coll-key"></p>
+
+  <p>Two more things to know about activation energy:</p>
+  <ul>
+    <li><b><i>E</i><sub>a</sub> belongs to the reaction, not to the particles.</b> Each reaction has its own. Heating changes how much energy the particles bring to a collision, not how much the reaction needs. (A catalyst does change it, by opening a different pathway with a lower <i>E</i><sub>a</sub>. That’s <a href="/ap-chemistry/unit-5/5-11-catalysis/">Topic 5.11</a>.)</li>
+    <li><b>A higher <i>E</i><sub>a</sub> means a slower reaction</b>, all else being equal, because fewer collisions have enough energy. <a href="/ap-chemistry/unit-5/5-6-reaction-energy-profile/">Topic 5.6</a> shows where <i>E</i><sub>a</sub> appears on an energy diagram.</li>
+  </ul>
+  <div class="note"><b>Orientation matters more for bigger molecules.</b> Two lone atoms can’t meet the wrong way around, because an atom looks the same from every side. The larger and more complicated the molecules, the smaller the fraction of collisions that line up the right atoms.</div>
+</section>
+
+<!-- =========================================================
+     5.5.A.3  THE MAXWELL–BOLTZMANN DISTRIBUTION
+     ========================================================= -->
+<section id="spread">
+  <div class="sec-head"><span class="tag">5.5.A.3</span><h2>What fraction of collisions can react?</h2></div>
+  <div class="def">
+    <span class="ek">5.5.A.3</span>
+    <div class="term">The Maxwell–Boltzmann distribution</div>
+    <p>The Maxwell-Boltzmann distribution curve describes the distribution of particle energies; this distribution can be used to gain a qualitative estimate of the fraction of collisions with sufficient energy to lead to a reaction, and also how that fraction depends on temperature.</p>
+  </div>
+  <p>The particles in a sample don’t all have the same energy. At any moment a few are barely moving, a few are moving very fast, and most are somewhere in between (<a href="/ap-chemistry/unit-3/3-5-kinetic-molecular-theory/">Topic 3.5</a>). A graph of how many particles have each kinetic energy is a <b>Maxwell–Boltzmann distribution</b>.</p>
+  <div class="tablewrap"><svg class="plot wide" id="fig-one" viewBox="0 0 560 320" role="img" aria-label="Maxwell–Boltzmann distribution of kinetic energies at one temperature. The curve rises steeply to a peak at low energy, then falls slowly in a long tail to the right. A dashed vertical line marks the activation energy, far out in the tail, and the small area under the curve to the right of it is shaded."></svg></div>
+  <p>How to read it:</p>
+  <ul>
+    <li>Kinetic energy is on the <i>x</i>-axis. The height of the curve shows what fraction of the particles have that energy.</li>
+    <li>The curve rises quickly to a peak, then falls slowly in a long <b>tail</b> to the right. A few particles have several times the average energy.</li>
+    <li>The total area under the curve stands for all of the particles.</li>
+    <li>A vertical line at <i>E</i><sub>a</sub> splits the particles in two. The <b>area to the right of <i>E</i><sub>a</sub></b> is the fraction of particles with at least the activation energy. It’s an estimate of the fraction of collisions with enough energy to react.</li>
+  </ul>
+  <p>For most reactions <i>E</i><sub>a</sub> is far out in the tail, so the shaded area is small. That’s the “small fraction of the collisions” in 5.5.A.2.</p>
+  <div class="note"><b>Compare areas, don’t calculate them.</b> The course uses this graph qualitatively. You’ll be asked which area is bigger and why, not to work out the fraction.</div>
+</section>
+
+<!-- =========================================================
+     5.5.A.3  TEMPERATURE
+     ========================================================= -->
+<section id="temperature">
+  <div class="sec-head"><span class="tag">5.5.A.3</span><h2>Why does heating speed things up?</h2></div>
+  <p>Here’s the same sample at two temperatures, with the activation energy marked.</p>
+  <div class="tablewrap"><svg class="plot wide" id="fig-two" viewBox="0 0 560 320" role="img" aria-label="Maxwell–Boltzmann distributions for the same sample at a lower temperature T1 and a higher temperature T2. The T2 curve is shifted to the right, with a lower, wider peak. To the right of the activation energy, the T2 curve is higher than the T1 curve, so its shaded area is larger."></svg></div>
+  <p class="figcap">At the lower temperature <i>T</i><sub>1</sub>, the particles in the blue area have at least <i>E</i><sub>a</sub>. At the higher temperature <i>T</i><sub>2</sub>, the blue and amber areas together do.</p>
+  <ul>
+    <li><b>The hotter curve is shifted to the right.</b> The average kinetic energy is greater, since it’s proportional to the Kelvin temperature.</li>
+    <li><b>It’s also lower and wider.</b> It’s the same number of particles spread over a wider range of energies, so the area under each curve is the same.</li>
+    <li><b><i>E</i><sub>a</sub> doesn’t move.</b> The reaction needs the same energy at any temperature.</li>
+    <li><b>The area to the right of <i>E</i><sub>a</sub> grows a lot</b>, by a much bigger factor than the temperature does.</li>
+  </ul>
+
+  <h3>Two effects, one much bigger than the other</h3>
+  <div class="grid2">
+    <div class="mini"><div class="n">Small effect</div><h4>More collisions per second</h4><p>Faster particles meet more often. But particle speed grows slowly with temperature. Warming a gas from 25 °C to 35 °C raises the collision frequency by less than 2%.</p></div>
+    <div class="mini"><div class="n">Big effect</div><h4>More collisions with enough energy</h4><p>A larger fraction of collisions have at least <i>E</i><sub>a</sub>. For many reactions near room temperature, a 10 °C rise roughly doubles that fraction, and so roughly doubles the rate.</p></div>
+  </div>
+  <p>The fraction of collisions with a workable orientation doesn’t change. It depends on the shapes of the molecules, not on how fast they move.</p>
+  <div class="note"><b>Scoring watch-out:</b> “the particles have more energy” or “they collide more often” isn’t a full explanation. Say that at the higher temperature, <b>a greater fraction of collisions have energy equal to or greater than the activation energy</b>.</div>
+
+  <h3>Every factor from Topic 5.1, in terms of collisions</h3>
+  <div class="tablewrap"><table class="bca data">
+    <tr><th>Change</th><th>Collisions per second</th><th>Fraction with at least <i>E</i><sub>a</sub></th></tr>
+    <tr><td>Higher concentration, or a gas squeezed into less volume</td><td class="up">Up</td><td>Same</td></tr>
+    <tr><td>Solid ground into a powder (more surface area)</td><td class="up">Up</td><td>Same</td></tr>
+    <tr><td>Higher temperature</td><td class="up">Up a little</td><td class="up">Up a lot</td></tr>
+    <tr><td>Catalyst added</td><td>Same</td><td class="up">Up, because the new pathway has a lower <i>E</i><sub>a</sub></td></tr>
+  </table></div>
+</section>
+
+<!-- =========================================================
+     INTERACTIVE: THE DISTRIBUTION AT TWO TEMPERATURES
+     ========================================================= -->
+<section id="explore">
+  <div class="sec-head"><span class="tag">Interactive</span><h2>Temperature and the energy distribution</h2></div>
+  <p>The solid curve is a gas at 300 K. Use the sliders to set a second, higher temperature and to move the activation energy. The table compares the two temperatures.</p>
+  <div class="card">
+    <div class="card-label"><span>Maxwell–Boltzmann distribution · two temperatures</span></div>
+    <div class="keys">
+      <span><span class="key" style="border-top-color:#1D5FA8"></span>300 K</span>
+      <span><span class="key" style="border-top-color:#A8670F;border-top-style:dashed"></span><span id="k-t2">400 K</span></span>
+      <span><span class="key" style="border-top-color:#151D2E;border-top-style:dashed;border-top-width:2px"></span>Activation energy</span>
+    </div>
+    <div class="tablewrap"><svg class="plot wide" id="x-plot" viewBox="0 0 560 320" role="img" aria-label="Maxwell–Boltzmann distributions at 300 K and at the higher temperature chosen with the slider, with the activation energy marked and the area to the right of it shaded for each temperature."></svg></div>
+    <div class="ctls">
+      <div class="ctl"><label for="x-t"><span>Higher temperature</span><b id="x-tv"></b></label><input type="range" id="x-t" min="310" max="600" step="10" value="400"></div>
+      <div class="ctl"><label for="x-ea"><span>Activation energy, <i>E</i><sub>a</sub></span><b id="x-eav"></b></label><input type="range" id="x-ea" min="2.2" max="5.5" step="0.1" value="3.5"></div>
+    </div>
+    <div class="tablewrap"><table class="bca data" id="x-table" aria-live="polite"></table></div>
+    <p class="readout" id="x-read"></p>
+  </div>
+  <p>Things to try:</p>
+  <ul>
+    <li>Set the higher temperature to 310 K, a 10 °C rise. Collisions per second barely change, but the fraction with at least <i>E</i><sub>a</sub> rises several times as much.</li>
+    <li>Drag <i>E</i><sub>a</sub> to the right. Both shaded areas shrink, but the ratio between them grows. The higher the activation energy, the more a change in temperature matters.</li>
+    <li>Watch the peak as you raise the temperature. It moves right and drops, and the curve spreads out so the total area stays the same.</li>
+  </ul>
+  <div class="note"><b>This graph is stretched so you can see the shading.</b> A real activation energy, such as 50 kJ/mol, is more than ten times the average kinetic energy of particles at room temperature (about 3.7 kJ/mol). On this graph that would be far off to the right, with a shaded area too thin to see, so the graph uses a much smaller <i>E</i><sub>a</sub>. With a realistic <i>E</i><sub>a</sub> the shaded fraction is tiny, but it’s even more sensitive to temperature: a 10 °C rise near room temperature roughly doubles it.</div>
+</section>
+
+<!-- =========================================================
+     SORTER: FREQUENCY OR FRACTION
+     ========================================================= -->
+<section id="sort">
+  <div class="sec-head"><span class="tag">Interactive</span><h2>More collisions, or more that work?</h2></div>
+  <p>Nine changes to a reaction, in random order. For each one, decide what it changes: the number of collisions per second, the fraction of collisions with at least <i>E</i><sub>a</sub>, both, or neither. (None of these changes the fraction with a workable orientation.)</p>
+  <div class="card" id="sorter">
+    <div class="card-label"><span id="s-count">Change 1 of 9</span><span class="score" id="s-score">0 correct</span></div>
+    <div id="s-body">
+      <p class="prompt" id="s-prompt"></p>
+      <div class="pick4">
+        <button type="button" class="pbtn" data-pick="freq">Collisions per second</button>
+        <button type="button" class="pbtn" data-pick="frac">Fraction with at least E<sub>a</sub></button>
+        <button type="button" class="pbtn" data-pick="both">Both</button>
+        <button type="button" class="pbtn" data-pick="none">Neither</button>
+      </div>
+      <div class="fb" id="s-fb" aria-live="polite"></div>
+      <div class="btn-row"><button type="button" id="s-next" hidden>Next change →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     PRACTICE
+     ========================================================= -->
+<section id="check">
+  <div class="sec-head"><span class="tag plain">AP practice</span><h2>Check yourself</h2></div>
+  <p>Eight multiple-choice questions written in AP style, then two written responses.</p>
+  <p class="score" id="mc-score" style="margin:0"></p>
+  <div class="card" id="mc"></div>
+  <div class="card" id="frq"></div>
 
   <div class="next">
     <div><p class="nt">Up next: 5.6 Reaction Energy Profile</p><p>Activation energy · the transition state · reading energy profiles</p></div>
@@ -44,11 +244,297 @@
 </section>
 
 <footer>
-  <p>Topic 5.5 Collision Model, following the AP Chemistry course framework.</p>
+  <p>Topic 5.5 Collision Model, following the AP Chemistry course framework (Learning Objective 5.5.A). The curves are Maxwell–Boltzmann distributions of kinetic energy for a gas, calculated exactly. On the graphs the activation energy is set much lower than in a typical reaction so the shaded areas are visible. Practice questions are original and written in AP style.</p>
   <p><a href="/ap-chemistry/unit-5/">← Unit 5 — Kinetics</a></p>
 </footer>
 
 </div><!-- /wrap -->
 
+<script src="/ap-chemistry/topic.js"></script>
+<script src="/ap-chemistry/particles.js"></script>
+<script>
+/* ---------- the energy distribution ----------
+   Energies are measured in units of RT at 300 K, so at temperature T the
+   distribution has kT = t = T / 300 of those units.
+   mb(E, t) is the fraction of particles per unit of energy (area under it = 1).
+   above(Ea, t) is the area to the right of Ea, worked out exactly. */
+var BLUE = "#1D5FA8", AMBER = "#A8670F", INK = "#151D2E";
+var BLUE_SH = "#C6D8EE", AMBER_SH = "#F1DCB4";
+var XMAX = 7, YMAX = 0.52;
+function mb(E, t){ return E <= 0 ? 0 : 1.1283792 * Math.sqrt(E) * Math.pow(t, -1.5) * Math.exp(-E / t); }
+function erfc(x){   // fractional error under 1.2e-7 everywhere
+  var z = Math.abs(x), t = 1 / (1 + 0.5 * z);
+  var r = t * Math.exp(-z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 +
+          t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
+  return x >= 0 ? r : 2 - r;
+}
+function above(Ea, t){ var x = Ea / t; return erfc(Math.sqrt(x)) + 1.1283792 * Math.sqrt(x) * Math.exp(-x); }
+
+/* mbPlot(o) returns the inside of an SVG.
+   o: {W, H, Ea, curves:[{t, color, dash, shade, label, lab:[E, dx, dy]}], extra:fn(X, Y)}
+   Shaded tails are drawn in the order given, so list the hottest curve first. */
+function mbPlot(o){
+  var W = o.W || 560, H = o.H || 320, L = 40, R = 16, T = 14, B = 40;
+  function X(E){ return L + E / XMAX * (W - L - R); }
+  function Y(f){ return T + (1 - f / YMAX) * (H - T - B); }
+  function pt(E, t){ return X(E).toFixed(1) + " " + Y(mb(E, t)).toFixed(1); }
+  var h = "";
+  o.curves.forEach(function(c){
+    if(!c.shade) return;
+    var d = "M" + X(o.Ea).toFixed(1) + " " + Y(0).toFixed(1);
+    for(var E = o.Ea; E < XMAX; E += 0.04) d += "L" + pt(E, c.t);
+    h += '<path d="' + d + "L" + pt(XMAX, c.t) + "L" + X(XMAX).toFixed(1) + " " + Y(0).toFixed(1) + 'Z" fill="' + c.shade + '"/>';
+  });
+  o.curves.forEach(function(c){
+    var d = "";
+    for(var i = 0; i <= 350; i++) d += (i ? "L" : "M") + pt(XMAX * i / 350, c.t);
+    h += '<path d="' + d + '" fill="none" stroke="' + c.color + '" stroke-width="2.5"' + (c.dash ? ' stroke-dasharray="' + c.dash + '"' : "") + ' stroke-linejoin="round"/>';
+  });
+  // axes, with arrowheads since there are no numbers on them
+  var x0 = L, y0 = Y(0);
+  h += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + (W - R) + '" y2="' + y0 + '" stroke="#5B6577" stroke-width="1.5"/>' +
+       '<path d="M' + (W - R + 2) + " " + y0 + " l-9 -4.5 v9 Z" + '" fill="#5B6577"/>' +
+       '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x0 + '" y2="' + T + '" stroke="#5B6577" stroke-width="1.5"/>' +
+       '<path d="M' + x0 + " " + (T - 2) + " l-4.5 9 h9 Z" + '" fill="#5B6577"/>' +
+       '<text x="' + (L + (W - L - R) / 2) + '" y="' + (H - 12) + '" text-anchor="middle">Kinetic energy</text>' +
+       '<text transform="translate(' + (L - 14) + " " + (T + (y0 - T) / 2) + ') rotate(-90)" text-anchor="middle">Fraction of particles</text>';
+  // the activation energy
+  var xe = X(o.Ea).toFixed(1);
+  h += '<line x1="' + xe + '" y1="' + y0 + '" x2="' + xe + '" y2="' + (T + 22) + '" stroke="' + INK + '" stroke-width="1.75" stroke-dasharray="6 4"/>' +
+       '<text class="lab" x="' + xe + '" y="' + (T + 14) + '" text-anchor="middle" style="font-style:italic">E<tspan dy="4" font-size="10" style="font-style:normal">a</tspan></text>';
+  o.curves.forEach(function(c){
+    if(!c.label) return;
+    var E = c.lab[0];
+    h += '<text class="lab" x="' + (X(E) + c.lab[1]).toFixed(1) + '" y="' + (Y(mb(E, c.t)) + c.lab[2]).toFixed(1) + '" style="fill:' + c.color + '">' + c.label + "</text>";
+  });
+  if(o.extra) h += o.extra(X, Y);
+  return h;
+}
+function tl(n){ return '<tspan style="font-style:italic">T</tspan><tspan dy="4" font-size="10">' + n + "</tspan>"; }
+
+/* ---------- static figures ---------- */
+document.getElementById("fig-one").innerHTML = mbPlot({Ea:3.5,
+  curves:[{t:1, color:BLUE, shade:BLUE_SH}],
+  extra:function(X, Y){
+    return '<line x1="' + X(4.45) + '" y1="' + Y(0.14) + '" x2="' + X(3.95) + '" y2="' + Y(0.022) + '" stroke="#3A4558" stroke-width="1.25"/>' +
+      '<text x="' + (X(4.45) + 4) + '" y="' + (Y(0.14) - 4) + '">Particles with at least <tspan style="font-style:italic">E</tspan><tspan dy="4" font-size="10">a</tspan></text>' +
+      '<text x="' + (X(1.25) + 6) + '" y="' + Y(0.42) + '">Most particles have</text>' +
+      '<text x="' + (X(1.25) + 6) + '" y="' + (Y(0.42) + 17) + '">energies around here</text>';
+  }});
+
+document.getElementById("fig-two").innerHTML = mbPlot({Ea:3.5,
+  curves:[{t:1.6, color:AMBER, dash:"7 4", shade:AMBER_SH, label:tl(2), lab:[2.6, 6, -12]},
+          {t:1, color:BLUE, shade:BLUE_SH, label:tl(1), lab:[0.75, 8, -4]}]});
+
+/* ---------- collision figure ---------- */
+(function(){
+  var NO2R = 30.26;   // turns NO2 so one O atom points straight to the left
+  var SUB = '<tspan dy="3" font-size="9">2</tspan>';
+  function arrow(x1, x2){
+    var d = x2 > x1 ? 1 : -1, y = 34;
+    return '<line x1="' + x1 + '" y1="' + y + '" x2="' + (x2 - d * 6) + '" y2="' + y + '" stroke="#5B6577" stroke-width="2.5" stroke-linecap="round"/>' +
+      '<path d="M' + x2 + " " + y + " L" + (x2 - d * 10) + " " + (y - 5.5) + " L" + (x2 - d * 10) + " " + (y + 5.5) + ' Z" fill="#5B6577"/>';
+  }
+  function name(x, s){ return '<text x="' + x + '" y="117" text-anchor="middle" font-size="12.5" font-family="IBM Plex Sans,sans-serif" fill="#3A4558">' + s + "</text>"; }
+  function frame(label, inner, aria){
+    return '<svg class="pbox" viewBox="0 0 260 130" width="260" height="130" role="img" aria-label="' + aria + '">' +
+      '<rect x="1" y="1" width="258" height="128" rx="6" fill="#fff" stroke="#AEB8C6" stroke-width="1.5"/>' +
+      '<text x="10" y="17" font-size="11" font-family="IBM Plex Mono,monospace" letter-spacing="1" fill="#5B6577">' + label + "</text>" + inner + "</svg>";
+  }
+  function mols(list){ return list.map(function(m){ return PART.particle(m[0], m[1], 68, m[2]); }).join(""); }
+  var bounceAfter = function(fast){
+    return frame("AFTER", mols([["CO", 72, 200], ["NO2", 190, NO2R + 40]]) +
+      (fast ? arrow(92, 52) + arrow(170, 210) : arrow(80, 64) + arrow(182, 198)) + name(72, "CO") + name(190, "NO" + SUB),
+      "After: the same CO and NO2 molecules bounce apart, unchanged.");
+  };
+  var ROWS = [
+    {h:"1 · Effective collision",
+     before:frame("BEFORE", mols([["CO", 85, 180], ["NO2", 172, NO2R]]) + arrow(60, 102) + arrow(197, 155) + name(85, "CO") + name(172, "NO" + SUB),
+       "Before: CO and NO2 move quickly toward each other. The C atom of CO faces an O atom of NO2."),
+     after:frame("AFTER", mols([["CO2", 78, 0], ["NO", 188, 0]]) + arrow(98, 58) + arrow(168, 208) + name(78, "CO" + SUB) + name(188, "NO"),
+       "After: a CO2 molecule and an NO molecule move apart."),
+     cap:"Fast, and an O atom of NO<sub>2</sub> hits the C atom of CO. The O atom moves over, and CO<sub>2</sub> and NO fly apart."},
+    {h:"2 · Wrong orientation",
+     before:frame("BEFORE", mols([["CO", 85, 0], ["NO2", 172, NO2R]]) + arrow(60, 102) + arrow(197, 155) + name(85, "CO") + name(172, "NO" + SUB),
+       "Before: CO and NO2 move quickly toward each other, but the O atom of CO faces NO2."),
+     after:bounceAfter(true),
+     cap:"Just as fast, but the O end of CO hits NO<sub>2</sub>. The C atom can’t reach an O atom to bond with, so the molecules bounce apart unchanged."},
+    {h:"3 · Not enough energy",
+     before:frame("BEFORE", mols([["CO", 85, 180], ["NO2", 172, NO2R]]) + arrow(74, 92) + arrow(183, 165) + name(85, "CO") + name(172, "NO" + SUB),
+       "Before: CO and NO2 move slowly toward each other. The C atom of CO faces an O atom of NO2."),
+     after:bounceAfter(false),
+     cap:"The right orientation, but the molecules are moving slowly. The collision has less energy than <i>E</i><sub>a</sub>, so they bounce apart unchanged."}
+  ];
+  document.getElementById("fig-coll").innerHTML = ROWS.map(function(r){
+    return '<div class="crow"><p class="eqlab">' + r.h + '</p><div class="bxa"><div>' + r.before + '</div><div class="arrow" aria-hidden="true">→</div><div>' + r.after +
+      '</div></div><p class="figcap">' + r.cap + "</p></div>";
+  }).join("");
+  document.getElementById("coll-key").innerHTML = PART.legend(["C", "N", "O"]);
+})();
+
+/* ---------- explorer ---------- */
+(function(){
+  var st = document.getElementById("x-t"), se = document.getElementById("x-ea"),
+      svg = document.getElementById("x-plot"), table = document.getElementById("x-table"), read = document.getElementById("x-read");
+  function pct(x){ x *= 100; return (x >= 10 ? x.toFixed(0) : x >= 1 ? x.toFixed(1) : x.toFixed(2)) + "%"; }
+  function times(x){ return "×" + (x < 10 ? x.toFixed(2) : x.toFixed(1)); }
+  function draw(){
+    var T2 = +st.value, t2 = T2 / 300, Ea = +se.value, f1 = above(Ea, 1), f2 = above(Ea, t2);
+    document.getElementById("x-tv").textContent = T2 + " K (" + Math.round(T2 - 273.15) + " °C)";
+    document.getElementById("x-eav").textContent = Ea <= 2.8 ? "lower" : Ea >= 4.4 ? "higher" : "middle";
+    document.getElementById("k-t2").textContent = T2 + " K";
+    svg.innerHTML = mbPlot({Ea:Ea, curves:[{t:t2, color:AMBER, dash:"7 4", shade:AMBER_SH}, {t:1, color:BLUE, shade:BLUE_SH}]});
+    table.innerHTML = "<tr><th>Going from 300 K to " + T2 + " K</th><th>Changes by</th></tr>" +
+      "<tr><td>Average kinetic energy of the particles</td><td>" + times(t2) + "</td></tr>" +
+      "<tr><td>Collisions per second, at the same concentrations</td><td>" + times(Math.sqrt(t2)) + "</td></tr>" +
+      '<tr><td>Fraction of particles with at least <i>E</i><sub>a</sub> (shaded area)</td><td class="big">' + times(f2 / f1) + "</td></tr>";
+    read.innerHTML = "Shaded area: <b>" + pct(f1) + "</b> of the particles have at least <i>E</i><sub>a</sub> at 300 K, and <b>" + pct(f2) + "</b> at " + T2 + " K.";
+  }
+  st.addEventListener("input", draw); se.addEventListener("input", draw);
+  draw();
+})();
+
+/* ---------- sorter ---------- */
+(function(){
+  var NAMES = {freq:"collisions per second", frac:"the fraction with at least E<sub>a</sub>", both:"both", none:"neither"};
+  var DECK = APC.shuffle([
+    {t:"The concentration of one reactant in a solution is doubled, at the same temperature.", a:"freq",
+     e:"Twice as many particles of that reactant in the same volume collide with the other reactant twice as often. The temperature is the same, so the energy distribution is too."},
+    {t:"A reaction mixture is warmed from 25 °C to 35 °C.", a:"both",
+     e:"The particles move a little faster and collide a little more often, less than 2% more. The fraction of collisions with at least <i>E</i><sub>a</sub> goes up much more, and that’s most of the effect."},
+    {t:"A piston squeezes a reacting gas mixture into half the volume, at constant temperature.", a:"freq",
+     e:"The same particles in half the volume means the concentrations double, so collisions are more frequent. At the same temperature, the energy distribution doesn’t change."},
+    {t:"A lump of a solid reactant is ground into a fine powder.", a:"freq",
+     e:"More of the solid is exposed, so particles of the other reactant hit it more often. Each collision has the same energy as before."},
+    {t:"A catalyst that provides a pathway with a lower activation energy is added.", a:"frac",
+     e:"The particles’ energies don’t change, but the <i>E</i><sub>a</sub> line moves to the left, so a larger fraction of collisions have enough energy."},
+    {t:"An enzyme is added to a solution of the molecule it acts on.", a:"frac",
+     e:"An enzyme is a biological catalyst. It provides a pathway with a lower activation energy, so a larger fraction of collisions have enough energy."},
+    {t:"Argon, which doesn’t react, is pumped into a rigid container of reacting gases at constant temperature.", a:"none",
+     e:"The total pressure goes up, but each reactant still has the same number of particles in the same volume. The concentrations and the temperature are unchanged, so the rate is too."},
+    {t:"A reaction flask is lowered into an ice bath.", a:"both",
+     e:"Both go down. The fraction of collisions with at least <i>E</i><sub>a</sub> drops the most."},
+    {t:"Water is added to a reacting solution, doubling its volume.", a:"freq",
+     e:"The reactants are diluted to half their concentrations, so they collide less often. The temperature hasn’t changed."}
+  ]);
+  var i = 0, right = 0;
+  var body = document.getElementById("s-body"), prompt = document.getElementById("s-prompt"), fb = document.getElementById("s-fb"),
+      next = document.getElementById("s-next"), count = document.getElementById("s-count"), score = document.getElementById("s-score"),
+      btns = document.querySelectorAll("#sorter .pbtn");
+  function show(){
+    count.textContent = "Change " + (i + 1) + " of " + DECK.length;
+    prompt.innerHTML = DECK[i].t;
+    btns.forEach(function(b){ b.className = "pbtn"; b.disabled = false; });
+    fb.className = "fb"; next.hidden = true;
+  }
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      var d = DECK[i], ok = b.dataset.pick === d.a;
+      btns.forEach(function(x){ x.disabled = true; if(x.dataset.pick === d.a) x.classList.add(ok ? "yes" : "reveal"); });
+      if(ok) right++; else b.classList.add("no");
+      score.textContent = right + " correct";
+      fb.className = "fb show " + (ok ? "good" : "bad");
+      fb.innerHTML = (ok ? "<b>Right.</b> " : "<b>Not quite.</b> It’s " + NAMES[d.a] + ". ") + d.e;
+      next.hidden = false;
+      next.textContent = i === DECK.length - 1 ? "See your score →" : "Next change →";
+    });
+  });
+  next.addEventListener("click", function(){
+    i++;
+    if(i < DECK.length){ show(); return; }
+    count.textContent = "Finished";
+    body.innerHTML = '<p class="prompt">You got ' + right + " of " + DECK.length + ' right.</p><p>' +
+      (right === DECK.length ? "Every one. You can tell more collisions from more collisions with enough energy." : "Reload the page to try again in a new order.") + "</p>";
+  });
+  show();
+})();
+
+/* ---------- practice ---------- */
+function qfig(a, b, aria){
+  return '<svg class="plot qfig" viewBox="0 0 440 260" role="img" aria-label="' + aria + '">' +
+    mbPlot({W:440, H:260, Ea:3.5, curves:[a, b]}) + "</svg>";
+}
+var EA = "<i>E</i><sub>a</sub>";
+
+APC.mc(document.getElementById("mc"), document.getElementById("mc-score"), [
+ {q:"On a Maxwell–Boltzmann distribution of molecular kinetic energies, what does the area under the curve to the right of the activation energy represent?",
+  c:["The activation energy of the reaction",
+     "The fraction of molecules with enough kinetic energy to react, if they collide with a suitable orientation",
+     "The fraction of molecules that have already reacted",
+     "The average kinetic energy of the molecules"],
+  a:1,
+  e:"The whole area under the curve stands for all of the molecules, so the part to the right of " + EA + " is the fraction with at least " + EA + ". Those molecules still need a suitable orientation when they collide."},
+
+ {q:"Which of the following best explains why most collisions between reactant molecules in a gas do not lead to a reaction?",
+  c:["Most collisions have less energy than the activation energy, or an orientation that doesn’t allow the bonds to rearrange.",
+     "Most molecules are moving too fast to stay in contact long enough to react.",
+     "Most collisions break bonds in the reactants without forming any new bonds.",
+     "The activation energy increases each time two molecules collide."],
+  a:0,
+  e:"An effective collision needs energy of at least " + EA + " and an orientation that lets the right atoms bond. In most reactions only a small fraction of collisions meet both requirements. (B) has it backward: faster collisions are more likely to react."},
+
+ {q:"The graph shows the distribution of kinetic energies of the molecules in a sample of a gas at two different temperatures. The activation energy for a reaction of the gas is marked " + EA + "." +
+    qfig({t:1.7, color:AMBER, dash:"7 4", label:"Curve 2", lab:[4.4, 0, -12]}, {t:1, color:BLUE, label:"Curve 1", lab:[0.75, 8, -4]},
+      "Two Maxwell–Boltzmann curves. Curve 1 has a tall, narrow peak at low energy. Curve 2 has a lower, wider peak shifted to the right. A dashed line far to the right marks the activation energy, where curve 2 is above curve 1.") +
+    "Which of the following is correct?",
+  c:["Curve 1 is at the higher temperature, because its peak is higher.",
+     "Curve 2 is at the higher temperature, and a greater fraction of molecules have energy of at least " + EA + " at that temperature.",
+     "Curve 2 is at the higher temperature, and the activation energy is lower at that temperature.",
+     "The area under curve 2 is greater, because molecules move faster at a higher temperature."],
+  a:1,
+  e:"Curve 2 is shifted toward higher energies, so it’s the higher temperature, and its area to the right of " + EA + " is larger. Its peak is lower because the same number of molecules is spread over a wider range of energies, so (A) and (D) are wrong. " + EA + " is the same at both temperatures (C)."},
+
+ {q:"The rate of a certain reaction roughly doubles when the temperature is raised from 25 °C to 35 °C. Which of the following is the best explanation?",
+  c:["The number of collisions per second doubles.",
+     "The fraction of collisions with energy equal to or greater than the activation energy roughly doubles.",
+     "The activation energy is cut in half.",
+     "The average kinetic energy of the molecules doubles."],
+  a:1,
+  e:"From 298 K to 308 K the Kelvin temperature rises only about 3%, so the average kinetic energy rises about 3% (D) and the number of collisions per second rises less than 2% (A). The activation energy doesn’t change (C). The big change is in the fraction of collisions with at least " + EA + "."},
+
+ {q:"Increasing the concentration of a reactant in a solution, at constant temperature, increases the rate of the reaction mainly because it increases",
+  c:["the average kinetic energy of the reactant particles",
+     "the number of collisions between reactant particles per second",
+     "the fraction of collisions with energy equal to or greater than the activation energy",
+     "the fraction of collisions with a suitable orientation"],
+  a:1,
+  e:"More particles in the same volume collide more often. At the same temperature the particles have the same energy distribution, so the fraction of collisions with enough energy doesn’t change, and neither does the fraction with a suitable orientation."},
+
+ {q:"For the elementary reaction [[Cl(g) + NOCl(g) -> Cl2(g) + NO(g)]], the NOCl molecule has the structure O=N–Cl. If each collision has enough energy, which collision is most likely to produce products?",
+  c:["A Cl atom hits the Cl end of an NOCl molecule.",
+     "A Cl atom hits the O end of an NOCl molecule.",
+     "A Cl atom hits the N atom in the middle of an NOCl molecule.",
+     "All three are equally likely, because a Cl atom looks the same from every side."],
+  a:0,
+  e:"The new bond is Cl–Cl, so the incoming Cl atom has to meet the Cl atom of NOCl. A lone atom has no orientation of its own, but the NOCl molecule does, so (D) is wrong."},
+
+ {q:"Reactions X and Y are both elementary reactions between two gases at the same temperature. Their reactant molecules collide equally often, and the same fraction of collisions in each has a suitable orientation. The activation energy of reaction X is 40 kJ/mol and that of reaction Y is 80 kJ/mol. Which of the following is true?",
+  c:["Reaction X is faster, because a greater fraction of its collisions have energy of at least " + EA + ".",
+     "Reaction Y is faster, because its molecules collide with more energy.",
+     "The reactions have the same rate, because their molecules collide equally often.",
+     "The reactions have the same rate, because they are at the same temperature."],
+  a:0,
+  e:"At the same temperature both gases have the same distribution of kinetic energies. The " + EA + " line for Y is farther out in the tail, so a smaller fraction of its collisions have enough energy. " + EA + " is what the reaction needs, not what the molecules bring, so (B) is wrong."},
+
+ {q:"A student claims that if the temperature is made high enough, every collision between reactant molecules will lead to a reaction. Which of the following is the best response?",
+  c:["The claim is correct, because at a high enough temperature every molecule has energy greater than " + EA + ".",
+     "The claim is incorrect, because colliding molecules must also have an orientation that allows the bonds to rearrange.",
+     "The claim is incorrect, because the activation energy increases as the temperature increases.",
+     "The claim is correct, because very fast molecules react no matter how they are oriented."],
+  a:1,
+  e:"Energy is only one of the two requirements. A collision with the wrong orientation still bounces, however fast it is. (A) is also wrong: at any temperature the distribution still includes some slow molecules."}
+]);
+
+APC.frq(document.getElementById("frq"), [
+ {q:"<p>The graph shows the distribution of kinetic energies of the molecules in a sample of a gas at two temperatures. The activation energy for a reaction of the gas is marked " + EA + ".</p>" +
+    qfig({t:1.7, color:AMBER, dash:"7 4", label:"Curve X", lab:[4.4, 0, -12]}, {t:1, color:BLUE, label:"Curve Y", lab:[0.75, 8, -4]},
+      "Two Maxwell–Boltzmann curves. Curve Y has a tall, narrow peak at low energy. Curve X has a lower, wider peak shifted to the right. A dashed line far to the right marks the activation energy, where curve X is above curve Y.") +
+    "<p>(a) Which curve, X or Y, represents the higher temperature? Justify your answer.</p><p>(b) Explain why the areas under the two curves are equal.</p><p>(c) Using the graph, explain why the reaction is faster at the higher temperature.</p><p>(d) A student says, “The reaction is faster at the higher temperature because the activation energy is lower at that temperature.” Do you agree? Justify your answer.</p>",
+  m:"<p><b>(a)</b> <b>Curve X.</b> It’s shifted toward higher kinetic energies, so the average kinetic energy of the molecules is greater, and average kinetic energy is proportional to the Kelvin temperature.</p><p><b>(b)</b> The area under each curve represents all of the molecules in the sample. Heating doesn’t change the number of molecules, only how their energies are spread out.</p><p><b>(c)</b> The area under curve X to the right of " + EA + " is larger than the area under curve Y. So at the higher temperature a greater fraction of the molecules, and so a greater fraction of collisions, have energy equal to or greater than the activation energy. More collisions each second are effective, so the rate is greater.</p><p><b>(d)</b> <b>Disagree.</b> The activation energy is the same at both temperatures. It’s a single vertical line on the graph. What changes is the fraction of collisions with at least that much energy.</p><p class='note'><b>Scoring watch-out:</b> in (c), “the molecules have more energy” doesn’t earn the point. Connect the larger area to a greater fraction of collisions with energy of at least " + EA + ".</p>"},
+
+ {q:"<p>Nitrogen monoxide reacts with ozone in a single elementary step: [[NO(g) + O3(g) -> NO2(g) + O2(g)]]. The reaction is studied in a rigid container.</p><p>(a) Identify the two requirements a collision between NO and O<sub>3</sub> must meet to produce products.</p><p>(b) More NO is added to the container at constant temperature. Explain, in terms of collisions, why the rate increases.</p><p>(c) The temperature of the container is raised. Describe two ways the collisions between NO and O<sub>3</sub> change, and identify which one has the greater effect on the rate.</p><p>(d) Even among collisions with enough energy, only a small fraction produce products. Suggest a reason, based on how the atoms rearrange in the reaction.</p>",
+  m:"<p><b>(a)</b> The collision must have energy equal to or greater than the activation energy, and the molecules must have an orientation that allows the bonds to rearrange.</p><p><b>(b)</b> The concentration of NO increases, so O<sub>3</sub> molecules collide with NO molecules more often. More collisions per second means more effective collisions per second, even though the fraction that are effective stays the same.</p><p><b>(c)</b> The molecules move faster, so they collide a little more often. And a greater fraction of the collisions have energy equal to or greater than the activation energy. The second change has the much greater effect.</p><p><b>(d)</b> One O atom moves from O<sub>3</sub> to NO and bonds to the N atom. So the collision has to bring the N atom of NO against an O atom at one end of the O<sub>3</sub> molecule. Collisions in other orientations, such as the O end of NO hitting O<sub>3</sub>, can’t form the new N–O bond.</p>"}
+]);
+</script>
 </body>
 </html>
