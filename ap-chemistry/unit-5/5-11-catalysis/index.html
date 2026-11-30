@@ -8,6 +8,53 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/ap-chemistry/topic.css">
+<style>
+.plot{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line-soft);border-radius:3px}
+.plot.wide{min-width:460px}
+.plot.qfig{max-width:440px;min-width:300px;margin:12px 0}
+.plot text{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:13px;fill:#3A4558}
+.plot .tick{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;fill:#5B6577}
+.plot .lab{font-weight:600}
+.key{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:7px}
+.keys{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14.5px;color:var(--ink2);margin:0 0 10px}
+.swatch{display:inline-block;width:14px;height:14px;border-radius:2px;vertical-align:-2px;margin-right:7px}
+.readout{font-size:15.5px;color:var(--ink2);margin:12px 0 0}
+.readout b{font-family:var(--mono);font-weight:500;font-size:14px;color:var(--ink)}
+.ctls{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 26px;margin:16px 0 0}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-size:15.5px;color:var(--ink2)}
+.ctl label b{font-family:var(--mono);font-size:13.5px;font-weight:500;color:var(--ink)}
+.ctl input[type=range]{width:100%;margin:8px 0 0;accent-color:var(--ok)}
+.ctl.tog label{justify-content:flex-start;align-items:center;gap:10px;cursor:pointer}
+.ctl.tog input{width:18px;height:18px;accent-color:var(--ok);margin:0}
+.figpair{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.law{font-size:clamp(18px,2.6vw,21px);font-weight:500}
+table.data{max-width:680px}
+table.data td:first-child{font-family:var(--body);font-size:15px;letter-spacing:0;color:var(--ink);white-space:normal;text-align:left}
+table.data td{white-space:normal}
+table.data td.big{background:var(--ok-bg);color:#1C4A30;font-weight:600}
+table.cmp td{text-align:left}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0}
+.mini.cat{border-top:3px solid #2E6B47}
+.mini.int{border-top:3px solid #1D5FA8}
+/* surface catalysis panels */
+.surf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 6px}
+.surf figure{margin:0}
+.surf svg{display:block;width:100%;height:auto}
+.surf figcaption{font-size:14.5px;color:var(--ink2);margin:6px 0 0;line-height:1.45}
+@media (max-width:720px){ .surf{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.cycle{display:block;width:100%;max-width:480px;height:auto;margin:12px 0}
+/* trainer */
+.rl{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;font-size:20px;margin:6px 0 0}
+.rl .term{white-space:nowrap}
+input.ans.exp{width:46px;font-size:14px;padding:3px 6px;vertical-align:super;margin-left:1px}
+.calc select.ans{width:auto;min-width:160px;font-family:var(--mono);font-size:14px;padding:7px 9px;border:1px solid var(--line);border-radius:3px;background:#fff;color:var(--ink)}
+.calc select.ans.ok{border-color:var(--ok);background:var(--ok-bg)}
+.calc select.ans.no{border-color:var(--no);background:var(--no-bg)}
+.calc label .eqn{font-size:17px}
+.step{font-size:16px;color:var(--ink2);margin:16px 0 0}
+#t-mech .mech{margin:4px 0 0}
+#t-roles{max-width:440px}
+</style>
 </head>
 <body>
 
@@ -23,19 +70,248 @@
 <header class="hero">
   <div class="eyebrow">AP Chemistry · Unit 5 Kinetics · Topic 5.11</div>
   <h1><em>Catalysis</em></h1>
-  <p class="lede">A catalyst speeds up a reaction without being used up. It works by opening a new pathway with a lower activation energy, so it shows up in the mechanism but not in the overall equation.</p>
+  <p class="lede">A catalyst speeds up a reaction without being used up. It opens a new pathway with a lower activation energy, so it shows up in the mechanism but not in the overall equation.</p>
+  <p class="lo-line"><b>Learning objective 5.11.A</b> Explain the relationship between the effect of a catalyst on a reaction and changes in the reaction mechanism.</p>
 
   <div class="board" aria-label="Key ideas in this topic">
-    <div class="idea"><span class="code">Q1</span><span class="lq">How does a catalyst speed things up?</span><span class="d">A new mechanism with a lower activation energy</span></div>
-    <div class="idea"><span class="code">Q2</span><span class="lq">How do I spot one in a mechanism?</span><span class="d">Used up in one step and regenerated in a later one</span></div>
-    <div class="idea"><span class="code">Q3</span><span class="lq">What kinds are there?</span><span class="d">Acid–base, surface, and enzyme catalysts</span></div>
+    <a class="idea" href="#what"><span class="code">Q1</span><span class="lq">How does a catalyst speed things up?</span><span class="d">A new mechanism with a lower activation energy</span></a>
+    <a class="idea" href="#mechanism"><span class="code">Q2</span><span class="lq">How do I spot one in a mechanism?</span><span class="d">Used up in one step and made again in a later one</span></a>
+    <a class="idea" href="#kinds"><span class="code">Q3</span><span class="lq">What kinds are there?</span><span class="d">Enzyme, acid–base, and surface catalysts</span></a>
     <div class="board-foot"><span><b>Unit 5</b> Kinetics · 7–9% of the AP Exam</span><span><b>Before this</b> <a href="/ap-chemistry/unit-5/5-10-multistep-reaction-energy-profile/">5.10 Multistep Reaction Energy Profile</a></span></div>
   </div>
+
+  <nav class="jump" aria-label="Jump to a section">
+    <a href="#what">A new pathway</a>
+    <a href="#unchanged">What doesn’t change</a>
+    <a href="#mechanism">Catalysts in mechanisms</a>
+    <a href="#compare">Catalyst or intermediate?</a>
+    <a href="#kinds">Three kinds of catalysts</a>
+    <a href="#explore">Add a catalyst</a>
+    <a href="#trainer">Find the catalyst</a>
+    <a href="#check">Check yourself</a>
+  </nav>
 </header>
 
-<section id="tools">
-  <div class="sec-head"><span class="tag plain">Coming soon</span><h2>Tools and practice</h2></div>
-  <div class="soon-card"><p>Interactive tools, worked examples, and AP-style practice for Topic 5.11 aren’t posted yet. The three questions above are the ones this topic answers.</p></div>
+<!-- =========================================================
+     5.11.A.1  A NEW PATHWAY
+     ========================================================= -->
+<section id="what">
+  <div class="sec-head"><span class="tag">5.11.A.1</span><h2>How does a catalyst speed things up?</h2></div>
+  <div class="def">
+    <span class="ek">5.11.A.1</span>
+    <div class="term">More effective collisions, or a lower barrier</div>
+    <p>In order for a catalyst to increase the rate of a reaction, the addition of the catalyst must increase the number of effective collisions and/or provide a reaction path with a lower activation energy relative to the original reaction coordinate.</p>
+  </div>
+  <p>A <b>catalyst</b> is a substance that speeds up a reaction without being used up. Hydrogen peroxide, H<sub>2</sub>O<sub>2</sub>, breaks down into water and oxygen so slowly that a bottle of it lasts for months. Add a little potassium iodide and the same solution foams with O<sub>2</sub> within seconds. At the end, the iodide is all still there.</p>
+  <div class="eqline"><span data-eq="2H2O2(aq) -> 2H2O(l) + O2(g)"></span></div>
+  <p>A catalyst doesn’t make the old path faster. It gives the reactants a <b>different path</b>, a new mechanism, that’s easier to get through. That works in one or both of two ways, the same two requirements for an effective collision from <a href="/ap-chemistry/unit-5/5-5-collision-model/">Topic 5.5</a>:</p>
+  <div class="grid2">
+    <div class="mini"><div class="n">Energy</div><h4>A lower activation energy</h4><p>The new path has lower hills to climb. At the same temperature, a greater fraction of collisions have enough energy to get over them.</p></div>
+    <div class="mini"><div class="n">Orientation</div><h4>More collisions lined up right</h4><p>Some catalysts grab the reactants and hold them so the atoms that need to bond face each other. More of the collisions are effective.</p></div>
+  </div>
+
+  <h3>The energy profile</h3>
+  <p>Here are the two paths for the same reaction on one energy profile (<a href="/ap-chemistry/unit-5/5-6-reaction-energy-profile/">Topic 5.6</a>). The catalyzed path has two hills because it has two steps (<a href="/ap-chemistry/unit-5/5-10-multistep-reaction-energy-profile/">Topic 5.10</a>).</p>
+  <div class="keys">
+    <span><span class="key" style="border-top-color:#5B6577;border-top-style:dashed"></span>Without a catalyst</span>
+    <span><span class="key" style="border-top-color:#2E6B47"></span>With a catalyst</span>
+  </div>
+  <div class="tablewrap"><svg class="plot wide" id="fig-prof" viewBox="0 0 560 340" role="img" aria-label="Energy profile with two paths from the same reactant level to the same, lower product level. The uncatalyzed path, dashed, is one tall hill. The catalyzed path, solid green, is two much lower hills with a valley between them. A gray arrow marks the tall activation energy without a catalyst, a green arrow marks the lower activation energy with a catalyst, and an amber arrow marks delta H, which is the same for both."></svg></div>
+  <ul>
+    <li><b>The reactants and products are at the same levels</b> on both paths, so Δ<i>H</i> is the same. A catalyst doesn’t change how much energy the reaction releases or absorbs.</li>
+    <li><b>The highest point on the catalyzed path is lower.</b> That’s the lower activation energy.</li>
+    <li><b>The catalyzed path often has more hills</b>, because the new mechanism has more steps. The valley between the hills is an intermediate.</li>
+  </ul>
+
+  <h3>The energy distribution</h3>
+  <p>A catalyst doesn’t change the temperature, so it doesn’t change the particles’ energies. The Maxwell–Boltzmann curve stays exactly the same. What moves is the activation energy line.</p>
+  <div class="keys">
+    <span><span class="swatch" style="background:#C6D8EE"></span>Collisions with at least <i>E</i><sub>a</sub> without a catalyst</span>
+    <span><span class="swatch" style="background:#BFDDC9"></span>Extra collisions with enough energy once the catalyst is added</span>
+  </div>
+  <div class="tablewrap"><svg class="plot wide" id="fig-mb" viewBox="0 0 560 320" role="img" aria-label="One Maxwell–Boltzmann distribution with two dashed activation energy lines. The uncatalyzed activation energy is far out in the tail, with a small blue area to its right. The catalyzed activation energy is farther left; the area between the two lines is shaded green, so the total area to the right of the catalyzed line is several times larger."></svg></div>
+  <p>With the catalyst, every collision in the blue <i>and</i> green areas has enough energy to react. Same collisions, same energies, but a much larger fraction of them clear the lower bar.</p>
+  <div class="note"><b>Scoring watch-out:</b> name the new mechanism. A full explanation says the catalyst <b>provides a different reaction pathway with a lower activation energy</b>, so at the same temperature <b>a greater fraction of collisions have energy equal to or greater than the activation energy</b>. “The catalyst gives the molecules more energy” is wrong: their energies don’t change at all.</div>
+</section>
+
+<!-- =========================================================
+     5.11.A.1  WHAT DOESN'T CHANGE
+     ========================================================= -->
+<section id="unchanged">
+  <div class="sec-head"><span class="tag">5.11.A.1</span><h2>What doesn’t a catalyst change?</h2></div>
+  <p>A catalyst changes the path, not the start or the finish. So these stay the same:</p>
+  <div class="grid3">
+    <div class="mini"><div class="n">Same</div><h4>The overall reaction</h4><p>The same reactants make the same products in the same ratio. The catalyst isn’t in the overall equation.</p></div>
+    <div class="mini"><div class="n">Same</div><h4>Δ<i>H</i></h4><p>The reactant and product levels on the energy profile don’t move.</p></div>
+    <div class="mini"><div class="n">Same</div><h4>The particles’ energies</h4><p>Only temperature changes the Maxwell–Boltzmann curve. A catalyst lowers the bar instead.</p></div>
+  </div>
+  <p>One more consequence. The reverse reaction climbs the same path from the other side. Lower the highest hill and the reverse reaction gets the same shortcut: its activation energy drops by the same amount as the forward one, since <i>E</i><sub>a,rev</sub> = <i>E</i><sub>a</sub> − Δ<i>H</i> and Δ<i>H</i> hasn’t changed. A catalyst speeds up the forward and reverse reactions alike. In <a href="/ap-chemistry/unit-7/">Unit 7</a> you’ll see what that means: a catalyst helps a reaction reach equilibrium sooner, but it doesn’t change where equilibrium lies.</p>
+</section>
+
+<!-- =========================================================
+     5.11.A.2  CATALYSTS IN MECHANISMS
+     ========================================================= -->
+<section id="mechanism">
+  <div class="sec-head"><span class="tag">5.11.A.2</span><h2>How do I spot one in a mechanism?</h2></div>
+  <div class="def">
+    <span class="ek">5.11.A.2</span>
+    <div class="term">Used up, then made again</div>
+    <p>In a reaction mechanism containing a catalyst, the net concentration of the catalyst is constant. However, the catalyst will frequently be consumed in the rate-determining step of the reaction, only to be regenerated in a subsequent step in the mechanism.</p>
+  </div>
+  <p>Here’s the mechanism for the iodide-catalyzed breakdown of H<sub>2</sub>O<sub>2</sub>. The catalyst is green and the intermediate is blue.</p>
+  <div data-mech="H2O2(aq) + I^-(aq) -> H2O(l) + IO^-(aq) | slow ; H2O2(aq) + IO^-(aq) -> H2O(l) + O2(g) + I^-(aq) | fast" data-overall data-cancel data-mark="IO^-:int I^-:cat"></div>
+  <ul>
+    <li><b>I<sup>−</sup> is the catalyst.</b> Step 1 uses it up, and step 2 makes it again. It’s there before the reaction starts and it’s all there after it ends, so it cancels out of the overall equation.</li>
+    <li><b>IO<sup>−</sup> is an intermediate.</b> Step 1 makes it and step 2 uses it up (<a href="/ap-chemistry/unit-5/5-7-introduction-to-reaction-mechanisms/">Topic 5.7</a>). It only exists while the reaction is going.</li>
+  </ul>
+
+  <h3>The catalyst can be in the rate law</h3>
+  <p>Step 1 is the slow step, so it sets the rate law (<a href="/ap-chemistry/unit-5/5-8-reaction-mechanism-and-rate-law/">Topic 5.8</a>). One H<sub>2</sub>O<sub>2</sub> and one I<sup>−</sup> collide in that step:</p>
+  <div class="chain"><span class="law">rate = <i>k</i>[H<sub>2</sub>O<sub>2</sub>][I<sup>−</sup>]</span></div>
+  <p>So the rate depends on the iodide concentration, even though iodide isn’t in the overall equation. Double the amount of KI and the H<sub>2</sub>O<sub>2</sub> breaks down twice as fast. That’s exactly what 5.11.A.2 describes: the catalyst is used in the rate-limiting step (the slow step) and remade in a later, fast step.</p>
+  <p>And because step 2 is fast, each IO<sup>−</sup> turns back into I<sup>−</sup> almost as soon as it forms. The I<sup>−</sup> concentration stays essentially constant the whole time.</p>
+  <div class="note"><b>Frequently, not always.</b> If the catalyst first shows up in a step <i>after</i> the slow step, it isn’t in the rate law, the same as any other species that only appears in fast steps after the slow one.</div>
+
+  <h3>One catalyst, many cycles</h3>
+  <p>High in the atmosphere, chlorine atoms from CFCs (old refrigerants and spray-can propellants) destroy ozone:</p>
+  <div data-mech="Cl(g) + O3(g) -> ClO(g) + O2(g) ; ClO(g) + O(g) -> Cl(g) + O2(g)" data-overall data-cancel data-mark="ClO:int Cl:cat"></div>
+  <p>Cl is used in step 1 and comes back in step 2, ready to go around again. Each trip destroys one O<sub>3</sub> molecule, so a single Cl atom can destroy many thousands of ozone molecules before it’s finally tied up in another compound. That’s why such a small amount of CFCs did so much damage to the ozone layer.</p>
+  <svg class="cycle" id="fig-cycle" viewBox="0 0 440 200" role="img" aria-label="A catalytic cycle. A Cl atom, labeled catalyst, reacts with O3 and gives off O2 to become ClO, labeled intermediate. ClO reacts with an O atom and gives off O2 to become Cl again, which starts the cycle over."></svg>
+</section>
+
+<!-- =========================================================
+     CATALYST OR INTERMEDIATE
+     ========================================================= -->
+<section id="compare">
+  <div class="sec-head"><span class="tag">5.11.A.2</span><h2>Catalyst or intermediate?</h2></div>
+  <p>Both cancel out of the overall equation, so they’re easy to mix up. The difference is the order: which comes first, being made or being used?</p>
+  <div class="grid2">
+    <div class="mini cat"><div class="n">Catalyst</div><h4>Used first, then made again</h4><p>First appears on the <b>left</b> of a step. A later step puts it back on the right. Here at the start and at the end.</p></div>
+    <div class="mini int"><div class="n">Intermediate</div><h4>Made first, then used up</h4><p>First appears on the <b>right</b> of a step. A later step uses it up on the left. Here only while the reaction is going.</p></div>
+  </div>
+  <div class="tablewrap"><table class="bca data cmp">
+    <tr><th></th><th>Catalyst</th><th>Intermediate</th></tr>
+    <tr><td>First shows up</td><td>As a reactant (left side)</td><td>As a product (right side)</td></tr>
+    <tr><td>In the overall equation?</td><td>No</td><td>No</td></tr>
+    <tr><td>There before the reaction starts?</td><td>Yes, it’s added on purpose</td><td>No</td></tr>
+    <tr><td>There after the reaction ends?</td><td>Yes, the same amount</td><td>No</td></tr>
+    <tr><td>Can it be in the experimental rate law?</td><td>Yes, if it’s in the slow step or before it</td><td>No. Its concentration can’t be set or measured directly (<a href="/ap-chemistry/unit-5/5-9-pre-equilibrium-approximation/">Topic 5.9</a>)</td></tr>
+    <tr><td>In the H<sub>2</sub>O<sub>2</sub> mechanism</td><td>I<sup>−</sup></td><td>IO<sup>−</sup></td></tr>
+  </table></div>
+</section>
+
+<!-- =========================================================
+     5.11.A.3–5  THREE KINDS
+     ========================================================= -->
+<section id="kinds">
+  <div class="sec-head"><span class="tag">5.11.A.3–5</span><h2>What kinds of catalysts are there?</h2></div>
+  <p>Every catalyst works by opening a new mechanism, and the new mechanism always brings new intermediates and new elementary steps. The course describes three common ways that happens. A catalyst in the same phase as the reactants, like iodide ions or acid in a solution, is <b>homogeneous</b>. A solid catalyst working on gases or a solution is <b>heterogeneous</b>.</p>
+
+  <h3>1. Catalysts that bind the reactants, like enzymes</h3>
+  <div class="def">
+    <span class="ek">5.11.A.3</span>
+    <div class="term">Binding the reactants</div>
+    <p>Some catalysts accelerate a reaction by binding to the reactant(s). The reactants are either oriented more favorably or react with lower activation energy. There is often a new reaction intermediate in which the catalyst is bound to the reactant(s). Many enzymes function in this manner.</p>
+  </div>
+  <p><b>Enzymes</b> are the catalysts in living things, usually large proteins. The reactant an enzyme acts on is its <b>substrate</b>. The substrate fits into a pocket on the enzyme, the <b>active site</b>, shaped to hold it in just the right position. Bound there, its bonds are strained and the right atoms are lined up, so it reacts with a much lower activation energy.</p>
+  <div data-mech="E + S <=> ES | fast ; ES -> E + P | slow" data-overall data-cancel data-mark="ES:int E:cat"></div>
+  <p class="figcap">E is the enzyme, S the substrate, and P the product. The enzyme–substrate complex, ES, is the new intermediate where the catalyst is bound to the reactant.</p>
+  <p>Your cells make H<sub>2</sub>O<sub>2</sub> as a by-product, and it’s harmful if it builds up. An enzyme called <b>catalase</b> breaks it down into water and oxygen, the same reaction iodide speeds up. A single catalase molecule can break down millions of H<sub>2</sub>O<sub>2</sub> molecules every second. That’s the fizzing you see when hydrogen peroxide goes on a cut.</p>
+
+  <h3>2. Acid–base catalysis</h3>
+  <div class="def">
+    <span class="ek">5.11.A.4</span>
+    <div class="term">Gaining or losing a proton</div>
+    <p>Some catalysts involve covalent bonding between the catalyst and the reactant(s). An example is acid-base catalysis, in which a reactant or intermediate either gains or loses a proton. This introduces a new reaction intermediate and new elementary reactions involving that intermediate.</p>
+  </div>
+  <p>Formic acid, HCOOH, barely breaks down on its own at room temperature. With a strong acid present, it breaks down into carbon monoxide and water much faster. Here H<sup>+</sup> is the catalyst:</p>
+  <div data-mech="HCOOH + H^+ -> HCOOH2^+ ; HCOOH2^+ -> HCO^+ + H2O ; HCO^+ -> CO + H^+" data-overall data-cancel data-mark="H^+:cat HCOOH2^+:int HCO^+:int"></div>
+  <ol>
+    <li>The reactant <b>gains a proton</b>. An H<sup>+</sup> bonds to an O atom of HCOOH, forming a new intermediate, HCOOH<sub>2</sub><sup>+</sup>.</li>
+    <li>That makes the C–O bond easy to break. Water leaves, and a second intermediate, HCO<sup>+</sup>, is left behind.</li>
+    <li>The intermediate <b>loses a proton</b> to become CO. The H<sup>+</sup> is back, ready for the next HCOOH.</li>
+  </ol>
+  <p>Without the acid, none of these steps or intermediates exist, and the only way to break down is a path with a much higher activation energy.</p>
+
+  <h3>3. Surface catalysis</h3>
+  <div class="def">
+    <span class="ek">5.11.A.5</span>
+    <div class="term">Binding to a surface</div>
+    <p>In surface catalysis, a reactant or intermediate binds to, or forms a covalent bond with, the surface. This introduces elementary reactions involving these new bound reaction intermediate(s).</p>
+  </div>
+  <p>Ethene and hydrogen gas don’t react when they’re simply mixed. Pass them over finely divided nickel or platinum and they turn into ethane: <span data-eq="C2H4(g) + H2(g) -> C2H6(g)"></span>. Every step happens on the metal surface.</p>
+  <div class="surf" id="fig-surf"></div>
+  <p class="figcap" id="surf-key"></p>
+  <p>The H atoms bound to the metal and the C<sub>2</sub>H<sub>5</sub> group bound to the metal are <b>bound intermediates</b>. They exist only on the surface, only while the reaction is going. Binding to the metal weakens the H–H bond, so breaking it takes far less energy than in the gas.</p>
+  <p>Surface catalysts are everywhere in industry. A car’s <b>catalytic converter</b> uses platinum, palladium, and rhodium to turn CO and NO in the exhaust into CO<sub>2</sub> and N<sub>2</sub>. The <b>Haber process</b>, which makes ammonia for fertilizer, runs N<sub>2</sub> and H<sub>2</sub> over an iron catalyst.</p>
+  <div class="note"><b>More surface, faster reaction.</b> Only the atoms on the surface can do anything. A powder or a fine mesh exposes far more surface atoms than a solid lump, so there are more places for the reactants to bind.</div>
+</section>
+
+<!-- =========================================================
+     INTERACTIVE: ADD A CATALYST
+     ========================================================= -->
+<section id="explore">
+  <div class="sec-head"><span class="tag">Interactive</span><h2>Add a catalyst</h2></div>
+  <p>The dashed path is the reaction without a catalyst. Turn the catalyst on and set the activation energy of the new path. The energy profile and the energy distribution update together, at one fixed temperature.</p>
+  <div class="card">
+    <div class="card-label"><span>One reaction, two pathways</span></div>
+    <div class="ctls">
+      <div class="ctl tog"><label for="x-on"><input type="checkbox" id="x-on" checked><span>Add the catalyst</span></label></div>
+      <div class="ctl"><label for="x-ea"><span>Catalyzed path’s <i>E</i><sub>a</sub></span><b id="x-eav"></b></label><input type="range" id="x-ea" min="40" max="90" step="5" value="55"></div>
+    </div>
+    <div class="figpair">
+      <div>
+        <p class="eqlab">Energy profile</p>
+        <div class="tablewrap"><svg class="plot wide" id="x-prof" viewBox="0 0 560 300" role="img" aria-label="Energy profile for the reaction without a catalyst, and with the catalyst when it is turned on. The catalyzed path has two hills, and its highest point is set by the slider."></svg></div>
+      </div>
+      <div>
+        <p class="eqlab">Energy distribution at the same temperature</p>
+        <div class="tablewrap"><svg class="plot wide" id="x-mb" viewBox="0 0 560 300" role="img" aria-label="Maxwell–Boltzmann distribution with the uncatalyzed activation energy marked and, when the catalyst is on, the catalyzed activation energy too. The areas to the right of each line are shaded."></svg></div>
+      </div>
+    </div>
+    <div class="tablewrap"><table class="bca data" id="x-table" aria-live="polite"></table></div>
+    <p class="readout" id="x-read"></p>
+  </div>
+  <p>Things to try:</p>
+  <ul>
+    <li>Turn the catalyst on and off. Nothing about the curve changes, only where the line is. The particles don’t get any faster.</li>
+    <li>Drag the slider to the left. Each small drop in <i>E</i><sub>a</sub> adds a bigger area, because the curve gets taller toward the left.</li>
+    <li>Watch the products. However low you make the catalyzed path, they stay at the same level, so Δ<i>H</i> doesn’t change.</li>
+  </ul>
+  <div class="note"><b>The graphs are stretched so you can see the shading.</b> With real activation energies the effect is much larger. At 25 °C, a catalyst that lowers <i>E</i><sub>a</sub> from 75 kJ/mol to 50 kJ/mol makes the fraction of collisions with enough energy about 20,000 times larger. Enzymes often do far better than that.</div>
+</section>
+
+<!-- =========================================================
+     TRAINER: FIND THE CATALYST
+     ========================================================= -->
+<section id="trainer">
+  <div class="sec-head"><span class="tag">Interactive</span><h2>Find the catalyst</h2></div>
+  <p>A new mechanism each time. Some have a catalyst and some don’t. In every one, step 1 is the slow step. Sort each species, then write the rate law the mechanism predicts. Use 0 for an exponent if a species doesn’t belong in the rate law.</p>
+  <div class="card">
+    <div class="card-label"><span>Catalysts in mechanisms</span><span class="score" id="t-score">0 solved</span></div>
+    <div id="t-mech"></div>
+    <p class="step">1. What is each species?</p>
+    <div class="calc" id="t-roles"></div>
+    <p class="step">2. Rate law predicted by the mechanism</p>
+    <div class="rl" id="t-rl"></div>
+    <div class="fb" id="t-fb" aria-live="polite"></div>
+    <div class="btn-row">
+      <button type="button" id="t-check">Check</button>
+      <button type="button" class="ghost" id="t-show">Show the answer</button>
+      <button type="button" class="ghost" id="t-new">New mechanism →</button>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     PRACTICE
+     ========================================================= -->
+<section id="check">
+  <div class="sec-head"><span class="tag plain">AP practice</span><h2>Check yourself</h2></div>
+  <p>Eight multiple-choice questions written in AP style, with numbers you can handle without a calculator, then two written responses.</p>
+  <p class="score" id="mc-score" style="margin:0"></p>
+  <div class="card" id="mc"></div>
+  <div class="card" id="frq"></div>
 
   <div class="next">
     <div><p class="nt">Up next: 6.1 Endothermic and Exothermic Processes</p><p>System and surroundings · temperature changes · the sign of ΔH</p></div>
@@ -44,11 +320,457 @@
 </section>
 
 <footer>
-  <p>Topic 5.11 Catalysis, following the AP Chemistry course framework.</p>
+  <p>Topic 5.11 Catalysis, following the AP Chemistry course framework (Learning Objective 5.11.A). The iodide, chlorine, formic acid, and nickel mechanisms are the standard textbook examples for this topic. The energy distributions are Maxwell–Boltzmann curves calculated exactly, with activation energies set lower than in a real reaction so the shaded areas are visible. Practice questions are original and written in AP style, and the mechanism trainer picks a new mechanism every time.</p>
   <p><a href="/ap-chemistry/unit-5/">← Unit 5 — Kinetics</a></p>
 </footer>
 
 </div><!-- /wrap -->
 
+<script src="/ap-chemistry/topic.js"></script>
+<script src="/ap-chemistry/particles.js"></script>
+<script>
+/* ---------- helpers ---------- */
+var BLUE = "#1D5FA8", AMBER = "#A8670F", GREEN = "#2E6B47", INK = "#151D2E", GRAY = "#5B6577";
+var BLUE_SH = "#C6D8EE", GREEN_SH = "#BFDDC9";
+var EA = "<i>E</i><sub>a</sub>", DH = "Δ<i>H</i>";
+function neg(x){ return x < 0 ? "−" + Math.abs(x) : String(x); }
+function mark(el, ok){ el.classList.toggle("ok", ok); el.classList.toggle("no", !ok); }
+function sEa(rest){ return '<tspan style="font-style:italic">E</tspan><tspan dy="4" font-size="10">a</tspan>' + (rest ? '<tspan dy="-4">' + rest + "</tspan>" : ""); }
+var sDH = 'Δ<tspan style="font-style:italic">H</tspan>';
+function sub(n){ return '<tspan dy="3" font-size="0.72em">' + n + '</tspan><tspan dy="-3"></tspan>'; }
+
+/* ---------- energy profiles with any number of steps ----------
+   energy(o) returns the inside of an SVG.
+   o: {W, H, ymin, ymax, paths:[{lv:[R, TS1, I1, TS2, ..., P], c, dash, w}],
+       guides:[{E, f1, f2}], arrows:[{f, a, b, c, t, dx, ty}], rl, pl}
+   Every path starts on the same reactant plateau and ends on the same product plateau.
+   Peaks and valleys are spaced evenly between them. Positions are fractions of the plot width. */
+var XA = .03, XB = .2, XC = .78, XD = .95;
+function spots(n){ var a = []; for(var i = 1; i <= n; i++) a.push(XB + i * (XC - XB) / (n + 1)); return a; }
+function energy(o){
+  var W = o.W || 560, H = o.H || 340, L = 40, R = 16, T = 14, B = 40, lo = o.ymin, hi = o.ymax, h = "";
+  function X(f){ return L + f * (W - L - R); }
+  function Y(E){ return T + (hi - E) / (hi - lo) * (H - T - B); }
+  var y0 = H - B;
+  h += '<line x1="' + L + '" y1="' + y0 + '" x2="' + (W - R) + '" y2="' + y0 + '" stroke="#5B6577" stroke-width="1.5"/>' +
+       '<line x1="' + L + '" y1="' + y0 + '" x2="' + L + '" y2="' + T + '" stroke="#5B6577" stroke-width="1.5"/>' +
+       '<path d="M' + (W - R + 2) + " " + y0 + ' l-9 -4.5 v9 Z" fill="#5B6577"/><path d="M' + L + " " + (T - 2) + ' l-4.5 9 h9 Z" fill="#5B6577"/>' +
+       '<text x="' + (L + (W - L - R) / 2) + '" y="' + (H - 12) + '" text-anchor="middle">Reaction coordinate</text>' +
+       '<text transform="translate(' + (L - 14) + " " + (T + (y0 - T) / 2) + ') rotate(-90)" text-anchor="middle">Potential energy</text>';
+  (o.guides || []).forEach(function(g){
+    h += '<line x1="' + X(g.f1).toFixed(1) + '" x2="' + X(g.f2).toFixed(1) + '" y1="' + Y(g.E).toFixed(1) + '" y2="' + Y(g.E).toFixed(1) + '" stroke="#8A94A6" stroke-width="1.25" stroke-dasharray="4 4"/>';
+  });
+  (o.paths || []).forEach(function(p){
+    var lv = p.lv, xs = [XB].concat(spots(lv.length - 2), [XC]);
+    var d = "M" + X(XA).toFixed(1) + " " + Y(lv[0]).toFixed(1) + " H" + X(XB).toFixed(1);
+    for(var i = 1; i < lv.length; i++){
+      var x1 = xs[i - 1], x2 = xs[i], g = (x2 - x1) * .5;
+      d += " C" + X(x1 + g).toFixed(1) + " " + Y(lv[i - 1]).toFixed(1) + " " + X(x2 - g).toFixed(1) + " " + Y(lv[i]).toFixed(1) + " " + X(x2).toFixed(1) + " " + Y(lv[i]).toFixed(1);
+    }
+    d += " H" + X(XD).toFixed(1);
+    h += '<path d="' + d + '" fill="none" stroke="' + (p.c || INK) + '" stroke-width="' + (p.w || 2.75) + '"' + (p.dash ? ' stroke-dasharray="' + p.dash + '"' : "") + ' stroke-linejoin="round" stroke-linecap="round"/>';
+  });
+  (o.arrows || []).forEach(function(a){
+    var x = X(a.f), y1 = Y(a.a), y2 = Y(a.b), d = y2 > y1 ? 1 : -1, c = a.c || INK;
+    if(Math.abs(y2 - y1) >= 4){
+      h += '<line x1="' + (x - 5).toFixed(1) + '" x2="' + (x + 5).toFixed(1) + '" y1="' + y1.toFixed(1) + '" y2="' + y1.toFixed(1) + '" stroke="' + c + '" stroke-width="2"/>' +
+           '<line x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + y1.toFixed(1) + '" y2="' + (y2 - d * 8).toFixed(1) + '" stroke="' + c + '" stroke-width="2"/>' +
+           '<path d="M' + x.toFixed(1) + " " + y2.toFixed(1) + " l-5 " + (-d * 10) + " h10 Z" + '" fill="' + c + '"/>';
+    }
+    if(a.t){
+      var dx = a.dx == null ? -8 : a.dx, ty = a.ty == null ? (y1 + y2) / 2 + 4 : Y(a.ty) + 4;
+      h += '<text class="lab" x="' + (x + dx).toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="' + (dx < 0 ? "end" : "start") + '" style="fill:' + c + '">' + a.t + "</text>";
+    }
+  });
+  var r0 = o.paths[0].lv[0], p0 = o.paths[0].lv[o.paths[0].lv.length - 1];
+  if(o.rl) h += '<text x="' + X((XA + XB) / 2) + '" y="' + (Y(r0) + 20).toFixed(1) + '" text-anchor="middle">' + o.rl + "</text>";
+  if(o.pl) h += '<text x="' + X((XC + XD) / 2) + '" y="' + (Y(p0) + 20).toFixed(1) + '" text-anchor="middle">' + o.pl + "</text>";
+  return h;
+}
+/* The catalyzed path: two steps, with the first hill the highest. */
+function catPath(ea){ return [0, ea, .25 * ea, .78 * ea, -40]; }
+
+/* ---------- the energy distribution (from Topic 5.5) ----------
+   Energies are in units of RT, so the curve is the same at one fixed temperature.
+   above(Ea) is the area to the right of Ea, worked out exactly. */
+var XMAX = 7, YMAX = 0.52, EU = 4.2;     // EU: uncatalyzed Ea on this graph
+function mb(E){ return E <= 0 ? 0 : 1.1283792 * Math.sqrt(E) * Math.exp(-E); }
+function erfc(x){   // fractional error under 1.2e-7 everywhere
+  var z = Math.abs(x), t = 1 / (1 + 0.5 * z);
+  var r = t * Math.exp(-z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 +
+          t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
+  return x >= 0 ? r : 2 - r;
+}
+function above(Ea){ return erfc(Math.sqrt(Ea)) + 1.1283792 * Math.sqrt(Ea) * Math.exp(-Ea); }
+/* mbCat(o): o {W, H, ec (catalyzed Ea, or null)} */
+function mbCat(o){
+  var W = o.W || 560, H = o.H || 320, L = 40, R = 16, T = 14, B = 40, h = "";
+  function X(E){ return L + E / XMAX * (W - L - R); }
+  function Y(f){ return T + (1 - f / YMAX) * (H - T - B); }
+  function pt(E){ return X(E).toFixed(1) + " " + Y(mb(E)).toFixed(1); }
+  function tail(a, b, fill){
+    var d = "M" + X(a).toFixed(1) + " " + Y(0).toFixed(1);
+    for(var E = a; E < b; E += 0.04) d += "L" + pt(E);
+    return '<path d="' + d + "L" + pt(b) + "L" + X(b).toFixed(1) + " " + Y(0).toFixed(1) + 'Z" fill="' + fill + '"/>';
+  }
+  h += tail(EU, XMAX, BLUE_SH);
+  if(o.ec != null) h += tail(o.ec, EU, GREEN_SH);
+  var d = "";
+  for(var i = 0; i <= 350; i++) d += (i ? "L" : "M") + pt(XMAX * i / 350);
+  h += '<path d="' + d + '" fill="none" stroke="' + BLUE + '" stroke-width="2.5" stroke-linejoin="round"/>';
+  var y0 = Y(0);
+  h += '<line x1="' + L + '" y1="' + y0 + '" x2="' + (W - R) + '" y2="' + y0 + '" stroke="#5B6577" stroke-width="1.5"/>' +
+       '<path d="M' + (W - R + 2) + " " + y0 + " l-9 -4.5 v9 Z" + '" fill="#5B6577"/>' +
+       '<line x1="' + L + '" y1="' + y0 + '" x2="' + L + '" y2="' + T + '" stroke="#5B6577" stroke-width="1.5"/>' +
+       '<path d="M' + L + " " + (T - 2) + " l-4.5 9 h9 Z" + '" fill="#5B6577"/>' +
+       '<text x="' + (L + (W - L - R) / 2) + '" y="' + (H - 12) + '" text-anchor="middle">Kinetic energy</text>' +
+       '<text transform="translate(' + (L - 14) + " " + (T + (y0 - T) / 2) + ') rotate(-90)" text-anchor="middle">Fraction of particles</text>';
+  function line(E, c, txt, anchor){
+    var x = X(E).toFixed(1);
+    return '<line x1="' + x + '" y1="' + y0 + '" x2="' + x + '" y2="' + (T + 4) + '" stroke="' + c + '" stroke-width="1.75" stroke-dasharray="6 4"/>' +
+      '<text class="lab" x="' + (+x + (anchor === "end" ? -6 : 6)) + '" y="' + (T + 14) + '" text-anchor="' + anchor + '" style="fill:' + c + '">' + txt + "</text>";
+  }
+  h += line(EU, INK, sEa(", no catalyst"), "start");
+  if(o.ec != null) h += line(o.ec, GREEN, sEa(", catalyst"), "end");
+  return h;
+}
+function pct(x){ x *= 100; return (x >= 10 ? x.toFixed(0) : x >= 1 ? x.toFixed(1) : x.toFixed(2)) + "%"; }
+
+/* ---------- static figures ---------- */
+(function(){
+  var cat = catPath(55);
+  document.getElementById("fig-prof").innerHTML = energy({W:560, H:340, ymin:-70, ymax:120,
+    paths:[{lv:[0, 100, -40], c:GRAY, dash:"7 5", w:2.5}, {lv:cat, c:GREEN}],
+    guides:[{E:0, f1:XB, f2:.995}, {E:-40, f1:XD, f2:.995}, {E:100, f1:.49, f2:.78}],
+    arrows:[{f:.74, a:0, b:100, c:INK, t:sEa(), dx:8, ty:46},
+            {f:spots(3)[0], a:0, b:55, c:GREEN, t:sEa(), dx:8, ty:24},
+            {f:.975, a:0, b:-40, c:AMBER, t:sDH}],
+    rl:"Reactants", pl:"Products"});
+  document.getElementById("fig-mb").innerHTML = mbCat({ec:EU * .55});
+})();
+
+/* ---------- the chlorine cycle ---------- */
+(function(){
+  function node(x, txt, tag, fill, stroke, ink){
+    return '<rect x="' + (x - 46) + '" y="76" width="92" height="46" rx="8" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.5"/>' +
+      '<text x="' + x + '" y="105" text-anchor="middle" style="font-size:19px;font-weight:600;fill:' + ink + '">' + txt + "</text>" +
+      '<text x="' + x + '" y="140" text-anchor="middle" style="font-family:IBM Plex Mono,monospace;font-size:11px;letter-spacing:1px;fill:#5B6577">' + tag + "</text>";
+  }
+  function head(x, y, ang){
+    var a = ang * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+    return '<path d="M' + x + " " + y + " L" + (x - 11 * c + 5 * s).toFixed(1) + " " + (y - 11 * s - 5 * c).toFixed(1) + " L" + (x - 11 * c - 5 * s).toFixed(1) + " " + (y - 11 * s + 5 * c).toFixed(1) + ' Z" fill="#5B6577"/>';
+  }
+  var O2 = "O" + sub(2), O3 = "O" + sub(3);
+  document.getElementById("fig-cycle").innerHTML =
+    '<path d="M132 70 C 176 14, 264 14, 308 70" fill="none" stroke="#5B6577" stroke-width="2.5"/>' + head(310, 72, 50) +
+    '<path d="M308 128 C 264 184, 176 184, 132 128" fill="none" stroke="#5B6577" stroke-width="2.5"/>' + head(130, 126, 230) +
+    '<text x="220" y="22" text-anchor="middle" style="font-size:14px;fill:#3A4558">Step 1: ' + O3 + " in, " + O2 + " out</text>" +
+    '<text x="220" y="194" text-anchor="middle" style="font-size:14px;fill:#3A4558">Step 2: O in, ' + O2 + " out</text>" +
+    node(70, "Cl", "CATALYST", "#E3F0E7", "#9CC5AA", "#1C4A30") +
+    node(370, "ClO", "INTERMEDIATE", "#DCE7F5", "#9DB9DD", "#174C86") +
+    '<text x="220" y="96" text-anchor="middle" style="font-size:13px;fill:#5B6577">Cl comes back</text>' +
+    '<text x="220" y="113" text-anchor="middle" style="font-size:13px;fill:#5B6577">every time</text>' +
+    '<text x="220" y="130" text-anchor="middle" style="font-size:13px;fill:#5B6577">around</text>';
+})();
+
+/* ---------- surface catalysis panels ---------- */
+(function(){
+  var EL = PART.EL;
+  function atom(el, x, y){ var e = EL[el]; return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + e.r + '" fill="' + e.f + '" stroke="' + (e.s || "rgba(0,0,0,.35)") + '" stroke-width="1"/>'; }
+  // atoms listed H first so carbons draw on top
+  function mol(list, x, y){ return list.map(function(a){ return atom(a[0], x + a[1], y + a[2]); }).join(""); }
+  var C2H4 = [["H",-18,-8],["H",-18,8],["H",18,-8],["H",18,8],["C",-8,0],["C",8,0]];
+  var H2 = [["H",-5,0],["H",5,0]];
+  var C2H6 = [["H",-20,-5],["H",-17,9],["H",-8,-13],["H",20,5],["H",17,-9],["H",8,13],["C",-9,0],["C",9,0]];
+  function surface(){
+    var s = "";
+    for(var x = 12; x <= 188; x += 24) s += '<circle cx="' + x + '" cy="124" r="12" fill="#A9B1BD" stroke="rgba(0,0,0,.35)" stroke-width="1"/>';
+    return s + '<text x="190" y="104" text-anchor="end" style="font-family:IBM Plex Mono,monospace;font-size:10px;letter-spacing:1px;fill:#5B6577">Ni</text>';
+  }
+  function arrow(x1, y1, x2, y2){
+    var a = Math.atan2(y2 - y1, x2 - x1), c = Math.cos(a), s = Math.sin(a), bx = x2 - 8 * c, by = y2 - 8 * s;
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + bx.toFixed(1) + '" y2="' + by.toFixed(1) + '" stroke="#5B6577" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M' + x2 + " " + y2 + " L" + (bx - 4.5 * s).toFixed(1) + " " + (by + 4.5 * c).toFixed(1) + " L" + (bx + 4.5 * s).toFixed(1) + " " + (by - 4.5 * c).toFixed(1) + ' Z" fill="#5B6577"/>';
+  }
+  function frame(n, inner, aria){
+    return '<svg viewBox="0 0 200 140" role="img" aria-label="' + aria + '">' +
+      '<rect x="1" y="1" width="198" height="138" rx="6" fill="#fff" stroke="#AEB8C6" stroke-width="1.5"/>' +
+      '<text x="10" y="18" style="font-family:IBM Plex Mono,monospace;font-size:11px;letter-spacing:1px;fill:#5B6577">' + n + "</text>" + surface() + inner + "</svg>";
+  }
+  // bound ethene: carbons in the hollows at x = 120 and 144
+  var boundC2H4 = atom("H", 109, 88) + atom("H", 124, 82) + atom("H", 140, 82) + atom("H", 155, 88) + atom("C", 120, 102) + atom("C", 144, 102);
+  // bound ethyl group: C1 in the hollow at x = 120, C2 above it
+  var boundC2H5 = atom("H", 106, 96) + atom("H", 134, 96) + atom("H", 107, 72) + atom("H", 133, 72) + atom("H", 120, 64) + atom("C", 120, 102) + atom("C", 120, 82);
+  var Hs = function(xs){ return xs.map(function(x){ return atom("H", x, 106); }).join(""); };
+  var P = [
+    {svg:frame("1", mol(H2, 58, 48) + mol(C2H4, 134, 46) + arrow(58, 60, 58, 84) + arrow(134, 60, 134, 80),
+       "Panel 1: an H2 molecule and a C2H4 molecule move down toward a row of nickel atoms."),
+     cap:"H<sub>2</sub> and C<sub>2</sub>H<sub>4</sub> collide with the nickel surface."},
+    {svg:frame("2", Hs([48, 72]) + boundC2H4,
+       "Panel 2: two separate H atoms sit on the nickel surface, and C2H4 lies flat on the surface with both carbon atoms touching it."),
+     cap:"H<sub>2</sub> binds and splits into H atoms bound to the surface. C<sub>2</sub>H<sub>4</sub> binds too."},
+    {svg:frame("3", Hs([48]) + boundC2H5,
+       "Panel 3: one H atom is left on the surface. A C2H5 group stands on the surface, bound through one carbon atom."),
+     cap:"A bound H atom adds to one carbon. The C<sub>2</sub>H<sub>5</sub> group is still bound to the surface."},
+    {svg:frame("4", mol(C2H6, 112, 46) + arrow(140, 50, 160, 26),
+       "Panel 4: a C2H6 molecule moves up and away from the bare nickel surface."),
+     cap:"The second H atom adds, and C<sub>2</sub>H<sub>6</sub> leaves. The surface is free again."}
+  ];
+  document.getElementById("fig-surf").innerHTML = P.map(function(p){ return "<figure>" + p.svg + "<figcaption>" + p.cap + "</figcaption></figure>"; }).join("");
+  // atom key, with the nickel surface added before the closing tag
+  document.getElementById("surf-key").innerHTML = PART.legend(["C", "H"]).replace(/<\/span>$/,
+    '<span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="#A9B1BD" stroke="rgba(0,0,0,.35)"/></svg>Ni = nickel</span></span>');
+})();
+
+/* ---------- explorer ---------- */
+(function(){
+  var on = document.getElementById("x-on"), se = document.getElementById("x-ea"), prof = document.getElementById("x-prof"),
+      mbs = document.getElementById("x-mb"), table = document.getElementById("x-table"), read = document.getElementById("x-read");
+  function times(x){ return (x < 10 ? x.toFixed(1) : x.toFixed(0)) + " times"; }
+  function draw(){
+    var useCat = on.checked, p = +se.value, ec = EU * p / 100;
+    se.disabled = !useCat;
+    document.getElementById("x-eav").textContent = p + "% of the original";
+    var paths = [{lv:[0, 100, -40], c:GRAY, dash:"7 5", w:2.5}], arrows = [{f:.74, a:0, b:100, c:INK, t:sEa(), dx:8, ty:46}, {f:.975, a:0, b:-40, c:AMBER, t:sDH}];
+    if(useCat){
+      paths.push({lv:catPath(p), c:GREEN});
+      arrows.push({f:spots(3)[0], a:0, b:p, c:GREEN, t:sEa(), dx:8, ty:p / 2 - 4});
+    }
+    prof.innerHTML = energy({W:560, H:300, ymin:-70, ymax:115, paths:paths, guides:[{E:0, f1:XB, f2:.995}, {E:-40, f1:XD, f2:.995}, {E:100, f1:.49, f2:.78}], arrows:arrows, rl:"Reactants", pl:"Products"});
+    mbs.innerHTML = mbCat({W:560, H:300, ec:useCat ? ec : null});
+    var fu = above(EU), fc = above(ec);
+    table.innerHTML = "<tr><th>Pathway</th><th>Activation energy</th><th>Collisions with at least " + EA + "</th><th>" + DH + "</th></tr>" +
+      "<tr><td>Without a catalyst</td><td>100% (the reference)</td><td>" + pct(fu) + "</td><td>Same</td></tr>" +
+      (useCat ? "<tr><td>With the catalyst</td><td>" + p + '% as high</td><td class="big">' + pct(fc) + "</td><td>Same</td></tr>" : "");
+    read.innerHTML = useCat ?
+      "With the catalyst, <b>" + times(fc / fu) + "</b> as many collisions have enough energy to react, at the same temperature and the same number of collisions per second. If nothing else changes, that’s how much faster the reaction goes." :
+      "Without a catalyst, only <b>" + pct(fu) + "</b> of collisions have at least the activation energy. Turn the catalyst on to compare.";
+  }
+  on.addEventListener("change", draw);
+  se.addEventListener("input", draw);
+  draw();
+})();
+
+/* ---------- trainer: find the catalyst ---------- */
+(function(){
+  // Step 1 is always the slow step.
+  var BANK = [
+    [["H2O2(aq) + I^-(aq) -> H2O(l) + IO^-(aq)", "slow"], ["H2O2(aq) + IO^-(aq) -> H2O(l) + O2(g) + I^-(aq)", "fast"]],
+    [["Ce^4+(aq) + Mn^2+(aq) -> Ce^3+(aq) + Mn^3+(aq)", "slow"], ["Ce^4+(aq) + Mn^3+(aq) -> Ce^3+(aq) + Mn^4+(aq)", "fast"], ["Mn^4+(aq) + Tl^+(aq) -> Tl^3+(aq) + Mn^2+(aq)", "fast"]],
+    [["2NO2(g) -> NO3(g) + NO(g)", "slow"], ["NO3(g) + CO(g) -> NO2(g) + CO2(g)", "fast"]],
+    [["NO2Cl(g) -> NO2(g) + Cl(g)", "slow"], ["NO2Cl(g) + Cl(g) -> NO2(g) + Cl2(g)", "fast"]],
+    [["H2(g) + ICl(g) -> HI(g) + HCl(g)", "slow"], ["HI(g) + ICl(g) -> I2(g) + HCl(g)", "fast"]],
+    [["A + Z -> AZ", "slow"], ["AZ + B -> AB + Z", "fast"]],
+    [["B + Q -> BQ", "slow"], ["BQ + B -> B2 + Q", "fast"]],
+    [["A + Z -> AZ", "slow"], ["AZ + A -> A2 + Z", "fast"]],
+    [["AB -> A + B", "slow"], ["A + Z -> AZ", "fast"], ["AZ + X -> AX + Z", "fast"]],
+    [["2A -> A2", "slow"], ["A2 + B -> A2B", "fast"]],
+    [["X2 + Q -> X2Q", "slow"], ["X2Q + Y -> X2Y + Q", "fast"]]
+  ];
+  var NAMES = {r:"reactant", p:"product", i:"intermediate", c:"catalyst"};
+  var M, solved = 0, done, last = -1;
+  var host = document.getElementById("t-mech"), roles = document.getElementById("t-roles"), rl = document.getElementById("t-rl"), fb = document.getElementById("t-fb");
+  function nm(key){ return APC.term(APC.parse(M.S.info[key].f + (M.S.info[key].z ? "^" + M.S.info[key].z : ""))); }
+  function load(){
+    var k; do { k = Math.floor(Math.random() * BANK.length); } while(k === last);
+    last = k;
+    var steps = BANK[k].map(function(s){ return {eq:s[0], s:s[1]}; });
+    var S = APC.mechSum(steps);
+    // where each species first appears on each side, and its coefficient in step 1
+    var leftAt = {}, rightAt = {}, slow = {};
+    steps.forEach(function(st, i){
+      var sides = st.eq.split(" -> ");
+      sides[0].split(" + ").forEach(function(t){ var p = APC.parse(t), key = APC.spKey(p); if(leftAt[key] == null) leftAt[key] = i + 1; if(i === 0) slow[key] = (slow[key] || 0) + p.n; });
+      sides[1].split(" + ").forEach(function(t){ var key = APC.spKey(APC.parse(t)); if(rightAt[key] == null) rightAt[key] = i + 1; });
+    });
+    var role = {};
+    S.order.forEach(function(key){
+      role[key] = S.net[key] < 0 ? "r" : S.net[key] > 0 ? "p" : S.catalysts.indexOf(key) >= 0 ? "c" : "i";
+    });
+    var rateKeys = S.order.filter(function(key){ return role[key] === "r" || role[key] === "c"; });
+    M = {steps:steps, S:S, role:role, leftAt:leftAt, rightAt:rightAt, slow:slow, rateKeys:rateKeys};
+    done = false;
+    host.innerHTML = APC.mech(steps);
+    roles.innerHTML = S.order.map(function(key, i){
+      return '<label for="t-r' + i + '">' + nm(key) + '</label><span><select class="ans" id="t-r' + i + '"><option value="">Choose…</option>' +
+        '<option value="r">Reactant</option><option value="p">Product</option><option value="i">Intermediate</option><option value="c">Catalyst</option></select></span>';
+    }).join("");
+    rl.innerHTML = "<span>rate = <i>k</i></span>" + rateKeys.map(function(key, i){
+      return '<span class="term">[' + nm(key) + ']<input class="ans exp" id="t-e' + i + '" inputmode="numeric" autocomplete="off" aria-label="Exponent on ' + M.S.info[key].f + '"></span>';
+    }).join("");
+    fb.className = "fb";
+  }
+  function rateLaw(){
+    var t = M.rateKeys.filter(function(k){ return M.slow[k]; }).map(function(k){ return "[" + nm(k) + "]" + (M.slow[k] > 1 ? "<sup>" + M.slow[k] + "</sup>" : ""); }).join("");
+    return "rate = <i>k</i>" + t;
+  }
+  function answer(){
+    var S = M.S, why = S.order.map(function(key){
+      var r = M.role[key], n = nm(key);
+      if(r === "c") return n + " is used in step " + M.leftAt[key] + " and made again in step " + M.rightAt[key] + ": <b>catalyst</b>.";
+      if(r === "i") return n + " is made in step " + M.rightAt[key] + " and used up in step " + M.leftAt[key] + ": <b>intermediate</b>.";
+      return n + " is " + (r === "r" ? "used up" : "made") + " overall: <b>" + NAMES[r] + "</b>.";
+    });
+    var cats = S.catalysts.length ? "" : " There’s no catalyst in this mechanism.";
+    return "<p>" + why.join(" ") + cats + "</p><p>Overall: " + APC.fmt(S.overall) + "</p>" +
+      "<p>Step 1 is the slow step, so its reactants and their coefficients give the rate law: <b>" + rateLaw() + "</b>.</p>";
+  }
+  function roleMsg(key, pick){
+    var r = M.role[key], n = nm(key), a = M.leftAt[key], b = M.rightAt[key];
+    if(r === "c"){
+      if(pick === "i") return n + " is used in step " + a + " before step " + b + " makes it again. Used first and remade later makes it a catalyst. An intermediate is the other way around: made first, then used up.";
+      if(pick === "r") return n + " is on the left of step " + a + ", but step " + b + " makes it again. None of it is used up overall, so it isn’t in the overall equation.";
+      return n + " is made in step " + b + ", but only to replace what step " + a + " used. It nets out to zero.";
+    }
+    if(r === "i"){
+      if(pick === "c") return n + " is made in step " + b + " before step " + a + " uses it up. Made first and used up later makes it an intermediate. A catalyst is there at the start and is made again at the end.";
+      if(pick === "p") return n + " is made in step " + b + ", but step " + a + " uses it up, so none is left at the end.";
+      return n + " is on the left of step " + a + ", but it wasn’t there at the start: step " + b + " makes it.";
+    }
+    var tot = M.S.totals[key];
+    if(pick === "i" || pick === "c"){
+      if(tot[0] && tot[1]) return n + " appears on both sides, but " + tot[0] + " " + (tot[0] > 1 ? "are" : "is") + " used and " + tot[1] + " " + (tot[1] > 1 ? "are" : "is") + " made, so it doesn’t cancel. It’s a " + NAMES[r] + " in the overall equation.";
+      return n + " only appears on the " + (r === "r" ? "left" : "right") + " side of the steps, so it doesn’t cancel. It’s a " + NAMES[r] + ".";
+    }
+    return n + " is " + (r === "r" ? "used up" : "made") + " overall, so it’s a " + NAMES[r] + ".";
+  }
+  document.getElementById("t-check").addEventListener("click", function(){
+    var S = M.S, m = [], allOk = true;
+    S.order.forEach(function(key, i){
+      var sel = document.getElementById("t-r" + i), ok = sel.value === M.role[key];
+      mark(sel, ok);
+      if(!ok){ allOk = false; m.push(sel.value === "" ? "Choose a role for " + nm(key) + "." : roleMsg(key, sel.value)); }
+    });
+    M.rateKeys.forEach(function(key, i){
+      var el = document.getElementById("t-e" + i), v = el.value.trim() === "" ? NaN : APC.num(el.value), want = M.slow[key] || 0, ok = v === want;
+      mark(el, ok);
+      if(ok) return;
+      allOk = false;
+      var n = nm(key), overallN = -S.net[key];
+      if(isNaN(v)) m.push("Fill in the exponent on [" + n + "]. Use 0 if it doesn’t belong.");
+      else if(M.role[key] === "c" && want > 0 && v === 0) m.push(n + " is a catalyst, but it’s a reactant in the slow step, so it belongs in the rate law.");
+      else if(M.role[key] === "c" && want === 0) m.push(n + " is a catalyst, but it doesn’t show up until step " + M.leftAt[key] + ", after the slow step, so it isn’t in the rate law.");
+      else if(want === 0) m.push(n + " only appears in step " + M.leftAt[key] + ", a fast step after the slow one. Steps after the slow step don’t affect the rate.");
+      else if(M.role[key] === "r" && v === overallN && overallN !== want) m.push("The exponent on [" + n + "] comes from its coefficient in the slow step (" + want + "), not in the overall equation (" + overallN + ").");
+      else m.push("For the slow step, each reactant’s coefficient becomes its exponent. Look at the coefficient of " + n + " in step 1.");
+    });
+    if(allOk){
+      if(!done){ solved++; document.getElementById("t-score").textContent = solved + " solved"; }
+      done = true;
+      fb.className = "fb show good"; fb.innerHTML = "<p><b>Right.</b></p>" + answer(); return;
+    }
+    fb.className = "fb show bad"; fb.innerHTML = "<p><b>Not yet.</b></p>" + m.map(function(s){ return "<p>" + s + "</p>"; }).join("");
+  });
+  document.getElementById("t-show").addEventListener("click", function(){
+    done = true;
+    M.S.order.forEach(function(key, i){ var sel = document.getElementById("t-r" + i); sel.value = M.role[key]; mark(sel, true); });
+    M.rateKeys.forEach(function(key, i){ var el = document.getElementById("t-e" + i); el.value = M.slow[key] || 0; mark(el, true); });
+    fb.className = "fb show hint"; fb.innerHTML = "<p>Here’s the answer. Try the next one on your own.</p>" + answer();
+  });
+  document.getElementById("t-new").addEventListener("click", load);
+  load();
+})();
+
+/* ---------- practice ---------- */
+var LETTERS = (function(){
+  var o = {W:440, H:260, ymin:-70, ymax:125,
+    paths:[{lv:[0, 100, -40], c:GRAY, dash:"7 5", w:2.5}, {lv:[0, 55, -40], c:GREEN}],
+    guides:[{E:0, f1:XB, f2:.995}, {E:-40, f1:XD, f2:.995}, {E:100, f1:.49, f2:.74}, {E:55, f1:.49, f2:.9}],
+    arrows:[{f:.70, a:0, b:100, t:"W", dx:8, ty:70}, {f:.49, a:0, b:55, t:"X", dx:-8, ty:24},
+            {f:.85, a:-40, b:55, t:"Y", dx:-8, ty:20}, {f:.975, a:0, b:-40, t:"Z"}],
+    rl:"Reactants", pl:"Products"};
+  return '<svg class="plot qfig" viewBox="0 0 440 260" role="img" aria-label="Energy profiles for a reaction without a catalyst, a tall dashed hill, and with a catalyst, a lower solid hill. Both start at the same reactant level and end at the same lower product level. Arrow W runs from the reactant level to the top of the tall hill. Arrow X runs from the reactant level to the top of the lower hill. Arrow Y runs from the product level to the top of the lower hill. Arrow Z runs from the reactant level down to the product level.">' + energy(o) + "</svg>";
+})();
+var M8 = APC.mech([{eq:"H2O2(aq) + I^-(aq) -> H2O(l) + IO^-(aq)", s:"slow"}, {eq:"H2O2(aq) + IO^-(aq) -> H2O(l) + O2(g) + I^-(aq)", s:"fast"}]);
+
+APC.mc(document.getElementById("mc"), document.getElementById("mc-score"), [
+ {q:"Energy profiles for the same reaction with and without a catalyst are shown. The dashed path is without the catalyst." + LETTERS +
+    "Which arrow represents the activation energy of the catalyzed reaction?",
+  c:["W", "X", "Y", "Z"],
+  a:1,
+  e:"X runs from the reactants up to the top of the catalyzed hill. W is the activation energy without the catalyst, Y is the activation energy of the catalyzed reverse reaction, and Z is Δ<i>H</i>."},
+
+ {q:"Based on the energy profiles in the previous question, which of the following is true?",
+  c:["The catalyst makes the reaction more exothermic.",
+     "The catalyst lowers the energy of the products.",
+     "The catalyst raises the energy of the reactants, so they are closer to the top of the hill.",
+     "The catalyst lowers the activation energy of the forward and reverse reactions by the same amount."],
+  a:3,
+  e:"The reactant and product levels are the same on both paths, so Δ<i>H</i> (arrow Z) doesn’t change, which rules out (A), (B), and (C). Only the top of the hill moves, and both the forward and reverse reactions climb to that same top, so both activation energies drop by the same amount."},
+
+ {q:"Which of the following best explains why adding a catalyst increases the rate of a reaction at constant temperature?",
+  c:["The catalyst provides a reaction pathway with a lower activation energy, so a greater fraction of collisions have enough energy to react.",
+     "The catalyst increases the average kinetic energy of the reactant particles.",
+     "The catalyst increases the concentrations of the reactants.",
+     "The catalyst makes Δ<i>H</i> more negative, so the products form more easily."],
+  a:0,
+  e:"The temperature is the same, so the particles’ energies are the same (B). What changes is the bar they have to clear. The catalyst isn’t a reactant, so the reactant concentrations don’t change (C), and Δ<i>H</i> is unchanged (D)."},
+
+ {q:"A proposed mechanism for a reaction in the upper atmosphere is shown." +
+    APC.mech([{eq:"NO(g) + O3(g) -> NO2(g) + O2(g)"}, {eq:"NO2(g) + O(g) -> NO(g) + O2(g)"}]) +
+    "Which of the following correctly identifies the roles of NO and NO<sub>2</sub>?",
+  c:["NO is an intermediate and NO<sub>2</sub> is a catalyst.",
+     "Both NO and NO<sub>2</sub> are intermediates.",
+     "NO is a catalyst and NO<sub>2</sub> is an intermediate.",
+     "NO is a reactant and NO<sub>2</sub> is a product."],
+  a:2,
+  e:"NO is used in step 1 and made again in step 2, so it’s a catalyst. NO<sub>2</sub> is made in step 1 and used up in step 2, so it’s an intermediate. (A) has them backwards. Neither is in the overall equation, [[O3(g) + O(g) -> 2O2(g)]], so (D) is wrong."},
+
+ {q:"Iodide ion catalyzes the decomposition of hydrogen peroxide by the mechanism shown." + M8 + "What is the rate law predicted by this mechanism?",
+  c:["rate = <i>k</i>[H<sub>2</sub>O<sub>2</sub>][I<sup>−</sup>]",
+     "rate = <i>k</i>[H<sub>2</sub>O<sub>2</sub>]<sup>2</sup>",
+     "rate = <i>k</i>[H<sub>2</sub>O<sub>2</sub>]",
+     "rate = <i>k</i>[H<sub>2</sub>O<sub>2</sub>][IO<sup>−</sup>]"],
+  a:0,
+  e:"Step 1 is the slow step, and its reactants are one H<sub>2</sub>O<sub>2</sub> and one I<sup>−</sup>. The catalyst belongs in the rate law because it’s used in the slow step. (B) uses the coefficient from the overall equation, and (D) comes from the fast step and includes an intermediate."},
+
+ {q:"Many enzymes speed up reactions in cells. Which of the following best describes how such an enzyme works?",
+  c:["The enzyme raises the temperature of the cell so that more collisions have enough energy.",
+     "The substrate binds to the enzyme’s active site, forming a new intermediate in which the substrate is held in an orientation that lets it react with a lower activation energy.",
+     "The enzyme reacts with the substrate and is permanently used up, so the cell has to keep making more.",
+     "The enzyme makes the reaction more exothermic, so it goes faster."],
+  a:1,
+  e:"That’s 5.11.A.3: the enzyme binds the reactant, the enzyme–substrate complex is a new intermediate, and the bound substrate is oriented to react more easily. An enzyme is a catalyst, so it isn’t used up (C), and it doesn’t change Δ<i>H</i> (D) or the temperature (A)."},
+
+ {q:"Strong acid speeds up the decomposition of formic acid by the mechanism shown." +
+    APC.mech([{eq:"HCOOH + H^+ -> HCOOH2^+"}, {eq:"HCOOH2^+ -> HCO^+ + H2O"}, {eq:"HCO^+ -> CO + H^+"}]) +
+    "Which species is the catalyst?",
+  c:["HCOOH<sub>2</sub><sup>+</sup>", "HCO<sup>+</sup>", "H<sub>2</sub>O", "H<sup>+</sup>"],
+  a:3,
+  e:"H<sup>+</sup> is used in step 1 and made again in step 3, so it’s the catalyst. This is acid–base catalysis: the reactant gains a proton, and later an intermediate loses one. HCOOH<sub>2</sub><sup>+</sup> and HCO<sup>+</sup> are made and then used up, so they’re intermediates (A, B). H<sub>2</sub>O is a product (C)."},
+
+ {q:"Ethene reacts with hydrogen on a nickel surface. H<sub>2</sub> molecules bind to the surface and split into H atoms, which then add to ethene one at a time to form ethane. What are the H atoms bound to the nickel surface?",
+  c:["A catalyst", "A product", "Intermediates", "Transition states"],
+  a:2,
+  e:"The bound H atoms are made in one step and used up in a later one, so they’re intermediates, the “bound reaction intermediates” of 5.11.A.5. The nickel is the catalyst (A). A transition state can’t be isolated and sits at the top of a hill, but these H atoms sit in a valley (D)."}
+]);
+
+/* Figures for the written responses */
+var FRQ2_PROF = '<svg class="plot qfig" viewBox="0 0 440 280" role="img" aria-label="Sketch: a dashed single hill 75 above the reactants for the uncatalyzed path, a solid two-hill path whose highest point is 50 above the reactants, and both ending 40 below the reactants.">' +
+  energy({W:440, H:280, ymin:-65, ymax:95,
+    paths:[{lv:[0, 75, -40], c:GRAY, dash:"7 5", w:2.5}, {lv:[0, 50, 12, 38, -40], c:GREEN}],
+    guides:[{E:0, f1:XB, f2:.995}, {E:-40, f1:XD, f2:.995}, {E:75, f1:.49, f2:.78}],
+    arrows:[{f:.74, a:0, b:75, c:INK, t:"75", dx:8, ty:34}, {f:spots(3)[0], a:0, b:50, c:GREEN, t:"50", dx:8, ty:20}, {f:.975, a:0, b:-40, c:AMBER, t:"−40"}],
+    rl:"Reactants", pl:"Products"}) + "</svg>";
+
+APC.frq(document.getElementById("frq"), [
+ {q:"<p>Hydrogen peroxide decomposes very slowly on its own: [[2H2O2(aq) -> 2H2O(l) + O2(g)]]. When a small amount of KI is added, it decomposes quickly. The proposed mechanism is shown.</p>" + M8 +
+    "<p>(a) Identify the catalyst and the intermediate in this mechanism. Justify each choice.</p><p>(b) Show that the two steps add up to the overall equation.</p><p>(c) Write the rate law predicted by the mechanism.</p><p>(d) In an experiment, [I<sup>−</sup>] is doubled while [H<sub>2</sub>O<sub>2</sub>] is kept the same, and the initial rate doubles. Is this result consistent with the mechanism? Explain.</p><p>(e) A student says, “Iodide can’t be a catalyst, because it appears in the rate law.” Do you agree? Justify your answer.</p>",
+  m:"<p><b>(a)</b> <b>I<sup>−</sup> is the catalyst.</b> It’s used up in step 1 and made again in step 2, so its net amount doesn’t change. <b>IO<sup>−</sup> is the intermediate.</b> It’s made in step 1 and used up in step 2, so it’s present only while the reaction is happening.</p>" +
+    "<p><b>(b)</b> Adding the steps gives 2H<sub>2</sub>O<sub>2</sub> + I<sup>−</sup> + IO<sup>−</sup> → 2H<sub>2</sub>O + IO<sup>−</sup> + O<sub>2</sub> + I<sup>−</sup>. I<sup>−</sup> and IO<sup>−</sup> appear on both sides and cancel, leaving [[2H2O2(aq) -> 2H2O(l) + O2(g)]].</p>" +
+    "<p><b>(c)</b> Step 1 is the slow step, so rate = <b><i>k</i>[H<sub>2</sub>O<sub>2</sub>][I<sup>−</sup>]</b>.</p>" +
+    "<p><b>(d)</b> <b>Yes.</b> The rate law is first order in I<sup>−</sup>, so doubling [I<sup>−</sup>] should double the rate.</p>" +
+    "<p><b>(e)</b> <b>Disagree.</b> A catalyst isn’t used up overall, but it can still take part in the mechanism. Here I<sup>−</sup> is a reactant in the rate-limiting step, so the rate depends on its concentration, and step 2 regenerates it, so its concentration stays constant. That’s exactly what 5.11.A.2 describes.</p>"},
+
+ {q:"<p>Without a catalyst, a reaction takes place in one step with an activation energy of 75 kJ/mol and Δ<i>H</i> = −40 kJ/mol. With a catalyst, the reaction takes place in two steps, and the highest point on the catalyzed path is 50 kJ/mol above the reactants.</p>" +
+    "<p>(a) On paper, sketch both energy profiles on the same axes. Label the reactants, the products, Δ<i>H</i>, and the activation energy of each pathway.</p><p>(b) What is Δ<i>H</i> for the catalyzed reaction? Justify your answer.</p><p>(c) Calculate the activation energy of the reverse reaction with and without the catalyst.</p><p>(d) How many intermediates does the catalyzed pathway have? Explain using your sketch.</p><p>(e) Using the Maxwell–Boltzmann distribution, explain why the catalyzed reaction is faster at the same temperature.</p>",
+  m:"<p><b>(a)</b> Both paths start at the same reactant level and end at the same product level, 40 kJ/mol lower. The uncatalyzed path is one hill 75 kJ/mol high. The catalyzed path has two hills, the higher one 50 kJ/mol above the reactants, with a valley between them.</p>" + FRQ2_PROF +
+    "<p><b>(b)</b> <b>−40 kJ/mol</b>, the same as without the catalyst. The catalyst changes the path between the reactants and products, not their energies.</p>" +
+    "<p><b>(c)</b> Without the catalyst: " + EA + ",rev = 75 − (−40) = <b>115 kJ/mol</b>. With it: " + EA + ",rev = 50 − (−40) = <b>90 kJ/mol</b>. Both drop by 25 kJ/mol, so the catalyst speeds up the reverse reaction too.</p>" +
+    "<p><b>(d)</b> <b>One.</b> Each step is one hill, and the valley between the two hills is the intermediate.</p>" +
+    "<p><b>(e)</b> At the same temperature the distribution of particle energies is the same with or without the catalyst. The catalyzed path’s activation energy is lower, so its line sits farther left on the curve, and a larger area lies to the right of it. <b>A greater fraction of collisions have energy equal to or greater than the activation energy</b>, so more collisions are effective each second.</p>" +
+    '<svg class="plot qfig" viewBox="0 0 440 260" role="img" aria-label="Maxwell–Boltzmann distribution with the uncatalyzed activation energy line far out in the tail and the catalyzed line farther left, with a larger shaded area to its right.">' + mbCat({W:440, H:260, ec:EU * 2 / 3}) + "</svg>"}
+]);
+</script>
 </body>
 </html>
