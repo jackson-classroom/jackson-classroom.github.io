@@ -8,6 +8,46 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/ap-chemistry/topic.css">
+<style>
+.plot{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line-soft);border-radius:3px}
+.plot.wide{min-width:460px}
+.plot.qfig{max-width:440px;min-width:300px;margin:12px 0}
+.plot text{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:13px;fill:#3A4558}
+.plot .tick{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;fill:#5B6577}
+.plot .lab{font-weight:600}
+.plot .stepn{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;fill:#8A94A6}
+.ctls{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 26px;margin:16px 0 0}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-size:15.5px;color:var(--ink2)}
+.ctl label b{font-family:var(--mono);font-size:13.5px;font-weight:500;color:var(--ink)}
+.ctl input[type=range]{width:100%;margin:8px 0 0;accent-color:var(--acc)}
+.law{font-size:clamp(19px,2.8vw,23px);font-weight:500;white-space:nowrap}
+table.data{max-width:680px}
+table.data td:first-child{font-family:var(--body);font-size:15px;letter-spacing:0;color:var(--ink);white-space:normal;text-align:left}
+table.data td{white-space:nowrap}
+table.data tr.slow td{background:var(--amber-lite)}
+table.data tr.tot td{border-top:2px solid var(--ink2);font-weight:600}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0}
+.mini.pk{border-top:3px solid #5B6577}
+.mini.vl{border-top:3px solid #1D5FA8}
+.mini.en{border-top:3px solid #A8670F}
+.mini svg{display:block;width:100%;height:auto;margin:10px 0 4px}
+.mini .mech{margin:10px 0 0;padding:2px 10px}
+.mini .mech .st{grid-template-columns:minmax(0,1fr) auto}
+.mini .mech .sn{display:none}
+.mini .mech .eqn{font-size:16px}
+.stepbox{border:1px solid var(--line-soft);border-radius:3px;padding:10px 14px 12px;background:#fff}
+.stepbox h4{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:500;margin:0 0 4px}
+.stepbox .ctl+.ctl{margin-top:10px}
+.ctlrow{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 14px}
+.ctlrow label{font-size:15.5px;color:var(--ink2)}
+select.pick{font-family:var(--mono);font-size:13.5px;padding:7px 9px;border:1px solid var(--line);border-radius:3px;background:#fff;color:var(--ink)}
+.calc select.ans{width:auto;min-width:150px;font-family:var(--mono);font-size:14px;padding:7px 9px;border:1px solid var(--line);border-radius:3px;background:#fff;color:var(--ink)}
+.calc select.ans.ok{border-color:var(--ok);background:var(--ok-bg)}
+.calc select.ans.no{border-color:var(--no);background:var(--no-bg)}
+#trainer input.ans{width:120px}
+.keys{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14.5px;color:var(--ink2);margin:10px 0 0}
+.key{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:7px}
+</style>
 </head>
 <body>
 
@@ -24,18 +64,185 @@
   <div class="eyebrow">AP Chemistry · Unit 5 Kinetics · Topic 5.10</div>
   <h1><em>Multistep</em> Reaction Energy Profile</h1>
   <p class="lede">A multistep reaction has a hill for every elementary step. The valleys between the hills are intermediates, and the step with the largest activation energy is the slow step.</p>
+  <p class="lo-line"><b>Learning objective 5.10.A</b> Represent the activation energy and overall enthalpy change in a multistep reaction with a reaction energy profile.</p>
 
   <div class="board" aria-label="Key ideas in this topic">
-    <div class="idea"><span class="code">Q1</span><span class="lq">How many steps are there?</span><span class="d">Counting the hills and the intermediates between them</span></div>
-    <div class="idea"><span class="code">Q2</span><span class="lq">Which step is slowest?</span><span class="d">The step with the largest activation energy</span></div>
-    <div class="idea"><span class="code">Q3</span><span class="lq">Does the profile match the mechanism?</span><span class="d">Connecting a mechanism to its energy profile</span></div>
+    <a class="idea" href="#hills"><span class="code">Q1</span><span class="lq">How many steps are there?</span><span class="d">Counting the hills and the intermediates between them</span></a>
+    <a class="idea" href="#slow"><span class="code">Q2</span><span class="lq">Which step is slowest?</span><span class="d">The step with the largest activation energy</span></a>
+    <a class="idea" href="#match"><span class="code">Q3</span><span class="lq">Does the profile match the mechanism?</span><span class="d">Connecting a mechanism to its energy profile</span></a>
     <div class="board-foot"><span><b>Unit 5</b> Kinetics · 7–9% of the AP Exam</span><span><b>Before this</b> <a href="/ap-chemistry/unit-5/5-9-pre-equilibrium-approximation/">5.9 Pre-Equilibrium Approximation</a></span></div>
   </div>
+
+  <nav class="jump" aria-label="Jump to a section">
+    <a href="#build">One hill per step</a>
+    <a href="#hills">Peaks and valleys</a>
+    <a href="#slow">The slow step</a>
+    <a href="#dh">Reading ΔH</a>
+    <a href="#match">Matching mechanisms</a>
+    <a href="#explore">Build a profile</a>
+    <a href="#trainer">Read a profile</a>
+    <a href="#check">Check yourself</a>
+  </nav>
 </header>
 
-<section id="tools">
-  <div class="sec-head"><span class="tag plain">Coming soon</span><h2>Tools and practice</h2></div>
-  <div class="soon-card"><p>Interactive tools, worked examples, and AP-style practice for Topic 5.10 aren’t posted yet. The three questions above are the ones this topic answers.</p></div>
+<!-- =========================================================
+     5.10.A.1  ONE HILL PER STEP
+     ========================================================= -->
+<section id="build">
+  <div class="sec-head"><span class="tag">5.10.A.1</span><h2>Where does a multistep profile come from?</h2></div>
+  <div class="def">
+    <span class="ek">5.10.A.1</span>
+    <div class="term">Building a profile step by step</div>
+    <p>Knowledge of the energetics of each elementary reaction in a mechanism allows for the construction of an energy profile for a multistep reaction.</p>
+  </div>
+  <p>In <a href="/ap-chemistry/unit-5/5-6-reaction-energy-profile/">Topic 5.6</a>, one elementary step gave one hill. The reactants climb to a transition state and come down the other side. A mechanism is a series of elementary steps (<a href="/ap-chemistry/unit-5/5-7-introduction-to-reaction-mechanisms/">Topic 5.7</a>), so its energy profile is a series of hills, one for each step, joined end to end. Wherever step 1 ends is where step 2 starts.</p>
+  <p>Here’s the low-temperature mechanism for NO<sub>2</sub> + CO from Topics 5.7 and 5.8:</p>
+  <div data-mech="2NO2(g) -> NO3(g) + NO(g) | slow ; NO3(g) + CO(g) -> NO2(g) + CO2(g) | fast" data-overall data-mark="NO3:int"></div>
+  <p>Step 1 goes uphill: NO<sub>3</sub> and NO together have more energy than two NO<sub>2</sub> molecules. Step 2 goes steeply downhill and ends far below where the reaction started. Put the two steps together and you get this profile.</p>
+  <div class="tablewrap"><svg class="plot wide" id="fig-m1" viewBox="0 0 560 380" role="img" aria-label="Energy profile for the two-step NO2 plus CO mechanism. From the reactants, the line climbs a large first hill to transition state 1, drops into a valley that is still above the reactants, where the intermediate NO3 is labeled, climbs a small second hill to transition state 2, then drops far below the reactants to the products."></svg></div>
+  <p class="figcap">The shape follows the mechanism: step 1 uphill with a big hill, step 2 downhill with a small one. The heights are a sketch, not to scale.</p>
+  <ol>
+    <li><b>First hill.</b> Two NO<sub>2</sub> molecules collide and climb to the transition state of step 1.</li>
+    <li><b>Valley.</b> NO<sub>3</sub> and NO come apart. NO<sub>3</sub> is the intermediate: it sits at a low point and lasts until it meets a CO molecule.</li>
+    <li><b>Second hill.</b> NO<sub>3</sub> and CO collide and climb to the transition state of step 2. This hill is small, so step 2 is fast.</li>
+    <li><b>Products.</b> NO<sub>2</sub> and CO<sub>2</sub> come apart, far below the starting energy. Overall, the reaction is exothermic.</li>
+  </ol>
+</section>
+
+<!-- =========================================================
+     5.10.A.1  PEAKS AND VALLEYS
+     ========================================================= -->
+<section id="hills">
+  <div class="sec-head"><span class="tag">5.10.A.1</span><h2>How many steps are there?</h2></div>
+  <p>Every elementary step has exactly one transition state, so you can read the mechanism’s structure straight off the profile.</p>
+  <div class="tablewrap"><svg class="plot wide" id="fig-count" viewBox="0 0 560 340" role="img" aria-label="Energy profile with three hills, labeled TS 1, TS 2 and TS 3 at the peaks, and two valleys between them, labeled intermediate 1 and intermediate 2. Reactants are on a flat stretch at the left and products on a flat stretch at the right."></svg></div>
+  <div class="grid3">
+    <div class="mini pk"><div class="n">Peaks</div><h4>One per step</h4><p>Each peak is the transition state (TS) of one elementary step. Count the peaks to count the steps.</p></div>
+    <div class="mini vl"><div class="n">Valleys</div><h4>One per intermediate</h4><p>Each dip between two peaks is an intermediate, made by the step before it and used up by the step after it.</p></div>
+    <div class="mini en"><div class="n">The two ends</div><h4>Reactants and products</h4><p>The flat stretches at the far left and far right. They aren’t intermediates.</p></div>
+  </div>
+  <div class="chain"><span>number of intermediates</span><span>=</span><span>number of steps − 1</span><span class="x">(one valley between each pair of hills)</span></div>
+  <p>The profile above has three peaks and two valleys: a three-step mechanism with two intermediates.</p>
+  <div class="note"><b>Peaks and valleys are different things.</b> A transition state sits at a peak. It lasts about as long as one molecular vibration and can’t be isolated. An intermediate sits in a valley. It’s a real species that lasts much longer, long enough that it can sometimes be detected, which is one way chemists collect evidence for a mechanism (<a href="/ap-chemistry/unit-5/5-7-introduction-to-reaction-mechanisms/">Topic 5.7</a>). A transition state is always a peak, never a dip.</div>
+</section>
+
+<!-- =========================================================
+     5.10.A.1  THE SLOW STEP
+     ========================================================= -->
+<section id="slow">
+  <div class="sec-head"><span class="tag">5.10.A.1</span><h2>Which step is slowest?</h2></div>
+  <p>Each step has its own activation energy: the climb from the level just before its hill up to its peak. For step 1, that level is the reactants. For every later step, it’s the valley the step starts from.</p>
+  <p>The step with the largest activation energy has the smallest fraction of collisions with enough energy to get over (<a href="/ap-chemistry/unit-5/5-5-collision-model/">Topic 5.5</a>), so it’s the slowest step: the <b>rate-limiting step</b> from <a href="/ap-chemistry/unit-5/5-8-reaction-mechanism-and-rate-law/">Topic 5.8</a>. On a profile, it’s the step with the biggest climb.</p>
+
+  <h3>Worked example</h3>
+  <p>A reaction happens in two steps. Read the energies off the grid.</p>
+  <div class="tablewrap"><svg class="plot wide" id="fig-ea" viewBox="0 0 560 360" role="img" aria-label="Two-step energy profile on a grid. Reactants at 100 kilojoules per mole, first peak at 175, valley at 50, second peak at 225, products at 25. A blue arrow labeled Ea1 runs from the reactants up to the first peak. A second blue arrow labeled Ea2 runs from the valley up to the second peak. An amber arrow labeled delta H runs from the reactants down to the products."></svg></div>
+  <div class="chain"><span>Step 1:</span><span><i>E</i><sub>a1</sub> = 175 − 100 = <b>75 kJ/mol</b></span><span class="x">from the reactants</span></div>
+  <div class="chain"><span>Step 2:</span><span><i>E</i><sub>a2</sub> = 225 − 50 = <b>175 kJ/mol</b></span><span class="x">from the valley</span></div>
+  <p>Step 2 has the larger activation energy, so <b>step 2 is the rate-limiting step</b>. The slow step doesn’t have to be the first one. It’s whichever step has the biggest climb.</p>
+  <div class="note"><b>Measure each hill from its own base.</b> If you measure step 2 from the original reactants, you get 225 − 100 = 125 kJ/mol, which isn’t the activation energy of any step. Step 2 starts from the intermediate in the valley, so its climb starts there.</div>
+</section>
+
+<!-- =========================================================
+     5.10.A.1  ΔH
+     ========================================================= -->
+<section id="dh">
+  <div class="sec-head"><span class="tag">5.10.A.1</span><h2>Where is ΔH?</h2></div>
+  <p>The overall Δ<i>H</i> is read the same way as in Topic 5.6: products minus reactants. The hills in between don’t change it. In the worked example:</p>
+  <div class="chain"><span>Overall:</span><span>Δ<i>H</i> = 25 − 100 = <b>−75 kJ/mol</b></span><span class="x">exothermic, since the products are lower</span></div>
+  <p>Each step also has its own Δ<i>H</i>, from the level before its hill to the level after it. Add them up and you get the overall Δ<i>H</i>.</p>
+  <div class="tablewrap"><table class="bca data">
+    <tr><th>Step</th><th>Starts at</th><th>Ends at</th><th>Δ<i>H</i> of the step</th></tr>
+    <tr><td>Step 1</td><td>100</td><td>50</td><td>50 − 100 = −50 kJ/mol</td></tr>
+    <tr><td>Step 2</td><td>50</td><td>25</td><td>25 − 50 = −25 kJ/mol</td></tr>
+    <tr class="tot"><td>Overall</td><td>100</td><td>25</td><td>−50 + (−25) = −75 kJ/mol</td></tr>
+  </table></div>
+  <p>Adding up the enthalpy changes of steps comes back in Unit 6 as Hess’s law (<a href="/ap-chemistry/unit-6/6-9-hess-law/">Topic 6.9</a>).</p>
+  <div class="note"><b>A step can go uphill even when the reaction goes downhill.</b> In the NO<sub>2</sub> + CO mechanism, step 1 is endothermic, so the valley sits above the reactants. It’s still a valley, because it’s lower than the peaks on either side. Step 2 then drops far enough to make the whole reaction exothermic.</div>
+</section>
+
+<!-- =========================================================
+     5.10.A.1  MATCHING PROFILES TO MECHANISMS
+     ========================================================= -->
+<section id="match">
+  <div class="sec-head"><span class="tag">5.10.A.1</span><h2>Does the profile match the mechanism?</h2></div>
+  <p>To sketch a profile from a mechanism, or to check one you’re given, look for four things:</p>
+  <ol>
+    <li><b>One hill per step.</b> A two-step mechanism has two peaks and one valley.</li>
+    <li><b>The slow step gets the biggest climb</b>, measured from its own base. Fast steps get small hills.</li>
+    <li><b>Each step goes up or down to match its own Δ<i>H</i>.</b> After an endothermic step the next level is higher, and after an exothermic step it’s lower.</li>
+    <li><b>The products end up above or below the reactants</b> to match the overall Δ<i>H</i>.</li>
+  </ol>
+  <div class="grid2">
+    <div class="mini"><div class="n">Slow first step</div><h4>Big hill, then a small one</h4>
+      <div data-mech="2NO2(g) -> NO3(g) + NO(g) | slow ; NO3(g) + CO(g) -> NO2(g) + CO2(g) | fast"></div>
+      <svg class="plot" id="fig-slow1" viewBox="0 0 300 200" role="img" aria-label="Sketch of a two-step profile: a tall first hill, a valley, a short second hill, then products below the reactants. The first hill's activation energy arrow is longer."></svg>
+      <p>Getting over the first hill is the hard part. Once a particle makes it, the intermediate crosses the small second hill quickly.</p></div>
+    <div class="mini"><div class="n">Fast, reversible first step</div><h4>Small hill, then a big one</h4>
+      <div data-mech="A + B <=> C | fast ; C + D -> E | slow"></div>
+      <svg class="plot" id="fig-slow2" viewBox="0 0 300 200" role="img" aria-label="Sketch of a two-step profile: a short first hill, a valley, a much taller second hill, then products below the reactants. The second hill's activation energy arrow, measured from the valley, is longer."></svg>
+      <p>From the valley, falling back over the low first hill is easier than climbing the second, so C turns back into A and B over and over before some of it gets over. That back-and-forth is the fast equilibrium in <a href="/ap-chemistry/unit-5/5-9-pre-equilibrium-approximation/">Topic 5.9</a>.</p></div>
+  </div>
+  <p>Mechanisms with a fast, reversible first step, like the ones in Topic 5.9, have the second shape. The H<sub>2</sub>O<sub>2</sub> and I<sup>−</sup> mechanism in <a href="/ap-chemistry/unit-5/5-11-catalysis/">Topic 5.11</a> has a slow first step, so it has the first shape.</p>
+</section>
+
+<!-- =========================================================
+     INTERACTIVE: BUILD A MULTISTEP PROFILE
+     ========================================================= -->
+<section id="explore">
+  <div class="sec-head"><span class="tag">Interactive</span><h2>Build a multistep profile</h2></div>
+  <p>Choose two or three steps, then set each step’s activation energy and Δ<i>H</i>. The profile redraws, and the table reads it off. Energies are measured from the reactants, which are set at 0.</p>
+  <div class="card">
+    <div class="card-label"><span>Energy profile for a multistep reaction</span></div>
+    <div class="ctlrow"><label for="x-n">Number of steps</label><select class="pick" id="x-n"><option value="2">Two steps</option><option value="3">Three steps</option></select></div>
+    <div class="tablewrap"><svg class="plot wide" id="x-plot" viewBox="0 0 560 360" role="img" aria-label="Energy profile drawn from the activation energies and enthalpy changes chosen with the sliders. Each step's activation energy is an arrow from the level before its hill up to its peak. The rate-limiting step's arrow is blue and the others are gray. An amber arrow shows delta H for the overall reaction."></svg></div>
+    <div class="keys"><span><span class="key" style="border-color:#1D5FA8"></span>Rate-limiting step’s <i>E</i><sub>a</sub></span><span><span class="key" style="border-color:#A5AEBD"></span>Other steps’ <i>E</i><sub>a</sub></span><span><span class="key" style="border-color:#A8670F"></span>Overall Δ<i>H</i></span></div>
+    <div class="ctls" id="x-ctls"></div>
+    <div class="fb hint" id="x-note" aria-live="polite"></div>
+    <div class="tablewrap"><table class="bca data" id="x-table" aria-live="polite"></table></div>
+  </div>
+  <p>Things to try:</p>
+  <ul>
+    <li>Make step 2’s activation energy larger than step 1’s. The blue arrow moves to step 2, which is now the slow step.</li>
+    <li>Change only step 1’s Δ<i>H</i>. Everything after step 1 moves up or down together, but every hill keeps its own height, because each <i>E</i><sub>a</sub> is measured from its own base.</li>
+    <li>Make step 1 endothermic and step 2 strongly exothermic, like the NO<sub>2</sub> + CO mechanism. The valley sits above the reactants, and it’s still a valley.</li>
+    <li>Add up the steps’ Δ<i>H</i> values in the table and compare the total with the overall Δ<i>H</i>.</li>
+  </ul>
+</section>
+
+<!-- =========================================================
+     TRAINER: READ A MULTISTEP PROFILE
+     ========================================================= -->
+<section id="trainer">
+  <div class="sec-head"><span class="tag">Interactive</span><h2>Read a multistep profile</h2></div>
+  <p>A new profile each time, with two or three steps. Read the energies off the grid and answer all four. Give Δ<i>H</i> a sign.</p>
+  <div class="card">
+    <div class="card-label"><span>Multistep energy profiles</span><span class="score" id="t-score">0 solved</span></div>
+    <div class="tablewrap"><svg class="plot wide" id="t-plot" viewBox="0 0 560 340" role="img" aria-label="A multistep energy profile on a grid, with potential energy in kilojoules per mole on the vertical axis. Every level is on a gridline."></svg></div>
+    <div class="calc">
+      <label for="t1">1. How many intermediates form?</label><span><input class="ans" id="t1" inputmode="numeric" autocomplete="off"></span>
+      <label for="t2">2. Which step is the rate-limiting step?</label><span><select class="ans" id="t2"><option value="">Choose…</option><option value="1">Step 1</option><option value="2">Step 2</option><option value="3">Step 3</option></select></span>
+      <label for="t3">3. Activation energy of the rate-limiting step</label><span><input class="ans" id="t3" inputmode="text" autocomplete="off"><span class="unit">kJ/mol</span></span>
+      <label for="t4">4. Δ<i>H</i> for the overall reaction, with its sign</label><span><input class="ans" id="t4" inputmode="text" autocomplete="off"><span class="unit">kJ/mol</span></span>
+    </div>
+    <div class="fb" id="t-fb" aria-live="polite"></div>
+    <div class="btn-row">
+      <button type="button" id="t-check">Check</button>
+      <button type="button" class="ghost" id="t-show">Show the solution</button>
+      <button type="button" class="ghost" id="t-new">New profile →</button>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     PRACTICE
+     ========================================================= -->
+<section id="check">
+  <div class="sec-head"><span class="tag plain">AP practice</span><h2>Check yourself</h2></div>
+  <p>Eight multiple-choice questions written in AP style, with numbers you can handle without a calculator, then two written responses.</p>
+  <p class="score" id="mc-score" style="margin:0"></p>
+  <div class="card" id="mc"></div>
+  <div class="card" id="frq"></div>
 
   <div class="next">
     <div><p class="nt">Up next: 5.11 Catalysis</p><p>A new pathway with lower activation energy · catalysts in mechanisms · acid–base, surface, and enzyme catalysts</p></div>
@@ -44,11 +251,433 @@
 </section>
 
 <footer>
-  <p>Topic 5.10 Multistep Reaction Energy Profile, following the AP Chemistry course framework.</p>
+  <p>Topic 5.10 Multistep Reaction Energy Profile, following the AP Chemistry course framework (Learning Objective 5.10.A). The NO<sub>2</sub> + CO profile is a sketch: the direction of each step (step 1 endothermic, step 2 strongly exothermic) follows standard enthalpies of formation, but the heights aren’t to scale. Practice questions are original and written in AP style, and the trainer draws a new profile every time.</p>
   <p><a href="/ap-chemistry/unit-5/">← Unit 5 — Kinetics</a></p>
 </footer>
 
 </div><!-- /wrap -->
 
+<script src="/ap-chemistry/topic.js"></script>
+<script>
+/* ---------- helpers ---------- */
+var BLUE = "#1D5FA8", AMBER = "#A8670F", GREEN = "#2E6B47", INK = "#151D2E", GRAY = "#A5AEBD";
+var EA = "<i>E</i><sub>a</sub>", DH = "Δ<i>H</i>";
+function ri(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+function neg(x){ return x < 0 ? "−" + Math.abs(x) : String(x); }
+function sgn(x){ return x > 0 ? "+" + x : neg(x); }
+function mark(input, ok){ input.classList.toggle("ok", ok); input.classList.toggle("no", !ok); }
+// SVG text pieces
+function sEa(sub){ return '<tspan style="font-style:italic">E</tspan><tspan dy="4" font-size="10">a' + (sub || "") + "</tspan>"; }
+var sDH = 'Δ<tspan style="font-style:italic">H</tspan>';
+function s2(f){ return f.replace(/(\d+)/g, "<tspan dy='3' font-size='9'>$1</tspan><tspan dy='-3'></tspan>"); }
+
+/* ---------- the multistep energy profile ----------
+   mprof(o) returns the inside of an SVG.
+   o: {W, H, levels:[R, TS1, I1, TS2, ..., P] (energies; any number of steps),
+       ymin, ymax, tick, lstep (grid and label steps; omit for an unnumbered sketch),
+       guides:[{E, f1, f2}], arrows:[{f, a, b, t, c, dx, ty, mode}], mlab:[label under each low level, or null],
+       plab:[label above each peak, or null], steps:true (step numbers under the peaks), extra:fn(X, Y)}
+   Positions along the reaction coordinate are fractions of the plot width; spots(n) gives them. */
+var XA = .03, XB = .14, XC = .80, XD = .93, VW = .014;
+function spots(n){
+  var s = (XC - XB) / n, pk = [], mn = [[XA, XB]];
+  for(var k = 0; k < n; k++){
+    pk.push(XB + (k + .5) * s);
+    if(k < n - 1) mn.push([XB + (k + 1) * s - VW, XB + (k + 1) * s + VW]);
+  }
+  mn.push([XC, XD]);
+  return {pk:pk, mn:mn, mid:mn.map(function(m){ return (m[0] + m[1]) / 2; })};
+}
+function mprof(o){
+  var W = o.W || 560, H = o.H || 360, L = o.tick ? 64 : (o.L || 40), R = 16, T = 14, B = o.B || 40;
+  var lo = o.ymin, hi = o.ymax, lv = o.levels, n = (lv.length - 1) / 2, S = spots(n), h = "";
+  function X(f){ return L + f * (W - L - R); }
+  function Y(E){ return T + (hi - E) / (hi - lo) * (H - T - B); }
+  function q(v){ return v.toFixed(1); }
+  var y0 = H - B;
+  if(o.tick){
+    for(var e = Math.ceil(lo / o.tick) * o.tick; e <= hi + 1e-9; e += o.tick){
+      h += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + q(Y(e)) + '" y2="' + q(Y(e)) + '" stroke="#E4E8EE"/>';
+      if(Math.round(e) % (o.lstep || o.tick) === 0) h += '<text class="tick" x="' + (L - 8) + '" y="' + q(Y(e) + 4) + '" text-anchor="end">' + neg(Math.round(e)) + "</text>";
+    }
+  }
+  h += '<line x1="' + L + '" y1="' + y0 + '" x2="' + (W - R) + '" y2="' + y0 + '" stroke="#5B6577" stroke-width="1.5"/>' +
+       '<line x1="' + L + '" y1="' + y0 + '" x2="' + L + '" y2="' + T + '" stroke="#5B6577" stroke-width="1.5"/>';
+  if(!o.tick) h += '<path d="M' + (W - R + 2) + " " + y0 + ' l-9 -4.5 v9 Z" fill="#5B6577"/><path d="M' + L + " " + (T - 2) + ' l-4.5 9 h9 Z" fill="#5B6577"/>';
+  h += '<text x="' + (L + (W - L - R) / 2) + '" y="' + (H - (B > 30 ? 12 : 8)) + '" text-anchor="middle">Reaction coordinate</text>' +
+       '<text transform="translate(' + (o.tick ? 16 : L - 14) + " " + (T + (y0 - T) / 2) + ') rotate(-90)" text-anchor="middle">Potential energy' + (o.tick ? " (kJ/mol)" : "") + "</text>";
+  if(o.steps) S.pk.forEach(function(f, k){ h += '<text class="stepn" x="' + q(X(f)) + '" y="' + (y0 - 7) + '" text-anchor="middle">STEP ' + (k + 1) + "</text>"; });
+  (o.guides || []).forEach(function(g){
+    h += '<line x1="' + q(X(g.f1)) + '" x2="' + q(X(g.f2)) + '" y1="' + q(Y(g.E)) + '" y2="' + q(Y(g.E)) + '" stroke="#8A94A6" stroke-width="1.25" stroke-dasharray="4 4"/>';
+  });
+  // the curve: flat at each low level, a smooth climb to each peak and a smooth drop to the next low level
+  var d = "M" + q(X(S.mn[0][0])) + " " + q(Y(lv[0])) + " H" + q(X(S.mn[0][1]));
+  for(var k = 0; k < n; k++){
+    var x0 = S.mn[k][1], yA = Y(lv[2 * k]), xp = S.pk[k], yP = Y(lv[2 * k + 1]), x1 = S.mn[k + 1][0], yB = Y(lv[2 * k + 2]);
+    var a = (xp - x0) * .5, b = (x1 - xp) * .5;
+    d += " C" + q(X(x0 + a)) + " " + q(yA) + " " + q(X(xp - a * .85)) + " " + q(yP) + " " + q(X(xp)) + " " + q(yP) +
+         " C" + q(X(xp + b * .85)) + " " + q(yP) + " " + q(X(x1 - b)) + " " + q(yB) + " " + q(X(x1)) + " " + q(yB) +
+         " H" + q(X(S.mn[k + 1][1]));
+  }
+  h += '<path d="' + d + '" fill="none" stroke="' + INK + '" stroke-width="2.75" stroke-linejoin="round" stroke-linecap="round"/>';
+  (o.arrows || []).forEach(function(a){
+    var x = X(a.f), y1 = Y(a.a), y2 = Y(a.b), dir = y2 > y1 ? 1 : -1, c = a.c || INK, len = Math.abs(y2 - y1);
+    if(len >= 4){
+      h += '<line x1="' + q(x - 5) + '" x2="' + q(x + 5) + '" y1="' + q(y1) + '" y2="' + q(y1) + '" stroke="' + c + '" stroke-width="2"/>' +
+           '<line x1="' + q(x) + '" x2="' + q(x) + '" y1="' + q(y1) + '" y2="' + q(y2 - dir * 8) + '" stroke="' + c + '" stroke-width="2"/>' +
+           '<path d="M' + q(x) + " " + q(y2) + " l-5 " + (-dir * 10) + " h10 Z" + '" fill="' + c + '"/>';
+    }
+    if(a.t){
+      var dx = a.dx == null ? -7 : a.dx, top = Math.min(y1, y2), bot = Math.max(y1, y2), ty;
+      if(a.ty != null) ty = Y(a.ty);
+      else if(len < 34) ty = top - 7;                                  // small: just above the upper end
+      else if(a.mode === "low"){
+        // Ea: low on the arrow, where the hill is widest. If the left side of the hill is too narrow,
+        // use the right side when the level after the hill is above the label, or else go above the peak.
+        var lw = a.lw || 22, low = bot - Math.max(12, len * .24) + 4;
+        if(.57 * (a.left || 1) * (W - L - R) >= 11 + lw) ty = low;
+        else if(a.next != null && Y(a.next) < low - 18){ ty = low; dx = 7; }
+        else ty = top - 7;
+      }
+      else ty = (y1 + y2) / 2 + 4;
+      h += '<text class="lab" x="' + q(x + dx) + '" y="' + q(ty) + '" text-anchor="' + (dx < 0 ? "end" : "start") + '" style="fill:' + c + '">' + a.t + "</text>";
+    }
+  });
+  (o.mlab || []).forEach(function(t, k){
+    if(t) h += '<text x="' + q(X(S.mid[k])) + '" y="' + q(Y(lv[2 * k]) + 20) + '" text-anchor="middle">' + t + "</text>";
+  });
+  (o.plab || []).forEach(function(t, k){
+    if(t) h += '<text x="' + q(X(S.pk[k])) + '" y="' + q(Y(lv[2 * k + 1]) - 9) + '" text-anchor="middle">' + t + "</text>";
+  });
+  if(o.extra) h += o.extra(X, Y, S);
+  return h;
+}
+/* Arrows and guides for each step's Ea (and optionally the overall ΔH).
+   cols: color for each step's arrow; names: label for each step's arrow. */
+function eaMarks(lv, names, cols, dh){
+  var n = (lv.length - 1) / 2, S = spots(n), g = [], ar = [];
+  for(var k = 0; k < n; k++){
+    g.push({E:lv[2 * k], f1:S.mn[k][1], f2:S.pk[k] + .02});
+    ar.push({f:S.pk[k], a:lv[2 * k], b:lv[2 * k + 1], t:names[k], c:cols ? cols[k] : BLUE, mode:"low",
+             left:S.pk[k] - S.mn[k][1], next:lv[2 * k + 2]});
+  }
+  if(dh){
+    g.push({E:lv[0], f1:S.mn[0][1], f2:.995}, {E:lv[2 * n], f1:XD, f2:.995});
+    ar.push({f:.975, a:lv[0], b:lv[2 * n], t:dh, c:AMBER});
+  }
+  return {guides:g, arrows:ar};
+}
+// Each step's Ea, ΔH and peak height, plus which step has the largest Ea.
+function readLevels(lv){
+  var n = (lv.length - 1) / 2, ea = [], dh = [], pk = [];
+  for(var k = 0; k < n; k++){ ea.push(lv[2 * k + 1] - lv[2 * k]); dh.push(lv[2 * k + 2] - lv[2 * k]); pk.push(lv[2 * k + 1]); }
+  var top = Math.max.apply(null, ea), slow = ea.indexOf(top),
+      ties = ea.filter(function(v){ return v === top; }).length > 1,
+      highest = pk.indexOf(Math.max.apply(null, pk));
+  return {n:n, ea:ea, dh:dh, pk:pk, slow:slow, ties:ties, highest:highest, total:lv[2 * n] - lv[0]};
+}
+
+/* ---------- figure: the NO2 + CO profile ---------- */
+(function(){
+  var lv = [0, 135, 95, 120, -226];
+  document.getElementById("fig-m1").innerHTML = mprof({W:560, H:380, levels:lv, ymin:-290, ymax:200,
+    mlab:["Reactants", "Intermediate: NO" + s2("3"), "Products"], plab:["Transition state 1", "Transition state 2"]});
+})();
+
+/* ---------- figure: counting peaks and valleys ---------- */
+(function(){
+  var lv = [0, 90, 30, 120, 50, 85, -40];
+  document.getElementById("fig-count").innerHTML = mprof({W:560, H:340, levels:lv, ymin:-80, ymax:160,
+    mlab:["Reactants", "Intermediate 1", "Intermediate 2", "Products"], plab:["TS 1", "TS 2", "TS 3"]});
+})();
+
+/* ---------- figure: worked example ---------- */
+(function(){
+  var lv = [100, 175, 50, 225, 25], m = eaMarks(lv, [sEa("1"), sEa("2")], [BLUE, BLUE], sDH);
+  document.getElementById("fig-ea").innerHTML = mprof({W:560, H:360, levels:lv, ymin:0, ymax:250, tick:25, lstep:50,
+    guides:m.guides, arrows:m.arrows, mlab:["Reactants", null, "Products"]});
+})();
+
+/* ---------- figures: two mechanisms, two shapes ---------- */
+(function(){
+  function small(lv, cols){
+    var m = eaMarks(lv, [sEa("1"), sEa("2")], cols);
+    return mprof({W:300, H:200, L:34, B:30, levels:lv, ymin:-120, ymax:155, guides:m.guides, arrows:m.arrows});
+  }
+  document.getElementById("fig-slow1").innerHTML = small([0, 120, 60, 85, -80], [BLUE, GRAY]);
+  document.getElementById("fig-slow2").innerHTML = small([0, 40, 20, 130, -60], [GRAY, BLUE]);
+})();
+
+/* ---------- explorer ---------- */
+(function(){
+  var sel = document.getElementById("x-n"), svg = document.getElementById("x-plot"), host = document.getElementById("x-ctls"),
+      table = document.getElementById("x-table"), note = document.getElementById("x-note");
+  var START = {2:{ea:[120, 40], dh:[60, -120]}, 3:{ea:[60, 120, 50], dh:[-20, 50, -110]}};
+  var range = null, lastSlow = null, lastN = null;
+  host.innerHTML = [0, 1, 2].map(function(k){
+    return '<div class="stepbox" id="x-box' + k + '"><h4>Step ' + (k + 1) + "</h4>" +
+      '<div class="ctl"><label for="x-ea' + k + '"><span>' + EA + '</span><b id="x-eav' + k + '"></b></label><input type="range" id="x-ea' + k + '" min="10" max="150" step="10"></div>' +
+      '<div class="ctl"><label for="x-dh' + k + '"><span>' + DH + ' of the step</span><b id="x-dhv' + k + '"></b></label><input type="range" id="x-dh' + k + '" min="-120" max="80" step="10"></div></div>';
+  }).join("");
+  function el(id){ return document.getElementById(id); }
+  function setStart(n){
+    for(var k = 0; k < n; k++){ el("x-ea" + k).value = START[n].ea[k]; el("x-dh" + k).value = START[n].dh[k]; }
+    el("x-box2").hidden = n < 3;
+    range = null; lastSlow = null;
+  }
+  function draw(){
+    var n = +sel.value, ea = [], dh = [], fixed = [];
+    for(var k = 0; k < n; k++){
+      var a = +el("x-ea" + k).value, b = +el("x-dh" + k).value;
+      if(a < b + 10){ a = b + 10; el("x-ea" + k).value = a; fixed.push(k + 1); }
+      ea.push(a); dh.push(b);
+      el("x-eav" + k).textContent = a + " kJ/mol";
+      el("x-dhv" + k).textContent = sgn(b) + " kJ/mol";
+    }
+    var lv = [0], cur = 0;
+    for(k = 0; k < n; k++){ lv.push(cur + ea[k]); cur += dh[k]; lv.push(cur); }
+    var r = readLevels(lv), lo = Math.min.apply(null, lv), hi = Math.max.apply(null, lv);
+    // keep the scale steady while it still fits; rescale when it doesn't
+    var fits = range && lo - .1 * (range[1] - range[0]) >= range[0] && hi + .08 * (range[1] - range[0]) <= range[1] &&
+               (hi - lo) >= .45 * (range[1] - range[0]);
+    if(!fits){
+      var sp = Math.max(hi - lo, 120);
+      range = [Math.floor((lo - .2 * sp - 10) / 50) * 50, Math.ceil((hi + .13 * sp + 10) / 50) * 50];
+    }
+    var span = range[1] - range[0];
+    var cols = r.ea.map(function(v, k){ return !r.ties && k === r.slow ? BLUE : GRAY; });
+    var m = eaMarks(lv, r.ea.map(function(v, k){ return sEa(String(k + 1)); }), cols, Math.abs(r.total) >= 10 ? sDH : null);
+    svg.innerHTML = mprof({W:560, H:360, levels:lv, ymin:range[0], ymax:range[1], tick:50, lstep:span > 400 ? 100 : 50,
+      guides:m.guides, arrows:m.arrows, mlab:["Reactants"].concat(lv.slice(2, -1).filter(function(v, i){ return i % 2 === 0; }).map(function(){ return null; }), ["Products"]),
+      steps:true});
+    // notes
+    var msg = [];
+    if(fixed.length) msg.push("A transition state has to be higher than the level after it, so a step’s " + EA + " can’t be less than its " + DH + ". " +
+      "Step " + fixed.join(" and step ") + "’s " + EA + " has been raised to fit.");
+    if(r.ties) msg.push("Two steps have the same largest activation energy, so neither one stands out as the slow step. Move a slider to break the tie.");
+    else {
+      if(lastSlow !== null && lastN === n && r.slow !== lastSlow) msg.push("The rate-limiting step is now <b>step " + (r.slow + 1) + "</b>: its activation energy, " + r.ea[r.slow] + " kJ/mol, is now the largest.");
+      if(r.highest !== r.slow) msg.push("<b>Careful:</b> the biggest climb is step " + (r.slow + 1) + ", but the highest peak belongs to step " + (r.highest + 1) +
+        ". Profiles on the AP Exam are drawn so these agree. When they don’t, finding the slow step takes more than the simple rule, so set the sliders so they agree.");
+    }
+    lastSlow = r.ties ? null : r.slow; lastN = n;
+    if(msg.length){ note.className = "fb show hint"; note.innerHTML = msg.map(function(s){ return "<p>" + s + "</p>"; }).join(""); }
+    else note.className = "fb hint";
+    table.innerHTML = "<tr><th>Step</th><th>" + EA + " (from the level before its hill)</th><th>" + DH + " of the step</th><th></th></tr>" +
+      r.ea.map(function(v, k){
+        return '<tr' + (!r.ties && k === r.slow ? ' class="slow"' : "") + "><td>Step " + (k + 1) + "</td><td>" + v + " kJ/mol</td><td>" + sgn(r.dh[k]) + " kJ/mol</td><td>" +
+          (!r.ties && k === r.slow ? "rate-limiting (largest " + EA + ")" : "") + "</td></tr>";
+      }).join("") +
+      '<tr class="tot"><td>Overall</td><td></td><td>' + r.dh.map(sgn).join(" ").replace(/ \+/g, " + ").replace(/ −/g, " − ") + " = " + sgn(r.total) + " kJ/mol</td><td>" +
+        (r.total < 0 ? "exothermic" : r.total > 0 ? "endothermic" : "") + "</td></tr>" +
+      "<tr><td>Intermediates</td><td colspan=\"3\">" + (n - 1) + " (one valley between each pair of hills)</td></tr>";
+  }
+  sel.addEventListener("change", function(){ setStart(+sel.value); draw(); });
+  for(var k = 0; k < 3; k++){ el("x-ea" + k).addEventListener("input", draw); el("x-dh" + k).addEventListener("input", draw); }
+  setStart(2); draw();
+})();
+
+/* ---------- trainer ---------- */
+var TRAIN = (function(){
+  var P, solved = 0, done, last = "";
+  var svg = document.getElementById("t-plot"), fb = document.getElementById("t-fb"),
+      ins = [document.getElementById("t1"), document.getElementById("t2"), document.getElementById("t3"), document.getElementById("t4")];
+  // Every level on a 25 kJ/mol gridline. The step with the largest Ea is also the highest peak (by at least 25),
+  // and its Ea beats every other step's by at least 25, so the two ways of reading the slow step agree.
+  function good(lv){
+    var n = (lv.length - 1) / 2, r = readLevels(lv);
+    for(var k = 0; k < n; k++){
+      if(lv[2 * k + 1] - lv[2 * k] < 25 || lv[2 * k + 1] - lv[2 * k + 2] < 25) return null;
+    }
+    if(lv[2 * n] === lv[0]) return null;
+    var others = r.ea.filter(function(v, k){ return k !== r.slow; }), pks = r.pk.filter(function(v, k){ return k !== r.slow; });
+    if(r.ea[r.slow] - Math.max.apply(null, others) < 25) return null;
+    if(r.pk[r.slow] - Math.max.apply(null, pks) < 25) return null;
+    return r;
+  }
+  function make(){
+    var lv, r, key, tries = 0, n = ri(2, 3);
+    do {
+      lv = [25 * ri(1, 8)];
+      for(var k = 0; k < n; k++){ lv.push(25 * ri(2, 12)); lv.push(25 * ri(1, 10)); }
+      r = good(lv); key = lv.join(",");
+      tries++;
+    } while((!r || key === last) && tries < 20000);
+    last = key;
+    r.lv = lv;
+    return r;
+  }
+  function load(){
+    P = make(); done = false;
+    svg.innerHTML = mprof({W:560, H:340, levels:P.lv, ymin:0, ymax:300, tick:25, lstep:50, steps:true,
+      mlab:["Reactants"].concat(new Array(P.n - 1).fill(null), ["Products"])});
+    ins.forEach(function(i){ i.value = ""; i.className = "ans"; });
+    fb.className = "fb";
+  }
+  function solution(){
+    var lv = P.lv, h = "<p>" + (P.n) + " hills, so " + P.n + " steps and <b>" + (P.n - 1) + " intermediate" + (P.n > 2 ? "s" : "") + "</b>, one in each valley.</p>";
+    h += P.ea.map(function(v, k){
+      return '<div class="chain"><span>Step ' + (k + 1) + ": " + EA + " = " + lv[2 * k + 1] + " − " + lv[2 * k] + " = " + (k === P.slow ? "<b>" + v + " kJ/mol</b>" : v + " kJ/mol") + "</span>" +
+        '<span class="x">from the ' + (k ? "valley" : "reactants") + (k === P.slow ? ", the largest" : "") + "</span></div>";
+    }).join("");
+    h += "<p>The largest climb is <b>step " + (P.slow + 1) + "</b>, so it’s the rate-limiting step.</p>";
+    h += '<div class="chain"><span>' + DH + " = products − reactants = " + lv[2 * P.n] + " − " + lv[0] + " = <b>" + sgn(P.total) + " kJ/mol</b></span><span class=\"x\">" +
+      (P.total < 0 ? "exothermic" : "endothermic") + "</span></div>";
+    return h;
+  }
+  function is(v, w){ return isFinite(v) && Math.abs(v - w) < 0.5; }
+  function check(){
+    var lv = P.lv, v1 = ins[0].value.trim() === "" ? NaN : APC.num(ins[0].value), v2 = +ins[1].value || 0,
+        v3 = APC.num(ins[2].value), v4 = APC.num(ins[3].value), s = P.slow, ok = [is(v1, P.n - 1), v2 === s + 1, is(v3, P.ea[s]), is(v4, P.total)];
+    ok.forEach(function(o, k){ mark(ins[k], o); });
+    if(ok.every(Boolean)){
+      if(!done){ solved++; document.getElementById("t-score").textContent = solved + " solved"; }
+      done = true;
+      fb.className = "fb show good"; fb.innerHTML = "<p><b>Right.</b></p>" + solution(); return true;
+    }
+    var m = [];
+    if(!ok[0]){
+      if(!isFinite(v1)) m.push("Answer 1 is empty or isn’t a number I can read.");
+      else if(is(v1, P.n)) m.push("Answer 1 is the number of hills, which is the number of steps. Intermediates are the valleys between the hills.");
+      else if(is(v1, P.n + 1)) m.push("Answer 1 counts the reactants and products. They’re the flat stretches at the ends, not intermediates. Count only the valleys between hills.");
+      else m.push("Answer 1: count the valleys between the hills.");
+    }
+    if(!ok[1]){
+      if(!v2) m.push("Answer 2: choose a step.");
+      else if(v2 > P.n) m.push("Answer 2: this profile has only " + P.n + " hills, so there’s no step " + v2 + ".");
+      else m.push("Answer 2: step " + v2 + "’s climb is " + P.ea[v2 - 1] + " kJ/mol. Find each step’s climb from the level just before its hill, and pick the largest.");
+    }
+    if(!ok[2]){
+      var k = s, base = lv[2 * k], top = lv[2 * k + 1];
+      if(!isFinite(v3)) m.push("Answer 3 is empty or isn’t a number I can read.");
+      else if(v2 && v2 <= P.n && v2 !== s + 1 && is(v3, P.ea[v2 - 1])) m.push("Answer 3 is the activation energy of step " + v2 + ", the step you picked. Once you have the right step, give its activation energy.");
+      else if(is(v3, top)) m.push("Answer 3 is the energy of the peak read from zero. " + EA + " is a difference: subtract the energy of the level just before the hill.");
+      else if(k > 0 && is(v3, top - lv[0])) m.push("Answer 3 is measured from the original reactants. Step " + (k + 1) + " starts from the valley just before its hill, so measure from there.");
+      else if(is(v3, top - lv[2 * k + 2])) m.push("Answer 3 is measured from the level after the hill. " + EA + " is the climb from the level before it.");
+      else m.push("Answer 3: subtract the energy of the level just before the hill from the energy at its peak.");
+    }
+    if(!ok[3]){
+      if(!isFinite(v4)) m.push("Answer 4 is empty or isn’t a number I can read.");
+      else if(is(v4, -P.total)) m.push("Answer 4 has the right size but the wrong sign. " + DH + " is products minus reactants, and the products are " + (P.total < 0 ? "lower, so it’s negative." : "higher, so it’s positive."));
+      else if(is(v4, lv[2 * P.n])) m.push("Answer 4 is the energy of the products read from zero. " + DH + " is measured from the reactants.");
+      else m.push("Answer 4: " + DH + " for the overall reaction is the energy of the products minus the energy of the reactants. The hills in between don’t matter.");
+    }
+    fb.className = "fb show bad"; fb.innerHTML = "<p><b>Not yet.</b></p>" + m.map(function(x){ return "<p>" + x + "</p>"; }).join("");
+    return false;
+  }
+  document.getElementById("t-check").addEventListener("click", check);
+  document.getElementById("t-show").addEventListener("click", function(){
+    done = true;
+    ins[0].value = P.n - 1; ins[1].value = String(P.slow + 1); ins[2].value = P.ea[P.slow]; ins[3].value = P.total;
+    ins.forEach(function(i){ mark(i, true); });
+    fb.className = "fb show hint"; fb.innerHTML = "<p>Here’s the solution. Try the next one on your own.</p>" + solution();
+  });
+  document.getElementById("t-new").addEventListener("click", load);
+  load();
+  return {get:function(){ return P; }, good:good};
+})();
+
+/* ---------- practice ---------- */
+var LETTERS = (function(){
+  var lv = [0, 80, 30, 140, -60], S = spots(2);
+  var o = {W:440, H:270, levels:lv, ymin:-100, ymax:170, mlab:["Reactants", null, "Products"],
+    guides:[{E:0, f1:XB, f2:.995}, {E:30, f1:S.mn[1][1], f2:S.pk[1] + .02}, {E:140, f1:S.pk[1], f2:.9}, {E:-60, f1:XD, f2:.995}],
+    arrows:[{f:S.pk[0], a:0, b:80, t:"W", mode:"low", lw:11, left:S.pk[0] - S.mn[0][1], next:30},
+            {f:S.pk[1], a:30, b:140, t:"X", mode:"low", lw:11, left:S.pk[1] - S.mn[1][1], next:-60}, {f:.865, a:0, b:140, t:"Y"}, {f:.975, a:0, b:-60, t:"Z"}]};
+  return '<svg class="plot qfig" viewBox="0 0 440 270" role="img" aria-label="Two-step energy profile with four vertical arrows. W runs from the reactant level up to the first peak. X runs from the valley between the hills up to the second, higher peak. Y runs from the reactant level up to the height of the second peak. Z runs from the reactant level down to the product level.">' + mprof(o) + "</svg>";
+})();
+var THREE = '<svg class="plot qfig" viewBox="0 0 440 260" role="img" aria-label="Energy profile with three peaks and two valleys between them. The products end below the reactants.">' +
+  mprof({W:440, H:260, levels:[0, 70, 20, 100, 40, 80, -50], ymin:-90, ymax:125, mlab:["Reactants", null, null, "Products"]}) + "</svg>";
+function tiny(lv, aria){
+  return '<svg class="plot pbox" viewBox="0 0 260 170" role="img" aria-label="' + aria + '">' +
+    mprof({W:260, H:170, L:34, B:28, levels:lv, ymin:-110, ymax:140}) + "</svg>";
+}
+function qfig(o, aria){ return '<svg class="plot qfig" viewBox="0 0 ' + (o.W || 440) + " " + (o.H || 280) + '" role="img" aria-label="' + aria + '">' + mprof(o) + "</svg>"; }
+
+APC.mc(document.getElementById("mc"), document.getElementById("mc-score"), [
+ {q:"On the energy profile for a multistep reaction, what does a valley between two hills represent?",
+  c:["A transition state", "The activation energy of the slowest step", "The products of the overall reaction", "An intermediate"],
+  a:3,
+  e:"A valley is a low point between two transition states: a species made by the step before it and used up by the step after it. Peaks are transition states (A). An activation energy is a vertical distance between two levels, not a point on the curve (B)."},
+
+ {q:"The energy profile for a reaction is shown." + THREE + "How many elementary steps are in the mechanism, and how many intermediates form?",
+  c:["2 steps and 3 intermediates", "3 steps and 3 intermediates", "3 steps and 2 intermediates", "4 steps and 2 intermediates"],
+  a:2,
+  e:"Each hill is one elementary step, so there are 3 steps. The 2 valleys between the hills are the intermediates. The reactants and products at the two ends aren’t intermediates (B)."},
+
+ {q:"The energy profile for a two-step reaction is shown, with four arrows labeled W, X, Y, and Z." + LETTERS +
+    "Which arrow represents the activation energy of step 2?",
+  c:["W", "X", "Y", "Z"],
+  a:1,
+  e:"Step 2 starts from the intermediate in the valley, so its activation energy runs from the valley up to the second peak. That’s X. Y starts from the original reactants, which isn’t where step 2 begins, so it isn’t the activation energy of any step. W is step 1’s activation energy, and Z is " + DH + " for the overall reaction."},
+
+ {q:"In the energy profile in the previous question, which step is the rate-limiting step, and why?",
+  c:["Step 1, because it happens first",
+     "Step 1, because its products are higher in energy than its reactants",
+     "Step 2, because arrow X is longer than arrow W",
+     "Step 2, because the overall reaction is exothermic"],
+  a:2,
+  e:"The rate-limiting step is the one with the largest activation energy. Step 2’s climb, X, is longer than step 1’s, W, so fewer collisions have enough energy to get over the second hill. The slow step doesn’t have to be the first one (A), and " + DH + " doesn’t set the speed of a step (B, D)."},
+
+ {q:"A reaction occurs by a two-step mechanism. Step 1 has " + EA + " = 40 kJ/mol and " + DH + " = +30 kJ/mol. Step 2 has " + EA + " = 90 kJ/mol and " + DH + " = −110 kJ/mol. Which of the following is true?",
+  c:["Step 1 is the rate-limiting step, and " + DH + " for the overall reaction is +30 kJ/mol.",
+     "Step 1 is the rate-limiting step, and " + DH + " for the overall reaction is −80 kJ/mol.",
+     "Step 2 is the rate-limiting step, and " + DH + " for the overall reaction is −140 kJ/mol.",
+     "Step 2 is the rate-limiting step, and " + DH + " for the overall reaction is −80 kJ/mol."],
+  a:3,
+  e:"Step 2 has the larger activation energy (90 > 40 kJ/mol), so it’s the slow step. The overall " + DH + " is the sum of the steps: +30 + (−110) = −80 kJ/mol. (C) subtracts the +30 instead of adding it."},
+
+ {q:"A reaction occurs by a two-step mechanism in which the first step is slow and the second step is fast. The overall reaction is exothermic. Which of the following energy profiles is consistent with this information?",
+  c:[tiny([0, 110, 50, 75, -60], "A tall first hill, a valley, a short second hill, then products below the reactants."),
+     tiny([0, 45, 20, 110, -60], "A short first hill, a valley, a tall second hill, then products below the reactants."),
+     tiny([0, 110, 50, 75, 60], "A tall first hill, a valley, a short second hill, then products above the reactants."),
+     tiny([0, 110, -60], "A single hill, then products below the reactants.")],
+  a:0,
+  e:"The slow step has the larger activation energy, so the first hill is the bigger climb, and an exothermic reaction ends below where it started. (B) has a slow second step, (C) is endothermic, and (D) has only one step."},
+
+ {q:"A mechanism has a fast, reversible first step followed by a slow second step. Which of the following describes its energy profile?",
+  c:["The first hill is the bigger climb, and the second hill is smaller.",
+     "The climb over the second hill, measured from the valley, is bigger than the climb over the first hill.",
+     "There is only one hill, because a reversible step doesn’t have a transition state.",
+     "The valley between the hills is higher in energy than both peaks."],
+  a:1,
+  e:"The slow step has the larger activation energy, so the second hill is the bigger climb from its own base, the valley. From the valley, going back over the low first hill is easier than going on over the second, which is why the first step runs back and forth. Every elementary step has a transition state, reversible or not (C), and a valley is always lower than the peaks on either side of it (D)."},
+
+ {q:"Which of the following correctly compares the species at the valley between the two hills of a two-step energy profile with the species at the two peaks?",
+  c:["The species in the valley is an intermediate, which can sometimes be detected. The species at the peaks are transition states, which can’t be isolated.",
+     "The species at the peaks are intermediates, and the species in the valley is a transition state.",
+     "All three are transition states, because each one is between the reactants and the products.",
+     "All three are intermediates, because each one is made and then used up during the reaction."],
+  a:0,
+  e:"A transition state is always at a peak, the highest-energy point of one step, and lasts only about as long as a molecular vibration. An intermediate sits in a valley, at a low point between two steps, so it lasts much longer and can sometimes be detected. (B) has them backwards."}
+]);
+
+APC.frq(document.getElementById("frq"), [
+ {q:"<p>The energy profile for a two-step reaction is shown.</p>" +
+    qfig({W:440, H:290, levels:[150, 200, 125, 275, 50], ymin:0, ymax:300, tick:25, lstep:50, steps:true, mlab:["Reactants", null, "Products"]},
+      "Energy profile on a grid from 0 to 300 kilojoules per mole. The reactants are at 150, the first peak is at 200, the valley is at 125, the second peak is at 275, and the products are at 50.") +
+    "<p>(a) How many intermediates form? Explain how you can tell from the profile.</p><p>(b) Determine the activation energy of each step.</p><p>(c) Identify the rate-limiting step. Justify your answer.</p><p>(d) Determine " + DH + " for the overall reaction, and state whether the reaction is exothermic or endothermic. Show that it equals the sum of the " + DH + " values of the two steps.</p><p>(e) A student says the activation energy of step 2 is 125 kJ/mol. Explain the student’s error.</p>",
+  m:"<p><b>(a)</b> <b>One.</b> There’s one valley, at 125 kJ/mol, between the two hills. An intermediate sits in each valley between steps.</p>" +
+    "<p><b>(b)</b> Step 1: " + EA + " = 200 − 150 = <b>50 kJ/mol</b>. Step 2: " + EA + " = 275 − 125 = <b>150 kJ/mol</b>, measured from the valley where step 2 starts.</p>" +
+    "<p><b>(c)</b> <b>Step 2.</b> It has the larger activation energy (150 > 50 kJ/mol), so a smaller fraction of collisions have enough energy to get over its hill, and it’s the slowest step.</p>" +
+    "<p><b>(d)</b> " + DH + " = 50 − 150 = <b>−100 kJ/mol</b>, <b>exothermic</b>. Step 1: 125 − 150 = −25 kJ/mol. Step 2: 50 − 125 = −75 kJ/mol. Sum: −25 + (−75) = −100 kJ/mol.</p>" +
+    "<p><b>(e)</b> The student measured from the original reactants: 275 − 150 = 125 kJ/mol. Step 2 starts from the intermediate in the valley at 125 kJ/mol, so its activation energy is measured from there: 275 − 125 = 150 kJ/mol.</p>"},
+
+ {q:"<p>Below about 225 °C, the reaction [[NO2(g) + CO(g) -> NO(g) + CO2(g)]] is proposed to happen by this mechanism.</p>" +
+    APC.mech([{eq:"2NO2(g) -> NO3(g) + NO(g)", s:"slow"}, {eq:"NO3(g) + CO(g) -> NO2(g) + CO2(g)", s:"fast"}]) +
+    "<p>Step 1 is endothermic, step 2 is strongly exothermic, and the overall reaction is exothermic.</p>" +
+    "<p>(a) Identify the intermediate in the mechanism.</p><p>(b) On paper, sketch an energy profile consistent with the mechanism and the information above. Label the reactants, the intermediate, the products, both transition states, the activation energy of each step, and " + DH + " for the overall reaction.</p><p>(c) Explain how your profile shows which step is the rate-limiting step.</p><p>(d) The experimental rate law is rate = <i>k</i>[NO<sub>2</sub>]<sup>2</sup>. Explain why this is consistent with the mechanism and your profile.</p>",
+  m:"<p><b>(a)</b> <b>NO<sub>3</sub></b>. It’s made in step 1 and used up in step 2, and it doesn’t appear in the overall equation.</p>" +
+    "<p><b>(b)</b> Two hills. The line climbs a large first hill, drops into a valley that is still above the reactants (step 1 is endothermic), climbs a small second hill, then drops far below the reactants to the products (step 2 and the overall reaction are exothermic).</p>" +
+    qfig((function(){
+      var lv = [0, 135, 95, 120, -226], m = eaMarks(lv, [sEa("1"), sEa("2")], [BLUE, GRAY], sDH);
+      m.arrows[1].ty = 65;   // below the valley floor, clear of the "TS 2" label
+      return {W:440, H:300, levels:lv, ymin:-280, ymax:190, guides:m.guides, arrows:m.arrows,
+        mlab:["Reactants", "NO" + s2("3"), "Products"], plab:["TS 1", "TS 2"]};
+    })(), "Sketch: a large first hill from the reactants, a valley above the reactants labeled NO3, a small second hill, then a long drop to products far below the reactants. Arrows show Ea1, Ea2 and delta H.") +
+    "<p><b>(c)</b> Step 1’s climb, from the reactants to the first peak, is much bigger than step 2’s climb, from the valley to the second peak. The step with the larger activation energy is the slow, rate-limiting step, so it’s step 1.</p>" +
+    "<p><b>(d)</b> Step 1 is the slow step and it’s elementary, so its rate law comes from its coefficients: rate = <i>k</i>[NO<sub>2</sub>]<sup>2</sup>. CO only reacts in the fast step after the slow one, so it doesn’t appear in the rate law. That matches the experiment, and it fits a profile in which step 1 has the larger activation energy.</p>"}
+]);
+</script>
 </body>
 </html>
