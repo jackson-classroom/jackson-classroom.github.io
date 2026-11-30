@@ -8,6 +8,50 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/ap-chemistry/topic.css">
+<style>
+.plot{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line-soft);border-radius:3px}
+.plot.wide{min-width:460px}
+.plot text{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:13px;fill:#3A4558}
+.plot .tick{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;fill:#5B6577}
+.plot .lab{font-weight:600}
+.ctls{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 26px;margin:16px 0 0}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-size:15.5px;color:var(--ink2)}
+.ctl label b{font-family:var(--mono);font-size:13.5px;font-weight:500;color:var(--ink)}
+.ctl input[type=range]{width:100%;margin:8px 0 0;accent-color:var(--acc)}
+.key{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:7px}
+.keys{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14.5px;color:var(--ink2);margin:0 0 10px}
+.law{font-size:clamp(18px,2.6vw,21px);font-weight:500}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0}
+.mini .mech{margin:10px 0 8px;padding:2px 10px}
+.mini .mech .eqn{font-size:15.5px}
+.mini .mech .st{grid-template-columns:minmax(0,1fr) auto}
+.mini .mech .sn{grid-column:1/-1}
+ul.tests{list-style:none;padding:0;margin:10px 0 0}
+ul.tests li{position:relative;padding-left:24px;margin:5px 0;font-size:15px;color:var(--ink2)}
+ul.tests li::before{position:absolute;left:0;top:0;font-weight:700}
+ul.tests li.t-ok::before{content:"✓";color:var(--ok)}
+ul.tests li.t-bad::before{content:"✗";color:var(--no)}
+.vd{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:10px 0 0;font-weight:600}
+.vd.t-ok{color:var(--ok)}
+.vd.t-bad{color:var(--no)}
+.mini.pass{border-top:3px solid var(--ok)}
+.mini.fail{border-top:3px solid var(--no)}
+table.data{max-width:680px}
+table.data td:first-child{font-family:var(--body);font-size:15px;letter-spacing:0;color:var(--ink);white-space:normal;text-align:left}
+table.data td{white-space:nowrap}
+.qtext table.data td:first-child{text-align:center}
+/* rate-law builder (as in 5.4) */
+.rl{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;font-size:20px;margin:6px 0 0}
+.rl .term{white-space:nowrap}
+input.ans.exp{width:46px;font-size:14px;padding:3px 6px;vertical-align:super;margin-left:1px}
+.calc select.ans{width:auto;min-width:190px;font-family:var(--mono);font-size:14px;padding:7px 9px;border:1px solid var(--line);border-radius:3px;background:#fff;color:var(--ink)}
+.calc select.ans.ok{border-color:var(--ok);background:var(--ok-bg)}
+.calc select.ans.no{border-color:var(--no);background:var(--no-bg)}
+.step{font-size:16px;color:var(--ink2);margin:16px 0 0}
+#t-q .mech{margin:12px 0 4px}
+.given{font-family:var(--body);font-size:16px;color:var(--ink)}
+@media (max-width:600px){ .rl{font-size:18px} #trainer .calc{grid-template-columns:minmax(0,1fr)} }
+</style>
 </head>
 <body>
 
@@ -23,19 +67,172 @@
 <header class="hero">
   <div class="eyebrow">AP Chemistry · Unit 5 Kinetics · Topic 5.8</div>
   <h1>Reaction Mechanism and <em>Rate Law</em></h1>
-  <p class="lede">A chain only moves as fast as its slowest link. The slow step in a mechanism controls the overall rate, so its rate law is the one you observe.</p>
+  <p class="lede">A reaction can only go as fast as its slowest step. When that slow step comes first, the rate law for the whole reaction is the rate law of that one step.</p>
+  <p class="lo-line"><b>Learning objective 5.8.A</b> Identify the rate law for a reaction from a mechanism in which the first step is rate limiting.</p>
 
   <div class="board" aria-label="Key ideas in this topic">
-    <div class="idea"><span class="code">Q1</span><span class="lq">Which step sets the pace?</span><span class="d">The rate-determining step</span></div>
-    <div class="idea"><span class="code">Q2</span><span class="lq">What rate law does the mechanism predict?</span><span class="d">Writing the rate law from the slow step</span></div>
-    <div class="idea"><span class="code">Q3</span><span class="lq">Is the mechanism plausible?</span><span class="d">Comparing a predicted rate law with experimental data</span></div>
+    <a class="idea" href="#slow"><span class="code">Q1</span><span class="lq">Which step sets the pace?</span><span class="d">The rate-limiting step</span></a>
+    <a class="idea" href="#ratelaw"><span class="code">Q2</span><span class="lq">What’s the rate law?</span><span class="d">Read it from the slow step, not the overall equation</span></a>
+    <a class="idea" href="#test"><span class="code">Q3</span><span class="lq">Could this mechanism be right?</span><span class="d">Testing a proposed mechanism against the data</span></a>
     <div class="board-foot"><span><b>Unit 5</b> Kinetics · 7–9% of the AP Exam</span><span><b>Before this</b> <a href="/ap-chemistry/unit-5/5-7-introduction-to-reaction-mechanisms/">5.7 Introduction to Reaction Mechanisms</a></span></div>
   </div>
+
+  <nav class="jump" aria-label="Jump to a section">
+    <a href="#slow">The slow step</a>
+    <a href="#ratelaw">Rate law from the slow step</a>
+    <a href="#co">Why CO isn’t in it</a>
+    <a href="#test">Testing a mechanism</a>
+    <a href="#explore">Which step sets the pace?</a>
+    <a href="#trainer">Rate law from a mechanism</a>
+    <a href="#check">Check yourself</a>
+  </nav>
 </header>
 
-<section id="tools">
-  <div class="sec-head"><span class="tag plain">Coming soon</span><h2>Tools and practice</h2></div>
-  <div class="soon-card"><p>Interactive tools, worked examples, and AP-style practice for Topic 5.8 aren’t posted yet. The three questions above are the ones this topic answers.</p></div>
+<!-- =========================================================
+     5.8.A.1  THE RATE-LIMITING STEP
+     ========================================================= -->
+<section id="slow">
+  <div class="sec-head"><span class="tag">5.8.A.1</span><h2>Which step sets the pace?</h2></div>
+  <div class="def">
+    <span class="ek">5.8.A.1</span>
+    <div class="term">The slowest step sets the rate law</div>
+    <p>For reaction mechanisms in which each elementary step is irreversible, or in which the first step is rate limiting, the rate law of the reaction is set by the molecularity of the slowest elementary step (i.e., the rate-limiting step).</p>
+  </div>
+  <p>Each step in a mechanism is its own elementary reaction, with its own activation energy and its own rate constant (<a href="/ap-chemistry/unit-5/5-4-elementary-reactions/">Topics 5.4</a> and <a href="/ap-chemistry/unit-5/5-6-reaction-energy-profile/">5.6</a>). The steps don’t have to go at the same speed, and usually they don’t. Often one step is much slower than all the others. That step is the <b>rate-limiting step</b>, also called the <b>rate-determining step</b>.</p>
+  <p>Think of a cafeteria line with one cashier. Picking up a tray and food takes a few seconds, but paying takes a minute. However quickly people get through the food line, they leave at one per minute, because everyone waits at the register. Speeding up the food line changes nothing. Opening a second register doubles the pace.</p>
+  <p>A mechanism works the same way. The fast steps can only handle what the slow step passes along to them, so the overall reaction goes at the rate of the slow step.</p>
+  <div class="chain"><span class="law">rate of the overall reaction = rate of the rate-limiting step</span></div>
+  <div class="note"><b>You’ll be told which step is slow.</b> On the AP Exam, the steps of a mechanism are usually labeled “slow” and “fast.” You can’t tell which step is slow by looking at the equations. In <a href="/ap-chemistry/unit-5/5-10-multistep-reaction-energy-profile/">Topic 5.10</a> you’ll find the slow step on an energy profile: it’s the step with the biggest hill to climb.</div>
+</section>
+
+<!-- =========================================================
+     5.8.A.1  RATE LAW FROM A SLOW FIRST STEP
+     ========================================================= -->
+<section id="ratelaw">
+  <div class="sec-head"><span class="tag">5.8.A.1</span><h2>What’s the rate law?</h2></div>
+  <p>When the first step is the slow one, every later step waits on it. So the rate law for the whole reaction is the rate law for step 1. Step 1 is an elementary reaction, so you write its rate law straight from its coefficients, as in <a href="/ap-chemistry/unit-5/5-4-elementary-reactions/">Topic 5.4</a>.</p>
+  <p>Nitryl chloride, NO<sub>2</sub>Cl, decomposes in two steps. Cl is an intermediate: it’s made in step 1 and used up in step 2.</p>
+  <div data-mech="NO2Cl(g) -> NO2(g) + Cl(g) | slow ; NO2Cl(g) + Cl(g) -> NO2(g) + Cl2(g) | fast" data-overall data-mark="Cl:int"></div>
+  <ol>
+    <li><b>Find the slow step.</b> It’s step 1, <span data-eq="NO2Cl(g) -> NO2(g) + Cl(g)"></span>.</li>
+    <li><b>Write its rate law from its coefficients.</b> One NO<sub>2</sub>Cl molecule falls apart, so the step is unimolecular: rate = <i>k</i><sub>1</sub>[NO<sub>2</sub>Cl].</li>
+    <li><b>That’s the rate law for the reaction.</b> The rate constant of the overall reaction is the rate constant of the slow step.</li>
+  </ol>
+  <div class="chain"><span class="law">rate = <i>k</i>[NO<sub>2</sub>Cl]</span></div>
+  <p>The reaction is first order in NO<sub>2</sub>Cl, even though there’s a 2 in front of NO<sub>2</sub>Cl in the overall equation. The second NO<sub>2</sub>Cl molecule reacts in step 2, which is fast. Step 2 just waits for step 1 to make Cl, so having more NO<sub>2</sub>Cl around for step 2 doesn’t help.</p>
+
+  <h3>One more example</h3>
+  <p>Hydrogen reacts with iodine monochloride in two steps. HI is the intermediate.</p>
+  <div data-mech="H2(g) + ICl(g) -> HI(g) + HCl(g) | slow ; HI(g) + ICl(g) -> I2(g) + HCl(g) | fast" data-overall="H2(g) + 2ICl(g) -> I2(g) + 2HCl(g)" data-mark="HI:int"></div>
+  <p>The slow step is one H<sub>2</sub> colliding with one ICl, so the rate law is rate = <i>k</i>[H<sub>2</sub>][ICl]. The reaction is first order in ICl, not second order, even though the overall equation has 2ICl.</p>
+  <div class="note"><b>Don’t use the overall coefficients.</b> The exponents in the rate law come from the slow step. In both examples, a reactant with a coefficient of 2 in the overall equation is only first order. Species that react only in steps after the slow step don’t appear in the rate law at all.</div>
+
+  <h3>What if the slow step isn’t first?</h3>
+  <p>Imagine the speeds in the H<sub>2</sub> + ICl mechanism were swapped:</p>
+  <div data-mech="H2(g) + ICl(g) -> HI(g) + HCl(g) | fast ; HI(g) + ICl(g) -> I2(g) + HCl(g) | slow" data-mark="HI:int"></div>
+  <p>Now the slow step’s rate law is rate = <i>k</i><sub>2</sub>[HI][ICl], and HI is an intermediate. That can’t be the rate law for the overall reaction. You don’t mix HI in at the start, so you can’t measure or control its concentration the way you can a reactant’s. <a href="/ap-chemistry/unit-5/5-9-pre-equilibrium-approximation/">Topic 5.9</a> shows how to replace an intermediate in a rate law. On this page, the slow step always comes first.</p>
+</section>
+
+<!-- =========================================================
+     5.8.A.1  WHY CO ISN'T IN THE RATE LAW
+     ========================================================= -->
+<section id="co">
+  <div class="sec-head"><span class="tag">5.8.A.1</span><h2>Why isn’t CO in the rate law?</h2></div>
+  <p>Topic 5.4 left you with a puzzle. Below about 225 °C, the reaction <span data-eq="NO2(g) + CO(g) -> NO(g) + CO2(g)"></span> has the experimental rate law</p>
+  <div class="chain"><span class="law">rate = <i>k</i>[NO<sub>2</sub>]<sup>2</sup></span></div>
+  <p>The rate doesn’t depend on [CO] at all, and it depends on [NO<sub>2</sub>] squared even though the equation has only one NO<sub>2</sub>. Here’s the proposed mechanism:</p>
+  <div data-mech="2NO2(g) -> NO3(g) + NO(g) | slow ; NO3(g) + CO(g) -> NO2(g) + CO2(g) | fast" data-overall data-mark="NO3:int"></div>
+  <p>The slow step is two NO<sub>2</sub> molecules colliding, so the mechanism predicts rate = <i>k</i>[NO<sub>2</sub>]<sup>2</sup>. That matches the experiment, and it explains both strange features of the rate law.</p>
+  <div class="grid2">
+    <div class="mini"><div class="n">Second order in NO<sub>2</sub></div><h4>Two NO<sub>2</sub> collide in the slow step</h4><p>So the slow step’s rate law has [NO<sub>2</sub>]<sup>2</sup>. Step 2 gives one NO<sub>2</sub> back, which is why the overall equation has only one.</p></div>
+    <div class="mini keep"><div class="n">Zero order in CO</div><h4>CO arrives after the bottleneck</h4><p>CO doesn’t react until step 2. Each NO<sub>3</sub> already meets a CO almost as soon as it forms, so adding more CO can’t make step 1 produce NO<sub>3</sub> any faster.</p></div>
+  </div>
+  <p>Above about 225 °C, the reaction switches to the single-collision path from <a href="/ap-chemistry/unit-5/5-5-collision-model/">Topic 5.5</a>, and the rate law switches to rate = <i>k</i>[NO<sub>2</sub>][CO]. A good mechanism explains the rate law you measure, including the parts that look odd at first.</p>
+</section>
+
+<!-- =========================================================
+     TESTING A PROPOSED MECHANISM
+     ========================================================= -->
+<section id="test">
+  <div class="sec-head"><span class="tag">5.8.A</span><h2>Could this mechanism be right?</h2></div>
+  <p>No one can watch the individual steps of a reaction. A mechanism is a proposal, a hypothesis about what the molecules do, and chemists test it against what they can measure. A proposed mechanism has to pass three tests.</p>
+  <div class="grid3">
+    <div class="mini"><div class="n">Test 1</div><h4>It adds up</h4><p>The steps add up to the balanced overall equation (<a href="/ap-chemistry/unit-5/5-7-introduction-to-reaction-mechanisms/">Topic 5.7</a>).</p></div>
+    <div class="mini"><div class="n">Test 2</div><h4>The steps are reasonable</h4><p>Each step is a believable elementary reaction: unimolecular or bimolecular. Termolecular steps are rare, and steps with four or more particles don’t happen.</p></div>
+    <div class="mini"><div class="n">Test 3</div><h4>The rate law matches</h4><p>The rate law the mechanism predicts matches the rate law found by experiment.</p></div>
+  </div>
+  <p><b>Pass all three, and the mechanism is consistent with the data.</b> That doesn’t prove it. A different mechanism might pass too. In Topic 5.9 you’ll see two different mechanisms that predict exactly the same rate law, and detecting an intermediate in the reaction mixture is one way to tell them apart (Topic 5.7). <b>Fail any one test, and the mechanism is ruled out.</b></p>
+
+  <h3>Worked example: four proposals</h3>
+  <p>Experiments show that the reaction <span data-eq="H2(g) + 2ICl(g) -> I2(g) + 2HCl(g)"></span> has the rate law rate = <i>k</i>[H<sub>2</sub>][ICl]. Here are four proposed mechanisms.</p>
+  <div class="grid2" id="proposals"></div>
+  <div class="note"><b>The rate law alone isn’t enough.</b> Mechanism C predicts the right rate law and still fails, because its steps don’t add up to the reaction. Check all three tests every time.</div>
+</section>
+
+<!-- =========================================================
+     INTERACTIVE: WHICH STEP SETS THE PACE?
+     ========================================================= -->
+<section id="explore">
+  <div class="sec-head"><span class="tag">Interactive</span><h2>Which step sets the pace?</h2></div>
+  <p>Here’s a two-step mechanism, <span data-eq="A -> I"></span> followed by <span data-eq="I -> P"></span>. Both steps are unimolecular, so each has a first-order rate law. Set the rate constant of each step. The graph follows [A], [I], and [P] over time, starting from 1.00 M of A.</p>
+  <div class="card">
+    <div class="card-label"><span>A → I → P, starting from [A] = 1.00 M</span></div>
+    <div class="keys">
+      <span><span class="key" style="border-top-color:#1D5FA8"></span>[A], the reactant</span>
+      <span><span class="key" style="border-top-color:#A8670F"></span>[I], the intermediate</span>
+      <span><span class="key" style="border-top-color:#2E6B47"></span>[P], the product</span>
+      <span><span class="key" style="border-top-color:#8A94A6;border-top-style:dashed;border-top-width:2px"></span>[P] if the slower step were the only step</span>
+    </div>
+    <div class="tablewrap"><svg class="plot wide" id="x-plot" viewBox="0 0 560 340" role="img" aria-label="Concentrations of A, I, and P against time from 0 to 100 seconds, drawn from the two rate constants chosen with the sliders."></svg></div>
+    <div class="ctls">
+      <div class="ctl"><label for="x-k1"><span>Step 1 rate constant, <i>k</i><sub>1</sub></span><b id="x-k1v"></b></label><input type="range" id="x-k1" min="0" max="20" step="1" value="4"></div>
+      <div class="ctl"><label for="x-k2"><span>Step 2 rate constant, <i>k</i><sub>2</sub></span><b id="x-k2v"></b></label><input type="range" id="x-k2" min="0" max="20" step="1" value="20"></div>
+    </div>
+    <div class="fb show hint" id="x-note" aria-live="polite"></div>
+    <div class="tablewrap"><table class="bca data" id="x-table"></table></div>
+  </div>
+  <p>Things to try:</p>
+  <ul>
+    <li>Make step 1 much slower than step 2. [I] stays near zero, because each I reacts almost as soon as it forms, and [P] follows the dashed curve. Product forms at the pace of step 1 alone.</li>
+    <li>Now speed up step 2 even more. Almost nothing changes, because step 2 wasn’t holding anything up, just like speeding up the food line in the cafeteria.</li>
+    <li>Make step 2 the slow one. A disappears quickly, I piles up waiting for step 2, and product forms at the pace of step 2.</li>
+    <li>Set the two rate constants equal. Neither step is a bottleneck, and making half the product takes longer than either step would take on its own.</li>
+  </ul>
+</section>
+
+<!-- =========================================================
+     TRAINER: RATE LAW FROM A MECHANISM
+     ========================================================= -->
+<section id="trainer">
+  <div class="sec-head"><span class="tag">Interactive</span><h2>Rate law from a mechanism</h2></div>
+  <p>A new reaction each time, with a proposed mechanism whose first step is slow. Fill in the exponent on each concentration, using 0 for a species that doesn’t belong. Then decide whether the mechanism is consistent with the experimental rate law.</p>
+  <div class="card">
+    <div class="card-label"><span>Mechanisms with a slow first step</span><span class="score" id="t-score">0 solved</span></div>
+    <div id="t-q"></div>
+    <p class="step">1. The rate law predicted by this mechanism</p>
+    <div class="rl" id="t-rl"></div>
+    <div class="calc">
+      <label for="t-c">2. Is the mechanism consistent with the experimental rate law?</label>
+      <span><select class="ans" id="t-c"><option value="">Choose…</option><option value="y">Yes, it’s consistent</option><option value="n">No, it isn’t</option></select></span>
+    </div>
+    <div class="fb" id="t-fb" aria-live="polite"></div>
+    <div class="btn-row">
+      <button type="button" id="t-check">Check</button>
+      <button type="button" class="ghost" id="t-show">Show the answer</button>
+      <button type="button" class="ghost" id="t-new">New mechanism →</button>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     PRACTICE
+     ========================================================= -->
+<section id="check">
+  <div class="sec-head"><span class="tag plain">AP practice</span><h2>Check yourself</h2></div>
+  <p>Eight multiple-choice questions written in AP style, then two written responses.</p>
+  <p class="score" id="mc-score" style="margin:0"></p>
+  <div class="card" id="mc"></div>
+  <div class="card" id="frq"></div>
 
   <div class="next">
     <div><p class="nt">Up next: 5.9 Pre-Equilibrium Approximation</p><p>A fast, reversible first step · intermediates in a rate law · substituting with the equilibrium expression</p></div>
@@ -44,11 +241,379 @@
 </section>
 
 <footer>
-  <p>Topic 5.8 Reaction Mechanism and Rate Law, following the AP Chemistry course framework.</p>
+  <p>Topic 5.8 Reaction Mechanism and Rate Law, following the AP Chemistry course framework (Learning Objective 5.8.A). The mechanisms for NO<sub>2</sub> + CO, the decomposition of NO<sub>2</sub>Cl, H<sub>2</sub> + ICl, NO<sub>2</sub> + F<sub>2</sub>, and the iodide-catalyzed decomposition of H<sub>2</sub>O<sub>2</sub> are standard textbook examples. Practice questions are original and written in AP style, and the rate data in written response 1 are made up for practice. The trainer picks a new mechanism every time.</p>
   <p><a href="/ap-chemistry/unit-5/">← Unit 5 — Kinetics</a></p>
 </footer>
 
 </div><!-- /wrap -->
 
+<script src="/ap-chemistry/topic.js"></script>
+<script>
+/* ---------- helpers ---------- */
+var BLUE = "#1D5FA8", AMBER = "#A8670F", GREEN = "#2E6B47", GRAY = "#8A94A6";
+function mark(el, ok){ el.classList.toggle("ok", ok); el.classList.toggle("no", !ok); }
+function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
+// A species key ("I^-", "NO2Cl") as HTML, with no coefficient or state.
+function spH(key){ var b = key.split("^"); return APC.term({n:1, f:b[0], z:b[1] || "", st:""}); }
+// A rate law from a list of [key, exponent] pairs. Zero exponents are left out.
+function rlH(pairs){
+  var t = pairs.filter(function(p){ return p[1] > 0; }).map(function(p){ return "[" + spH(p[0]) + "]" + (p[1] > 1 ? "<sup>" + p[1] + "</sup>" : ""); }).join("");
+  return "rate = <i>k</i>" + t;
+}
+// The rate law of an elementary step, as [key, exponent] pairs.
+function stepLaw(eq){
+  var out = [];
+  eq.split(/ (?:->|<=>) /)[0].split(" + ").forEach(function(t){
+    var p = APC.parse(t), k = APC.spKey(p), have = out.filter(function(x){ return x[0] === k; })[0];
+    if(have) have[1] += p.n; else out.push([k, p.n]);
+  });
+  return out;
+}
+function sameLaw(a, b){
+  var m = {};
+  a.forEach(function(p){ if(p[1]) m[p[0]] = (m[p[0]] || 0) + p[1]; });
+  b.forEach(function(p){ if(p[1]) m[p[0]] = (m[p[0]] || 0) - p[1]; });
+  return Object.keys(m).every(function(k){ return m[k] === 0; });
+}
+
+/* ---------- worked example: four proposals ---------- */
+(function(){
+  var P = [
+    {name:"Mechanism A", steps:[{eq:"H2(g) + 2ICl(g) -> I2(g) + 2HCl(g)", s:"one step"}],
+     tests:[["y", "Adds up: it is the overall equation."],
+            ["n", "It needs three molecules to collide at once, which is rare."],
+            ["n", "Predicts rate = <i>k</i>[H<sub>2</sub>][ICl]<sup>2</sup>, second order in ICl."]], ok:false},
+    {name:"Mechanism B", steps:[{eq:"H2(g) + ICl(g) -> HI(g) + HCl(g)", s:"slow"}, {eq:"HI(g) + ICl(g) -> I2(g) + HCl(g)", s:"fast"}],
+     tests:[["y", "Adds up: HI cancels, leaving the overall equation."],
+            ["y", "Both steps are bimolecular."],
+            ["y", "The slow step predicts rate = <i>k</i>[H<sub>2</sub>][ICl], which matches."]], ok:true},
+    {name:"Mechanism C", steps:[{eq:"H2(g) + ICl(g) -> HI(g) + HCl(g)", s:"slow"}, {eq:"2HI(g) -> H2(g) + I2(g)", s:"fast"}],
+     tests:[["n", "Doesn’t add up. The steps sum to " + APC.fmt("HI(g) + ICl(g) -> HCl(g) + I2(g)") + ", a different reaction."],
+            ["y", "Both steps are bimolecular."],
+            ["y", "The slow step predicts rate = <i>k</i>[H<sub>2</sub>][ICl], which matches."]], ok:false},
+    {name:"Mechanism D", steps:[{eq:"2ICl(g) -> I2(g) + Cl2(g)", s:"slow"}, {eq:"H2(g) + Cl2(g) -> 2HCl(g)", s:"fast"}],
+     tests:[["y", "Adds up: Cl<sub>2</sub> cancels, leaving the overall equation."],
+            ["y", "Both steps are bimolecular."],
+            ["n", "The slow step predicts rate = <i>k</i>[ICl]<sup>2</sup>, with no [H<sub>2</sub>]."]], ok:false}
+  ];
+  document.getElementById("proposals").innerHTML = P.map(function(m){
+    return '<div class="mini ' + (m.ok ? "pass" : "fail") + '"><div class="n">' + m.name + "</div>" + APC.mech(m.steps) +
+      '<ul class="tests">' + m.tests.map(function(t){ return '<li class="' + (t[0] === "y" ? "t-ok" : "t-bad") + '">' + t[1] + "</li>"; }).join("") + "</ul>" +
+      '<p class="vd ' + (m.ok ? "t-ok" : "t-bad") + '">' + (m.ok ? "Consistent with the data" : "Ruled out") + "</p></div>";
+  }).join("");
+})();
+
+/* ---------- plotting (as in 5.3) ----------
+   chartHTML({xmax, xstep, ymax, ystep, xlab, ylab, yfmt, series:[{f, color, dash, w}], extra:fn(X, Y)}) */
+var CHART_N = 0;
+function chartHTML(o){
+  var W = o.W || 560, H = o.H || 340, L = o.L || 58, R = o.R == null ? 18 : o.R, T = o.T || 14, B = o.B || 46;
+  var ymin = 0, id = "clip" + (++CHART_N), i, v, h;
+  function X(t){ return L + t / o.xmax * (W - L - R); }
+  function Y(y){ return T + (1 - (y - ymin) / (o.ymax - ymin)) * (H - T - B); }
+  h = '<defs><clipPath id="' + id + '"><rect x="' + L + '" y="' + (T - 3) + '" width="' + (W - L - R + 3) + '" height="' + (H - T - B + 6) + '"/></clipPath></defs>';
+  for(i = 0; i <= Math.round(o.ymax / o.ystep); i++){
+    v = i * o.ystep;
+    h += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#DFE4EB"/>' +
+         '<text class="tick" x="' + (L - 7) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + (o.yfmt ? o.yfmt(v) : v) + "</text>";
+  }
+  for(i = 0; i <= Math.round(o.xmax / o.xstep); i++){
+    v = i * o.xstep;
+    h += '<line x1="' + X(v) + '" x2="' + X(v) + '" y1="' + (H - B) + '" y2="' + (H - B + 5) + '" stroke="#5B6577"/>' +
+         '<text class="tick" x="' + X(v) + '" y="' + (H - B + 19) + '" text-anchor="middle">' + v + "</text>";
+  }
+  h += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + (H - B) + '" y2="' + (H - B) + '" stroke="#5B6577"/>' +
+       '<line x1="' + L + '" x2="' + L + '" y1="' + T + '" y2="' + (H - B) + '" stroke="#5B6577"/>' +
+       '<text x="' + (L + (W - L - R) / 2) + '" y="' + (H - 8) + '" text-anchor="middle">' + o.xlab + "</text>" +
+       '<text transform="translate(14 ' + (T + (H - T - B) / 2) + ') rotate(-90)" text-anchor="middle">' + o.ylab + "</text>";
+  (o.series || []).forEach(function(s){
+    var d = "", n = 240;
+    for(i = 0; i <= n; i++){
+      var t = o.xmax * i / n, y = s.f(t);
+      d += (i ? "L" : "M") + X(t).toFixed(1) + " " + Y(y).toFixed(1);
+    }
+    h += '<path clip-path="url(#' + id + ')" d="' + d + '" fill="none" stroke="' + s.color + '" stroke-width="' + (s.w || 2.5) + '"' + (s.dash ? ' stroke-dasharray="' + s.dash + '"' : "") + ' stroke-linecap="round" stroke-linejoin="round"/>';
+  });
+  if(o.extra) h += o.extra(X, Y);
+  return h;
+}
+
+/* ---------- explorer: A -> I -> P ----------
+   [A] = e^(-k1 t), [I] = k1/(k2 - k1) (e^(-k1 t) - e^(-k2 t)), or k1 t e^(-k1 t) when k1 = k2, [P] = 1 - [A] - [I]. */
+(function(){
+  var s1 = document.getElementById("x-k1"), s2 = document.getElementById("x-k2"), svg = document.getElementById("x-plot"),
+      table = document.getElementById("x-table"), note = document.getElementById("x-note");
+  function kOf(v){ return 0.02 * Math.pow(10, v / 10); }
+  function kTxt(k){ return APC.sig(k, 2) + " s<sup>−1</sup>"; }
+  function sTxt(t){ return (t >= 10 ? Math.round(t) : APC.sig(t, 2)) + " s"; }
+  function A(k1, t){ return Math.exp(-k1 * t); }
+  function I(k1, k2, t){
+    if(Math.abs(k2 - k1) < 1e-6 * k1) return k1 * t * Math.exp(-k1 * t);
+    return k1 / (k2 - k1) * (Math.exp(-k1 * t) - Math.exp(-k2 * t));
+  }
+  function P(k1, k2, t){ return Math.max(0, 1 - A(k1, t) - I(k1, k2, t)); }
+  function halfP(k1, k2){   // time when [P] reaches 0.50 M
+    var lo = 0, hi = 1;
+    while(P(k1, k2, hi) < 0.5) hi *= 2;
+    for(var i = 0; i < 60; i++){ var m = (lo + hi) / 2; if(P(k1, k2, m) < 0.5) lo = m; else hi = m; }
+    return (lo + hi) / 2;
+  }
+  function draw(){
+    var k1 = kOf(+s1.value), k2 = kOf(+s2.value), ks = Math.min(k1, k2), r = k2 / k1;
+    document.getElementById("x-k1v").innerHTML = kTxt(k1);
+    document.getElementById("x-k2v").innerHTML = kTxt(k2);
+    svg.innerHTML = chartHTML({xmax:100, xstep:20, ymax:1, ystep:0.2, xlab:"Time (s)", ylab:"Concentration (M)",
+      yfmt:function(v){ return v.toFixed(1); },
+      series:[{f:function(t){ return 1 - Math.exp(-ks * t); }, color:GRAY, dash:"6 5", w:2},
+              {f:function(t){ return A(k1, t); }, color:BLUE},
+              {f:function(t){ return I(k1, k2, t); }, color:AMBER},
+              {f:function(t){ return P(k1, k2, t); }, color:GREEN}]});
+    var tmax = Math.abs(k2 - k1) < 1e-6 * k1 ? 1 / k1 : Math.log(k2 / k1) / (k2 - k1), imax = I(k1, k2, tmax);
+    var h1 = Math.LN2 / k1, h2 = Math.LN2 / k2, hp = halfP(k1, k2);
+    if(r >= 5) note.innerHTML = "<b>Step 1 is the rate-limiting step.</b> Each I reacts almost as soon as it forms, so [I] stays low, and product forms at about the pace of step 1 on its own.";
+    else if(r <= 0.2) note.innerHTML = "<b>Step 2 is the rate-limiting step.</b> Step 1 turns A into I quickly, then I piles up waiting for step 2. Product forms at about the pace of step 2 on its own.";
+    else note.innerHTML = "<b>Neither step is much slower than the other.</b> Both steps hold things up, so making half the product takes longer than either step would take alone.";
+    table.innerHTML = "<tr><th>Quantity</th><th>Value</th></tr>" +
+      "<tr><td>Half-life of step 1 on its own</td><td>" + sTxt(h1) + "</td></tr>" +
+      "<tr><td>Half-life of step 2 on its own</td><td>" + sTxt(h2) + "</td></tr>" +
+      "<tr><td>Time for [P] to reach 0.50 M</td><td><b>" + sTxt(hp) + "</b></td></tr>" +
+      "<tr><td>Highest [I] reached</td><td>" + APC.sig(imax, 2) + " M</td></tr>";
+  }
+  s1.addEventListener("input", draw); s2.addEventListener("input", draw);
+  draw();
+})();
+
+/* ---------- trainer: rate law from a mechanism ---------- */
+(function(){
+  // Real reactions: the experimental rate law is the real one, and each proposal may or may not match it.
+  var REAL = [
+    {intro:"Below about 225 °C, nitrogen dioxide reacts with carbon monoxide", eq:"NO2(g) + CO(g) -> NO(g) + CO2(g)", exp:[["NO2", 2]],
+     props:[["2NO2(g) -> NO3(g) + NO(g)", "NO3(g) + CO(g) -> NO2(g) + CO2(g)"],
+            ["NO2(g) -> NO(g) + O(g)", "O(g) + CO(g) -> CO2(g)"]]},
+    {intro:"Nitryl chloride decomposes into nitrogen dioxide and chlorine", eq:"2NO2Cl(g) -> 2NO2(g) + Cl2(g)", exp:[["NO2Cl", 1]],
+     props:[["NO2Cl(g) -> NO2(g) + Cl(g)", "NO2Cl(g) + Cl(g) -> NO2(g) + Cl2(g)"],
+            ["2NO2Cl(g) -> N2O4(g) + Cl2(g)", "N2O4(g) -> 2NO2(g)"]]},
+    {intro:"Hydrogen reacts with iodine monochloride", eq:"H2(g) + 2ICl(g) -> I2(g) + 2HCl(g)", exp:[["H2", 1], ["ICl", 1]],
+     props:[["H2(g) + ICl(g) -> HI(g) + HCl(g)", "HI(g) + ICl(g) -> I2(g) + HCl(g)"],
+            ["2ICl(g) -> I2(g) + Cl2(g)", "H2(g) + Cl2(g) -> 2HCl(g)"]]},
+    {intro:"In the presence of iodide ions, hydrogen peroxide decomposes", eq:"2H2O2(aq) -> 2H2O(l) + O2(g)", exp:[["H2O2", 1], ["I^-", 1]],
+     props:[["H2O2(aq) + I^-(aq) -> H2O(l) + IO^-(aq)", "H2O2(aq) + IO^-(aq) -> H2O(l) + O2(g) + I^-(aq)"]]},
+    {intro:"Nitrogen dioxide reacts with fluorine", eq:"2NO2(g) + F2(g) -> 2NO2F(g)", exp:[["NO2", 1], ["F2", 1]],
+     props:[["NO2(g) + F2(g) -> NO2F(g) + F(g)", "NO2(g) + F(g) -> NO2F(g)"],
+            ["2NO2(g) -> N2O4(g)", "N2O4(g) + F2(g) -> 2NO2F(g)"]]},
+    {intro:"In solution, <i>tert</i>-butyl bromide reacts with hydroxide ions", eq:"(CH3)3CBr(aq) + OH^-(aq) -> (CH3)3COH(aq) + Br^-(aq)", exp:[["(CH3)3CBr", 1]],
+     props:[["(CH3)3CBr(aq) -> (CH3)3C^+(aq) + Br^-(aq)", "(CH3)3C^+(aq) + OH^-(aq) -> (CH3)3COH(aq)"]]}
+  ];
+  // Made-up reactions: the "experimental" rate law is chosen at random, matching or not.
+  var GEN = [
+    ["2A -> X", "X + B -> C"],
+    ["A + B -> X + C", "X + A -> D"],
+    ["A -> X + C", "X + B -> D"],
+    ["A + B -> X", "X + B -> C"],
+    ["2A -> X + C", "X + B -> A + D"],
+    ["A + B -> X", "X -> Y + C", "Y + B -> D"],
+    ["A + Z -> X", "X + B -> C + Z"],
+    ["B -> X + C", "X + A -> Y", "Y + A -> D"]
+  ];
+  var S, solved = 0, done, last = "";
+  var q = document.getElementById("t-q"), rl = document.getElementById("t-rl"), sel = document.getElementById("t-c"), fb = document.getElementById("t-fb");
+
+  function build(stepsEq, intro, eq, exp){
+    var steps = stepsEq.map(function(e, i){ return {eq:e, s:i ? "fast" : "slow"}; });
+    var sum = APC.mechSum(steps), pred = stepLaw(stepsEq[0]);
+    var boxes = sum.reactants.concat(sum.catalysts);
+    // where each species first reacts, and its overall coefficient
+    var firstStep = {};
+    stepsEq.forEach(function(e, i){ stepLaw(e).forEach(function(p){ if(firstStep[p[0]] == null) firstStep[p[0]] = i + 1; }); });
+    var coef = {};
+    sum.reactants.forEach(function(k){ coef[k] = -sum.net[k]; });
+    var want = {};
+    boxes.forEach(function(k){ want[k] = 0; });
+    pred.forEach(function(p){ want[p[0]] = p[1]; });
+    return {steps:steps, sum:sum, pred:pred, boxes:boxes, want:want, first:firstStep, coef:coef, intro:intro, eq:eq || sum.overall, exp:exp,
+            ok:sameLaw(pred, exp)};
+  }
+  function make(){
+    var it, key;
+    do {
+      if(Math.random() < 0.55){
+        var R = pick(REAL), j = Math.floor(Math.random() * R.props.length);
+        key = R.eq + j;
+        it = build(R.props[j], R.intro, R.eq, R.exp);
+        it.real = true;
+      } else {
+        var g = Math.floor(Math.random() * GEN.length), base = build(GEN[g], "", null, []);
+        key = "g" + g;
+        var cands = [], over = base.sum.reactants.map(function(k){ return [k, base.coef[k]]; });
+        cands.push(over);
+        base.sum.reactants.forEach(function(k){
+          if(!base.want[k]) cands.push(base.pred.concat([[k, 1]]));
+        });
+        cands.push(base.pred.map(function(p, i){ return [p[0], p[1] + (i === 0 ? 1 : 0)]; }));
+        cands = cands.filter(function(c){ return !sameLaw(c, base.pred); });
+        var exp = Math.random() < 0.5 ? base.pred.map(function(p){ return p.slice(); }) : pick(cands);
+        it = build(GEN[g], "A reaction has the overall equation", null, exp);
+        it.real = false;
+      }
+    } while(key === last);
+    last = key;
+    return it;
+  }
+  function load(){
+    S = make(); done = false;
+    q.innerHTML = '<p class="given">' + S.intro + (S.real ? ": " : " ") + APC.fmt(S.eq) + ".</p>" +
+      '<p class="given">' + (S.real ? "Experiments show that " : "Suppose experiments show that ") + "<b>" + rlH(S.exp) + "</b>. A proposed mechanism:</p>" +
+      APC.mech(S.steps);
+    rl.innerHTML = "<span>rate = <i>k</i></span>" + S.boxes.map(function(k, i){
+      return '<span class="term">[' + spH(k) + ']<input class="ans exp" id="t-e' + i + '" inputmode="numeric" autocomplete="off" aria-label="Exponent on ' + k + '"></span>';
+    }).join("");
+    sel.value = ""; sel.className = "ans"; fb.className = "fb";
+  }
+  function stepTxt(i){ return "step " + i + " (" + (i === 1 ? "slow" : "fast") + ")"; }
+  function answer(){
+    var late = S.boxes.filter(function(k){ return !S.want[k]; });
+    return "<p>The slow step is step 1, " + APC.fmt(S.steps[0].eq) + ". Its rate law comes from its coefficients, so the mechanism predicts <b>" + rlH(S.pred) + "</b>.</p>" +
+      (late.length ? "<p>" + late.map(spH).join(" and ") + (late.length > 1 ? " react" : " reacts") + " only after the slow step, so " + (late.length > 1 ? "they don’t" : "it doesn’t") + " appear in the rate law.</p>" : "") +
+      (S.sum.catalysts.length ? "<p>" + S.sum.catalysts.map(spH).join(", ") + " isn’t in the overall equation, but it’s a reactant in the slow step, so it belongs in the rate law. (It’s used up in step 1 and given back later, which makes it a catalyst: <a href=\"/ap-chemistry/unit-5/5-11-catalysis/\">Topic 5.11</a>.)</p>" : "") +
+      "<p>The experiment gives " + rlH(S.exp) + ". " + (S.ok ? "That matches, so the mechanism is <b>consistent</b> with the data. (Consistent, not proven.)" :
+        "That doesn’t match, so the mechanism is <b>ruled out</b>.") + "</p>";
+  }
+  document.getElementById("t-check").addEventListener("click", function(){
+    var ins = S.boxes.map(function(k, i){ return document.getElementById("t-e" + i); });
+    var v = ins.map(function(el){ return el.value.trim() === "" ? NaN : APC.num(el.value); });
+    var okE = S.boxes.map(function(k, i){ return v[i] === S.want[k]; }), okC = sel.value === (S.ok ? "y" : "n");
+    okE.forEach(function(o, i){ mark(ins[i], o); });
+    mark(sel, okC);
+    if(okC && okE.every(Boolean)){
+      if(!done){ solved++; document.getElementById("t-score").textContent = solved + " solved"; }
+      done = true;
+      fb.className = "fb show good"; fb.innerHTML = "<p><b>Right.</b></p>" + answer(); return;
+    }
+    var m = [];
+    S.boxes.forEach(function(k, i){
+      if(okE[i]) return;
+      var w = S.want[k], got = v[i], name = spH(k);
+      if(isNaN(got)) m.push("Fill in the exponent on [" + name + "]. Use 0 if it doesn’t belong.");
+      else if(w === 0) m.push(name + " first reacts in " + stepTxt(S.first[k]) + ", after the slow step. Steps after the bottleneck don’t change the rate, so the exponent on [" + name + "] is 0.");
+      else if(got === S.coef[k]) m.push("You used the coefficient of " + name + " in the overall equation. The exponents come from the slow step, where " + name + " has a coefficient of " + w + ".");
+      else if(got === 0) m.push(S.coef[k] == null ? name + " isn’t in the overall equation, but it’s a reactant in the slow step, so [" + name + "] belongs in the rate law." :
+        name + " is a reactant in the slow step, so [" + name + "] belongs in the rate law.");
+      else m.push("The exponent on [" + name + "] is its coefficient in the slow step, step 1.");
+    });
+    if(!okC){
+      if(sel.value === "") m.push("Choose whether the mechanism is consistent with the experimental rate law.");
+      else if(S.ok) m.push("The rate law from the slow step matches the experimental rate law, so the mechanism is consistent with the data. Matching is all it takes (though it still doesn’t prove the mechanism).");
+      else m.push("Compare the slow step’s rate law, " + rlH(S.pred) + ", with the experimental one, " + rlH(S.exp) + ". They don’t match, so the mechanism is ruled out.");
+    }
+    fb.className = "fb show bad"; fb.innerHTML = "<p><b>Not yet.</b></p>" + m.map(function(s){ return "<p>" + s + "</p>"; }).join("");
+  });
+  document.getElementById("t-show").addEventListener("click", function(){
+    done = true;
+    S.boxes.forEach(function(k, i){ var el = document.getElementById("t-e" + i); el.value = S.want[k]; mark(el, true); });
+    sel.value = S.ok ? "y" : "n"; mark(sel, true);
+    fb.className = "fb show hint"; fb.innerHTML = "<p>Here’s the answer. Try the next one on your own.</p>" + answer();
+  });
+  document.getElementById("t-new").addEventListener("click", load);
+  load();
+})();
+
+/* ---------- practice ---------- */
+function M(steps){ return APC.mech(steps.map(function(s){ return {eq:s[0], s:s[1]}; })); }
+var RL = function(s){ return "rate = <i>k</i>" + s; };
+
+APC.mc(document.getElementById("mc"), document.getElementById("mc-score"), [
+ {q:"In a reaction mechanism, the rate-limiting step is",
+  c:["always the first step of the mechanism",
+     "the slowest step, which sets the rate of the overall reaction",
+     "the step with the greatest number of reactant particles",
+     "the fastest step, because it makes the most product"],
+  a:1,
+  e:"The overall reaction can’t go faster than its slowest step, just as a line can’t move faster than its slowest checkpoint. The slow step is often the first one, but it doesn’t have to be (A). In Topic 5.9 it comes second. The number of particles in a step (C) doesn’t decide which step is slow."},
+
+ {q:"Nitryl chloride decomposes by the mechanism shown." + M([["NO2Cl(g) -> NO2(g) + Cl(g)", "slow"], ["NO2Cl(g) + Cl(g) -> NO2(g) + Cl2(g)", "fast"]]) +
+    "Which rate law is consistent with this mechanism?",
+  c:[RL("[NO<sub>2</sub>Cl]<sup>2</sup>"), RL("[NO<sub>2</sub>Cl][Cl]"), RL("[NO<sub>2</sub>Cl]"), RL("[NO<sub>2</sub>]<sup>2</sup>[Cl<sub>2</sub>]")],
+  a:2,
+  e:"Step 1 is slow, and one NO<sub>2</sub>Cl molecule falls apart in it, so rate = <i>k</i>[NO<sub>2</sub>Cl]. (A) uses the coefficient from the overall equation. (B) is the rate law of step 2, which is fast and contains the intermediate Cl. Products don’t appear in the rate law (D)."},
+
+ {q:"Below about 225 °C, the reaction [[NO2(g) + CO(g) -> NO(g) + CO2(g)]] is thought to happen by the mechanism shown. The experimental rate law is rate = <i>k</i>[NO<sub>2</sub>]<sup>2</sup>." +
+    M([["2NO2(g) -> NO3(g) + NO(g)", "slow"], ["NO3(g) + CO(g) -> NO2(g) + CO2(g)", "fast"]]) +
+    "Which of the following best explains why [CO] doesn’t appear in the rate law?",
+  c:["CO reacts only in a fast step that comes after the rate-limiting step.",
+     "CO is an intermediate, and intermediates can’t appear in a rate law.",
+     "CO is a catalyst, so it’s regenerated in step 2.",
+     "The coefficient of CO in the overall equation is 1."],
+  a:0,
+  e:"Step 2 can only go as fast as step 1 supplies NO<sub>3</sub>, so adding CO doesn’t speed up the reaction. CO is a reactant in the overall equation, not an intermediate (B) or a catalyst (C). Using the coefficient of 1 (D) would wrongly make the reaction first order in CO."},
+
+ {q:"A proposed mechanism’s steps add up to the overall equation, every step is unimolecular or bimolecular, and its predicted rate law matches the experimental rate law. Which conclusion is justified?",
+  c:["The mechanism has been proven correct.",
+     "No other mechanism could give the same rate law.",
+     "The first step of the mechanism must be the rate-limiting step.",
+     "The mechanism is consistent with the data, but another mechanism might be too."],
+  a:3,
+  e:"Passing all three tests makes a mechanism acceptable, not proven (A). Different mechanisms can predict the same rate law (B), and Topic 5.9 has an example. None of the tests says which step has to be slow (C)."},
+
+ {q:"A reaction happens by the mechanism shown." + M([["2A -> X", "slow"], ["X + B -> C", "fast"]]) +
+    "If [A] is cut in half and [B] is doubled, how does the rate change?",
+  c:["It decreases by a factor of 4.", "It decreases by a factor of 2.", "It stays the same.", "It doubles."],
+  a:0,
+  e:"The slow step gives rate = <i>k</i>[A]<sup>2</sup>. Halving [A] multiplies the rate by (½)<sup>2</sup> = ¼. B reacts only in the fast step, so doubling [B] has no effect. (B) leaves out the square, and (C) treats [B] as part of the rate law."},
+
+ {q:"The reaction [[2NO2(g) + F2(g) -> 2NO2F(g)]] has the experimental rate law rate = <i>k</i>[NO<sub>2</sub>][F<sub>2</sub>]. Which proposed mechanism is consistent with this rate law?",
+  c:["Step 1: [[2NO2(g) -> N2O4(g)]] (slow)<br>Step 2: [[N2O4(g) + F2(g) -> 2NO2F(g)]] (fast)",
+     "One step: [[2NO2(g) + F2(g) -> 2NO2F(g)]]",
+     "Step 1: [[NO2(g) + F2(g) -> NO2F(g) + F(g)]] (slow)<br>Step 2: [[NO2(g) + F(g) -> NO2F(g)]] (fast)",
+     "Step 1: [[F2(g) -> 2F(g)]] (slow)<br>Step 2: [[2NO2(g) + 2F(g) -> 2NO2F(g)]] (fast)"],
+  a:2,
+  e:"(C) adds up to the overall equation, both of its steps are bimolecular, and its slow step gives rate = <i>k</i>[NO<sub>2</sub>][F<sub>2</sub>]. (A) predicts rate = <i>k</i>[NO<sub>2</sub>]<sup>2</sup>. (B) is termolecular and predicts rate = <i>k</i>[NO<sub>2</sub>]<sup>2</sup>[F<sub>2</sub>]. (D) predicts rate = <i>k</i>[F<sub>2</sub>], and its step 2 would need four particles to collide at once."},
+
+ {q:"The overall reaction [[2X + Y -> X2Y]] has the experimental rate law rate = <i>k</i>[X][Y]. The first step of the mechanism is the rate-limiting step. Which of the following could be that first step?",
+  c:["[[2X -> X2]]", "[[X + Y -> XY]]", "[[2X + Y -> X2Y]]", "[[X2 + Y -> X2Y]]"],
+  a:1,
+  e:"When step 1 is slow, the rate law is step 1’s rate law, so step 1 must bring together one X and one Y. (A) would give rate = <i>k</i>[X]<sup>2</sup>. (C) would give rate = <i>k</i>[X]<sup>2</sup>[Y], and it’s termolecular. (D) can’t be the first step, because X<sub>2</sub> isn’t there at the start."},
+
+ {q:"A student proposes the mechanism shown for [[2NO(g) + Br2(g) -> 2NOBr(g)]]." +
+    M([["NO(g) + Br2(g) <=> NOBr2(g)", "fast"], ["NOBr2(g) + NO(g) -> 2NOBr(g)", "slow"]]) +
+    "The student writes the rate law for the overall reaction as rate = <i>k</i>[NOBr<sub>2</sub>][NO]. What’s wrong with this rate law?",
+  c:["The first step of a mechanism is always the rate-limiting step, so step 1 must be the slow step.",
+     "Step 2 is termolecular, so it can’t be the slow step.",
+     "It leaves out [NOBr], the product of the slow step.",
+     "NOBr<sub>2</sub> is an intermediate, so its concentration can’t appear in the rate law for the overall reaction."],
+  a:3,
+  e:"NOBr<sub>2</sub> is made in step 1 and used up in step 2. It isn’t mixed in at the start, so its concentration can’t be measured or controlled like a reactant’s. When the slow step comes after a fast step, its rate law has to be rewritten without the intermediate, which is Topic 5.9. Any step can be the slow one (A), step 2 is bimolecular (B), and products don’t appear in a rate law (C)."}
+]);
+
+APC.frq(document.getElementById("frq"), [
+ {q:"<p>The reaction [[H2(g) + 2ICl(g) -> I2(g) + 2HCl(g)]] was studied at constant temperature. The initial rate was measured in three experiments.</p>" +
+    '<div class="tablewrap"><table class="bca data"><tr><th>Experiment</th><th>[H<sub>2</sub>]<sub>0</sub> (M)</th><th>[ICl]<sub>0</sub> (M)</th><th>Initial rate (M/s)</th></tr>' +
+    "<tr><td>1</td><td>0.10</td><td>0.10</td><td>1.5 × 10<sup>−3</sup></td></tr>" +
+    "<tr><td>2</td><td>0.20</td><td>0.10</td><td>3.0 × 10<sup>−3</sup></td></tr>" +
+    "<tr><td>3</td><td>0.10</td><td>0.30</td><td>4.5 × 10<sup>−3</sup></td></tr></table></div>" +
+    "<p>(a) Determine the order of the reaction with respect to H<sub>2</sub> and with respect to ICl. Justify each answer using the data.</p>" +
+    "<p>(b) Write the rate law for the reaction, and calculate the value of <i>k</i>, including units.</p>" +
+    "<p>(c) A student proposes that the reaction happens in a single elementary step. Give two reasons this proposal is unlikely.</p>" +
+    "<p>(d) Another mechanism is proposed.</p>" + M([["H2(g) + ICl(g) -> HI(g) + HCl(g)", "slow"], ["HI(g) + ICl(g) -> I2(g) + HCl(g)", "fast"]]) +
+    "<p>(i) Show that the mechanism is consistent with the overall equation, and identify the intermediate.</p><p>(ii) Show that the mechanism is consistent with the rate law from part (b).</p>",
+  m:"<p><b>(a)</b> From experiment 1 to 2, [H<sub>2</sub>] doubles with [ICl] held constant, and the rate doubles (3.0 ÷ 1.5 = 2), so the reaction is <b>first order in H<sub>2</sub></b>. From experiment 1 to 3, [ICl] triples with [H<sub>2</sub>] held constant, and the rate triples (4.5 ÷ 1.5 = 3), so it’s <b>first order in ICl</b>.</p>" +
+    "<p><b>(b)</b> Rate = <i>k</i>[H<sub>2</sub>][ICl]. Using experiment 1: <i>k</i> = (1.5 × 10<sup>−3</sup> M/s) ÷ (0.10 M × 0.10 M) = <b>0.15 M<sup>−1</sup> s<sup>−1</sup></b>.</p>" +
+    "<p><b>(c)</b> A single step would be termolecular: one H<sub>2</sub> and two ICl colliding at the same instant, which is rare. And a single elementary step would have the rate law rate = <i>k</i>[H<sub>2</sub>][ICl]<sup>2</sup>, second order in ICl, but the data show the reaction is first order in ICl.</p>" +
+    "<p><b>(d)(i)</b> Adding the steps gives H<sub>2</sub> + 2ICl + HI → HI + I<sub>2</sub> + 2HCl. HI appears on both sides and cancels, leaving H<sub>2</sub> + 2ICl → I<sub>2</sub> + 2HCl, the overall equation. HI is the <b>intermediate</b>: it’s made in step 1 and used up in step 2.</p>" +
+    "<p><b>(ii)</b> Step 1 is the slow step, and it comes first, so its rate law is the rate law for the reaction. It’s bimolecular, with one H<sub>2</sub> and one ICl, so rate = <i>k</i>[H<sub>2</sub>][ICl]. That matches part (b), so the mechanism is consistent with the data.</p>"},
+
+ {q:"<p>In the presence of iodide ions, hydrogen peroxide decomposes: [[2H2O2(aq) -> 2H2O(l) + O2(g)]]. Experiments show that rate = <i>k</i>[H<sub>2</sub>O<sub>2</sub>][I<sup>−</sup>]. The proposed mechanism is shown.</p>" +
+    M([["H2O2(aq) + I^-(aq) -> H2O(l) + IO^-(aq)", "slow"], ["H2O2(aq) + IO^-(aq) -> H2O(l) + O2(g) + I^-(aq)", "fast"]]) +
+    "<p>(a) Show that the mechanism is consistent with the overall equation, and identify the intermediate.</p>" +
+    "<p>(b) Write the rate law predicted by the mechanism, and explain whether it is consistent with the experimental rate law.</p>" +
+    "<p>(c) I<sup>−</sup> doesn’t appear in the overall equation, but [I<sup>−</sup>] appears in the rate law. Explain why.</p>" +
+    "<p>(d) A student says, “Doubling [I<sup>−</sup>] won’t change the rate, because I<sup>−</sup> is given back in step 2 and isn’t used up.” Do you agree? Justify your answer.</p>" +
+    "<p>(e) Suppose instead that step 2 were the slow step. Explain why you couldn’t write the rate law for the overall reaction by reading it off step 2.</p>",
+  m:"<p><b>(a)</b> Adding the steps gives 2H<sub>2</sub>O<sub>2</sub> + I<sup>−</sup> + IO<sup>−</sup> → 2H<sub>2</sub>O + IO<sup>−</sup> + O<sub>2</sub> + I<sup>−</sup>. I<sup>−</sup> and IO<sup>−</sup> appear on both sides and cancel, leaving 2H<sub>2</sub>O<sub>2</sub> → 2H<sub>2</sub>O + O<sub>2</sub>. The <b>intermediate is IO<sup>−</sup></b>: it’s made in step 1 and used up in step 2. (I<sup>−</sup> works the other way around: it’s used up in step 1 and made again in step 2, which makes it a catalyst, as in Topic 5.11.)</p>" +
+    "<p><b>(b)</b> The first step is slow, so its rate law is the rate law for the reaction. It’s bimolecular: rate = <i>k</i>[H<sub>2</sub>O<sub>2</sub>][I<sup>−</sup>]. That matches the experimental rate law, so the mechanism is <b>consistent</b> with it.</p>" +
+    "<p><b>(c)</b> I<sup>−</sup> is a reactant in the slow step. The rate of the slow step depends on how often H<sub>2</sub>O<sub>2</sub> and I<sup>−</sup> collide, so [I<sup>−</sup>] affects the rate even though I<sup>−</sup> isn’t used up overall.</p>" +
+    "<p><b>(d)</b> <b>Disagree.</b> The rate law is first order in I<sup>−</sup>, so doubling [I<sup>−</sup>] doubles the rate. Being given back means I<sup>−</sup> isn’t used up. It doesn’t mean I<sup>−</sup> has no effect: twice as much I<sup>−</sup> means twice as many H<sub>2</sub>O<sub>2</sub>–I<sup>−</sup> collisions per second in the slow step.</p>" +
+    "<p><b>(e)</b> Step 2’s rate law would be rate = <i>k</i><sub>2</sub>[H<sub>2</sub>O<sub>2</sub>][IO<sup>−</sup>], which contains the intermediate IO<sup>−</sup>. IO<sup>−</sup> isn’t added at the start, so its concentration can’t be measured or controlled like a reactant’s. It would have to be replaced with concentrations of species you can control, which is what Topic 5.9 is about.</p>"}
+]);
+</script>
 </body>
 </html>
