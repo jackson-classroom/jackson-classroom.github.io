@@ -8,6 +8,38 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/ap-chemistry/topic.css">
+<style>
+.plot{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line-soft);border-radius:3px}
+.plot.wide{min-width:460px}
+.plot text{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:13px;fill:#3A4558}
+.plot .lab{font-weight:600}
+.plot .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.1em;fill:#5B6577}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0}
+.mini.int{border-top:3px solid #1D5FA8}
+.mini.cat{border-top:3px solid #2E6B47}
+.mini.ts{border-top:3px solid #5B6577}
+.mini .mech{margin:10px 0 0;padding:2px 10px}
+.mini .mech .st{grid-template-columns:minmax(0,1fr) auto}
+.mini .mech .sn{display:none}
+.steps-how{counter-reset:s;list-style:none;padding:0}
+.steps-how li{counter-increment:s;position:relative;padding-left:34px}
+.steps-how li::before{content:counter(s);position:absolute;left:0;top:1px;width:23px;height:23px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center}
+.stage{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc-dk);margin:16px 0 0}
+.sum-line .eqn{line-height:2.1}
+.ctlrow{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.ctlrow label{font-size:15.5px;color:var(--ink2)}
+select.pick{font-family:var(--mono);font-size:13.5px;padding:7px 9px;border:1px solid var(--line);border-radius:3px;background:#fff;color:var(--ink);max-width:100%}
+.calc select.ans{width:auto;min-width:160px;font-family:var(--mono);font-size:14px;padding:7px 9px;border:1px solid var(--line);border-radius:3px;background:#fff;color:var(--ink)}
+.calc select.ans.ok{border-color:var(--ok);background:var(--ok-bg)}
+.calc select.ans.no{border-color:var(--no);background:var(--no-bg)}
+.calc label .eqn{font-size:17px}
+#t-roles{max-width:440px}
+.step{font-size:16px;color:var(--ink2);margin:18px 0 0}
+#t-ov .choice.sel{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+#t-ov .choice.right{background:var(--ok-bg);border-color:var(--ok);box-shadow:none}
+#t-ov .choice.wrong{background:var(--no-bg);border-color:var(--no);box-shadow:none}
+.key{display:inline-flex;flex-wrap:wrap;gap:4px 14px;font-size:14.5px;color:var(--ink2);margin:4px 0 0}
+</style>
 </head>
 <body>
 
@@ -24,31 +56,573 @@
   <div class="eyebrow">AP Chemistry · Unit 5 Kinetics · Topic 5.7</div>
   <h1>Introduction to Reaction <em>Mechanisms</em></h1>
   <p class="lede">Most reactions don’t happen in a single step. A mechanism is a proposed sequence of elementary steps, and the steps have to add up to the overall balanced equation.</p>
+  <p class="lo-line"><b>Learning objective 5.7.A</b> Identify the components of a reaction mechanism.</p>
 
   <div class="board" aria-label="Key ideas in this topic">
-    <div class="idea"><span class="code">Q1</span><span class="lq">What really happens, step by step?</span><span class="d">Mechanisms as a series of elementary reactions</span></div>
-    <div class="idea"><span class="code">Q2</span><span class="lq">What’s an intermediate?</span><span class="d">A species made in one step and used up in a later one</span></div>
-    <div class="idea"><span class="code">Q3</span><span class="lq">Does the mechanism add up?</span><span class="d">Summing the steps to get the overall equation</span></div>
+    <a class="idea" href="#mechanism"><span class="code">Q1</span><span class="lq">What really happens, step by step?</span><span class="d">Mechanisms as a series of elementary reactions</span></a>
+    <a class="idea" href="#addup"><span class="code">Q2</span><span class="lq">Does the mechanism add up?</span><span class="d">Summing the steps to get the overall equation</span></a>
+    <a class="idea" href="#intermediates"><span class="code">Q3</span><span class="lq">What’s an intermediate?</span><span class="d">A species made in one step and used up in a later one</span></a>
     <div class="board-foot"><span><b>Unit 5</b> Kinetics · 7–9% of the AP Exam</span><span><b>Before this</b> <a href="/ap-chemistry/unit-5/5-4-elementary-reactions/">5.4 Elementary Reactions</a></span></div>
   </div>
+
+  <nav class="jump" aria-label="Jump to a section">
+    <a href="#mechanism">Step by step</a>
+    <a href="#addup">Adding the steps</a>
+    <a href="#intermediates">Intermediates</a>
+    <a href="#evidence">Evidence for a mechanism</a>
+    <a href="#sum">Add up the steps</a>
+    <a href="#trainer">Take apart a mechanism</a>
+    <a href="#check">Check yourself</a>
+  </nav>
 </header>
 
-<section id="tools">
-  <div class="sec-head"><span class="tag plain">Coming soon</span><h2>Tools and practice</h2></div>
-  <div class="soon-card"><p>Interactive tools, worked examples, and AP-style practice for Topic 5.7 aren’t posted yet. The three questions above are the ones this topic answers.</p></div>
+<!-- =========================================================
+     5.7.A.1  A SERIES OF ELEMENTARY STEPS
+     ========================================================= -->
+<section id="mechanism">
+  <div class="sec-head"><span class="tag">5.7.A.1</span><h2>What really happens, step by step?</h2></div>
+  <div class="def">
+    <span class="ek">5.7.A.1</span>
+    <div class="term">A series of elementary steps</div>
+    <p>A reaction mechanism consists of a series of elementary reactions, or steps, that occur in order to convert reactants into products.</p>
+  </div>
+  <p>A balanced equation tells you what you start with and what you end up with. It doesn’t tell you how the atoms get there. A <b>reaction mechanism</b> does. It lists the elementary steps, the single collisions or events from <a href="/ap-chemistry/unit-5/5-4-elementary-reactions/">Topic 5.4</a>, that turn the reactants into the products.</p>
+  <p>Think of a recipe. “Flour + eggs + sugar → cake” is the overall equation. The numbered instructions are the mechanism.</p>
+
+  <h3>Back to NO<sub>2</sub> + CO</h3>
+  <p>In Topic 5.4, the reaction <span data-eq="NO2(g) + CO(g) -> NO(g) + CO2(g)"></span> had a puzzle. Below about 225 °C its rate law is rate = <i>k</i>[NO<sub>2</sub>]<sup>2</sup>, which doesn’t match one NO<sub>2</sub> hitting one CO. The accepted explanation is that at low temperature the reaction happens in two steps:</p>
+  <div data-mech="2NO2(g) -> NO3(g) + NO(g) ; NO3(g) + CO(g) -> NO2(g) + CO2(g)"></div>
+  <div class="tablewrap"><svg class="plot wide" id="fig-steps" viewBox="0 0 560 250" role="img" aria-label="Particle drawing of the two steps. Step 1: two NO2 molecules collide and come apart as NO3 and NO. Step 2: NO3 collides with CO and they come apart as NO2 and CO2. NO3 is highlighted in both steps."></svg></div>
+  <p class="key" id="fig-key"></p>
+  <ol>
+    <li><b>Step 1.</b> Two NO<sub>2</sub> molecules collide, and an O atom moves from one to the other. Out come NO<sub>3</sub> and NO.</li>
+    <li><b>Step 2.</b> The NO<sub>3</sub> collides with a CO molecule and hands it an O atom. Out come NO<sub>2</sub> and CO<sub>2</sub>.</li>
+  </ol>
+  <p>Each step is an elementary reaction, so everything from Topic 5.4 applies to each step on its own: you can count its molecularity and write its rate law from its coefficients. Both steps here are bimolecular. The overall equation is not an elementary step, so you can’t do either of those things with it.</p>
+  <div class="note"><b>A mechanism is a proposal.</b> Nobody watches the individual collisions. Chemists propose a mechanism and then check it against the evidence. A mechanism has to add up to the overall equation (next section), and its predicted rate law has to match the experimental one (<a href="/ap-chemistry/unit-5/5-8-reaction-mechanism-and-rate-law/">Topic 5.8</a>).</div>
+</section>
+
+<!-- =========================================================
+     5.7.A.2  ADDING THE STEPS
+     ========================================================= -->
+<section id="addup">
+  <div class="sec-head"><span class="tag">5.7.A.2</span><h2>Does the mechanism add up?</h2></div>
+  <div class="def">
+    <span class="ek">5.7.A.2</span>
+    <div class="term">The steps add up to the overall equation</div>
+    <p>The elementary steps when combined should align with the overall balanced equation of a chemical reaction.</p>
+  </div>
+  <p>Add the steps the way you’d add two math equations:</p>
+  <ol class="steps-how">
+    <li>Write every reactant from every step on the left, and every product from every step on the right.</li>
+    <li>Cancel anything that appears on both sides. Cancel only as much as is on both sides.</li>
+    <li>Combine what’s left. It should be the balanced overall equation.</li>
+  </ol>
+
+  <h3>Worked example: NO<sub>2</sub> + CO</h3>
+  <div class="chain"><span>Everything:</span><span id="ex1-all" class="sum-line"></span></div>
+  <p>NO<sub>3</sub> is on both sides once, so it cancels completely. NO<sub>2</sub> is on the left twice and on the right once, so one cancels and one is left on the left.</p>
+  <div data-mech="2NO2(g) -> NO3(g) + NO(g) ; NO3(g) + CO(g) -> NO2(g) + CO2(g)" data-overall data-cancel></div>
+  <p>That’s the overall equation, so this mechanism passes the first test.</p>
+
+  <h3>Worked example: 2NO<sub>2</sub>Cl → 2NO<sub>2</sub> + Cl<sub>2</sub></h3>
+  <p>Sometimes the same species shows up in more than one step on the same side. Then you combine them.</p>
+  <div data-mech="NO2Cl(g) -> NO2(g) + Cl(g) ; NO2Cl(g) + Cl(g) -> NO2(g) + Cl2(g)" data-overall data-cancel></div>
+  <p>The Cl atom made in step 1 is used in step 2, so it cancels. One NO<sub>2</sub>Cl on the left of each step makes 2NO<sub>2</sub>Cl, and one NO<sub>2</sub> on the right of each step makes 2NO<sub>2</sub>.</p>
+
+  <div class="note"><b>Adding up is necessary, but it isn’t enough.</b> If the steps don’t add up to the overall equation, the mechanism is wrong. If they do, it still has to pass the other tests: each step should be reasonable (unimolecular or bimolecular, since termolecular steps are rare), and the mechanism has to match the experimental rate law. That last test is <a href="/ap-chemistry/unit-5/5-8-reaction-mechanism-and-rate-law/">Topic 5.8</a>.</div>
+</section>
+
+<!-- =========================================================
+     5.7.A.3  INTERMEDIATES
+     ========================================================= -->
+<section id="intermediates">
+  <div class="sec-head"><span class="tag">5.7.A.3</span><h2>What’s an intermediate?</h2></div>
+  <div class="def">
+    <span class="ek">5.7.A.3</span>
+    <div class="term">Made, then used up</div>
+    <p>A reaction intermediate is produced by some elementary steps and consumed by others, such that it is present only while a reaction is occurring.</p>
+  </div>
+  <p>NO<sub>3</sub> is a <b>reaction intermediate</b>. It’s made in step 1 and used up in step 2. That’s why it cancels when you add the steps, and why it isn’t in the overall equation.</p>
+  <p>An intermediate is a real substance. It exists for longer than one collision, and in principle you could detect it. But it doesn’t build up. As fast as it’s made, later steps use it, so it’s there only while the reaction is running.</p>
+  <div class="tablewrap"><svg class="plot wide" id="fig-conc" viewBox="0 0 560 300" role="img" aria-label="Graph of concentration against time for a two-step reaction. The reactant starts high and falls to zero. The product starts at zero and rises to the top. The intermediate starts at zero, rises to a small peak, and falls back to zero."></svg></div>
+  <p class="figcap">A two-step reaction, reactant → intermediate → product. The intermediate starts at zero, rises while the reaction gets going, and drops back to zero as the reaction finishes.</p>
+
+  <h3>How to spot one</h3>
+  <p>Look for a species that’s a <b>product</b> in one step and a <b>reactant</b> in a later step. It should cancel completely when you add the steps up.</p>
+  <p>Two other things are easy to mix up with an intermediate:</p>
+  <div class="grid3">
+    <div class="mini int"><div class="n">Intermediate</div><h4>Made first, then used up</h4><p>In the mechanism, but not in the overall equation. Starts at zero and ends at zero.</p><div data-mech="2NO2(g) -> NO3(g) + NO(g) ; NO3(g) + CO(g) -> NO2(g) + CO2(g)" data-mark="NO3:int"></div></div>
+    <div class="mini cat"><div class="n">Catalyst</div><h4>Used first, then made again</h4><p>Also not in the overall equation, but it’s there before the reaction starts and after it ends. More in <a href="/ap-chemistry/unit-5/5-11-catalysis/">Topic 5.11</a>.</p><div data-mech="H2O2(aq) + I^-(aq) -> H2O(l) + IO^-(aq) ; H2O2(aq) + IO^-(aq) -> H2O(l) + O2(g) + I^-(aq)" data-mark="I^-:cat IO^-:int"></div></div>
+    <div class="mini ts"><div class="n">Transition state</div><h4>The top of one step’s hill</h4><p>Not a substance at all. It lasts about one molecular vibration and can’t be isolated (<a href="/ap-chemistry/unit-5/5-6-reaction-energy-profile/">Topic 5.6</a>). It never appears in a mechanism.</p></div>
+  </div>
+  <p>In the catalyst example, I<sup>−</sup> is used in step 1 and made again in step 2, so it’s a catalyst. IO<sup>−</sup> is made in step 1 and used in step 2, so it’s an intermediate. Order is what tells them apart.</p>
+  <div class="note"><b>Watch for partial canceling.</b> NO<sub>2</sub> appears on both sides of the NO<sub>2</sub> + CO mechanism, but it isn’t an intermediate. Two are used and only one is made, so one NO<sub>2</sub> is used up overall. It’s a reactant. An intermediate cancels completely.</div>
+</section>
+
+<!-- =========================================================
+     5.7.A.4  EVIDENCE FOR A MECHANISM
+     ========================================================= -->
+<section id="evidence">
+  <div class="sec-head"><span class="tag">5.7.A.4</span><h2>How do chemists choose between mechanisms?</h2></div>
+  <div class="def">
+    <span class="ek">5.7.A.4</span>
+    <div class="term">Detecting an intermediate</div>
+    <p>Experimental detection of a reaction intermediate is a common way to build evidence in support of one reaction mechanism over an alternative mechanism.</p>
+  </div>
+  <p>Different mechanisms can add up to the same overall equation. Here are two that have been proposed for <span data-eq="2NO(g) + O2(g) -> 2NO2(g)"></span>:</p>
+  <p class="eqlab">Mechanism 1: intermediate N<sub>2</sub>O<sub>2</sub></p>
+  <div data-mech="2NO(g) <=> N2O2(g) | fast ; N2O2(g) + O2(g) -> 2NO2(g) | slow" data-overall data-mark="N2O2:int"></div>
+  <p class="eqlab">Mechanism 2: intermediate NO<sub>3</sub></p>
+  <div data-mech="NO(g) + O2(g) <=> NO3(g) | fast ; NO3(g) + NO(g) -> 2NO2(g) | slow" data-overall data-mark="NO3:int"></div>
+  <p>Both add up correctly, and in <a href="/ap-chemistry/unit-5/5-9-pre-equilibrium-approximation/">Topic 5.9</a> you’ll see that both predict the same rate law. So rate measurements can’t tell them apart.</p>
+  <p>The intermediates are different, though. If an experiment picks up N<sub>2</sub>O<sub>2</sub> in the reaction mixture while the reaction is running, that supports mechanism 1. If it picks up NO<sub>3</sub>, that supports mechanism 2. Intermediates are usually detected by spectroscopy, which picks up the light a species absorbs (<a href="/ap-chemistry/unit-3/3-11-spectroscopy-and-the-electromagnetic-spectrum/">Topic 3.11</a>).</p>
+  <div class="note"><b>Evidence supports a mechanism. It never proves one.</b> Finding the intermediate a mechanism predicts makes that mechanism more convincing. Not finding it is weaker evidence against it, because many intermediates last too short a time, or stay at too low a concentration, to detect.</div>
+</section>
+
+<!-- =========================================================
+     INTERACTIVE: ADD UP THE STEPS
+     ========================================================= -->
+<section id="sum">
+  <div class="sec-head"><span class="tag">Interactive</span><h2>Add up the steps</h2></div>
+  <p>Pick a mechanism and step through the addition. Each coefficient is written out as separate particles, so you can cancel them one at a time.</p>
+  <div class="card">
+    <div class="card-label"><span>Summing a mechanism</span></div>
+    <div class="ctlrow"><label for="s-pick">Mechanism</label><select class="pick" id="s-pick"></select></div>
+    <p class="stage" id="s-stage"></p>
+    <div id="s-body" aria-live="polite"></div>
+    <div class="fb show hint" id="s-cap"></div>
+    <div class="btn-row">
+      <button type="button" class="ghost" id="s-back">← Back</button>
+      <button type="button" id="s-next">Next →</button>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     TRAINER: TAKE APART A MECHANISM
+     ========================================================= -->
+<section id="trainer">
+  <div class="sec-head"><span class="tag">Interactive</span><h2>Take apart a mechanism</h2></div>
+  <p>A new mechanism each time. Give every species its role, then pick the overall equation.</p>
+  <div class="card">
+    <div class="card-label"><span>Components of a mechanism</span><span class="score" id="t-score">0 solved</span></div>
+    <div id="t-mech"></div>
+    <p class="step">1. What is each species?</p>
+    <div class="calc" id="t-roles"></div>
+    <p class="step">2. Which is the overall equation?</p>
+    <div class="choices" id="t-ov"></div>
+    <div class="fb" id="t-fb" aria-live="polite"></div>
+    <div class="btn-row">
+      <button type="button" id="t-check">Check</button>
+      <button type="button" class="ghost" id="t-show">Show the answer</button>
+      <button type="button" class="ghost" id="t-new">New mechanism →</button>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     PRACTICE
+     ========================================================= -->
+<section id="check">
+  <div class="sec-head"><span class="tag plain">AP practice</span><h2>Check yourself</h2></div>
+  <p>Eight multiple-choice questions written in AP style, then two written responses.</p>
+  <p class="score" id="mc-score" style="margin:0"></p>
+  <div class="card" id="mc"></div>
+  <div class="card" id="frq"></div>
 
   <div class="next">
-    <div><p class="nt">Up next: 5.8 Reaction Mechanism and Rate Law</p><p>The rate-determining step · rate laws from mechanisms · testing a proposed mechanism</p></div>
+    <div><p class="nt">Up next: 5.8 Reaction Mechanism and Rate Law</p><p>The rate-limiting step · rate laws from mechanisms · testing a proposed mechanism</p></div>
     <a href="/ap-chemistry/unit-5/5-8-reaction-mechanism-and-rate-law/">Go to 5.8 →</a>
   </div>
 </section>
 
 <footer>
-  <p>Topic 5.7 Introduction to Reaction Mechanisms, following the AP Chemistry course framework.</p>
+  <p>Topic 5.7 Introduction to Reaction Mechanisms, following the AP Chemistry course framework (Learning Objective 5.7.A). The NO<sub>2</sub> + CO, NO<sub>2</sub>Cl, NO + O<sub>2</sub>, ozone, chloroform, and iodide-catalyzed H<sub>2</sub>O<sub>2</sub> mechanisms are standard textbook examples. Practice questions are original and written in AP style, and the trainer picks a new mechanism every time.</p>
   <p><a href="/ap-chemistry/unit-5/">← Unit 5 — Kinetics</a></p>
 </footer>
 
 </div><!-- /wrap -->
 
+<script src="/ap-chemistry/topic.js"></script>
+<script src="/ap-chemistry/particles.js"></script>
+<script>
+/* ---------- helpers ---------- */
+var BLUE = "#1D5FA8", AMBER = "#A8670F", INK = "#151D2E";
+function mark(el, ok){ el.classList.toggle("ok", ok); el.classList.toggle("no", !ok); }
+// species string without coefficient, e.g. "NO2(g)", "I^-(aq)"
+function one(p){ return APC.spStr(p, 1); }
+// HTML for a species key, without state: "NO<sub>3</sub>", "I<sup>−</sup>"
+function nm(S, key){ var p = S.info[key]; return APC.term({n:1, f:p.f, z:p.z, st:""}); }
+function steps(list){ return list.map(function(s){ return typeof s === "string" ? {eq:s} : s; }); }
+
+/* ---------- figure: the two steps as particles ---------- */
+(function(){
+  PART.MOL.NO3 = [["O",-12,7],["O",12,7],["O",0,-14],["N",0,0]];
+  var h = "", cols = [125, 225, 350, 455], rows = [{y:72, l:"Step 1", sp:["NO2", "NO2", "NO3", "NO"], f:["NO₂", "NO₂", "NO₃", "NO"]},
+                                                 {y:182, l:"Step 2", sp:["NO3", "CO", "NO2", "CO2"], f:["NO₃", "CO", "NO₂", "CO₂"]}];
+  rows.forEach(function(r){
+    h += '<text class="mono" x="16" y="' + (r.y + 4) + '">' + r.l.toUpperCase() + "</text>";
+    r.sp.forEach(function(sp, i){
+      var x = cols[i];
+      if(sp === "NO3") h += '<rect x="' + (x - 32) + '" y="' + (r.y - 34) + '" width="64" height="86" rx="7" fill="#DCE7F5"/>';
+      h += '<g transform="translate(' + x + " " + r.y + ') scale(1.3)">' + PART.particle(sp, 0, 0, 0) + "</g>";
+      h += '<text x="' + x + '" y="' + (r.y + 42) + '" text-anchor="middle"' + (sp === "NO3" ? ' class="lab" style="fill:' + BLUE + '"' : "") + ">" + r.f[i] + "</text>";
+    });
+    h += '<text x="175" y="' + (r.y + 6) + '" text-anchor="middle" style="font-size:20px">+</text>' +
+         '<text x="403" y="' + (r.y + 6) + '" text-anchor="middle" style="font-size:20px">+</text>' +
+         '<text x="288" y="' + (r.y + 7) + '" text-anchor="middle" style="font-size:24px">→</text>';
+  });
+  h += '<line x1="16" x2="544" y1="127" y2="127" stroke="#DFE4EB" stroke-dasharray="4 4"/>';
+  document.getElementById("fig-steps").innerHTML = h;
+  document.getElementById("fig-key").innerHTML = PART.legend(["N", "O", "C"]) + '<span><span class="sp int">NO<sub>3</sub></span> the intermediate</span>';
+})();
+
+/* ---------- worked example: everything on one line ---------- */
+(function(){
+  document.getElementById("ex1-all").innerHTML = APC.fmt("2NO2(g) + NO3(g) + CO(g) -> NO3(g) + NO(g) + NO2(g) + CO2(g)");
+})();
+
+/* ---------- figure: concentrations over time ---------- */
+(function(){
+  var W = 560, H = 300, L = 50, R = 16, T = 18, B = 40, k1 = 1, k2 = 2.5, tm = 6;
+  function X(t){ return L + t / tm * (W - L - R); }
+  function Y(c){ return T + (1.05 - c) / 1.05 * (H - T - B); }
+  function A(t){ return Math.exp(-k1 * t); }
+  function I(t){ return k1 / (k2 - k1) * (Math.exp(-k1 * t) - Math.exp(-k2 * t)); }
+  function P(t){ return 1 - A(t) - I(t); }
+  function path(f, c, w){
+    var d = "";
+    for(var i = 0; i <= 150; i++){ var t = i / 150 * tm; d += (i ? " L" : "M") + X(t).toFixed(1) + " " + Y(f(t)).toFixed(1); }
+    return '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + (w || 2.75) + '" stroke-linejoin="round" stroke-linecap="round"/>';
+  }
+  var y0 = H - B, h = "";
+  h += '<line x1="' + L + '" y1="' + y0 + '" x2="' + (W - R) + '" y2="' + y0 + '" stroke="#5B6577" stroke-width="1.5"/>' +
+       '<line x1="' + L + '" y1="' + y0 + '" x2="' + L + '" y2="' + T + '" stroke="#5B6577" stroke-width="1.5"/>' +
+       '<path d="M' + (W - R + 2) + " " + y0 + ' l-9 -4.5 v9 Z" fill="#5B6577"/><path d="M' + L + " " + (T - 2) + ' l-4.5 9 h9 Z" fill="#5B6577"/>' +
+       '<text x="' + (L + (W - L - R) / 2) + '" y="' + (H - 12) + '" text-anchor="middle">Time</text>' +
+       '<text transform="translate(' + (L - 16) + " " + (T + (y0 - T) / 2) + ') rotate(-90)" text-anchor="middle">Concentration</text>';
+  h += path(A, INK) + path(P, AMBER) + path(I, BLUE, 3.25);
+  h += '<text class="lab" x="' + X(0.55) + '" y="' + Y(0.7) + '" style="fill:' + INK + '">Reactant</text>' +
+       '<text class="lab" x="' + X(5.9) + '" y="' + (Y(1) - 8) + '" text-anchor="end" style="fill:' + AMBER + '">Product</text>' +
+       '<text class="lab" x="' + X(2.05) + '" y="' + Y(0.19) + '" style="fill:' + BLUE + '">Intermediate</text>';
+  document.getElementById("fig-conc").innerHTML = h;
+})();
+
+/* ---------- mechanisms ---------- */
+// Explorer list: real mechanisms with names and speeds. ov fixes the order of the overall equation where needed.
+var SUMS = [
+  {n:"NO₂ + CO → NO + CO₂ (below 225 °C)", st:[{eq:"2NO2(g) -> NO3(g) + NO(g)", s:"slow"}, {eq:"NO3(g) + CO(g) -> NO2(g) + CO2(g)", s:"fast"}]},
+  {n:"2NO₂Cl → 2NO₂ + Cl₂", st:[{eq:"NO2Cl(g) -> NO2(g) + Cl(g)", s:"slow"}, {eq:"NO2Cl(g) + Cl(g) -> NO2(g) + Cl2(g)", s:"fast"}]},
+  {n:"H₂ + 2ICl → I₂ + 2HCl", ov:"H2(g) + 2ICl(g) -> I2(g) + 2HCl(g)", st:[{eq:"H2(g) + ICl(g) -> HI(g) + HCl(g)", s:"slow"}, {eq:"HI(g) + ICl(g) -> I2(g) + HCl(g)", s:"fast"}]},
+  {n:"2NO + O₂ → 2NO₂", st:[{eq:"2NO(g) <=> N2O2(g)", s:"fast"}, {eq:"N2O2(g) + O2(g) -> 2NO2(g)", s:"slow"}]},
+  {n:"2O₃ → 3O₂", st:[{eq:"O3(g) <=> O2(g) + O(g)", s:"fast"}, {eq:"O(g) + O3(g) -> 2O2(g)", s:"slow"}]},
+  {n:"Cl₂ + CHCl₃ → HCl + CCl₄", st:[{eq:"Cl2(g) <=> 2Cl(g)", s:"fast"}, {eq:"Cl(g) + CHCl3(g) -> HCl(g) + CCl3(g)", s:"slow"}, {eq:"CCl3(g) + Cl(g) -> CCl4(g)", s:"fast"}]},
+  {n:"2NO + 2H₂ → N₂ + 2H₂O", ov:"2NO(g) + 2H2(g) -> N2(g) + 2H2O(g)", st:[{eq:"2NO(g) <=> N2O2(g)", s:"fast"}, {eq:"N2O2(g) + H2(g) -> N2O(g) + H2O(g)", s:"slow"}, {eq:"N2O(g) + H2(g) -> N2(g) + H2O(g)", s:"fast"}]},
+  {n:"2H₂O₂ → 2H₂O + O₂ (with I⁻)", st:[{eq:"H2O2(aq) + I^-(aq) -> H2O(l) + IO^-(aq)", s:"slow"}, {eq:"H2O2(aq) + IO^-(aq) -> H2O(l) + O2(g) + I^-(aq)", s:"fast"}]}
+];
+// Trainer bank: the ones above plus more, some with generic letters.
+var BANK = SUMS.map(function(m){ return {st:m.st.map(function(s){ return s.eq; }), ov:m.ov}; }).concat([
+  {st:["NO(g) + O2(g) <=> NO3(g)", "NO3(g) + NO(g) -> 2NO2(g)"]},
+  {st:["NO(g) + Br2(g) <=> NOBr2(g)", "NOBr2(g) + NO(g) -> 2NOBr(g)"]},
+  {st:["NO(g) + Cl2(g) -> NOCl2(g)", "NOCl2(g) + NO(g) -> 2NOCl(g)"]},
+  {st:["Cl(g) + O3(g) -> ClO(g) + O2(g)", "ClO(g) + O(g) -> Cl(g) + O2(g)"]},
+  {st:["NO(g) + O3(g) -> NO2(g) + O2(g)", "NO2(g) + O(g) -> NO(g) + O2(g)"]},
+  {st:["Ce^4+(aq) + Mn^2+(aq) -> Ce^3+(aq) + Mn^3+(aq)", "Ce^4+(aq) + Mn^3+(aq) -> Ce^3+(aq) + Mn^4+(aq)", "Mn^4+(aq) + Tl^+(aq) -> Tl^3+(aq) + Mn^2+(aq)"]},
+  {st:["A + B -> C", "C + B -> D"]},
+  {st:["2A -> A2", "A2 + B -> A2B"]},
+  {st:["X + A -> XA", "XA + B -> X + AB"]},
+  {st:["AB + C -> A + BC", "A + D -> AD"]},
+  {st:["A2 -> 2A", "A + B -> AB", "A + AB -> A2B"]},
+  {st:["Q + A2 -> QA2", "QA2 + B -> QA + AB", "QA + B -> Q + AB"]}
+]);
+
+// Every particle from every step, side by side. Returns {L:[parsed], R:[parsed]} with each coefficient written out.
+function particles(st){
+  var L = [], R = [];
+  st.forEach(function(s){
+    var sd = s.eq.split(/ (?:->|<=>) /);
+    sd[0].split(" + ").forEach(function(t){ var p = APC.parse(t); for(var i = 0; i < p.n; i++) L.push(p); });
+    sd[1].split(" + ").forEach(function(t){ var p = APC.parse(t); for(var i = 0; i < p.n; i++) R.push(p); });
+  });
+  return {L:L, R:R};
+}
+// Which particles cancel: the first min(left, right) copies of each species on each side.
+function cancelMarks(pp){
+  var cL = {}, cR = {}, n = {}, gL = [], gR = [];
+  pp.L.forEach(function(p){ var k = APC.spKey(p); cL[k] = (cL[k] || 0) + 1; });
+  pp.R.forEach(function(p){ var k = APC.spKey(p); cR[k] = (cR[k] || 0) + 1; });
+  for(var k in cL) n[k] = Math.min(cL[k], cR[k] || 0);
+  var uL = {}, uR = {};
+  pp.L.forEach(function(p){ var k = APC.spKey(p); uL[k] = (uL[k] || 0) + 1; gL.push(uL[k] <= (n[k] || 0)); });
+  pp.R.forEach(function(p){ var k = APC.spKey(p); uR[k] = (uR[k] || 0) + 1; gR.push(uR[k] <= (n[k] || 0)); });
+  return {L:gL, R:gR};
+}
+function particleLine(pp, gone){
+  function side(list, g){ return list.map(function(p, i){ return APC.term(one(p), g && g[i] ? "gone" : ""); }).join(" + "); }
+  return '<div class="eqline sum-line"><span class="eqn">' + side(pp.L, gone && gone.L) + ' <span class="arr">→</span> ' + side(pp.R, gone && gone.R) + "</span></div>";
+}
+function listKeys(S, keys){ return keys.length ? keys.map(function(k){ return nm(S, k); }).join(", ") : "none"; }
+
+/* ---------- explorer: add up the steps ---------- */
+(function(){
+  var pick = document.getElementById("s-pick"), body = document.getElementById("s-body"), cap = document.getElementById("s-cap"),
+      stageEl = document.getElementById("s-stage"), back = document.getElementById("s-back"), next = document.getElementById("s-next");
+  var stage = 0, M;
+  pick.innerHTML = SUMS.map(function(m, i){ return '<option value="' + i + '">' + m.n + "</option>"; }).join("");
+  function draw(){
+    var st = M.st, S = APC.mechSum(st), pp = particles(st), mk = {};
+    S.intermediates.forEach(function(k){ mk[k] = "int"; });
+    S.catalysts.forEach(function(k){ mk[k] = "cat"; });
+    var names = ["The mechanism", "1. Write out every particle", "2. Cancel what’s on both sides", "3. Combine what’s left"];
+    stageEl.textContent = names[stage];
+    if(stage === 0){
+      body.innerHTML = APC.mech(st);
+      cap.innerHTML = "<p>" + st.length + " elementary steps. Press <b>Next</b> to add them up.</p>";
+    } else if(stage === 1){
+      body.innerHTML = particleLine(pp);
+      cap.innerHTML = "<p>Every reactant from every step goes on the left, and every product goes on the right. A coefficient of 2 is written as two separate particles.</p>";
+    } else if(stage === 2){
+      var g = cancelMarks(pp), n = g.L.filter(Boolean).length;
+      body.innerHTML = particleLine(pp, g);
+      cap.innerHTML = "<p>" + n + " particle" + (n > 1 ? "s" : "") + " on each side cancel" + (n > 1 ? "" : "s") + ". Cross out one on the left for each matching one on the right.</p>";
+    } else {
+      body.innerHTML = APC.mech(st, {overall:M.ov || true, cancel:true, mark:mk});
+      var msg = "<p>What’s left is the overall equation. ";
+      msg += "<b>Intermediates</b> (made, then used up): " + listKeys(S, S.intermediates) + ". ";
+      msg += "<b>Catalysts</b> (used, then made again): " + listKeys(S, S.catalysts) + ".</p>";
+      var part = S.order.filter(function(k){ return S.net[k] !== 0 && S.totals[k][0] && S.totals[k][1]; });
+      if(part.length) msg += "<p>" + part.map(function(k){ return nm(S, k); }).join(" and ") + " cancel" + (part.length > 1 ? "" : "s") + " only partly, so " + (part.length > 1 ? "they stay" : "it stays") + " in the overall equation.</p>";
+      cap.innerHTML = msg;
+    }
+    back.disabled = stage === 0; next.disabled = stage === 3;
+    back.style.visibility = stage === 0 ? "hidden" : "visible";
+    next.textContent = stage === 0 ? "Add them up →" : "Next →";
+  }
+  pick.addEventListener("change", function(){ M = SUMS[+pick.value]; stage = 0; draw(); });
+  back.addEventListener("click", function(){ if(stage > 0){ stage--; draw(); } });
+  next.addEventListener("click", function(){ if(stage < 3){ stage++; draw(); } });
+  M = SUMS[0]; draw();
+})();
+
+/* ---------- trainer: take apart a mechanism ---------- */
+(function(){
+  var ROLE = {r:"Reactant", p:"Product", i:"Intermediate", c:"Catalyst"};
+  var mechEl = document.getElementById("t-mech"), rolesEl = document.getElementById("t-roles"), ovEl = document.getElementById("t-ov"),
+      fb = document.getElementById("t-fb"), solved = 0, done, last = -1, Q;
+
+  function roleOf(S, k){
+    if(S.intermediates.indexOf(k) >= 0) return "i";
+    if(S.catalysts.indexOf(k) >= 0) return "c";
+    return S.net[k] < 0 ? "r" : "p";
+  }
+  // first step (1-based) where a species is used / made
+  function firstStep(st, k, side){
+    for(var i = 0; i < st.length; i++){
+      var sd = st[i].eq.split(/ (?:->|<=>) /)[side].split(" + ");
+      if(sd.some(function(t){ return APC.spKey(APC.parse(t)) === k; })) return i + 1;
+    }
+    return 0;
+  }
+  function eqOf(S, Lm, Rm){
+    function side(m){ return S.order.filter(function(k){ return m[k] > 0; }).map(function(k){ return APC.spStr(S.info[k], m[k]); }).join(" + "); }
+    return side(Lm) + " -> " + side(Rm);
+  }
+  // The right overall equation plus wrong ones built from common mistakes.
+  function options(st, S, ov){
+    var right = ov || S.overall, out = [{eq:right, kind:"ok"}], L, R, k;
+    function add(eq, kind, who){ if(!out.some(function(o){ return o.eq === eq; }) && eq.split(" -> ")[0] && eq.split(" -> ")[1]) out.push({eq:eq, kind:kind, who:who}); }
+    var net = {}, base = function(){ L = {}; R = {}; S.order.forEach(function(k){ if(S.net[k] < 0) L[k] = -S.net[k]; else if(S.net[k] > 0) R[k] = S.net[k]; }); };
+    // nothing canceled
+    L = {}; R = {}; S.order.forEach(function(k){ L[k] = S.totals[k][0]; R[k] = S.totals[k][1]; });
+    add(eqOf(S, L, R), "none");
+    // species that cancel only partly kept on both sides
+    var part = S.order.filter(function(k){ return S.net[k] !== 0 && S.totals[k][0] && S.totals[k][1]; });
+    if(part.length){ base(); part.forEach(function(k){ L[k] = S.totals[k][0]; R[k] = S.totals[k][1]; }); add(eqOf(S, L, R), "part", part[0]); }
+    // an intermediate left on the product side
+    if(S.intermediates.length){ base(); k = S.intermediates[0]; R[k] = S.totals[k][1]; add(eqOf(S, L, R), "int", k); }
+    // the catalyst counted as a reactant
+    if(S.catalysts.length){ base(); k = S.catalysts[0]; L[k] = S.totals[k][0]; add(eqOf(S, L, R), "cat", k); }
+    // reactants of the first step, products of the last
+    add(st[0].eq.split(/ (?:->|<=>) /)[0] + " -> " + st[st.length - 1].eq.split(/ (?:->|<=>) /)[1], "ends");
+    // written backward
+    add(right.split(" -> ")[1] + " -> " + right.split(" -> ")[0], "back");
+    var wrong = APC.shuffle(out.slice(1)).slice(0, 3);
+    return APC.shuffle([out[0]].concat(wrong));
+  }
+
+  function load(){
+    var i; do { i = Math.floor(Math.random() * BANK.length); } while(i === last);
+    last = i;
+    var st = steps(BANK[i].st), S = APC.mechSum(st);
+    Q = {st:st, S:S, opts:options(st, S, BANK[i].ov), pick:-1};
+    done = false;
+    mechEl.innerHTML = APC.mech(st);
+    rolesEl.innerHTML = S.order.map(function(k, j){
+      return '<label for="t-r' + j + '">' + nm(S, k) + '</label><span><select class="ans" id="t-r' + j + '"><option value="">Choose…</option>' +
+        ["r", "p", "i", "c"].map(function(r){ return '<option value="' + r + '">' + ROLE[r] + "</option>"; }).join("") + "</select></span>";
+    }).join("");
+    ovEl.innerHTML = Q.opts.map(function(o, j){
+      return '<button type="button" class="choice" data-j="' + j + '"><span class="ltr">' + "ABCD"[j] + "</span><span>" + APC.fmt(o.eq) + "</span></button>";
+    }).join("");
+    ovEl.querySelectorAll(".choice").forEach(function(b){
+      b.addEventListener("click", function(){
+        if(done) return;
+        Q.pick = +b.dataset.j;
+        ovEl.querySelectorAll(".choice").forEach(function(c){ c.classList.remove("sel", "right", "wrong"); });
+        b.classList.add("sel");
+      });
+    });
+    fb.className = "fb";
+  }
+
+  function why(k, want, got){
+    var S = Q.S, n = nm(S, k), made = firstStep(Q.st, k, 1), used = firstStep(Q.st, k, 0), t = S.totals[k];
+    if(!got) return "Choose a role for " + n + ".";
+    if(want === "i" && got === "c") return n + " is made in step " + made + " before it’s used in step " + used + ". Made first, then used up: that’s an intermediate. A catalyst is used first and made again later.";
+    if(want === "c" && got === "i") return n + " is used in step " + used + " and made again in step " + made + ". Used first, then made again: that’s a catalyst. An intermediate is made first and then used up.";
+    if((want === "i" || want === "c") && (got === "r" || got === "p")) return n + " cancels completely: as much is made as is used. It isn’t in the overall equation, so it’s " + (want === "i" ? "an intermediate (made first, then used up)." : "a catalyst (used first, then made again).");
+    if((want === "r" || want === "p") && (got === "i" || got === "c")){
+      if(t[0] && t[1]) return n + " shows up on both sides, but it doesn’t cancel completely: " + t[0] + " used and " + t[1] + " made. " + (want === "r" ? "More is used than made, so it’s a reactant." : "More is made than used, so it’s a product.");
+      return n + " only ever appears on the " + (want === "r" ? "reactant" : "product") + " side, so it can’t cancel. It’s a " + (want === "r" ? "reactant." : "product.");
+    }
+    if(want === "r") return n + " is used up overall, so it’s a reactant.";
+    return n + " is made overall, so it’s a product.";
+  }
+  function ovWhy(o){
+    var S = Q.S;
+    if(!o) return "Choose the overall equation.";
+    if(o.kind === "none") return "That equation still has species on both sides of the arrow. Cancel anything that appears on both sides first.";
+    if(o.kind === "part") return nm(S, o.who) + " is on both sides of that equation. Cancel the amount that’s on both sides, and keep only what’s left over.";
+    if(o.kind === "int") return "That equation still has the intermediate " + nm(S, o.who) + " in it. An intermediate is made and then used up, so it cancels.";
+    if(o.kind === "cat") return "That equation has the catalyst " + nm(S, o.who) + " as a reactant. A catalyst is used and then made again, so it cancels.";
+    if(o.kind === "ends") return "That’s the reactants of step 1 and the products of the last step. Every step counts, so add them all up.";
+    return "That’s the overall equation written backward. The reactants are what the mechanism uses up.";
+  }
+  function answer(){
+    var S = Q.S, mk = {};
+    S.intermediates.forEach(function(k){ mk[k] = "int"; });
+    S.catalysts.forEach(function(k){ mk[k] = "cat"; });
+    var ov = Q.opts.filter(function(o){ return o.kind === "ok"; })[0].eq;
+    return APC.mech(Q.st, {overall:ov, cancel:true, mark:mk}) +
+      "<p><b>Reactants:</b> " + listKeys(S, S.reactants) + ". <b>Products:</b> " + listKeys(S, S.products) + ". <b>Intermediates:</b> " + listKeys(S, S.intermediates) + ". <b>Catalysts:</b> " + listKeys(S, S.catalysts) + ".</p>";
+  }
+  function showPick(){
+    ovEl.querySelectorAll(".choice").forEach(function(c, j){
+      c.classList.remove("sel", "right", "wrong");
+      if(Q.opts[j].kind === "ok") c.classList.add("right");
+      else if(j === Q.pick) c.classList.add("wrong");
+    });
+  }
+
+  document.getElementById("t-check").addEventListener("click", function(){
+    var S = Q.S, m = [], allOk = true;
+    S.order.forEach(function(k, j){
+      var sel = document.getElementById("t-r" + j), want = roleOf(S, k), ok = sel.value === want;
+      mark(sel, ok);
+      if(!ok){ allOk = false; m.push(why(k, want, sel.value)); }
+    });
+    var o = Q.opts[Q.pick], okOv = !!o && o.kind === "ok";
+    if(!okOv){ allOk = false; m.push(ovWhy(o)); }
+    if(allOk){
+      if(!done){ solved++; document.getElementById("t-score").textContent = solved + " solved"; }
+      done = true; showPick();
+      fb.className = "fb show good"; fb.innerHTML = "<p><b>Right.</b></p>" + answer(); return;
+    }
+    if(o){
+      ovEl.querySelectorAll(".choice").forEach(function(c, j){ c.classList.toggle("wrong", j === Q.pick && !okOv); c.classList.toggle("sel", j === Q.pick && okOv); });
+    }
+    fb.className = "fb show bad"; fb.innerHTML = "<p><b>Not yet.</b></p>" + m.map(function(s){ return "<p>" + s + "</p>"; }).join("");
+  });
+  document.getElementById("t-show").addEventListener("click", function(){
+    var S = Q.S;
+    S.order.forEach(function(k, j){ var sel = document.getElementById("t-r" + j); sel.value = roleOf(S, k); mark(sel, true); });
+    Q.pick = Q.opts.map(function(o){ return o.kind; }).indexOf("ok");
+    done = true; showPick();
+    fb.className = "fb show hint"; fb.innerHTML = "<p>Here’s the answer. Try the next one on your own.</p>" + answer();
+  });
+  document.getElementById("t-new").addEventListener("click", load);
+  load();
+})();
+
+/* ---------- practice ---------- */
+function mq(list){ return list.map(function(e, i){ return "Step " + (i + 1) + ": [[" + e + "]]"; }).join("<br>"); }
+function mqBlock(list){ return APC.mech(steps(list)); }
+
+APC.mc(document.getElementById("mc"), document.getElementById("mc-score"), [
+ {q:"Which of the following best describes a reaction mechanism?",
+  c:["The balanced equation for the overall reaction",
+     "A series of elementary steps that together convert the reactants into the products",
+     "The rate law for the reaction, found by experiment",
+     "The minimum energy colliding particles need in order to react"],
+  a:1,
+  e:"A mechanism is the step-by-step path from reactants to products. (A) is what the steps add up to, (C) is what a mechanism has to be consistent with, and (D) is the activation energy."},
+
+ {q:"A proposed mechanism for a reaction is shown." + mqBlock(["NO2Cl(g) -> NO2(g) + Cl(g)", "NO2Cl(g) + Cl(g) -> NO2(g) + Cl2(g)"]) + "What is the overall reaction?",
+  c:["[[NO2Cl(g) -> NO2(g) + Cl(g)]]",
+     "[[NO2Cl(g) + Cl(g) -> NO2(g) + Cl2(g)]]",
+     "[[2NO2Cl(g) -> 2NO2(g) + Cl2(g)]]",
+     "[[2NO2Cl(g) + Cl(g) -> 2NO2(g) + Cl(g) + Cl2(g)]]"],
+  a:2,
+  e:"Add the steps and cancel Cl, which is made in step 1 and used in step 2. (D) adds the steps but doesn’t cancel. (A) and (B) are just one of the steps."},
+
+ {q:"The reaction between chlorine and chloroform is thought to happen by the following mechanism." + mqBlock(["Cl2(g) <=> 2Cl(g)", "Cl(g) + CHCl3(g) -> HCl(g) + CCl3(g)", "CCl3(g) + Cl(g) -> CCl4(g)"]) + "Which species are reaction intermediates?",
+  c:["Cl and CCl<sub>3</sub>", "Cl<sub>2</sub> and CHCl<sub>3</sub>", "HCl and CCl<sub>4</sub>", "CCl<sub>3</sub> only"],
+  a:0,
+  e:"Cl is made in step 1 and used in steps 2 and 3. CCl<sub>3</sub> is made in step 2 and used in step 3. Both cancel when the steps are added. (D) misses Cl: two Cl atoms are made and two are used. (B) lists the reactants and (C) the products."},
+
+ {q:"Nitrogen monoxide can speed up the destruction of ozone in the upper atmosphere by the following mechanism." + mqBlock(["NO(g) + O3(g) -> NO2(g) + O2(g)", "NO2(g) + O(g) -> NO(g) + O2(g)"]) + "Which of the following correctly describes NO and NO<sub>2</sub>?",
+  c:["Both are intermediates, because neither appears in the overall equation.",
+     "NO is an intermediate and NO<sub>2</sub> is a catalyst.",
+     "Both are reactants, because both appear on the reactant side of a step.",
+     "NO is a catalyst and NO<sub>2</sub> is an intermediate."],
+  a:3,
+  e:"NO is used in step 1 and made again in step 2, so it’s a catalyst. NO<sub>2</sub> is made in step 1 and used in step 2, so it’s an intermediate. Neither is in the overall equation, [[O3(g) + O(g) -> 2O2(g)]], but the order they appear in tells them apart (A, B)."},
+
+ {q:"Which of the following is true of a reaction intermediate?",
+  c:["It appears in the balanced equation for the overall reaction.",
+     "It is produced in one elementary step and consumed in a later step, so it is present only while the reaction is occurring.",
+     "It is the arrangement of atoms at the top of the energy barrier, and it lasts only about as long as one molecular vibration.",
+     "It is present before the reaction starts and is regenerated by the end of the reaction."],
+  a:1,
+  e:"An intermediate is made and then used up. (C) describes a transition state, which isn’t a species at all. (D) describes a catalyst."},
+
+ {q:"Which of the following proposed mechanisms is consistent with the stoichiometry of the reaction [[2NO(g) + O2(g) -> 2NO2(g)]] ?",
+  c:[mq(["NO(g) + O2(g) -> NO3(g)", "NO3(g) -> NO2(g) + O(g)"]),
+     mq(["2NO(g) -> N2O2(g)", "N2O2(g) + O2(g) -> N2O4(g)"]),
+     mq(["2NO(g) -> N2O2(g)", "N2O2(g) + O2(g) -> 2NO2(g)"]),
+     mq(["2NO(g) -> N2O2(g)", "N2O2(g) -> N2(g) + O2(g)"])],
+  a:2,
+  e:"Only (C) adds up to the overall equation once N<sub>2</sub>O<sub>2</sub> cancels. (A) adds up to [[NO(g) + O2(g) -> NO2(g) + O(g)]], (B) to [[2NO(g) + O2(g) -> N2O4(g)]], and (D) to [[2NO(g) -> N2(g) + O2(g)]]."},
+
+ {q:"Two mechanisms have been proposed for the reaction [[2NO(g) + O2(g) -> 2NO2(g)]]. Mechanism 1 has N<sub>2</sub>O<sub>2</sub> as an intermediate, and mechanism 2 has NO<sub>3</sub> as an intermediate. Both predict the same rate law. Which observation would provide the strongest evidence in support of mechanism 2?",
+  c:["NO<sub>3</sub> is detected in the reaction mixture while the reaction is occurring.",
+     "NO<sub>2</sub> is detected in the container after the reaction is complete.",
+     "The reaction rate increases when the temperature is raised.",
+     "The steps of mechanism 2 add up to the overall equation."],
+  a:0,
+  e:"Detecting the intermediate that only mechanism 2 predicts supports mechanism 2 over mechanism 1. NO<sub>2</sub> is the product of both (B), every reaction speeds up when heated (C), and both mechanisms add up to the overall equation (D)."},
+
+ {q:"At low temperature, the reaction [[NO2(g) + CO(g) -> NO(g) + CO2(g)]] is thought to happen by the following mechanism." + mqBlock(["2NO2(g) -> NO3(g) + NO(g)", "NO3(g) + CO(g) -> NO2(g) + CO2(g)"]) + "NO<sub>2</sub> appears in both steps. Which of the following best describes NO<sub>2</sub>?",
+  c:["An intermediate, because it appears on both sides when the steps are added",
+     "A catalyst, because it’s used in step 1 and made again in step 2",
+     "A product, because it’s made in step 2",
+     "A reactant, because two NO<sub>2</sub> molecules are used and only one is made, so one is used up overall"],
+  a:3,
+  e:"NO<sub>2</sub> cancels only partly. Two are used in step 1 and one is made in step 2, so one NO<sub>2</sub> is used up, and it appears on the reactant side of the overall equation. An intermediate or a catalyst cancels completely (A, B)."}
+]);
+
+APC.frq(document.getElementById("frq"), [
+ {q:"<p>Below about 225 °C, the reaction [[NO2(g) + CO(g) -> NO(g) + CO2(g)]] is thought to happen by the following two-step mechanism.</p>" +
+    mqBlock(["2NO2(g) -> NO3(g) + NO(g)", "NO3(g) + CO(g) -> NO2(g) + CO2(g)"]) +
+    "<p>(a) Show that the mechanism is consistent with the stoichiometry of the overall reaction.</p><p>(b) Identify the reaction intermediate, and explain how you identified it.</p><p>(c) Explain why the intermediate can’t be found in the container after the reaction is complete.</p><p>(d) Each step is an elementary reaction. Identify the molecularity of each step.</p><p>(e) During the reaction, a chemist detects NO<sub>3</sub> in the reaction mixture. Explain how this observation relates to the proposed mechanism.</p>",
+  m:"<p><b>(a)</b> Adding the steps gives [[2NO2(g) + NO3(g) + CO(g) -> NO3(g) + NO(g) + NO2(g) + CO2(g)]]. NO<sub>3</sub> cancels, and one NO<sub>2</sub> cancels from each side, leaving [[NO2(g) + CO(g) -> NO(g) + CO2(g)]], the overall equation.</p><p><b>(b)</b> <b>NO<sub>3</sub>.</b> It’s produced in step 1 and consumed in step 2, so it cancels completely when the steps are added and doesn’t appear in the overall equation.</p><p><b>(c)</b> Every NO<sub>3</sub> made in step 1 is used up by step 2. It’s present only while the reaction is occurring, so once the reaction is over it’s gone.</p><p><b>(d)</b> Both steps are <b>bimolecular</b>: two NO<sub>2</sub> molecules collide in step 1, and NO<sub>3</sub> collides with CO in step 2.</p><p><b>(e)</b> NO<sub>3</sub> is the intermediate this mechanism predicts, so detecting it during the reaction is evidence that <b>supports</b> the mechanism. It doesn’t prove it, since another mechanism with an NO<sub>3</sub> intermediate could also fit.</p>"},
+
+ {q:"<p>The reaction [[2Ce^4+(aq) + Tl^+(aq) -> 2Ce^3+(aq) + Tl^3+(aq)]] is very slow on its own. It speeds up when Mn<sup>2+</sup> is added, and the following mechanism has been proposed.</p>" +
+    mqBlock(["Ce^4+(aq) + Mn^2+(aq) -> Ce^3+(aq) + Mn^3+(aq)", "Ce^4+(aq) + Mn^3+(aq) -> Ce^3+(aq) + Mn^4+(aq)", "Mn^4+(aq) + Tl^+(aq) -> Tl^3+(aq) + Mn^2+(aq)"]) +
+    "<p>(a) Show that the steps add up to the overall reaction.</p><p>(b) Identify the two reaction intermediates.</p><p>(c) Is Mn<sup>2+</sup> an intermediate? Justify your answer.</p><p>(d) A student measures [Mn<sup>2+</sup>] and [Mn<sup>3+</sup>] before the reaction starts, while it is running, and after it is over. Describe how each concentration compares at the start and at the end.</p>",
+  m:"<p><b>(a)</b> Adding the steps: Mn<sup>2+</sup>, Mn<sup>3+</sup>, and Mn<sup>4+</sup> each appear once on each side and cancel. Ce<sup>4+</sup> appears twice on the left and Ce<sup>3+</sup> twice on the right, which leaves [[2Ce^4+(aq) + Tl^+(aq) -> 2Ce^3+(aq) + Tl^3+(aq)]].</p><p><b>(b)</b> <b>Mn<sup>3+</sup> and Mn<sup>4+</sup>.</b> Mn<sup>3+</sup> is made in step 1 and used in step 2. Mn<sup>4+</sup> is made in step 2 and used in step 3.</p><p><b>(c)</b> <b>No.</b> Mn<sup>2+</sup> is used in step 1 before it’s made again in step 3. An intermediate is made first and then used up. Mn<sup>2+</sup> is a <b>catalyst</b>: it’s added at the start, it isn’t used up overall, and it speeds up the reaction (<a href='/ap-chemistry/unit-5/5-11-catalysis/'>Topic 5.11</a>).</p><p><b>(d)</b> [Mn<sup>2+</sup>] is the same at the end as at the start, because every Mn<sup>2+</sup> used in step 1 is made again in step 3. [Mn<sup>3+</sup>] is zero at the start, rises while the reaction runs, and is back to zero at the end.</p>"}
+]);
+</script>
 </body>
 </html>

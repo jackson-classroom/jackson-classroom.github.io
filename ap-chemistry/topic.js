@@ -11,6 +11,9 @@
      "Mix [[AgNO3(aq)]] with ..."  inside APC.rich / practice  (inline formulas)
    Oxidation numbers written above each atom:
      <span data-ox="Zn(s) + Cu^2+(aq) -> Zn^2+(aq) + Cu(s)" data-mark="Zn:up Cu:down"></span>
+   Reaction mechanisms, one step per row (see APC.mech below):
+     <div data-mech="2NO2(g) -> NO3(g) + NO(g) | slow ; NO3(g) + CO(g) -> NO2(g) + CO2(g) | fast"
+          data-overall data-cancel data-mark="NO3:int"></div>
    ============================================================ */
 var APC = (function(){
 
@@ -178,7 +181,79 @@ var APC = (function(){
     return '<span class="eqn ox">' + arrows(eq, function(str){ return str.split(" + ").map(function(t){ return oxterm(t, mark); }).join(" + "); }) + "</span>";
   }
 
+  /* Reaction mechanisms. A mechanism is a list of steps: [{eq:"2NO2(g) -> NO3(g) + NO(g)", s:"slow"}, ...].
+     s is an optional speed tag ("slow", "fast", or any short label). Use <=> for a reversible step.
+     Species are matched by formula and charge ("NO3", "I^-"), so states don't have to agree.
+     The steps must add up directly (no step counted twice).
+       APC.mechSum(steps)  -> {net:{key:n}, order:[keys], info:{key:parsed}, reactants:[keys], products:[keys],
+                               intermediates:[keys], catalysts:[keys], overall:"eq string"}
+          net < 0 is an overall reactant, net > 0 an overall product. A species that nets to zero is an
+          intermediate if it's made before it's used, and a catalyst if it's used before it's made again.
+       APC.mech(steps, {overall:true | "eq", cancel:true, mark:{NO3:"int", "I^-":"cat"}}) -> HTML
+          overall adds a summed "Overall" row; cancel strikes out what cancels; mark highlights species.
+     In HTML: <div data-mech="2NO2(g) -> NO3(g) + NO(g) | slow ; NO3(g) + CO(g) -> NO2(g) + CO2(g) | fast"
+                   data-overall data-cancel data-mark="NO3:int"></div> */
+  function spKey(p){ return p.f + (p.z ? "^" + p.z : ""); }
+  function spStr(p, n){ return (n > 1 ? n : "") + p.f + (p.z ? "^" + p.z : "") + (p.st ? "(" + p.st + ")" : ""); }
+  function stepSides(eq){ var s = eq.split(/ (?:->|<=>) /); return [s[0].split(" + "), s[1].split(" + ")]; }
+  function mechSum(steps){
+    var net = {}, order = [], info = {}, first = {}, tot = {};
+    steps.forEach(function(st){
+      stepSides(st.eq).forEach(function(side, k){
+        side.forEach(function(t){
+          var p = parse(t), key = spKey(p);
+          if(!info[key]){ info[key] = p; order.push(key); first[key] = k ? "p" : "r"; tot[key] = [0, 0]; }
+          net[key] = (net[key] || 0) + (k ? p.n : -p.n);
+          tot[key][k] += p.n;
+        });
+      });
+    });
+    var R = order.filter(function(k){ return net[k] < 0; }), P = order.filter(function(k){ return net[k] > 0; });
+    var zero = order.filter(function(k){ return net[k] === 0; });
+    var side = function(keys, sign){ return keys.map(function(k){ return spStr(info[k], sign * net[k]); }).join(" + "); };
+    return { net:net, order:order, info:info, totals:tot, reactants:R, products:P,
+             intermediates:zero.filter(function(k){ return first[k] === "p"; }),
+             catalysts:zero.filter(function(k){ return first[k] === "r"; }),
+             overall:side(R, -1) + " -> " + side(P, 1) };
+  }
+  function mech(steps, o){
+    o = o || {};
+    var S = mechSum(steps), mark = o.mark || {};
+    function sideHtml(list, k){
+      return list.map(function(t){
+        var p = parse(t), key = spKey(p), cls = [], tt = S.totals[key];
+        // strike the side with less of this species (both sides if it cancels completely)
+        if(o.cancel && tt[0] && tt[1] && tt[k] <= tt[1 - k]) cls.push("gone");
+        if(mark[key]) cls.push(mark[key]);
+        return term(p, cls.join(" "));
+      }).join(" + ");
+    }
+    function row(label, eq, spd, cls, raw){
+      var arr = / <=> /.test(eq) ? "⇌" : "→", body;
+      if(raw) body = fmt(eq);
+      else { var sd = stepSides(eq); body = '<span class="eqn">' + sideHtml(sd[0], 0) + ' <span class="arr">' + arr + "</span> " + sideHtml(sd[1], 1) + "</span>"; }
+      return '<div class="st' + (cls ? " " + cls : "") + '"><span class="sn">' + label + "</span>" + body +
+             (spd ? '<span class="spd ' + (/^(slow|fast)/.test(spd) ? spd.split(/[ ,]/)[0] : "") + '">' + spd + "</span>" : "<span></span>") + "</div>";
+    }
+    var h = steps.map(function(st, i){ return row("Step " + (i + 1), st.eq, st.s); }).join("");
+    if(o.overall){
+      var ov = typeof o.overall === "string" ? o.overall : S.overall;
+      h += row("Overall", ov, "", "all", true);
+    }
+    return '<div class="mech">' + h + "</div>";
+  }
+  function parseMechAttr(s){
+    return s.split(";").map(function(x){ var b = x.split("|"); return {eq:b[0].trim(), s:b[1] ? b[1].trim() : ""}; });
+  }
+
   function renderAll(root){
+    (root || document).querySelectorAll("[data-mech]").forEach(function(el){
+      var mark = {};
+      (el.getAttribute("data-mark") || "").split(" ").forEach(function(m){ var k = m.split(":"); if(k[1]) mark[k[0]] = k[1]; });
+      var ov = el.getAttribute("data-overall");
+      el.innerHTML = mech(parseMechAttr(el.getAttribute("data-mech")),
+        {overall:ov === null ? false : (ov === "" ? true : ov), cancel:el.hasAttribute("data-cancel"), mark:mark});
+    });
     (root || document).querySelectorAll("[data-eq]").forEach(function(el){ el.innerHTML = fmt(el.getAttribute("data-eq")); });
     (root || document).querySelectorAll("[data-ox]").forEach(function(el){
       var mark = {};
@@ -190,6 +265,7 @@ var APC = (function(){
   else renderAll();
 
   return { parse:parse, term:term, fmt:fmt, rich:rich, shuffle:shuffle, mc:mc, frq:frq, renderAll:renderAll,
+           spKey:spKey, spStr:spStr, mechSum:mechSum, mech:mech,
            MASS:MASS, atoms:atoms, molar:molar, num:num, close:close, sig:sig,
            zval:zval, oxNums:oxNums, oxs:oxs, oxterm:oxterm, oxfmt:oxfmt };
 })();
