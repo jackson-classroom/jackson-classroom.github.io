@@ -8,13 +8,49 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/ap-chemistry/topic.css">
+<style>
+.law{font-size:clamp(18px,2.6vw,21px);font-weight:500}
+.law sup,.rl sup,.flow sup{font-size:.62em}
+.chain .lead{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);min-width:11.5em}
+.chain .frac{vertical-align:middle}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0}
+.mini .f{font-size:15.5px;color:var(--ink);margin:8px 0 0}
+.mini.slow1{border-top:3px solid var(--ink2)}
+.mini.slow2{border-top:3px solid var(--acc)}
+/* rate-law entry */
+.rl{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;font-size:20px;margin:6px 0 0}
+.rl .term{white-space:nowrap}
+input.ans.exp{width:50px;font-size:14px;padding:3px 6px;vertical-align:super;margin-left:1px}
+select.ans{width:auto;min-width:170px;font-family:var(--mono);font-size:14px;padding:7px 9px;border:1px solid var(--line);border-radius:3px;background:#fff;color:var(--ink)}
+select.ans.ok{border-color:var(--ok);background:var(--ok-bg)}
+select.ans.no{border-color:var(--no);background:var(--no-bg)}
+.step{font-size:16px;color:var(--ink2);margin:16px 0 0}
+.ctx{font-size:16px;color:var(--ink2);margin:0}
+/* explorer */
+.ctls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 20px;margin:0 0 6px}
+.ctl label{display:block;font-size:15px;color:var(--ink2);margin:0 0 6px}
+.ctl select.ans{width:100%;min-width:0}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch;margin:16px 0 0}
+.flow .box{background:#fff;border:1px solid var(--line);border-radius:4px;padding:12px 14px}
+.flow .box .n{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.flow .box .v{font-size:20px;font-weight:500;margin:4px 0 6px}
+.flow .box p{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink2)}
+.flow .box.end{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.flow .ar{align-self:center;color:var(--mute);font-size:22px}
+.readout{font-size:15.5px;color:var(--ink2);margin:14px 0 0}
+@media (max-width:480px){ #trainer .calc{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:760px){
+  .flow{grid-template-columns:minmax(0,1fr)}
+  .flow .ar{transform:rotate(90deg);justify-self:center;line-height:1}
+}
+</style>
 </head>
 <body>
 
 <nav class="bar">
   <div class="bar-in">
     <span class="bar-title"><a href="/ap-chemistry/unit-5/">5.9 Pre-Equilibrium Approximation</a></span>
-    <span class="bar-sub">A fast, reversible first step · intermediates in a rate law · substituting with the equilibrium expression</span>
+    <span class="bar-sub">A fast, reversible first step · intermediates in a rate law · substituting for the intermediate</span>
   </div>
 </nav>
 
@@ -22,20 +58,214 @@
 
 <header class="hero">
   <div class="eyebrow">AP Chemistry · Unit 5 Kinetics · Topic 5.9</div>
-  <h1><em>Pre-Equilibrium</em> Approximation</h1>
-  <p class="lede">When a fast, reversible step comes before the slow step, the slow step’s rate law can contain an intermediate. The pre-equilibrium approximation replaces that intermediate with species you can actually measure.</p>
+  <h1>Pre-Equilibrium <em>Approximation</em></h1>
+  <p class="lede">When a fast, reversible step comes before the slow step, the slow step’s rate law contains an intermediate. The pre-equilibrium approximation swaps it out for species you can actually measure.</p>
+  <p class="lo-line"><b>Learning objective 5.9.A</b> Identify the rate law for a reaction from a mechanism in which the first step is not rate limiting.</p>
 
   <div class="board" aria-label="Key ideas in this topic">
-    <div class="idea"><span class="code">Q1</span><span class="lq">What if the slow step isn’t first?</span><span class="d">Mechanisms with a fast equilibrium before the slow step</span></div>
-    <div class="idea"><span class="code">Q2</span><span class="lq">Why can’t an intermediate stay in the rate law?</span><span class="d">Rate laws are written in terms of species you can measure</span></div>
-    <div class="idea"><span class="code">Q3</span><span class="lq">How do I get rid of it?</span><span class="d">Using the fast equilibrium to substitute for the intermediate</span></div>
+    <a class="idea" href="#problem"><span class="code">Q1</span><span class="lq">What if the slow step isn’t first?</span><span class="d">A fast, reversible first step</span></a>
+    <a class="idea" href="#intermediate"><span class="code">Q2</span><span class="lq">Why can’t the intermediate stay?</span><span class="d">Intermediates in a rate law</span></a>
+    <a class="idea" href="#derive"><span class="code">Q3</span><span class="lq">How do I get rid of it?</span><span class="d">Substituting for the intermediate</span></a>
     <div class="board-foot"><span><b>Unit 5</b> Kinetics · 7–9% of the AP Exam</span><span><b>Before this</b> <a href="/ap-chemistry/unit-5/5-8-reaction-mechanism-and-rate-law/">5.8 Reaction Mechanism and Rate Law</a></span></div>
   </div>
+
+  <nav class="jump" aria-label="Jump to a section">
+    <a href="#problem">When the slow step isn’t first</a>
+    <a href="#intermediate">No intermediates allowed</a>
+    <a href="#balance">A fast, reversible step</a>
+    <a href="#derive">The three moves</a>
+    <a href="#denominator">Products in the denominator</a>
+    <a href="#two">Two mechanisms, one rate law</a>
+    <a href="#explore">Double it</a>
+    <a href="#trainer">Derive the rate law</a>
+    <a href="#check">Check yourself</a>
+  </nav>
 </header>
 
-<section id="tools">
-  <div class="sec-head"><span class="tag plain">Coming soon</span><h2>Tools and practice</h2></div>
-  <div class="soon-card"><p>Interactive tools, worked examples, and AP-style practice for Topic 5.9 aren’t posted yet. The three questions above are the ones this topic answers.</p></div>
+<!-- =========================================================
+     5.9.A.1  WHEN THE SLOW STEP ISN'T FIRST
+     ========================================================= -->
+<section id="problem">
+  <div class="sec-head"><span class="tag">5.9.A.1</span><h2>What if the slow step isn’t first?</h2></div>
+  <div class="def">
+    <span class="ek">5.9.A.1</span>
+    <div class="term">When the first step isn’t rate limiting</div>
+    <p>If the first elementary reaction is not rate limiting, approximations (such as pre-equilibrium) must be made to determine a rate law expression.</p>
+  </div>
+  <p>In <a href="/ap-chemistry/unit-5/5-8-reaction-mechanism-and-rate-law/">Topic 5.8</a>, the slow step came first. Its reactants were all reactants of the overall reaction, so the rate law of the slow step was the rate law of the whole reaction, and the steps after it didn’t matter.</p>
+  <p>Here’s a mechanism where the slow step comes second. It’s the standard mechanism for the reaction that turns colorless NO into brown NO<sub>2</sub> in air.</p>
+  <div data-mech="2NO(g) <=> N2O2(g) | fast, reversible ; N2O2(g) + O2(g) -> 2NO2(g) | slow" data-overall data-mark="N2O2:int"></div>
+  <p>Step 1 is fast and goes both ways: two NO molecules stick together as N<sub>2</sub>O<sub>2</sub>, and N<sub>2</sub>O<sub>2</sub> falls apart into two NO molecules again. Questions often label a step like this “fast equilibrium.” Step 2 is slow, so it’s the rate-limiting step. Its rate law comes straight from its coefficients (<a href="/ap-chemistry/unit-5/5-4-elementary-reactions/">Topic 5.4</a>):</p>
+  <div class="chain"><span class="law">rate = <i>k</i><sub>2</sub>[N<sub>2</sub>O<sub>2</sub>][O<sub>2</sub>]</span></div>
+  <p>In Topic 5.8 you’d stop there. Here you can’t, because N<sub>2</sub>O<sub>2</sub> is an intermediate.</p>
+</section>
+
+<!-- =========================================================
+     5.9.A.1  WHY THE INTERMEDIATE CAN'T STAY
+     ========================================================= -->
+<section id="intermediate">
+  <div class="sec-head"><span class="tag">5.9.A.1</span><h2>Why can’t the intermediate stay?</h2></div>
+  <p>A rate law is something you test with experiments. You choose the starting concentrations, measure the initial rate, and see how the rate changes when you change each concentration (<a href="/ap-chemistry/unit-5/5-2-introduction-to-rate-law/">Topic 5.2</a>).</p>
+  <ul>
+    <li>You can put NO and O<sub>2</sub> in a flask and set their concentrations.</li>
+    <li>You can’t do that with N<sub>2</sub>O<sub>2</sub>. It exists only while the reaction is running, in tiny amounts you don’t control (<a href="/ap-chemistry/unit-5/5-7-introduction-to-reaction-mechanisms/">Topic 5.7</a>).</li>
+  </ul>
+  <p>So a rate law you can compare with an experiment has to be written in terms of species in the overall reaction: the reactants, and sometimes the products. (A catalyst can appear too. That’s <a href="/ap-chemistry/unit-5/5-11-catalysis/">Topic 5.11</a>.) You need to replace [N<sub>2</sub>O<sub>2</sub>] with something built from [NO] and [O<sub>2</sub>]. The fast step tells you how.</p>
+  <div class="grid2">
+    <div class="mini slow1"><div class="n">Topic 5.8</div><h4>The slow step is first</h4><p>Its reactants are reactants of the overall reaction. The slow step’s rate law is the rate law. Done.</p></div>
+    <div class="mini slow2"><div class="n">Topic 5.9</div><h4>A fast, reversible step comes before the slow step</h4><p>The slow step uses an intermediate made in the fast step. Write the slow step’s rate law, then replace the intermediate.</p></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     5.9.A.1  A FAST, REVERSIBLE STEP
+     ========================================================= -->
+<section id="balance">
+  <div class="sec-head"><span class="tag">5.9.A.1</span><h2>What does a fast, reversible step do?</h2></div>
+  <p>Step 1 has two arrows, so it’s really two elementary reactions, each with its own rate law and rate constant:</p>
+  <div class="grid2">
+    <div class="mini"><div class="n">Forward</div><h4>2NO → N<sub>2</sub>O<sub>2</sub></h4><p class="f">rate = <i>k</i><sub>1</sub>[NO]<sup>2</sup></p></div>
+    <div class="mini"><div class="n">Reverse</div><h4>N<sub>2</sub>O<sub>2</sub> → 2NO</h4><p class="f">rate = <i>k</i><sub>−1</sub>[N<sub>2</sub>O<sub>2</sub>]</p></div>
+  </div>
+  <p>At the start there’s no N<sub>2</sub>O<sub>2</sub>, so only the forward reaction happens. As N<sub>2</sub>O<sub>2</sub> builds up, the reverse reaction speeds up. Very quickly the two rates match: N<sub>2</sub>O<sub>2</sub> forms exactly as fast as it falls apart, so [N<sub>2</sub>O<sub>2</sub>] stops changing. Both reactions are still going. They just cancel out. A balance like this, where opposite reactions run at the same rate, is called a <b>dynamic equilibrium</b>, and it’s the subject of <a href="/ap-chemistry/unit-7/7-1-introduction-to-equilibrium/">Unit 7</a>.</p>
+  <p>Step 2 also uses up N<sub>2</sub>O<sub>2</sub>, but it’s so slow that it barely dents the balance. Think of a busy shop doorway. People walk in and out quickly, and every so often one of them takes the slow elevator upstairs. The size of the crowd just inside the door is set by the fast in-and-out traffic. The elevator takes too few people to change it much.</p>
+  <p>So set the forward rate of step 1 equal to its reverse rate, and solve for the intermediate:</p>
+  <div class="chain"><span class="law"><i>k</i><sub>1</sub>[NO]<sup>2</sup> = <i>k</i><sub>−1</sub>[N<sub>2</sub>O<sub>2</sub>]</span><span class="x">so</span><span class="law">[N<sub>2</sub>O<sub>2</sub>] = <span class="frac"><span><i>k</i><sub>1</sub></span><span><i>k</i><sub>−1</sub></span></span>[NO]<sup>2</sup></span></div>
+  <p>That’s the <b>pre-equilibrium approximation</b>: treat the fast, reversible step before the slow step as if it’s at equilibrium, with equal forward and reverse rates. The intermediate’s concentration is then tied to the concentrations of the species it’s balanced against.</p>
+  <div class="note"><b>Why “approximation”?</b> Step 2 keeps pulling out a little N<sub>2</sub>O<sub>2</sub>, so the balance is never perfect. It’s close enough as long as step 2 is much slower than the reverse of step 1, and that’s exactly what the labels “fast, reversible” and “slow” tell you.</div>
+  <p><i>k</i><sub>1</sub>/<i>k</i><sub>−1</sub> is just a constant: the ratio of two rate constants. In <a href="/ap-chemistry/unit-7/7-3-reaction-quotient-and-equilibrium-constant/">Topic 7.3</a> you’ll meet it again as the equilibrium constant for step 1. You don’t need that here.</p>
+</section>
+
+<!-- =========================================================
+     5.9.A.1  THE THREE MOVES
+     ========================================================= -->
+<section id="derive">
+  <div class="sec-head"><span class="tag">5.9.A.1</span><h2>How do I get rid of the intermediate?</h2></div>
+  <p>Every pre-equilibrium problem takes the same three moves.</p>
+  <div class="grid3">
+    <div class="mini"><div class="n">Move 1</div><h4>Write the slow step’s rate law</h4><p>Coefficients become exponents. It will contain the intermediate.</p></div>
+    <div class="mini"><div class="n">Move 2</div><h4>Balance the fast step</h4><p>Set its forward rate equal to its reverse rate, and solve for the intermediate.</p></div>
+    <div class="mini"><div class="n">Move 3</div><h4>Substitute</h4><p>Put that expression into the slow step’s rate law. Collect the concentrations and combine the constants into one <i>k</i>.</p></div>
+  </div>
+
+  <h3>Worked example: 2NO + O<sub>2</sub> → 2NO<sub>2</sub></h3>
+  <div data-mech="2NO(g) <=> N2O2(g) | fast, reversible ; N2O2(g) + O2(g) -> 2NO2(g) | slow" data-overall data-mark="N2O2:int"></div>
+  <div class="chain"><span class="lead">1. Slow step</span><span class="law">rate = <i>k</i><sub>2</sub>[N<sub>2</sub>O<sub>2</sub>][O<sub>2</sub>]</span></div>
+  <div class="chain"><span class="lead">2. Balance the fast step</span><span class="law"><i>k</i><sub>1</sub>[NO]<sup>2</sup> = <i>k</i><sub>−1</sub>[N<sub>2</sub>O<sub>2</sub>]</span><span class="x">so</span><span class="law">[N<sub>2</sub>O<sub>2</sub>] = <span class="frac"><span><i>k</i><sub>1</sub></span><span><i>k</i><sub>−1</sub></span></span>[NO]<sup>2</sup></span></div>
+  <div class="chain"><span class="lead">3. Substitute</span><span class="law">rate = <i>k</i><sub>2</sub> · <span class="frac"><span><i>k</i><sub>1</sub></span><span><i>k</i><sub>−1</sub></span></span>[NO]<sup>2</sup> · [O<sub>2</sub>]</span><span class="law">= <b><i>k</i>[NO]<sup>2</sup>[O<sub>2</sub>]</b></span><span class="x">where <i>k</i> = <i>k</i><sub>2</sub><i>k</i><sub>1</sub>/<i>k</i><sub>−1</sub></span></div>
+  <p>The experimental rate law for this reaction is rate = <i>k</i>[NO]<sup>2</sup>[O<sub>2</sub>], second order in NO and first order in O<sub>2</sub>. The mechanism is consistent with it.</p>
+  <div class="note"><b>It matches the coefficients, but that’s a coincidence.</b> The rate law happens to line up with 2NO + O<sub>2</sub>. That doesn’t mean the reaction happens in one step: a single step would need two NO molecules and an O<sub>2</sub> molecule to collide at the same instant, and termolecular steps are rare (<a href="/ap-chemistry/unit-5/5-4-elementary-reactions/">Topic 5.4</a>).</div>
+
+  <h3>Another one: 2NO + Br<sub>2</sub> → 2NOBr</h3>
+  <div data-mech="NO(g) + Br2(g) <=> NOBr2(g) | fast, reversible ; NOBr2(g) + NO(g) -> 2NOBr(g) | slow" data-overall data-mark="NOBr2:int"></div>
+  <div class="chain"><span class="lead">1. Slow step</span><span class="law">rate = <i>k</i><sub>2</sub>[NOBr<sub>2</sub>][NO]</span></div>
+  <div class="chain"><span class="lead">2. Balance the fast step</span><span class="law"><i>k</i><sub>1</sub>[NO][Br<sub>2</sub>] = <i>k</i><sub>−1</sub>[NOBr<sub>2</sub>]</span><span class="x">so</span><span class="law">[NOBr<sub>2</sub>] = <span class="frac"><span><i>k</i><sub>1</sub></span><span><i>k</i><sub>−1</sub></span></span>[NO][Br<sub>2</sub>]</span></div>
+  <div class="chain"><span class="lead">3. Substitute</span><span class="law">rate = <i>k</i><sub>2</sub> · <span class="frac"><span><i>k</i><sub>1</sub></span><span><i>k</i><sub>−1</sub></span></span>[NO][Br<sub>2</sub>] · [NO]</span><span class="law">= <b><i>k</i>[NO]<sup>2</sup>[Br<sub>2</sub>]</b></span></div>
+  <p>One NO comes in through the fast step and another collides in the slow step, so they combine into [NO]<sup>2</sup>. This is the experimental rate law for the reaction.</p>
+
+  <h3>Steps after the slow one still don’t count</h3>
+  <p>Here’s the reaction from the last practice question in <a href="/ap-chemistry/unit-5/5-4-elementary-reactions/">Topic 5.4</a>, whose experimental rate law is rate = <i>k</i>[NO]<sup>2</sup>[H<sub>2</sub>]:</p>
+  <div data-mech="2NO(g) <=> N2O2(g) | fast, reversible ; N2O2(g) + H2(g) -> N2O(g) + H2O(g) | slow ; N2O(g) + H2(g) -> N2(g) + H2O(g) | fast" data-overall="2NO(g) + 2H2(g) -> N2(g) + 2H2O(g)" data-mark="N2O2:int N2O:int"></div>
+  <div class="chain"><span class="lead">1. Slow step</span><span class="law">rate = <i>k</i><sub>2</sub>[N<sub>2</sub>O<sub>2</sub>][H<sub>2</sub>]</span></div>
+  <div class="chain"><span class="lead">2. Balance the fast step</span><span class="law">[N<sub>2</sub>O<sub>2</sub>] = <span class="frac"><span><i>k</i><sub>1</sub></span><span><i>k</i><sub>−1</sub></span></span>[NO]<sup>2</sup></span><span class="x">same as before</span></div>
+  <div class="chain"><span class="lead">3. Substitute</span><span class="law">rate = <b><i>k</i>[NO]<sup>2</sup>[H<sub>2</sub>]</b></span></div>
+  <p>There are two intermediates, N<sub>2</sub>O<sub>2</sub> and N<sub>2</sub>O, but only N<sub>2</sub>O<sub>2</sub> is in the slow step. Step 3 comes after the slow step, so, just as in Topic 5.8, it doesn’t affect the rate law. The overall equation has 2H<sub>2</sub>, but the rate law is first order in H<sub>2</sub>.</p>
+</section>
+
+<!-- =========================================================
+     5.9.A.1  PRODUCTS IN THE DENOMINATOR
+     ========================================================= -->
+<section id="denominator">
+  <div class="sec-head"><span class="tag">5.9.A.1</span><h2>Can a product end up in the rate law?</h2></div>
+  <p>Yes, when the fast step makes something besides the intermediate. Ozone breaks down to oxygen by this mechanism:</p>
+  <div data-mech="O3(g) <=> O2(g) + O(g) | fast, reversible ; O(g) + O3(g) -> 2O2(g) | slow" data-overall data-mark="O:int"></div>
+  <div class="chain"><span class="lead">1. Slow step</span><span class="law">rate = <i>k</i><sub>2</sub>[O][O<sub>3</sub>]</span></div>
+  <div class="chain"><span class="lead">2. Balance the fast step</span><span class="law"><i>k</i><sub>1</sub>[O<sub>3</sub>] = <i>k</i><sub>−1</sub>[O<sub>2</sub>][O]</span><span class="x">so</span><span class="law">[O] = <span class="frac"><span><i>k</i><sub>1</sub></span><span><i>k</i><sub>−1</sub></span></span> · <span class="frac"><span>[O<sub>3</sub>]</span><span>[O<sub>2</sub>]</span></span></span></div>
+  <div class="chain"><span class="lead">3. Substitute</span><span class="law">rate = <i>k</i><sub>2</sub> · <span class="frac"><span><i>k</i><sub>1</sub></span><span><i>k</i><sub>−1</sub></span></span> · <span class="frac"><span>[O<sub>3</sub>]</span><span>[O<sub>2</sub>]</span></span> · [O<sub>3</sub>]</span><span class="law">= <b><span class="frac"><span><i>k</i>[O<sub>3</sub>]<sup>2</sup></span><span>[O<sub>2</sub>]</span></span></b></span></div>
+  <p>You can also write it as rate = <i>k</i>[O<sub>3</sub>]<sup>2</sup>[O<sub>2</sub>]<sup>−1</sup>. The reaction is second order in O<sub>3</sub> and order −1 in O<sub>2</sub>, and the overall order is 2 + (−1) = 1.</p>
+  <p>Why would a product slow the reaction down? O<sub>2</sub> is made in step 1 along with the O atom. More O<sub>2</sub> means more O<sub>2</sub>–O collisions in the reverse of step 1, so the balance settles with fewer O atoms. Fewer O atoms means fewer O + O<sub>3</sub> collisions in the slow step.</p>
+  <div class="note"><b>Look at what else the fast step makes.</b> When you solve the balance for the intermediate, anything made in the fast step along with it lands in the denominator. If the fast step makes only the intermediate, nothing does.</div>
+</section>
+
+<!-- =========================================================
+     5.9.A.1  TWO MECHANISMS, ONE RATE LAW
+     ========================================================= -->
+<section id="two">
+  <div class="sec-head"><span class="tag">5.9.A.1</span><h2>Can two mechanisms give the same rate law?</h2></div>
+  <p>Yes. Here are two different mechanisms proposed for 2NO + O<sub>2</sub> → 2NO<sub>2</sub>.</p>
+  <p class="eqlab">Mechanism 1</p>
+  <div data-mech="2NO(g) <=> N2O2(g) | fast, reversible ; N2O2(g) + O2(g) -> 2NO2(g) | slow" data-overall data-mark="N2O2:int"></div>
+  <p class="eqlab">Mechanism 2</p>
+  <div data-mech="NO(g) + O2(g) <=> NO3(g) | fast, reversible ; NO3(g) + NO(g) -> 2NO2(g) | slow" data-overall data-mark="NO3:int"></div>
+  <p>Mechanism 1 gives rate = <i>k</i>[NO]<sup>2</sup>[O<sub>2</sub>], as above. Now mechanism 2:</p>
+  <div class="chain"><span class="lead">1. Slow step</span><span class="law">rate = <i>k</i><sub>2</sub>[NO<sub>3</sub>][NO]</span></div>
+  <div class="chain"><span class="lead">2. Balance the fast step</span><span class="law">[NO<sub>3</sub>] = <span class="frac"><span><i>k</i><sub>1</sub></span><span><i>k</i><sub>−1</sub></span></span>[NO][O<sub>2</sub>]</span></div>
+  <div class="chain"><span class="lead">3. Substitute</span><span class="law">rate = <i>k</i><sub>2</sub> · <span class="frac"><span><i>k</i><sub>1</sub></span><span><i>k</i><sub>−1</sub></span></span>[NO][O<sub>2</sub>] · [NO] = <b><i>k</i>[NO]<sup>2</sup>[O<sub>2</sub>]</b></span></div>
+  <p>The same rate law. Both mechanisms add up to the overall equation, and both are consistent with the experiment, so the rate law can’t tell them apart, and neither one is proven. To decide, chemists look for the intermediate itself. Detecting N<sub>2</sub>O<sub>2</sub> in the reaction mixture would support mechanism 1, and detecting NO<sub>3</sub> would support mechanism 2 (<a href="/ap-chemistry/unit-5/5-7-introduction-to-reaction-mechanisms/">Topic 5.7</a>).</p>
+  <div class="note"><b>A check for any answer.</b> Your final rate law can contain reactants of the overall reaction, sometimes products (in the denominator), and catalysts (<a href="/ap-chemistry/unit-5/5-11-catalysis/">Topic 5.11</a>). It can never contain an intermediate. If one is still there, you haven’t finished substituting.</div>
+</section>
+
+<!-- =========================================================
+     INTERACTIVE: DOUBLE IT
+     ========================================================= -->
+<section id="explore">
+  <div class="sec-head"><span class="tag">Interactive</span><h2>Double it</h2></div>
+  <p>Pick a mechanism and change one concentration. Follow the change through the fast step, then the slow step.</p>
+  <div class="card">
+    <div class="card-label"><span>Following a change through a mechanism</span></div>
+    <div class="ctls">
+      <div class="ctl"><label for="x-m">Mechanism for</label><select class="ans" id="x-m"></select></div>
+      <div class="ctl"><label for="x-s">Change the concentration of</label><select class="ans" id="x-s"></select></div>
+      <div class="ctl"><label for="x-f">By a factor of</label><select class="ans" id="x-f"><option value="2">× 2</option><option value="3">× 3</option></select></div>
+    </div>
+    <div id="x-mech"></div>
+    <div class="flow" id="x-flow" aria-live="polite"></div>
+    <p class="readout" id="x-check"></p>
+  </div>
+  <p>Things to try:</p>
+  <ul>
+    <li>Ozone: change [O<sub>2</sub>]. The rate goes down, even though O<sub>2</sub> is a product.</li>
+    <li>2NO + O<sub>2</sub>: change [NO<sub>2</sub>]. Nothing happens. NO<sub>2</sub> is only made in the slow step, which goes one way.</li>
+    <li>H<sub>2</sub> + I<sub>2</sub>: double [I<sub>2</sub>]. Each [I] goes up by less than double, but [I]<sup>2</sup> doubles, and the slow step uses two I atoms.</li>
+  </ul>
+</section>
+
+<!-- =========================================================
+     TRAINER: DERIVE THE RATE LAW
+     ========================================================= -->
+<section id="trainer">
+  <div class="sec-head"><span class="tag">Interactive</span><h2>Derive the rate law</h2></div>
+  <p>A new mechanism each time. The first step is fast and reversible, and the slow step comes after it. Work through the three moves. In part 3, use 0 for a species that isn’t in the rate law and a negative exponent for one that ends up in the denominator.</p>
+  <div class="card">
+    <div class="card-label"><span>Pre-equilibrium mechanisms</span><span class="score" id="t-score">0 solved</span></div>
+    <p class="ctx" id="t-ctx"></p>
+    <div id="t-mech"></div>
+    <div class="calc">
+      <label for="t-int">1. The intermediate in the slow step</label>
+      <span><select class="ans" id="t-int"></select></span>
+    </div>
+    <p class="step">2. Rate law for the slow step</p>
+    <div class="rl" id="t-slow"></div>
+    <p class="step">3. Rate law for the overall reaction</p>
+    <div class="rl" id="t-final"></div>
+    <div class="fb" id="t-fb" aria-live="polite"></div>
+    <div class="btn-row">
+      <button type="button" id="t-check">Check</button>
+      <button type="button" class="ghost" id="t-show">Show the derivation</button>
+      <button type="button" class="ghost" id="t-new">New mechanism →</button>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     PRACTICE
+     ========================================================= -->
+<section id="check">
+  <div class="sec-head"><span class="tag plain">AP practice</span><h2>Check yourself</h2></div>
+  <p>Eight multiple-choice questions written in AP style, then two written responses.</p>
+  <p class="score" id="mc-score" style="margin:0"></p>
+  <div class="card" id="mc"></div>
+  <div class="card" id="frq"></div>
 
   <div class="next">
     <div><p class="nt">Up next: 5.10 Multistep Reaction Energy Profile</p><p>Energy profiles with intermediates · the slowest step’s barrier · matching profiles to mechanisms</p></div>
@@ -44,11 +274,313 @@
 </section>
 
 <footer>
-  <p>Topic 5.9 Pre-Equilibrium Approximation, following the AP Chemistry course framework.</p>
+  <p>Topic 5.9 Pre-Equilibrium Approximation, following the AP Chemistry course framework (Learning Objective 5.9.A). The NO + O<sub>2</sub>, NO + Br<sub>2</sub>, NO + H<sub>2</sub>, and ozone mechanisms are standard textbook mechanisms, shown with their experimental rate laws. Practice questions are original and written in AP style, and the trainer picks a new mechanism every time.</p>
   <p><a href="/ap-chemistry/unit-5/">← Unit 5 — Kinetics</a></p>
 </footer>
 
 </div><!-- /wrap -->
 
+<script src="/ap-chemistry/topic.js"></script>
+<script>
+/* ---------- helpers ---------- */
+function K(n){ return "<i>k</i><sub>" + n + "</sub>"; }
+var KF = '<span class="frac"><span>' + K(1) + "</span><span>" + K("−1") + "</span></span>";
+function mstr(x){ return x < 0 ? "−" + Math.abs(x) : String(x); }
+function spf(p){ return APC.term({n:1, f:p.f, z:p.z, st:""}); }
+function br(p, e){ return "[" + spf(p) + "]" + (e === 1 || e == null ? "" : "<sup>" + mstr(e) + "</sup>"); }
+function prodH(list){ return list.map(function(t){ return br(t[0], t[1]); }).join(""); }   // [[parsed, exponent], ...]
+function ratio(num, den, pre){
+  var a = (pre || "") + prodH(num), b = prodH(den);
+  if(!den.length) return a || "1";
+  return '<span class="frac"><span>' + (a || "1") + "</span><span>" + b + "</span></span>";
+}
+function uni(p){ var s = "₀₁₂₃₄₅₆₇₈₉"; return p.f.replace(/\d/g, function(d){ return s[+d]; }); }
+function ueq(eq){
+  return eq.split(/ (->|<=>) /).map(function(b, i){
+    if(i % 2) return b === "<=>" ? " ⇌ " : " → ";
+    return b.split(" + ").map(function(t){ var p = APC.parse(t); return (p.n > 1 ? p.n : "") + uni(p); }).join(" + ");
+  }).join("");
+}
+function sides(eq){ var s = eq.split(/ (?:->|<=>) /); return [s[0].split(" + ").map(APC.parse), s[1].split(" + ").map(APC.parse)]; }
+function mark(el, ok){ el.classList.toggle("ok", ok); el.classList.toggle("no", !ok); }
+
+/* ---------- mechanisms ----------
+   Step 1 is always the fast, reversible step and step 2 the slow step. The intermediate's
+   coefficient in the slow step matches the one in the fast step, so the substitution is direct. */
+var BANK = [
+  {real:true, steps:["2NO(g) <=> N2O2(g)", "N2O2(g) + O2(g) -> 2NO2(g)"]},
+  {real:true, steps:["NO(g) + O2(g) <=> NO3(g)", "NO3(g) + NO(g) -> 2NO2(g)"], alt:true},
+  {real:true, steps:["NO(g) + Br2(g) <=> NOBr2(g)", "NOBr2(g) + NO(g) -> 2NOBr(g)"]},
+  {real:true, steps:["NO(g) + Cl2(g) <=> NOCl2(g)", "NOCl2(g) + NO(g) -> 2NOCl(g)"]},
+  {real:true, steps:["O3(g) <=> O2(g) + O(g)", "O(g) + O3(g) -> 2O2(g)"]},
+  {real:true, steps:["2NO(g) <=> N2O2(g)", "N2O2(g) + H2(g) -> N2O(g) + H2O(g)", "N2O(g) + H2(g) -> N2(g) + H2O(g)"], overall:"2NO(g) + 2H2(g) -> N2(g) + 2H2O(g)"},
+  {real:true, steps:["I2(g) <=> 2I(g)", "H2(g) + 2I(g) -> 2HI(g)"], overall:"H2(g) + I2(g) -> 2HI(g)"},
+  {steps:["A + B <=> C", "C + B -> D"]},
+  {steps:["A <=> B + C", "C + A -> D"]},
+  {steps:["X2 <=> 2X", "2X + Y2 -> 2XY"]},
+  {steps:["A + B <=> C + D", "C + B -> E"]},
+  {steps:["2A <=> B", "B + C -> D + E", "D + C -> F"]},
+  {steps:["A + B <=> C", "C -> D + E"]}
+];
+BANK.forEach(function(M){
+  M.st = M.steps.map(function(eq, i){ return {eq:eq, s:i === 0 ? "fast, reversible" : i === 1 ? "slow" : "fast"}; });
+});
+
+function derive(M){
+  var S = APC.mechSum(M.st), fast = sides(M.steps[0]), slow = sides(M.steps[1]);
+  var I = slow[0].filter(function(p){ return S.intermediates.indexOf(APC.spKey(p)) >= 0; })[0], Ik = APC.spKey(I);
+  var m = fast[1].filter(function(q){ return APC.spKey(q) === Ik; })[0].n;
+  var ex = {}, eI = {}, dir = {};
+  function add(map, q, e){ var k = APC.spKey(q); map[k] = (map[k] || 0) + e; }
+  slow[0].forEach(function(q){ if(APC.spKey(q) !== Ik){ add(ex, q, q.n); add(dir, q, q.n); } });
+  fast[0].forEach(function(q){ add(ex, q, q.n); add(eI, q, q.n); });
+  fast[1].forEach(function(q){ if(APC.spKey(q) !== Ik){ add(ex, q, -q.n); add(eI, q, -q.n); } });
+  var ov = M.overall || S.overall, os = sides(ov);
+  var species = os[0].map(function(q){ return {p:q, k:APC.spKey(q), coef:q.n, side:0}; })
+        .concat(os[1].map(function(q){ return {p:q, k:APC.spKey(q), coef:q.n, side:1}; }));
+  return {M:M, S:S, fast:fast, slow:slow, I:I, Ik:Ik, p:I.n, m:m, ex:ex, eI:eI, dir:dir, ov:ov, species:species};
+}
+
+// HTML for the final rate law, with negative exponents in a denominator
+function lawH(D, kH){
+  var num = [], den = [];
+  D.species.forEach(function(s){ var e = D.ex[s.k] || 0; if(e > 0) num.push([s.p, e]); else if(e < 0) den.push([s.p, -e]); });
+  return ratio(num, den, kH);
+}
+// The intermediate from the balanced fast step: (k1/k−1) times its partners
+function iexpr(D){
+  var fR = D.fast[0].map(function(q){ return [q, q.n]; });
+  var fPo = D.fast[1].filter(function(q){ return APC.spKey(q) !== D.Ik; }).map(function(q){ return [q, q.n]; });
+  return KF + (fPo.length ? " · " : "") + ratio(fR, fPo);
+}
+function iexprH(D){ return br(D.I, D.p) + " = " + iexpr(D); }
+// HTML for the derivation, line by line
+function derivation(D){
+  var Ib = br(D.I, D.p);
+  var slowTerms = D.slow[0].map(function(q){ return [q, q.n]; });
+  var others = D.slow[0].filter(function(q){ return APC.spKey(q) !== D.Ik; }).map(function(q){ return [q, q.n]; });
+  var fR = D.fast[0].map(function(q){ return [q, q.n]; }), fP = D.fast[1].map(function(q){ return [q, q.n]; });
+  var ie = iexpr(D);
+  return '<div class="chain"><span class="lead">1. Slow step</span><span class="law">rate = ' + K(2) + prodH(slowTerms) + '</span><span class="x">' + spf(D.I) + " is an intermediate</span></div>" +
+    '<div class="chain"><span class="lead">2. Balance the fast step</span><span class="law">' + K(1) + prodH(fR) + " = " + K("−1") + prodH(fP) +
+      '</span><span class="x">so</span><span class="law">' + Ib + " = " + ie + "</span></div>" +
+    '<div class="chain"><span class="lead">3. Substitute</span><span class="law">rate = ' + K(2) + " · " + ie + (others.length ? " · " + prodH(others) : "") +
+      '</span><span class="law">= <b>' + lawH(D, "<i>k</i>") + "</b></span></div>";
+}
+
+/* ---------- explorer: double it ---------- */
+(function(){
+  var LIST = [0, 2, 4, 5, 6].map(function(i){ return derive(BANK[i]); });
+  var selM = document.getElementById("x-m"), selS = document.getElementById("x-s"), selF = document.getElementById("x-f");
+  var flow = document.getElementById("x-flow"), chk = document.getElementById("x-check"), mh = document.getElementById("x-mech");
+  selM.innerHTML = LIST.map(function(D, i){ return '<option value="' + i + '">' + ueq(D.ov) + "</option>"; }).join("");
+  function fac(f, e){ return e === 0 ? "× 1" : e > 0 ? "× " + Math.pow(f, e) : "× 1/" + Math.pow(f, -e); }
+  function fillSpecies(){
+    var D = LIST[+selM.value];
+    selS.innerHTML = D.species.map(function(s, i){ return '<option value="' + i + '">' + uni(s.p) + (s.side ? " (product)" : "") + "</option>"; }).join("");
+    mh.innerHTML = APC.mech(D.M.st, {overall:D.ov, mark:(function(){ var o = {}; D.S.intermediates.forEach(function(k){ o[k] = "int"; }); return o; })()});
+  }
+  function draw(){
+    var D = LIST[+selM.value], s = D.species[+selS.value], f = +selF.value;
+    var eI = D.eI[s.k] || 0, d = D.dir[s.k] || 0, tot = eI + d, X = spf(s.p), I = spf(D.I), Ib = br(D.I, D.p);
+    var b2, b3;
+    if(eI > 0) b2 = X + " is a reactant in the fast step. More of it speeds up the forward reaction, so the balance settles with more " + I + ".";
+    else if(eI < 0) b2 = X + " is made in the fast step along with " + I + ". More of it speeds up the reverse reaction, so the balance settles with less " + I + ".";
+    else b2 = X + " isn’t in the fast step, so the balance doesn’t move.";
+    var slowLaw = "rate = " + K(2) + prodH(D.slow[0].map(function(q){ return [q, q.n]; }));
+    if(eI === 0 && d === 0) b3 = X + " is only made in the slow step or later, and those steps go one way. Changing it doesn’t change the rate.";
+    else if(d === 0) b3 = "The slow step is " + slowLaw + ". " + X + " isn’t in it, so the rate changes only through " + Ib + ": " + fac(f, eI) + ".";
+    else if(eI === 0) b3 = "The slow step is " + slowLaw + ". " + X + " is a reactant in it, so the rate changes by " + fac(f, d) + ".";
+    else b3 = "The slow step is " + slowLaw + ". " + Ib + " changes by " + fac(f, eI) + ", and " + X + " is also a reactant in the slow step, another " + fac(f, d) + ". Together: " + fac(f, tot) + ".";
+    flow.innerHTML =
+      '<div class="box"><div class="n">You change</div><div class="v">' + br(s.p) + " " + fac(f, 1) + "</div><p>" + (s.side ? X + " is a product of the overall reaction." : X + " is a reactant in the overall reaction.") + "</p></div>" +
+      '<div class="ar" aria-hidden="true">→</div>' +
+      '<div class="box"><div class="n">Fast step</div><div class="v">' + Ib + " " + fac(f, eI) + "</div><p>" + b2 + "</p></div>" +
+      '<div class="ar" aria-hidden="true">→</div>' +
+      '<div class="box end"><div class="n">Slow step</div><div class="v">Rate ' + fac(f, tot) + "</div><p>" + b3 + "</p></div>";
+    chk.innerHTML = "Check it against the rate law, rate = <i>k</i>" + D.species.filter(function(t){ return D.ex[t.k]; }).map(function(t){ return br(t.p, D.ex[t.k]); }).join("") + ". " +
+      (tot === 0 ? br(s.p) + " isn’t in it, so the rate doesn’t change."
+       : "The exponent on " + br(s.p) + " is " + mstr(tot) + ", so the rate changes by " + f + "<sup>" + mstr(tot) + "</sup>, " + fac(f, tot) + ".");
+  }
+  selM.addEventListener("change", function(){ fillSpecies(); draw(); });
+  selS.addEventListener("change", draw);
+  selF.addEventListener("change", draw);
+  fillSpecies(); draw();
+})();
+
+/* ---------- trainer: derive the rate law ---------- */
+(function(){
+  var D, solved = 0, done, last = -1;
+  var ctx = document.getElementById("t-ctx"), mh = document.getElementById("t-mech"), sel = document.getElementById("t-int"),
+      slowEl = document.getElementById("t-slow"), finEl = document.getElementById("t-final"), fb = document.getElementById("t-fb");
+  function ins(prefix, n){ var a = []; for(var i = 0; i < n; i++) a.push(document.getElementById(prefix + i)); return a; }
+  function val(el){ return el.value.trim() === "" ? NaN : APC.num(el.value); }
+  function showMech(marked){
+    var o = {overall:D.ov};
+    if(marked){ o.mark = {}; D.S.intermediates.forEach(function(k){ o.mark[k] = "int"; }); }
+    mh.innerHTML = APC.mech(D.M.st, o);
+  }
+  function load(){
+    var i; do { i = Math.floor(Math.random() * BANK.length); } while(i === last);
+    last = i; D = derive(BANK[i]); done = false;
+    ctx.innerHTML = D.M.real ? "A proposed mechanism for " + APC.fmt(D.ov) : "A proposed mechanism for the reaction " + APC.fmt(D.ov);
+    showMech(false);
+    sel.innerHTML = '<option value="">Choose…</option>' + D.S.order.map(function(k){ return '<option value="' + k + '">' + uni(D.S.info[k]) + "</option>"; }).join("");
+    sel.className = "ans";
+    slowEl.innerHTML = "<span>rate = " + K(2) + "</span>" + D.slow[0].map(function(q, j){
+      return '<span class="term">[' + spf(q) + ']<input class="ans exp" id="t-s' + j + '" inputmode="text" autocomplete="off" aria-label="Exponent on ' + q.f + ' in the slow step"></span>';
+    }).join("");
+    finEl.innerHTML = "<span>rate = <i>k</i></span>" + D.species.map(function(s, j){
+      return '<span class="term">[' + spf(s.p) + ']<input class="ans exp" id="t-f' + j + '" inputmode="text" autocomplete="off" aria-label="Exponent on ' + s.p.f + ' in the overall rate law"></span>';
+    }).join("");
+    fb.className = "fb";
+  }
+  function solution(){
+    return derivation(D) + (D.species.some(function(s){ return (D.ex[s.k] || 0) < 0; }) ?
+      "<p>Anything the fast step makes along with the intermediate ends up in the denominator, so its exponent is negative.</p>" : "") +
+      "<p>The combined constant is <i>k</i> = " + K(2) + K(1) + "/" + K("−1") + ".</p>";
+  }
+  document.getElementById("t-check").addEventListener("click", function(){
+    var sIn = ins("t-s", D.slow[0].length), fIn = ins("t-f", D.species.length);
+    var okI = sel.value === D.Ik;
+    var sv = sIn.map(val), okS = D.slow[0].map(function(q, j){ return sv[j] === q.n; });
+    var fv = fIn.map(val), want = D.species.map(function(s){ return D.ex[s.k] || 0; }), okF = want.map(function(w, j){ return fv[j] === w; });
+    mark(sel, okI); okS.forEach(function(o, j){ mark(sIn[j], o); }); okF.forEach(function(o, j){ mark(fIn[j], o); });
+    if(okI && okS.every(Boolean) && okF.every(Boolean)){
+      if(!done){ solved++; document.getElementById("t-score").textContent = solved + " solved"; }
+      done = true; showMech(true);
+      fb.className = "fb show good"; fb.innerHTML = "<p><b>Right.</b></p>" + solution(); return;
+    }
+    var msg = [];
+    if(!okI){
+      var k = sel.value;
+      if(!k) msg.push("Part 1: choose the intermediate.");
+      else if(D.S.intermediates.indexOf(k) >= 0) msg.push("Part 1: " + spf(D.S.info[k]) + " is an intermediate too, but it isn’t a reactant in the slow step. Look at the left side of step 2.");
+      else msg.push("Part 1: " + spf(D.S.info[k]) + " is in the overall equation, so it isn’t an intermediate. An intermediate is made in one step and used up in a later one.");
+    }
+    if(!okS.every(Boolean)){
+      var iIdx = D.slow[0].map(APC.spKey).indexOf(D.Ik);
+      if(!okS[iIdx] && sv[iIdx] === 0) msg.push("Part 2: keep " + br(D.I) + " in the slow step’s rate law for now. Part 3 is where you replace it.");
+      else msg.push("Part 2: for an elementary step, each exponent is that species’ coefficient in the step. The slow step is step 2.");
+    }
+    if(!okF.every(Boolean)){
+      var coef = D.species.map(function(s){ return s.side ? 0 : s.coef; }),
+          dropped = D.species.map(function(s){ return D.dir[s.k] || 0; }),
+          same = function(a){ return a.every(function(x, j){ return fv[j] === x; }); };
+      if(fv.some(isNaN)) msg.push("Part 3: fill in every exponent. Use 0 for a species that isn’t in the rate law.");
+      else if(same(coef)) msg.push("Part 3: those are the coefficients of the overall equation. An overall equation doesn’t give the rate law. It comes from the mechanism.");
+      else if(same(dropped)) msg.push("Part 3: it looks like you dropped " + br(D.I) + " from the slow step’s rate law. Don’t drop it. Replace it with what it equals from the balanced fast step.");
+      else D.species.forEach(function(s, j){
+        if(okF[j]) return;
+        var eI = D.eI[s.k] || 0, d = D.dir[s.k] || 0;
+        if(want[j] < 0 && fv[j] >= 0) msg.push("Part 3: " + spf(s.p) + " is made in the fast step along with " + spf(D.I) + ". Solving the balance for " + br(D.I) + " puts " + br(s.p) + " in the denominator, so its exponent is negative.");
+        else if(eI > 0 && d > 0 && fv[j] === d) msg.push("Part 3: " + spf(s.p) + " is a reactant in the fast step, so " + br(D.I) + " depends on it. Count it from the substitution as well as from the slow step.");
+        else if(eI > 0) msg.push("Part 3: " + spf(s.p) + " comes in through the fast step. Balancing it gives " + iexprH(D) + ", so " + br(s.p) + " enters the rate law with the exponent it has there" + (d ? ", plus " + d + " more from the slow step." : "."));
+        else if(d > 0 && eI === 0) msg.push("Part 3: " + spf(s.p) + " is a reactant in the slow step and isn’t in the fast step, so it keeps its exponent from the slow step’s rate law.");
+        else if(want[j] === 0 && fv[j] !== 0) msg.push("Part 3: " + spf(s.p) + " doesn’t end up in the rate law. It isn’t in the fast step, and it isn’t a reactant in the slow step.");
+        else msg.push("Part 3: check the exponent on " + br(s.p) + ". Substitute for " + br(D.I) + " and collect the powers of " + br(s.p) + ".");
+      });
+    }
+    fb.className = "fb show bad"; fb.innerHTML = "<p><b>Not yet.</b></p>" + msg.map(function(s){ return "<p>" + s + "</p>"; }).join("");
+  });
+  document.getElementById("t-show").addEventListener("click", function(){
+    done = true;
+    sel.value = D.Ik; mark(sel, true);
+    ins("t-s", D.slow[0].length).forEach(function(el, j){ el.value = D.slow[0][j].n; mark(el, true); });
+    ins("t-f", D.species.length).forEach(function(el, j){ var w = D.ex[D.species[j].k] || 0; el.value = w < 0 ? "−" + (-w) : w; mark(el, true); });
+    showMech(true);
+    fb.className = "fb show hint"; fb.innerHTML = "<p>Here’s the derivation. Try the next one on your own.</p>" + solution();
+  });
+  document.getElementById("t-new").addEventListener("click", load);
+  load();
+})();
+
+/* ---------- practice ---------- */
+function MH(steps, overall){
+  return APC.mech(steps.map(function(x){ return {eq:x[0], s:x[1]}; }), {overall:overall || true});
+}
+var FR = "fast, reversible";
+var M_NO_O2 = MH([["2NO(g) <=> N2O2(g)", FR], ["N2O2(g) + O2(g) -> 2NO2(g)", "slow"]]);
+var M_ALT = MH([["NO(g) + O2(g) <=> NO3(g)", FR], ["NO3(g) + NO(g) -> 2NO2(g)", "slow"]]);
+var M_BR = MH([["NO(g) + Br2(g) <=> NOBr2(g)", FR], ["NOBr2(g) + NO(g) -> 2NOBr(g)", "slow"]]);
+var M_O3 = MH([["O3(g) <=> O2(g) + O(g)", FR], ["O(g) + O3(g) -> 2O2(g)", "slow"]]);
+var M_AB = MH([["A + B <=> C", FR], ["C + B -> D", "slow"]]);
+var M_H2 = MH([["2NO(g) <=> N2O2(g)", FR], ["N2O2(g) + H2(g) -> N2O(g) + H2O(g)", "slow"], ["N2O(g) + H2(g) -> N2(g) + H2O(g)", "fast"]], "2NO(g) + 2H2(g) -> N2(g) + 2H2O(g)");
+var M_CL = MH([["NO(g) + Cl2(g) <=> NOCl2(g)", FR], ["NOCl2(g) + NO(g) -> 2NOCl(g)", "slow"]]);
+var M_HI = MH([["I2(g) <=> 2I(g)", FR], ["H2(g) + 2I(g) -> 2HI(g)", "slow"]], "H2(g) + I2(g) -> 2HI(g)");
+var Rt = function(s){ return "rate = <i>k</i>" + s; };
+
+APC.mc(document.getElementById("mc"), document.getElementById("mc-score"), [
+ {q:"A proposed mechanism for the reaction [[2NO(g) + O2(g) -> 2NO2(g)]] is shown." + M_NO_O2 +
+    "A student writes rate = <i>k</i>[N<sub>2</sub>O<sub>2</sub>][O<sub>2</sub>] as the rate law for the overall reaction. Why is this not an acceptable rate law for the overall reaction?",
+  c:["Step 2 is bimolecular, so the rate law can have only one concentration term.",
+     "N<sub>2</sub>O<sub>2</sub> is an intermediate, so its concentration can’t be set or measured in an experiment. The rate law has to be written in terms of species in the overall reaction.",
+     "The rate law of an overall reaction always uses the coefficients of the overall equation.",
+     "The product of the slow step, NO<sub>2</sub>, must appear in the rate law."],
+  a:1,
+  e:"rate = <i>k</i><sub>2</sub>[N<sub>2</sub>O<sub>2</sub>][O<sub>2</sub>] is the correct rate law for step 2, but it isn’t finished: the intermediate has to be replaced using the fast step. A bimolecular step has two concentration terms (A). Coefficients of an overall equation don’t give its rate law (C)."},
+
+ {q:"A proposed mechanism for the reaction [[2NO(g) + Br2(g) -> 2NOBr(g)]] is shown." + M_BR + "Which rate law is consistent with this mechanism?",
+  c:[Rt("[NO][Br<sub>2</sub>]"), Rt("[NOBr<sub>2</sub>][NO]"), Rt("[NO]<sup>2</sup>[Br<sub>2</sub>]"), Rt("[NO][Br<sub>2</sub>]<sup>2</sup>")],
+  a:2,
+  e:"From the fast step, [NOBr<sub>2</sub>] = (" + K(1) + "/" + K("−1") + ")[NO][Br<sub>2</sub>]. Substituting into the slow step’s rate law, " + K(2) + "[NOBr<sub>2</sub>][NO], gives <i>k</i>[NO]<sup>2</sup>[Br<sub>2</sub>]. (A) is the rate law of step 1’s forward reaction only, and (B) still contains the intermediate."},
+
+ {q:"In the pre-equilibrium approximation, the fast, reversible step that comes before the slow step is treated as if",
+  c:["its forward and reverse reactions happen at the same rate, because both are much faster than the slow step",
+     "it has stopped, so no more intermediate forms once the slow step begins",
+     "it goes only forward, so all of the reactants turn into the intermediate",
+     "the intermediate is used up as soon as it forms, so its concentration is zero"],
+  a:0,
+  e:"The fast step quickly reaches a dynamic balance, with the intermediate forming as fast as it falls apart. Both directions keep going (B). Setting the two rates equal is what lets you solve for the intermediate’s concentration. If its concentration were zero (D), the slow step couldn’t happen at all."},
+
+ {q:"A proposed mechanism for the decomposition of ozone, [[2O3(g) -> 3O2(g)]], is shown." + M_O3 + "Which rate law is consistent with this mechanism?",
+  c:[Rt("[O<sub>3</sub>]"), Rt("[O<sub>3</sub>]<sup>2</sup>"), Rt("[O][O<sub>3</sub>]"),
+     'rate = <span class="frac"><span><i>k</i>[O<sub>3</sub>]<sup>2</sup></span><span>[O<sub>2</sub>]</span></span>'],
+  a:3,
+  e:"Balancing step 1, " + K(1) + "[O<sub>3</sub>] = " + K("−1") + "[O<sub>2</sub>][O], so [O] = (" + K(1) + "/" + K("−1") + ")[O<sub>3</sub>]/[O<sub>2</sub>]. Substituting into " + K(2) + "[O][O<sub>3</sub>] gives <i>k</i>[O<sub>3</sub>]<sup>2</sup>/[O<sub>2</sub>]. (C) still contains the intermediate, and (B) forgets the O<sub>2</sub> made alongside O in the fast step."},
+
+ {q:"For the ozone mechanism in the previous question, [O<sub>2</sub>] is doubled while [O<sub>3</sub>] is kept the same. What happens to the rate of the reaction, and why?",
+  c:["It doubles, because O<sub>2</sub> is formed in both steps.",
+     "It is cut in half, because the extra O<sub>2</sub> speeds up the reverse of step 1, which lowers the concentration of O atoms.",
+     "It doesn’t change, because O<sub>2</sub> is a product, and products never affect the rate.",
+     "It doesn’t change, because O<sub>2</sub> isn’t a reactant in the slow step."],
+  a:1,
+  e:"The rate law is <i>k</i>[O<sub>3</sub>]<sup>2</sup>[O<sub>2</sub>]<sup>−1</sup>, so doubling [O<sub>2</sub>] multiplies the rate by 1/2. O<sub>2</sub> isn’t in the slow step directly (D), but it lowers [O], which is. A product can affect the rate when it’s made in a fast, reversible step before the slow step (C)."},
+
+ {q:"A reaction has the following mechanism." + M_AB + "[B] is doubled while [A] is kept the same. By what factor does the rate of the reaction change?",
+  c:["It stays the same.", "It doubles.", "It increases by a factor of 4.", "It increases by a factor of 8."],
+  a:2,
+  e:"From step 1, [C] = (" + K(1) + "/" + K("−1") + ")[A][B]. Then rate = " + K(2) + "[C][B] = <i>k</i>[A][B]<sup>2</sup>. Doubling [B] doubles [C] and doubles the B in step 2, so the rate goes up by 2 × 2 = 4. (B) counts only one of the two effects."},
+
+ {q:"The experimental rate law for [[2NO(g) + O2(g) -> 2NO2(g)]] is rate = <i>k</i>[NO]<sup>2</sup>[O<sub>2</sub>]. Two mechanisms are proposed.<p class='eqlab'>Mechanism 1</p>" + M_NO_O2 + "<p class='eqlab'>Mechanism 2</p>" + M_ALT + "Which of the following is the best conclusion?",
+  c:["Both mechanisms give rate = <i>k</i>[NO]<sup>2</sup>[O<sub>2</sub>], so the rate law alone can’t show which one is correct.",
+     "Only mechanism 1 is consistent with the rate law, because its fast step uses two NO molecules.",
+     "Only mechanism 2 is consistent with the rate law, because its intermediate contains oxygen from O<sub>2</sub>.",
+     "Neither mechanism is needed, because the rate law matches the overall coefficients, which shows the reaction happens in one step."],
+  a:0,
+  e:"Mechanism 2 gives [NO<sub>3</sub>] = (" + K(1) + "/" + K("−1") + ")[NO][O<sub>2</sub>] and rate = " + K(2) + "[NO<sub>3</sub>][NO] = <i>k</i>[NO]<sup>2</sup>[O<sub>2</sub>], the same as mechanism 1. Detecting N<sub>2</sub>O<sub>2</sub> or NO<sub>3</sub> would be needed to tell them apart. A rate law that matches the overall coefficients doesn’t show a reaction is elementary (D)."},
+
+ {q:"A proposed mechanism for the reaction [[2NO(g) + 2H2(g) -> N2(g) + 2H2O(g)]] is shown." + M_H2 + "Which rate law is consistent with this mechanism?",
+  c:[Rt("[NO]<sup>2</sup>[H<sub>2</sub>]<sup>2</sup>"), Rt("[N<sub>2</sub>O<sub>2</sub>][H<sub>2</sub>]"), Rt("[NO]<sup>2</sup>"), Rt("[NO]<sup>2</sup>[H<sub>2</sub>]")],
+  a:3,
+  e:"The slow step gives " + K(2) + "[N<sub>2</sub>O<sub>2</sub>][H<sub>2</sub>], and the fast step gives [N<sub>2</sub>O<sub>2</sub>] = (" + K(1) + "/" + K("−1") + ")[NO]<sup>2</sup>. Step 3 comes after the slow step, so the second H<sub>2</sub> doesn’t appear. (A) uses the overall coefficients, and (B) still contains an intermediate."}
+]);
+
+APC.frq(document.getElementById("frq"), [
+ {q:"<p>The reaction [[2NO(g) + Cl2(g) -> 2NOCl(g)]] is proposed to happen by the following mechanism.</p>" + M_CL +
+    "<p>(a) Show that the two steps add up to the overall equation, and identify the intermediate.</p><p>(b) Write the rate law for step 2. Explain why it can’t be compared directly with experimental rate data.</p><p>(c) Using the pre-equilibrium approximation for step 1, derive the rate law for the overall reaction in terms of [NO] and [Cl<sub>2</sub>]. Show your work.</p><p>(d) The experimental rate law is rate = <i>k</i>[NO]<sup>2</sup>[Cl<sub>2</sub>]. A student says this proves the mechanism is correct. Do you agree? Justify your answer.</p>",
+  m:"<p><b>(a)</b> Adding the steps gives NO + Cl<sub>2</sub> + NOCl<sub>2</sub> + NO → NOCl<sub>2</sub> + 2NOCl. NOCl<sub>2</sub> appears on both sides and cancels, leaving [[2NO(g) + Cl2(g) -> 2NOCl(g)]]. The intermediate is <b>NOCl<sub>2</sub></b>.</p>" +
+    "<p><b>(b)</b> Rate = " + K(2) + "[NOCl<sub>2</sub>][NO]. NOCl<sub>2</sub> is an intermediate. It exists only while the reaction is running, so you can’t choose its concentration or measure it the way you can for NO and Cl<sub>2</sub>. A rate law you test with experiments has to use species in the overall reaction.</p>" +
+    "<p><b>(c)</b> Step 1 is fast and reversible, so its forward and reverse rates are about equal: " + K(1) + "[NO][Cl<sub>2</sub>] = " + K("−1") + "[NOCl<sub>2</sub>], so [NOCl<sub>2</sub>] = (" + K(1) + "/" + K("−1") + ")[NO][Cl<sub>2</sub>]. Substituting: rate = " + K(2) + "(" + K(1) + "/" + K("−1") + ")[NO][Cl<sub>2</sub>][NO] = <b><i>k</i>[NO]<sup>2</sup>[Cl<sub>2</sub>]</b>, where <i>k</i> = " + K(2) + K(1) + "/" + K("−1") + ".</p>" +
+    "<p><b>(d)</b> <b>Disagree.</b> The mechanism’s rate law matches the experiment, so the mechanism is <i>consistent</i> with the data. That’s support, not proof. A different mechanism could give the same rate law, and so could a single termolecular step, 2NO + Cl<sub>2</sub> → 2NOCl. Detecting NOCl<sub>2</sub> during the reaction would be stronger evidence for this mechanism.</p>"},
+
+ {q:"<p>The reaction [[H2(g) + I2(g) -> 2HI(g)]] is proposed to happen by the following mechanism.</p>" + M_HI +
+    "<p>(a) Identify the molecularity of step 2.</p><p>(b) Using the pre-equilibrium approximation, derive the rate law for the overall reaction. Show your work.</p><p>(c) The rate law in part (b) matches the coefficients of the overall equation. A student concludes that H<sub>2</sub> and I<sub>2</sub> must react in a single bimolecular collision. Explain why the rate law alone doesn’t support that conclusion over this mechanism.</p><p>(d) Using the mechanism, explain why doubling [I<sub>2</sub>] while keeping [H<sub>2</sub>] the same doubles the rate.</p>",
+  m:"<p><b>(a)</b> <b>Termolecular.</b> Three particles, one H<sub>2</sub> molecule and two I atoms, collide in the step.</p>" +
+    "<p><b>(b)</b> Balance step 1: " + K(1) + "[I<sub>2</sub>] = " + K("−1") + "[I]<sup>2</sup>, so [I]<sup>2</sup> = (" + K(1) + "/" + K("−1") + ")[I<sub>2</sub>]. The slow step’s rate law is rate = " + K(2) + "[H<sub>2</sub>][I]<sup>2</sup>. Substituting: rate = " + K(2) + "(" + K(1) + "/" + K("−1") + ")[H<sub>2</sub>][I<sub>2</sub>] = <b><i>k</i>[H<sub>2</sub>][I<sub>2</sub>]</b>.</p>" +
+    "<p><b>(c)</b> A single bimolecular step, H<sub>2</sub> + I<sub>2</sub> → 2HI, would also give rate = <i>k</i>[H<sub>2</sub>][I<sub>2</sub>]. The two possibilities predict the same rate law, so the rate law can’t tell them apart. A rate law that matches the overall coefficients is consistent with a single step but doesn’t show it. Other evidence, such as detecting I atoms during the reaction, would be needed.</p>" +
+    "<p><b>(d)</b> More I<sub>2</sub> speeds up the forward reaction of step 1, so the balance settles where " + K(1) + "[I<sub>2</sub>] = " + K("−1") + "[I]<sup>2</sup> again, with [I]<sup>2</sup> twice as large. The slow step’s rate is proportional to [H<sub>2</sub>][I]<sup>2</sup>, and [H<sub>2</sub>] hasn’t changed, so the rate doubles. (Each [I] goes up by only about 1.4 times, but the slow step uses two I atoms.)</p>"}
+]);
+</script>
 </body>
 </html>
