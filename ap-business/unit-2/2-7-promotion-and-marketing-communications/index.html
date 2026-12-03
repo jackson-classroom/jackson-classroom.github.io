@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.7 Promotion and Marketing Communications | AP Business</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1D2433; --ink2:#3F4859; --mute:#626B7C;
+  --wash:#F1EEE8; --card:#FCFBF9; --line:#D5CFC4; --line-soft:#E6E1D8;
+  --indigo:#3A55A0; --indigo-dk:#273C78; --indigo-lite:#DCE3F4;
+  --amber:#A8670F; --amber-dk:#7A4A08; --amber-lite:#F6E7CB;
+  --ok:#2E6B47; --ok-bg:#E3F0E7;
+  --no:#A63D2F; --no-bg:#F7E5E1;
+  --display:"Space Grotesk",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}
+body{margin:0;background:var(--wash);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+
+.bar{position:sticky;top:0;z-index:50;background:rgba(241,238,232,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:900px;margin:0 auto;padding:10px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.bar-title{font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.bar-sub{font-family:var(--mono);font-size:11.5px;color:var(--mute);letter-spacing:.02em}
+.bar a{color:inherit;text-decoration:none}
+
+header.hero{padding:60px 0 36px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--indigo-dk)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(40px,7vw,68px);line-height:1;margin:16px 0 0;letter-spacing:-.025em}
+h1 em{font-style:normal;color:var(--indigo)}
+.lede{font-size:clamp(18px,2.3vw,21px);max-width:50ch;color:var(--ink2);margin:20px 0 0}
+
+/* hero signature: the learning objectives as a path */
+.board{margin:34px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.lo{padding:18px 18px 20px;border-left:1px solid var(--line-soft);text-decoration:none;color:var(--ink);display:block;position:relative}
+.lo:first-child{border-left:none}
+.lo:hover{background:#fff}
+.lo .code{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--indigo-dk);background:var(--indigo-lite);border-radius:2px;padding:2px 7px;white-space:nowrap}
+.lo .lq{display:block;font-family:var(--display);font-weight:600;font-size:19px;line-height:1.2;margin:12px 0 6px;letter-spacing:-.01em}
+.lo .d{display:block;font-size:14px;color:var(--mute);line-height:1.45}
+
+.jump{display:flex;gap:8px;flex-wrap:wrap;padding:22px 0 8px}
+.jump a{font-family:var(--mono);font-size:12px;text-decoration:none;color:var(--ink2);border:1px solid var(--line);background:var(--card);border-radius:3px;padding:5px 10px}
+.jump a:hover{border-color:var(--indigo);color:var(--indigo-dk)}
+
+section{padding:46px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--indigo-dk);background:var(--indigo-lite);border-radius:2px;padding:3px 7px;white-space:nowrap}
+.tag.plain{color:var(--ink2);background:var(--line-soft)}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(27px,4.2vw,38px);line-height:1.08;margin:0;letter-spacing:-.02em}
+h3{font-family:var(--display);font-weight:600;font-size:20px;letter-spacing:-.01em;margin:34px 0 8px}
+p{margin:14px 0}
+ul,ol{margin:14px 0;padding-left:22px}
+li{margin:7px 0}
+a{color:var(--indigo-dk)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+.def{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:0 4px 4px 0;padding:16px 20px;margin:22px 0}
+.def .term{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.def p{margin:6px 0 0;font-size:17px}
+.def .ek{font-family:var(--mono);font-size:11px;color:var(--mute);float:right;margin-left:12px}
+
+.note{border-left:3px solid var(--amber);background:var(--amber-lite);padding:14px 18px;border-radius:0 3px 3px 0;margin:22px 0;font-size:16px}
+.note b{font-weight:600}
+.pf{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:18px 20px;margin:24px 0}
+.pf .pf-h{font-family:var(--mono);font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:22px 0}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px 18px}
+.mini .n{font-family:var(--mono);font-size:12px;color:var(--indigo-dk)}
+.mini h4{font-family:var(--body);font-size:16px;font-weight:600;margin:6px 0 4px}
+.mini p{margin:0;font-size:15.5px;color:var(--ink2)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px;margin:24px 0}
+.card-label{font-family:var(--mono);font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--mute);margin-bottom:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.score{font-family:var(--mono);font-size:12px;color:var(--mute);margin-left:auto;text-transform:none;letter-spacing:0}
+.smallprint{font-size:14.5px;color:var(--mute)}
+.prompt{font-size:clamp(18px,2.6vw,21px);font-weight:500;line-height:1.45;margin:4px 0 0}
+
+button{font-family:var(--mono);font-size:13px;letter-spacing:.03em;cursor:pointer;background:var(--ink);color:#F7F6F3;border:1px solid var(--ink);border-radius:3px;padding:9px 15px}
+button:hover{background:var(--indigo-dk);border-color:var(--indigo-dk)}
+button[disabled]{cursor:default}
+button.ghost{background:transparent;color:var(--ink2);border-color:var(--line)}
+button.ghost:hover{background:var(--line-soft);color:var(--ink);border-color:var(--indigo)}
+button:focus-visible,a:focus-visible{outline:2.5px solid var(--indigo);outline-offset:2px}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+
+/* answer buttons for the drills */
+.pk{display:grid;gap:10px;margin-top:16px}
+.pk.c3{grid-template-columns:repeat(3,1fr)}
+.pk.c4{grid-template-columns:repeat(4,1fr)}
+.pbtn{background:#fff;color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--c,var(--line));font-size:14px;padding:13px 10px;text-align:center;line-height:1.35}
+.pbtn:hover{background:#fff;color:var(--ink);border-color:var(--indigo);border-top-color:var(--c,var(--indigo))}
+.pbtn small{display:block;font-family:var(--body);font-size:13px;color:var(--mute);letter-spacing:0;margin-top:2px}
+.pbtn.yes{background:var(--ok-bg);border-color:var(--ok);color:#1C4A30}
+.pbtn.no{background:var(--no-bg);border-color:var(--no);color:#7A2B20}
+.pbtn.reveal{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+
+.fb{margin-top:14px;padding:12px 15px;border-radius:3px;font-size:15.5px;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--ok-bg);border-left:3px solid var(--ok);color:#1C4A30}
+.fb.bad{background:var(--no-bg);border-left:3px solid var(--no);color:#7A2B20}
+.fb.hint{background:var(--line-soft);border-left:3px solid var(--indigo);color:var(--ink2)}
+.fb b{font-weight:600}
+.fb p{margin:6px 0 0}
+.fb p:first-child{margin-top:0}
+
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.opt{text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:11px 14px;font-family:var(--body);font-size:16px;cursor:pointer;line-height:1.45;letter-spacing:0}
+.opt:hover{border-color:var(--indigo);background:#fff;color:var(--ink)}
+.opt.picked-yes{background:var(--ok-bg);border-color:var(--ok)}
+.opt.picked-no{background:var(--no-bg);border-color:var(--no)}
+.opt.reveal{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.opt[disabled]{cursor:default;opacity:.96}
+
+table{border-collapse:collapse;width:100%;font-size:15px;margin:18px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+th{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);font-weight:500}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.tbl{overflow-x:auto;margin:18px 0;-webkit-overflow-scrolling:touch}
+.tbl table{margin:0}
+
+.q{border-top:1px solid var(--line-soft);padding:22px 0 6px}
+.q:first-child{border-top:none;padding-top:4px}
+.q .qn{font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.06em}
+.q .stem{font-weight:500;margin:4px 0 0}
+.stim{background:#fff;border:1px solid var(--line-soft);border-radius:3px;padding:14px 16px;margin:0 0 6px}
+.stim p{margin:0 0 8px;font-size:15.5px}
+.stim table{margin:6px 0 0;font-size:14.5px}
+.qsum{font-family:var(--display);font-weight:700;font-size:22px;margin:18px 0 0}
+
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:14.5px}
+.next{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;background:var(--ink);color:#ECEDEF;border-radius:4px;padding:22px 24px;margin:34px 0 0}
+.next p{margin:0;font-size:16px;color:#BFC5CF}
+.next .nt{font-family:var(--display);font-weight:700;font-size:24px;color:#fff;margin:0 0 4px}
+.next a{font-family:var(--mono);font-size:13px;text-decoration:none;background:#F7F6F3;color:var(--ink);border-radius:3px;padding:10px 16px;white-space:nowrap}
+.next a:hover{background:var(--indigo-lite)}
+
+
+
+/* ---------- 2.7 page ---------- */
+.board{grid-template-columns:repeat(2,1fr)}
+.step-h{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin:20px 0 0;display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.step-h .r{margin-left:auto;text-transform:none;letter-spacing:0;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 0}
+.stat{background:#fff;border:1px solid var(--line-soft);border-radius:3px;padding:9px 11px}
+.stat .sl{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);line-height:1.3}
+.stat .sv{display:block;font-family:var(--display);font-weight:700;font-size:24px;line-height:1.25;font-variant-numeric:tabular-nums}
+.stat .sv.good{color:var(--ok)}
+.stat .sv.bad{color:var(--no)}
+
+/* the five tools */
+.tools{display:grid;gap:10px;margin:22px 0}
+.tool{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--c,var(--ink));border-radius:0 4px 4px 0;padding:14px 18px}
+.tool .th{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.tool .th .n{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.tool h4{font-family:var(--display);font-weight:600;font-size:19px;letter-spacing:-.01em;margin:0}
+.tool .td{margin:6px 0 0;font-size:16px}
+.tool .eg{margin:6px 0 0;font-size:14.5px;color:var(--ink2)}
+.tool .eg b{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:500;margin-right:4px}
+.tool .pc{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin:8px 0 0;font-size:14.5px;color:var(--ink2)}
+.tool .pc span b{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;margin-right:4px}
+.tool .pc .up b{color:var(--ok)}
+.tool .pc .dn b{color:var(--no)}
+
+.pk.c5{grid-template-columns:repeat(5,1fr)}
+.pk.c2{grid-template-columns:1fr 1fr}
+
+/* campaign lab + dashboard */
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.chips.c2{grid-template-columns:1fr 1fr}
+.chips.c4{grid-template-columns:repeat(4,1fr)}
+.chip{background:#fff;color:var(--ink2);border:1px solid var(--line);font-size:12.5px;padding:9px 6px;line-height:1.35}
+.chip:hover{background:#fff;color:var(--ink);border-color:var(--indigo)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#F7F6F3;border-color:var(--ink)}
+.chip small{display:block;font-size:11px;opacity:.8}
+.meter{height:10px;background:var(--line-soft);border-radius:2px;overflow:hidden;margin:10px 0 0}
+.meter div{height:100%;background:var(--indigo);transition:width .25s}
+.meter div.over{background:var(--no)}
+.lab-tbl td,.lab-tbl th{font-size:14px;padding:7px 8px}
+.lab-tbl tfoot td{font-weight:600;border-bottom:none}
+.lab-tbl tr.boost td{color:var(--ok);font-weight:500}
+.lab-tbl .bt{display:none}
+
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 0}
+.adcol{background:#fff;border:1px solid var(--line-soft);border-radius:3px;padding:14px 16px}
+.adcol .ah{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.adcol h4{font-family:var(--body);font-size:15.5px;font-weight:600;margin:0}
+.admock{font-size:14px;color:var(--ink2);background:var(--wash);border-radius:3px;padding:8px 10px;margin:10px 0 0}
+.mrow{border-top:1px solid var(--line-soft);margin-top:10px;padding-top:8px}
+.mrow .ml{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.mrow .mv{font-family:var(--display);font-weight:700;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}
+.mrow .mv.win{color:var(--ok)}
+.mrow .wb{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ok);background:var(--ok-bg);border-radius:2px;padding:1px 5px;margin-left:6px;vertical-align:4px}
+.mrow .mr{display:block;font-size:13.5px;color:var(--mute);line-height:1.4}
+.mbar{height:6px;background:var(--line-soft);border-radius:2px;overflow:hidden;margin:5px 0 3px}
+.mbar div{height:100%;background:var(--indigo);transition:width .25s}
+
+@media (max-width:600px){
+  body{font-size:16px}
+  .bar-sub{display:none}
+  .card{padding:16px}
+  .board{grid-template-columns:1fr}
+  .lo{border-left:none;border-top:1px solid var(--line-soft);padding:14px}
+  .lo:first-child{border-top:none}
+  .lo .lq{font-size:17px}
+  .pk.c3,.pk.c4,.pk.c5{grid-template-columns:1fr 1fr}
+  .pk.c5 .pbtn:last-child{grid-column:1/-1}
+  .stats{grid-template-columns:1fr 1fr}
+  .chips,.chips.c4{grid-template-columns:1fr 1fr}
+  .chips.c5 .chip:last-child{grid-column:1/-1}
+  .tool{padding:12px 14px}
+  .tool .pc{grid-template-columns:1fr}
+  th,td{padding:7px 6px}
+  td:first-child,th:first-child{padding-left:0}
+  .lab-tbl .bc{display:none}
+  .lab-tbl td,.lab-tbl th{padding:7px 5px;font-size:13px}
+  .lab-tbl th{font-size:10px;letter-spacing:.04em}
+  .lab-tbl td:first-child,.lab-tbl th:first-child{padding-left:0}
+  .lab-tbl .bt{display:block;font-weight:400;font-size:13px;color:var(--mute);line-height:1.4;margin-top:2px}
+  .ab{gap:8px}
+  .adcol{padding:12px}
+  .mrow .mv{font-size:19px}
+  .mrow .wb{display:block;width:max-content;margin:2px 0 0;vertical-align:0}
+}
+@media (prefers-reduced-motion:no-preference){
+  .fb.show{animation:pop .18s ease-out}
+  @keyframes pop{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){ .meter div,.mbar div{transition:none} }
+@media print{ body{background:#fff} .bar,.jump,.btn-row,.next{display:none} }
+</style>
+</head>
+<body>
+
+<nav class="bar">
+  <div class="bar-in">
+    <span class="bar-title"><a href="/ap-business/unit-2/">2.7 Promotion and Marketing Communications</a></span>
+    <span class="bar-sub">Promotional mix · marketing campaigns · digital marketing · big data</span>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">AP Business · Unit 2 Marketing · Topic 2.7</div>
+  <h1>The <em>Promotion</em></h1>
+  <p class="lede">Nobody buys a product they’ve never heard of. Promotion is how a business gets the word out and gives people a reason to act. The job is picking the right tools, making them work together, and measuring what actually worked.</p>
+
+  <div class="board" aria-label="The two learning objectives in this topic">
+    <a class="lo" href="#mix"><span class="code">2.7.A</span><span class="lq">How does a business get the word out?</span><span class="d">The promotional mix, and building or evaluating a marketing campaign</span></a>
+    <a class="lo" href="#digital"><span class="code">2.7.B</span><span class="lq">What did digital change?</span><span class="d">Digital marketing, two-way communication, and big data</span></a>
+  </div>
+
+  <nav class="jump" aria-label="Jump to a section">
+    <a href="#mix">The promotional mix</a>
+    <a href="#nt-card">Name the tool</a>
+    <a href="#campaign">Campaigns</a>
+    <a href="#lab">Campaign lab</a>
+    <a href="#digital">Digital marketing</a>
+    <a href="#dash">Ad dashboard</a>
+    <a href="#ds-card">What the data shows</a>
+    <a href="#check">Check yourself</a>
+  </nav>
+</header>
+
+<!-- =========================================================
+     2.7.A  THE PROMOTIONAL MIX AND MARKETING CAMPAIGNS
+     ========================================================= -->
+<section id="mix">
+  <div class="sec-head"><span class="tag">2.7.A</span><h2>The promotional mix</h2></div>
+  <div class="def">
+    <div class="term">Promotion</div>
+    <p><b>How a business communicates with potential and existing customers</b> to make them aware of a product, explain why it’s worth buying, and encourage them to buy. It’s the last of the four Ps, after product, price, and place.</p>
+  </div>
+  <p>A business has five tools for talking to customers. Together they’re called the <b>promotional mix</b>.</p>
+
+  <div class="tools">
+    <div class="tool" style="--c:#3A55A0">
+      <div class="th"><span class="n">1</span><h4>Media advertising</h4></div>
+      <p class="td">Paid messages sent to a large audience through mass media: TV, radio, streaming services, podcasts, billboards, magazines, and social media feeds.</p>
+      <p class="eg"><b>Example</b>A sneaker commercial during a basketball game.</p>
+      <div class="pc"><span class="up"><b>Good at</b>Building awareness with lots of people, again and again.</span><span class="dn"><b>Weak at</b>It’s one-way and not personal, so it can’t answer a customer’s questions.</span></div>
+    </div>
+    <div class="tool" style="--c:#2E6B47">
+      <div class="th"><span class="n">2</span><h4>Personal selling</h4></div>
+      <p class="td">A one-on-one, two-way conversation between a salesperson and a potential customer, in person, by phone, or on a video call. The salesperson explains, demonstrates, and answers questions.</p>
+      <p class="eg"><b>Example</b>A car salesperson takes a family on a test drive.</p>
+      <div class="pc"><span class="up"><b>Good at</b>Costly, complex, or customized purchases where buyers need help deciding.</span><span class="dn"><b>Weak at</b>Reaches few people and costs a lot for each one.</span></div>
+    </div>
+    <div class="tool" style="--c:#A8670F">
+      <div class="th"><span class="n">3</span><h4>Sales promotion</h4></div>
+      <p class="td">Short-term incentives that give customers a reason to buy <i>now</i>: coupons, discounts, free samples, buy-one-get-one deals, contests, and loyalty rewards.</p>
+      <p class="eg"><b>Example</b>Free samples of a new yogurt, with $1 off if you buy it today.</p>
+      <div class="pc"><span class="up"><b>Good at</b>A quick jump in sales, and getting people to try something new.</span><span class="dn"><b>Weak at</b>Lowers profit per unit, and customers may start waiting for the next deal.</span></div>
+    </div>
+    <div class="tool" style="--c:#A63D2F">
+      <div class="th"><span class="n">4</span><h4>Direct marketing</h4></div>
+      <p class="td">Messages sent straight to selected people, often ones the business already knows: emails, texts, app notifications, mailed catalogs and postcards.</p>
+      <p class="eg"><b>Example</b>A bookstore emails new mystery titles to customers who bought mysteries last year.</p>
+      <div class="pc"><span class="up"><b>Good at</b>Reaching chosen customers cheaply, and seeing who responds.</span><span class="dn"><b>Weak at</b>Needs a contact list, and too many messages get ignored or annoy people.</span></div>
+    </div>
+    <div class="tool" style="--c:#626B7C">
+      <div class="th"><span class="n">5</span><h4>Public relations (PR)</h4></div>
+      <p class="td">Building a favorable public image and good relationships with the public and the news media: press releases, news stories, sponsorships, community events, and responding to public concerns.</p>
+      <p class="eg"><b>Example</b>A shoe company donates 5,000 pairs to a children’s charity, and local news covers it.</p>
+      <div class="pc"><span class="up"><b>Good at</b>Trust. People tend to believe a news story more than an ad.</span><span class="dn"><b>Weak at</b>The business doesn’t control what reporters or the public end up saying.</span></div>
+    </div>
+  </div>
+
+  <div class="note"><b>Three mix-ups to avoid.</b> <b>Direct marketing</b> isn’t the same as a <b>direct channel</b> from 2.6: a direct channel is about <i>who sells</i> the product (no intermediaries); direct marketing is about <i>who gets the message</i> (selected people). A <b>press release is PR</b>, not advertising, because the business doesn’t pay the news outlet to run the story. And <b>sales promotion</b> means short-term deals, not promotion in general.</div>
+
+  <div class="card" id="nt-card">
+    <div class="card-label">Name the tool <span class="score" id="nt-score">0 of 0</span></div>
+    <p class="smallprint" style="margin:0 0 10px">Which part of the promotional mix is this business using?</p>
+    <p class="prompt" id="nt-item" aria-live="polite"></p>
+    <div class="pk c5" id="nt-opts"></div>
+    <div class="fb" id="nt-fb"></div>
+    <div class="btn-row"><button id="nt-next">Next example →</button></div>
+  </div>
+
+  <h3 id="campaign">From tools to a campaign</h3>
+  <div class="def">
+    <div class="term">Marketing campaign</div>
+    <p><b>A coordinated effort to promote a product to potential customers using all or some of the promotional mix.</b></p>
+  </div>
+  <p>The key word is <i>coordinated</i>. Each tool does a different job, and they all carry the same message at the same time. Here’s how a new climbing gym might launch with the offer “your first climb is free”:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Tool</th><th>What Northside Climbing Gym does</th><th>Its job in the campaign</th></tr></thead>
+    <tbody>
+      <tr><td><b>Public relations</b></td><td>Invites a local TV station to film a free kids’ climbing day during opening week</td><td>Get noticed and build trust</td></tr>
+      <tr><td><b>Media advertising</b></td><td>Runs short video ads on streaming services and social media feeds within 10 miles</td><td>Reach lots of people, again and again</td></tr>
+      <tr><td><b>Direct marketing</b></td><td>Mails postcards to nearby homes and emails people who signed up on its website</td><td>Reach the people most likely to come</td></tr>
+      <tr><td><b>Sales promotion</b></td><td>Every message carries the same deal: first climb free, plus 20% off a membership bought that day</td><td>Give people a reason to act now</td></tr>
+      <tr><td><b>Personal selling</b></td><td>Staff give each first-time climber a tour and help them choose the right membership</td><td>Answer questions and close the sale</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Matching the mix to the purchase</h3>
+  <p>Not every product needs every tool. A big factor is how much is riding on the customer’s decision.</p>
+  <div class="grid2">
+    <div class="mini"><span class="n">Routine purchases</span><h4>Cheap, frequent, low risk</h4><p>Snacks, toothpaste, sparkling water. Nobody needs a salesperson to buy gum. <b>Media advertising</b> keeps the brand in mind, and <b>sales promotions</b> and <b>direct marketing</b> give a nudge to buy.</p></div>
+    <div class="mini"><span class="n">Consequential purchases</span><h4>Costly, risky, complex, or customized</h4><p>A car, a home, an e-bike, software for a whole business. Buyers want details, demonstrations, and answers, so <b>personal selling</b> plays a big role. Ads and PR build awareness and trust first.</p></div>
+  </div>
+  <p>To <b>evaluate</b> a campaign, compare what it cost with what it brought in. A useful measure from 2.1 is the <b>customer acquisition cost (CAC)</b>: the campaign’s cost divided by the number of new customers it won. If a new customer brings in more profit than it cost to win them, the campaign paid off.</p>
+
+  <div class="card" id="lab">
+    <div class="card-label">Campaign lab · $20,000 launch budget</div>
+    <p class="smallprint" style="margin:0">Pick a product, then build a one-month launch campaign. You can’t afford all five tools. Watch what happens to new customers, the cost of winning each one, and profit.</p>
+
+    <div class="step-h">1 · The product</div>
+    <div class="chips c2" id="cl-prod"></div>
+    <p class="smallprint" id="cl-pdesc" style="margin:8px 0 0"></p>
+
+    <div class="step-h">2 · The promotional mix <span class="r mono" id="cl-spent"></span></div>
+    <div class="chips c5" id="cl-tools"></div>
+    <div class="meter" aria-hidden="true"><div id="cl-meter"></div></div>
+
+    <div class="tbl"><table class="lab-tbl">
+      <thead><tr><th>Tool</th><th class="bc">What the money buys</th><th class="r">Cost</th><th class="r">People reached</th><th class="r">New customers</th></tr></thead>
+      <tbody id="cl-rows"></tbody>
+      <tfoot id="cl-foot"></tfoot>
+    </table></div>
+
+    <div class="stats">
+      <div class="stat"><span class="sl">Spent</span><span class="sv" id="cl-s-spend"></span></div>
+      <div class="stat"><span class="sl">New customers</span><span class="sv" id="cl-s-cust"></span></div>
+      <div class="stat"><span class="sl">Cost per new customer (CAC)</span><span class="sv" id="cl-s-cac"></span></div>
+      <div class="stat"><span class="sl">Profit after the campaign</span><span class="sv" id="cl-s-profit"></span></div>
+    </div>
+    <p class="smallprint mono" style="margin:8px 0 0" id="cl-work"></p>
+    <div class="fb show hint" id="cl-fb" aria-live="polite"></div>
+    <p class="smallprint" style="margin:10px 0 0">The numbers are a simple model for fictional businesses. In it, a campaign that pairs a tool that builds awareness (media advertising or PR) with a tool that prompts a purchase (personal selling, sales promotion, or direct marketing) wins 20% more customers, because the tools reinforce each other. People reached can overlap from tool to tool.</p>
+  </div>
+</section>
+
+<!-- =========================================================
+     2.7.B  DIGITAL MARKETING
+     ========================================================= -->
+<section id="digital">
+  <div class="sec-head"><span class="tag">2.7.B</span><h2>Digital marketing</h2></div>
+  <div class="def">
+    <div class="term">Digital marketing</div>
+    <p><b>Using the internet and digital technologies, including websites, email, social media, and mobile apps, to connect with and serve customers.</b></p>
+  </div>
+  <p>Starting in the early 2000s, businesses moved much of their marketing money away from newspapers, magazines, radio, and TV and toward digital platforms. Digital marketing isn’t a sixth tool. It’s a new way to deliver the same five:</p>
+  <div class="grid3">
+    <div class="mini"><span class="n">Media advertising</span><p>Ads in social media feeds, search results, streaming shows, and podcasts.</p></div>
+    <div class="mini"><span class="n">Personal selling</span><p>Live chat with a rep on a website, or a video call to walk a business customer through a demo.</p></div>
+    <div class="mini"><span class="n">Sales promotion</span><p>Promo codes, app-only deals, and digital coupons that load onto a loyalty card.</p></div>
+    <div class="mini"><span class="n">Direct marketing</span><p>Emails, texts, and app notifications sent to selected customers, like a reminder about an item left in an online cart.</p></div>
+    <div class="mini"><span class="n">Public relations</span><p>Posts on the company’s own social accounts, a news page on its website, and public replies to customer reviews and complaints.</p></div>
+  </div>
+
+  <h3>What changed</h3>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Before digital tools</th><th>With digital tools</th></tr></thead>
+    <tbody>
+      <tr><td><b>Who gets the message</b></td><td>Everyone watching the show or reading the paper</td><td>Selected people, chosen using data about who they are and what they do online (the segmentation and targeting from 2.1)</td></tr>
+      <tr><td><b>Which way it flows</b></td><td>Mostly one way: the business talks, customers listen</td><td>Two ways: customers comment, review, share, and message the business, often in public, and the business can reply right away</td></tr>
+      <tr><td><b>Learning what worked</b></td><td>Slow and estimated: surveys, and sales numbers weeks later</td><td>Fast and measured: views, clicks, website visits, responses to offers, and purchases are tracked</td></tr>
+      <tr><td><b>Personalizing</b></td><td>Expensive, so most customers got the same message</td><td>Cheap: emails with your name, recommendations based on what you bought</td></tr>
+      <tr><td><b>Serving customers</b></td><td>Store hours and phone lines</td><td>Websites, apps, and chat available any time</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="def">
+    <div class="term">Big data</div>
+    <p><b>The very large amount of information that digital tools collect about how customers respond to marketing,</b> which lets a business see what factors make customers more likely to buy.</p>
+  </div>
+
+  <div class="card" id="dash">
+    <div class="card-label">Ad dashboard · Trailhead Socks</div>
+    <p class="smallprint" style="margin:0">Trailhead sells hiking socks online for $24 a pair. It paid <b>$1,000</b> to show each of two social media ads to <b>50,000 people</b>, then tracked who clicked and who bought. Pick an age group.</p>
+    <div class="chips c4" id="d-seg"></div>
+    <div class="ab">
+      <div class="adcol" id="d-a"></div>
+      <div class="adcol" id="d-b"></div>
+    </div>
+    <div class="fb show hint" id="d-fb" aria-live="polite"></div>
+  </div>
+  <p>That’s big data at work. Before digital tools, a business that ran a TV ad could only guess how many sales it caused. By tracking views, clicks, and purchases, Trailhead can see which factors (here, the style of ad and the customer’s age) make people more likely to buy, and show each group the ad that works best for it. Collecting this much data also carries the privacy and security risks from <a href="/ap-business/unit-2/2-1-marketing-to-customers/">2.1</a>.</p>
+
+  <div class="card" id="ds-card">
+    <div class="card-label">What the data shows <span class="score" id="ds-score">0 of 0</span></div>
+    <p class="smallprint" style="margin:0 0 10px">Use Trailhead’s dashboard (all ages, unless the statement names an age group). Big data shows what customers <i>did</i>. Does it show this?</p>
+    <p class="prompt" id="ds-item" aria-live="polite"></p>
+    <div class="pk c2" id="ds-opts"></div>
+    <div class="fb" id="ds-fb"></div>
+    <div class="btn-row"><button id="ds-next">Next statement →</button></div>
+  </div>
+
+  <div class="pf">
+    <div class="pf-h">As a shopper</div>
+    <p style="margin:0">Every tool in the promotional mix is aimed at you. A “today only” coupon is designed to make you decide <i>now</i>; ask yourself whether you’d buy it at full price. When an influencer posts about a product they were paid or given free stuff to promote, U.S. rules from the Federal Trade Commission say they have to disclose it, so look for tags like <b>#ad</b>, <b>#sponsored</b>, or “Paid partnership.” And the ads you see are picked using data on what you click, watch, and buy.</p>
+  </div>
+</section>
+
+<!-- =========================================================
+     CHECK YOURSELF
+     ========================================================= -->
+<section id="check">
+  <div class="sec-head"><span class="tag plain">AP practice</span><h2>Check yourself</h2></div>
+  <p>Ten multiple-choice questions in the style of the AP Exam, covering both learning objectives. The first three share one table, like a set-based question on the exam.</p>
+  <div class="card" id="quiz"></div>
+  <div class="btn-row"><button class="ghost" id="quiz-reset">Start over</button></div>
+
+  <div class="next">
+    <div>
+      <div class="nt">That’s Unit 2: product, price, place, and promotion</div>
+      <p>You can now build a full marketing mix. Next up is Unit 3: Personal Saving and Borrowing.</p>
+    </div>
+    <a href="/ap-business/unit-2/">Back to Unit 2 →</a>
+  </div>
+</section>
+
+<footer>
+  <p>Topic 2.7 Promotion and Marketing Communications, following the AP Business with Personal Finance course framework (Learning Objectives 2.7.A–2.7.B). The businesses, people, products, prices, and results on this page are fictional. Practice items reshuffle every time you load the page.</p>
+  <p><a href="/ap-business/unit-2/">← Unit 2 — Marketing</a></p>
+</footer>
+
+</div><!-- /wrap -->
+
+<script>
+/* =========================================================
+   helpers
+   ========================================================= */
+function el(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function shuffle(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function setFb(node,kind,html){ node.className = 'fb show ' + kind; node.innerHTML = html; }
+function hideFb(node){ node.className = 'fb'; node.innerHTML = ''; }
+function num(n){ return n.toLocaleString('en-US'); }
+function money(n){ return (n < 0 ? '−' : '') + '$' + Math.abs(n).toLocaleString('en-US'); }
+function cents(n){ return '$' + n.toFixed(2); }
+function Score(node){
+  var r = 0, t = 0;
+  return { add:function(ok){ t++; if(ok) r++; node.textContent = r + ' of ' + t; } };
+}
+/* Cycles through a bank in random order without repeats until it runs out. */
+function Deck(bank){
+  var order = [], i = 0;
+  return { next:function(){ if(i >= order.length){ order = shuffle(bank); i = 0; } return order[i++]; } };
+}
+/* A one-question-at-a-time drill with a fixed set of answer buttons.
+   cfg: {id, bank:[[html, key, why]], keys:[[key, button html, color, name used in feedback]], head:optional fn(ok, key) -> feedback lead} */
+function Drill(cfg){
+  var id = cfg.id, deck = Deck(cfg.bank), cur, done, sc = Score(el(id + '-score')), fb = el(id + '-fb'), box = el(id + '-opts');
+  var name = {}; cfg.keys.forEach(function(k){ name[k[0]] = k[3]; });
+  function show(){
+    cur = deck.next(); done = false; hideFb(fb);
+    el(id + '-item').innerHTML = cur[0];
+    box.innerHTML = '';
+    cfg.keys.forEach(function(k){
+      var b = document.createElement('button');
+      b.className = 'pbtn'; b.innerHTML = k[1]; b.setAttribute('data-k', k[0]);
+      if(k[2]) b.style.setProperty('--c', k[2]);
+      b.onclick = function(){ answer(b, k[0]); };
+      box.appendChild(b);
+    });
+  }
+  function answer(b, k){
+    if(done) return; done = true;
+    var ok = k === cur[1]; sc.add(ok);
+    Array.prototype.forEach.call(box.children, function(x){ x.disabled = true; if(!ok && x.getAttribute('data-k') === cur[1]) x.className += ' reveal'; });
+    b.className += ok ? ' yes' : ' no';
+    var lead = cfg.head ? cfg.head(ok, cur[1]) : (ok ? 'Right: ' : 'Not quite. The answer is ') + name[cur[1]] + '.';
+    setFb(fb, ok ? 'good' : 'bad', '<b>' + lead + '</b> ' + cur[2]);
+    el(id + '-next').focus();
+  }
+  el(id + '-next').onclick = show;
+  show();
+}
+
+/* =========================================================
+   2.7.A  Name the tool
+   ========================================================= */
+Drill({
+  id:'nt',
+  keys:[['ad','Media advertising','#3A55A0','media advertising'],['ps','Personal selling','#2E6B47','personal selling'],['sp','Sales promotion','#A8670F','sales promotion'],['dm','Direct marketing','#A63D2F','direct marketing'],['pr','Public relations','#626B7C','public relations']],
+  bank:[
+    ['A soft-drink brand runs a 30-second commercial during a football game.', 'ad', 'A paid message sent to a huge audience through mass media.'],
+    ['A bank pays for a billboard on the highway and ads on a popular podcast.', 'ad', 'Paid, one-way messages to anyone who drives by or listens.'],
+    ['A streaming service plays a video ad for a new phone before a show starts.', 'ad', 'The phone company pays to put its message in front of a large audience.'],
+    ['A car salesperson takes a family on a test drive and answers their questions about gas mileage and car seats.', 'ps', 'A one-on-one, two-way conversation with a demonstration, tailored to this family.'],
+    ['A software company sends a sales rep to a hospital to demonstrate its scheduling system to the managers.', 'ps', 'A costly, complex business purchase, explained face to face by a salesperson.'],
+    ['A grocery store hands out free samples of a new yogurt and offers $1 off if you buy it today.', 'sp', 'Free samples and a one-day discount are short-term incentives to try it and buy now.'],
+    ['A pizza chain offers buy-one-get-one-free pizzas every Tuesday this month.', 'sp', 'A limited-time deal that gives customers a reason to buy now.'],
+    ['A bookstore emails a list of new mystery novels to customers who bought mysteries last year.', 'dm', 'The message goes straight to selected customers the store already knows.'],
+    ['A furniture store mails a catalog to every household in its rewards program.', 'dm', 'A mailed message to a chosen list of people. Even though they all get the same catalog, the store picked who receives it.'],
+    ['A clothing app sends a notification to a user who left a jacket in their online cart.', 'dm', 'A digital message sent straight to one selected customer.'],
+    ['A shoe company donates 5,000 pairs to a children’s charity and sends a press release to local news stations.', 'pr', 'It builds a favorable public image, and the business doesn’t pay the news stations to cover the story.'],
+    ['After a product recall, a toy company’s CEO gives interviews explaining what went wrong and how it will be fixed.', 'pr', 'Responding to a public concern through the news media to protect the company’s image.']
+  ]
+});
+
+/* =========================================================
+   2.7.A  Campaign lab
+   ========================================================= */
+(function(){
+  var BUDGET = 20000, BOOST = 0.2;
+  var TOOLS = [
+    {k:'ad', n:'Media advertising', cost:9000, aware:true},
+    {k:'ps', n:'Personal selling', cost:8000},
+    {k:'sp', n:'Sales promotion', cost:4000},
+    {k:'dm', n:'Direct marketing', cost:2000},
+    {k:'pr', n:'Public relations', cost:2000, aware:true}
+  ];
+  var PROD = [
+    {n:'Cove Sparkling Water', t:'Routine purchase', value:24, each:'new customer',
+     desc:'<b>Cove Sparkling Water</b> is launching a grapefruit flavor at $6 an 8-pack. It’s a routine purchase: cheap, low risk, bought every week or two. A shopper who switches to Cove brings in about <b>$24 in profit</b> over the next year.',
+     d:{ad:{buy:'Short video ads on streaming services and social media feeds across the region', reach:400000, cust:900},
+        ps:{buy:'Brand reps in grocery stores who talk with shoppers one-on-one', reach:3000, cust:300},
+        sp:{buy:'$2-off coupons for the launch month', reach:60000, cust:500},
+        dm:{buy:'Emails and texts to the 25,000 people on Cove’s rewards list', reach:25000, cust:200},
+        pr:{buy:'Sponsoring a city 5K, with a press release to local news', reach:80000, cust:150}}},
+    {n:'Volta E-Bike', t:'Consequential purchase', value:450, each:'bike sold',
+     desc:'<b>Volta</b> is launching an electric bike at $1,800. It’s a consequential purchase: expensive, and buyers want to know it fits them and will last. Each bike sold brings in <b>$450 in profit</b>.',
+     d:{ad:{buy:'Short video ads on streaming services and social media feeds across the region', reach:400000, cust:12},
+        ps:{buy:'Weekend test-ride events with trained staff who answer questions and fit each rider', reach:1200, cust:30},
+        sp:{buy:'$150 off for buyers in the launch month', reach:20000, cust:8},
+        dm:{buy:'Emails to the 4,000 people who signed up for launch news on Volta’s website', reach:4000, cust:6},
+        pr:{buy:'Sponsoring a community bike-to-school day, covered by local news', reach:30000, cust:5}}}
+  ];
+  var p = 0, sel = {};
+  var prodBox = el('cl-prod'), toolBox = el('cl-tools');
+  prodBox.innerHTML = PROD.map(function(x, i){ return '<button class="chip" data-i="' + i + '" aria-pressed="false">' + x.n + '<small>' + x.t + '</small></button>'; }).join('');
+  toolBox.innerHTML = TOOLS.map(function(t){ return '<button class="chip" data-k="' + t.k + '" aria-pressed="false">' + t.n + '<small>' + money(t.cost) + '</small></button>'; }).join('');
+
+  function calc(pi, s){
+    var P = PROD[pi], spend = 0, base = 0, aware = false, act = false;
+    TOOLS.forEach(function(t){ if(s[t.k]){ spend += t.cost; base += P.d[t.k].cust; if(t.aware) aware = true; else act = true; } });
+    var boosted = aware && act, cust = Math.round(base * (boosted ? 1 + BOOST : 1));
+    return {spend:spend, base:base, cust:cust, boosted:boosted, aware:aware, act:act, profit:cust * P.value - spend};
+  }
+  /* most profitable mix that fits the budget, for each product */
+  var BEST = PROD.map(function(_, pi){
+    var best = -Infinity;
+    for(var m = 1; m < 32; m++){
+      var s = {}; TOOLS.forEach(function(t, j){ if(m & (1 << j)) s[t.k] = true; });
+      var r = calc(pi, s); if(r.spend <= BUDGET && r.profit > best) best = r.profit;
+    }
+    return best;
+  });
+
+  function render(){
+    var P = PROD[p], r = calc(p, sel), names = [];
+    Array.prototype.forEach.call(prodBox.children, function(b, j){ b.setAttribute('aria-pressed', j === p ? 'true' : 'false'); });
+    Array.prototype.forEach.call(toolBox.children, function(b){ b.setAttribute('aria-pressed', sel[b.getAttribute('data-k')] ? 'true' : 'false'); });
+    el('cl-pdesc').innerHTML = P.desc;
+    var over = r.spend > BUDGET;
+    el('cl-spent').textContent = money(r.spend) + ' of ' + money(BUDGET) + (over ? ' · over budget' : '');
+    var m = el('cl-meter'); m.style.width = Math.min(100, r.spend / BUDGET * 100) + '%'; m.className = over ? 'over' : '';
+
+    var rows = '';
+    TOOLS.forEach(function(t){ if(sel[t.k]){ var d = P.d[t.k]; names.push(t.n.toLowerCase()); rows += '<tr><td><b>' + t.n + '</b><span class="bt">' + d.buy + '</span></td><td class="bc">' + d.buy + '</td><td class="r">' + money(t.cost) + '</td><td class="r">' + num(d.reach) + '</td><td class="r">' + num(d.cust) + '</td></tr>'; } });
+    el('cl-rows').innerHTML = rows || '<tr><td colspan="5" class="smallprint">No tools picked yet.</td></tr>';
+    el('cl-foot').innerHTML = rows ? ((r.boosted ? '<tr class="boost"><td>Coordination boost<span class="bt">Awareness + a push to buy: +20%</span></td><td class="bc">Awareness tools and push-to-buy tools together: +20%</td><td></td><td></td><td class="r">+' + num(r.cust - r.base) + '</td></tr>' : '') +
+      '<tr><td>Total</td><td class="bc"></td><td class="r">' + money(r.spend) + '</td><td></td><td class="r">' + num(r.cust) + '</td></tr>') : '';
+
+    var fb = el('cl-fb');
+    if(!rows || over){
+      el('cl-s-spend').textContent = money(r.spend); el('cl-s-spend').className = over ? 'sv bad' : 'sv';
+      ['cl-s-cust','cl-s-cac','cl-s-profit'].forEach(function(id){ el(id).textContent = '—'; el(id).className = 'sv'; });
+      el('cl-work').textContent = '';
+      if(over) setFb(fb, 'bad', '<b>Over budget by ' + money(r.spend - BUDGET) + '.</b> Every real campaign has a budget. Drop a tool to bring the total to ' + money(BUDGET) + ' or less.');
+      else setFb(fb, 'hint', 'Pick one or more tools above to build ' + (P.n === 'Volta E-Bike' ? 'Volta’s' : 'Cove’s') + ' launch campaign.');
+      return;
+    }
+    var cac = r.spend / r.cust;
+    el('cl-s-spend').textContent = money(r.spend); el('cl-s-spend').className = 'sv';
+    el('cl-s-cust').textContent = num(r.cust); el('cl-s-cust').className = 'sv';
+    el('cl-s-cac').textContent = cac < 100 ? cents(cac) : money(Math.round(cac)); el('cl-s-cac').className = 'sv ' + (cac < P.value ? 'good' : 'bad');
+    el('cl-s-profit').textContent = money(r.profit); el('cl-s-profit').className = 'sv ' + (r.profit >= 0 ? 'good' : 'bad');
+    el('cl-work').textContent = num(r.cust) + ' × ' + money(P.value) + ' profit − ' + money(r.spend) + ' campaign = ' + money(r.profit);
+
+    var out = [], cacTxt = cac < 100 ? cents(cac) : money(Math.round(cac));
+    out.push('<p><b>' + (r.profit >= 0 ? 'Pays off.' : 'Loses money.') + '</b> Each ' + P.each + ' cost about ' + cacTxt + ' to win and brings in ' + money(P.value) + ' in profit' +
+      (r.profit >= 0 ? ', so the campaign earns ' + money(r.profit) + ' more than it cost.' : ', so the campaign costs ' + money(-r.profit) + ' more than it brings in.') +
+      (r.profit === BEST[p] ? ' <b>This is the most profitable mix in this model.</b>' : '') + '</p>');
+    if(r.boosted) out.push('<p><b>Coordinated.</b> Some tools build awareness and others push people to buy, so they reinforce each other.</p>');
+    else if(names.length > 1 && r.aware) out.push('<p><b>Awareness, but no push.</b> People hear about the product, but nothing gives them a reason to buy now.</p>');
+    else if(names.length > 1) out.push('<p><b>A push, but little awareness.</b> Nothing reaches the broad public, so the campaign only works on people who already know about it.</p>');
+    else out.push('<p><b>Just one tool.</b> A campaign can use only part of the mix, but here nothing reinforces it. Try pairing a tool that builds awareness with one that pushes people to buy.</p>');
+    if(p === 0){
+      if(sel.ps) out.push('<p><b>Personal selling is a poor fit here.</b> $8,000 of reps won only 300 shoppers. A $6 pack of sparkling water is a routine purchase; nobody needs a salesperson to decide.</p>');
+      if(!sel.ad) out.push('<p><b>No media advertising.</b> Routine, low-cost products depend on broad, repeated exposure, and ads are what put the new flavor in front of hundreds of thousands of shoppers.</p>');
+      else if(!sel.ps) out.push('<p><b>Good fit.</b> Media advertising reaches huge numbers of shoppers for a routine product, and deals and messages to the rewards list nudge them to try it.</p>');
+    } else {
+      if(!sel.ps) out.push('<p><b>Missing personal selling.</b> An $1,800 e-bike is a consequential purchase. Buyers want a test ride and answers before they spend that much, and nothing in this mix gives them that.</p>');
+      else out.push('<p><b>Good fit.</b> Test rides and one-on-one answers turn interested people into buyers. Personal selling wins the most customers here.</p>');
+      if(sel.ad) out.push('<p><b>Ads reach 400,000 people, but few are ready to buy an e-bike this month.</b> On their own, media ads cost $750 per bike sold, more than the $450 profit on each.</p>');
+    }
+    setFb(fb, 'hint', out.join(''));
+  }
+  Array.prototype.forEach.call(prodBox.children, function(b){ b.onclick = function(){ p = +b.getAttribute('data-i'); render(); }; });
+  Array.prototype.forEach.call(toolBox.children, function(b){ b.onclick = function(){ var k = b.getAttribute('data-k'); sel[k] = !sel[k]; render(); }; });
+  sel = {ad:true, sp:true};
+  render();
+})();
+
+/* =========================================================
+   2.7.B  Ad dashboard
+   ========================================================= */
+(function(){
+  var ADS = {
+    a:{n:'Ad A', t:'Funny video', mock:'A 15-second video: a dog steals a hiker’s socks and runs off down the trail. “Socks worth chasing.”'},
+    b:{n:'Ad B', t:'Product close-up', mock:'A close-up photo of the sock’s cushioned heel. “Guaranteed for life. Wear a hole in them, we replace them free.”'}
+  };
+  var SEG = [
+    {n:'All ages', a:{shown:50000, clicks:2000, buys:40, spend:1000}, b:{shown:50000, clicks:900, buys:63, spend:1000},
+     fb:'<b>Ad A got more than twice as many clicks (2,000 vs. 900), but Ad B led to more purchases (63 vs. 40) for the same $1,000.</b> If the goal is sales, Ad B wins: $15.87 per purchase vs. $25.00. Lots of clicks can look great on a dashboard and still not sell much.'},
+    {n:'Ages 18–24', a:{shown:15000, clicks:900, buys:12, spend:300}, b:{shown:15000, clicks:180, buys:9, spend:300},
+     fb:'<b>Younger customers respond differently.</b> Among 18- to 24-year-olds, the funny video won on clicks and on purchases (12 vs. 9). A business that looked only at the all-ages numbers would miss this.'},
+    {n:'Ages 25–44', a:{shown:20000, clicks:800, buys:18, spend:400}, b:{shown:20000, clicks:420, buys:30, spend:400},
+     fb:'<b>Ad B wins clearly.</b> It got about half as many clicks, but 30 purchases vs. 18, at $13.33 each instead of $22.22.'},
+    {n:'Ages 45+', a:{shown:15000, clicks:300, buys:10, spend:300}, b:{shown:15000, clicks:300, buys:24, spend:300},
+     fb:'<b>Same clicks, very different results.</b> Both ads got 300 clicks, but 8.0% of the people who clicked Ad B bought socks, vs. 3.3% for Ad A. Ad B cost just $12.50 per purchase here.'}
+  ];
+  var seg = 0, box = el('d-seg');
+  box.innerHTML = SEG.map(function(s, i){ return '<button class="chip" data-i="' + i + '" aria-pressed="false">' + s.n + '</button>'; }).join('');
+  function pct(a, b){ return (a / b * 100).toFixed(1) + '%'; }
+  function row(label, val, win, rate, bar){
+    return '<div class="mrow"><span class="ml">' + label + '</span><span class="mv' + (win ? ' win' : '') + '">' + val + '</span>' + (win ? '<span class="wb">better</span>' : '') +
+      (bar != null ? '<div class="mbar"><div style="width:' + bar + '%"></div></div>' : '') + '<span class="mr">' + rate + '</span></div>';
+  }
+  function col(k, s){
+    var d = s[k], o = s[k === 'a' ? 'b' : 'a'], ad = ADS[k];
+    var maxC = Math.max(d.clicks, o.clicks), maxB = Math.max(d.buys, o.buys), cpp = d.spend / d.buys, cppO = o.spend / o.buys;
+    return '<div class="ah"><span class="tag' + (k === 'b' ? ' plain' : '') + '">' + ad.n + '</span><h4>' + ad.t + '</h4></div>' +
+      '<div class="admock">' + ad.mock + '</div>' +
+      row('Shown to', num(d.shown), false, 'people, for ' + money(d.spend), null) +
+      row('Clicked', num(d.clicks), d.clicks > o.clicks, pct(d.clicks, d.shown) + ' of people shown', d.clicks / maxC * 100) +
+      row('Bought', num(d.buys), d.buys > o.buys, pct(d.buys, d.clicks) + ' of people who clicked', d.buys / maxB * 100) +
+      row('Cost per purchase', cents(cpp), cpp < cppO, money(d.spend) + ' ÷ ' + d.buys + ' purchases', null);
+  }
+  function show(i){
+    seg = i; var s = SEG[i];
+    Array.prototype.forEach.call(box.children, function(b, j){ b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+    el('d-a').innerHTML = col('a', s); el('d-b').innerHTML = col('b', s);
+    setFb(el('d-fb'), 'hint', s.fb);
+  }
+  Array.prototype.forEach.call(box.children, function(b){ b.onclick = function(){ show(+b.getAttribute('data-i')); }; });
+  show(0);
+})();
+
+/* =========================================================
+   2.7.B  What the data shows
+   ========================================================= */
+Drill({
+  id:'ds',
+  keys:[['y','Yes, the data<br>shows this','#2E6B47',''],['n','No, the data<br>can’t show this','#A63D2F','']],
+  head:function(ok, k){ return (ok ? 'Right. ' : 'Not quite. ') + (k === 'y' ? 'The data shows this.' : 'The data can’t show this.'); },
+  bank:[
+    ['Ad B led to more purchases than Ad A.', 'y', 'Trailhead tracked purchases from each ad: 63 for Ad B and 40 for Ad A.'],
+    ['A larger share of the people who saw Ad A clicked on it.', 'y', '4.0% of the people shown Ad A clicked, vs. 1.8% for Ad B.'],
+    ['Trailhead spent less per purchase on Ad B than on Ad A.', 'y', '$1,000 ÷ 63 = $15.87 for Ad B, vs. $1,000 ÷ 40 = $25.00 for Ad A.'],
+    ['Among customers 45 and older, people who clicked Ad B were more likely to buy than people who clicked Ad A.', 'y', '8.0% of Ad B’s clickers in that group bought, vs. 3.3% of Ad A’s.'],
+    ['Among 18- to 24-year-olds, Ad A led to more purchases than Ad B.', 'y', '12 purchases for Ad A vs. 9 for Ad B in that age group.'],
+    ['People bought after seeing Ad B because of the lifetime guarantee, not because of the photo.', 'n', 'Ad B is different from Ad A in more than one way (the picture and the message), and the data shows what people did, not why. Trailhead would need another test that changes only the guarantee, or would have to ask customers.'],
+    ['The people who clicked Ad A enjoyed the video.', 'n', 'A click records what someone did, not how they felt. A survey or the comments on the ad could get at that.'],
+    ['None of the 40 people who bought after Ad A would have bought socks without it.', 'n', 'The data can’t show what would have happened without the ad. Some of those buyers might have found Trailhead anyway.'],
+    ['Ad A will get more clicks than Ad B again next year.', 'n', 'The data describes what already happened. Customers, trends, and competitors can change.']
+  ]
+});
+
+/* =========================================================
+   Check yourself (AP-style)
+   ========================================================= */
+(function(){
+  var STIM = '<div class="stim"><p><b>Harbor Kayak Co.</b> sells kayaks for <b>$1,100</b> each. Last spring it ran a marketing campaign using five tools and tracked how many new customers came from each.</p>' +
+    '<div class="tbl" style="margin:0"><table><thead><tr><th>Tool and what Harbor Kayak did</th><th class="r">Cost</th><th class="r">New customers</th></tr></thead><tbody>' +
+    '<tr><td><b>Media advertising</b><br>Video ads on a regional streaming service</td><td class="r">$12,000</td><td class="r">15</td></tr>' +
+    '<tr><td><b>Personal selling</b><br>Staff ran free demo paddles at the lake and helped each visitor pick a kayak</td><td class="r">$6,000</td><td class="r">24</td></tr>' +
+    '<tr><td><b>Sales promotion</b><br>$100 off for buyers in April</td><td class="r">$2,000</td><td class="r">20</td></tr>' +
+    '<tr><td><b>Direct marketing</b><br>Emails to people who had requested a catalog</td><td class="r">$1,000</td><td class="r">8</td></tr>' +
+    '<tr><td><b>Public relations</b><br>Organized a river cleanup that was covered by local news</td><td class="r">$1,500</td><td class="r">5</td></tr>' +
+    '</tbody></table></div></div>';
+  var Q = [
+    {set:true, stem:'Based on the table, which tool had the lowest cost per new customer?', a:'Sales promotion', d:['Personal selling','Direct marketing','Media advertising'], why:'Cost per new customer = cost ÷ new customers. Sales promotion: $2,000 ÷ 20 = $100. Direct marketing: $1,000 ÷ 8 = $125. Personal selling: $6,000 ÷ 24 = $250. Public relations: $1,500 ÷ 5 = $300. Media advertising: $12,000 ÷ 15 = $800. Personal selling won the most customers, but not at the lowest cost.'},
+    {set:true, stem:'Harbor Kayak’s river cleanup, which was covered by local news, is an example of which part of the promotional mix?', a:'Public relations', d:['Media advertising','Sales promotion','Direct marketing'], why:'It builds a favorable public image, and Harbor Kayak didn’t pay the news station to run the story (2.7.A).'},
+    {set:true, stem:'Harbor Kayak’s promotion budget will be cut next spring. Which change is best supported by the data?', a:'Spend less on streaming ads and keep the demo paddles, because the demos won more customers at a much lower cost per customer', d:['Stop the demo paddles, because they cost more in total than the emails','Spend the whole budget on streaming ads, because media advertising reaches the most people','Stop the April discount, because sales promotions always lose money'], why:'Streaming ads cost $800 per new customer; the demos cost $250 and won the most customers. A $1,100 kayak is a consequential purchase buyers want to try first, which is what personal selling provides (2.7.A).'},
+    {stem:'Which of the following best describes a marketing campaign?', a:'A coordinated effort to promote a product to potential customers using all or some of the promotional mix', d:['A single advertisement that runs on television','The process of choosing the price of a new product','All of the businesses needed to deliver a product to the final customer'], why:'A campaign coordinates promotional tools around one product and message. The last choice describes a marketing channel from 2.6 (2.7.A).'},
+    {stem:'For which of the following purchases is personal selling most likely to play the largest role?', a:'A school district buying a $250,000 software system to manage student records', d:['A shopper buying a pack of gum','A family buying a box of cereal','A student buying a movie ticket'], why:'Costly, complex, or customized purchases call for the detailed, two-way help of a salesperson. Routine purchases are better served by advertising and promotions (2.7.A).'},
+    {stem:'A clothing store sends a text with a 20%-off code to customers who joined its rewards program. Which parts of the promotional mix does this combine?', a:'Direct marketing and sales promotion', d:['Media advertising and public relations','Personal selling and public relations','Personal selling and media advertising'], why:'The text goes straight to selected customers (direct marketing) and gives them a short-term reason to buy (sales promotion) (2.7.A).'},
+    {stem:'Which of the following best describes a difference between public relations and media advertising?', a:'An ad is a paid message the business controls; public relations builds a favorable image through news coverage and events the business doesn’t fully control', d:['Public relations always costs more than media advertising','Media advertising can only be used by large businesses','Public relations offers customers discounts to buy right away'], why:'Advertising is paid and controlled. PR earns attention and trust through the news media and the community, but the business can’t decide exactly what gets said (2.7.A).'},
+    {stem:'Which of the following best describes digital marketing?', a:'Using the internet and digital technologies, such as websites, email, social media, and mobile apps, to connect with and serve customers', d:['Selling products only through a company’s own physical stores','Replacing personal selling and public relations with online ads','Using computers to calculate a product’s per-unit cost'], why:'Digital marketing is a way to deliver promotion and service online; it doesn’t replace the other tools of the promotional mix (2.7.B).'},
+    {stem:'An online shoe store tracks which customers open its emails, click its links, and buy. Which best explains how this big data helps the business?', a:'It shows how customers respond to marketing messages and which factors make them more likely to buy', d:['It proves exactly why each customer decided to buy','It guarantees that future emails will lead to sales','It removes the need to divide customers into segments'], why:'Big data records how customers respond, so the business can see what tends to lead to purchases. It shows what customers did, not exactly why, and it doesn’t guarantee future results (2.7.B).'},
+    {stem:'Which best describes how digital marketing tools have changed the way businesses interact with customers?', a:'Customers can respond publicly through reviews, comments, and messages, and businesses can reply quickly and directly', d:['Businesses can no longer send messages to selected customers','Communication now flows only from the business to the customer','Customers can no longer compare a business’s products with competitors’ products'], why:'Digital tools made marketing two-way: customers talk back, often in public, and businesses can answer right away (2.7.B).'}
+  ];
+  var quiz = el('quiz'), right = 0, answered = 0;
+  function build(){
+    right = 0; answered = 0;
+    quiz.innerHTML = '<div class="q" style="padding-top:4px"><span class="qn">QUESTIONS 1–3 REFER TO THE FOLLOWING INFORMATION</span>' + STIM + '</div>';
+    Q.forEach(function(q, i){
+      var d = document.createElement('div'); d.className = 'q';
+      d.innerHTML = '<span class="qn">QUESTION ' + (i + 1) + '</span><p class="stem">' + esc(q.stem) + '</p>';
+      var opts = document.createElement('div'); opts.className = 'opts';
+      var fb = document.createElement('div'); fb.className = 'fb';
+      shuffle([q.a].concat(q.d)).forEach(function(o, j){
+        var b = document.createElement('button'); b.className = 'opt';
+        b.innerHTML = '<span class="mono" style="color:var(--mute);margin-right:8px">(' + 'ABCD'[j] + ')</span>' + esc(o);
+        if(o === q.a) b.setAttribute('data-a', '1');
+        b.onclick = function(){
+          if(opts.getAttribute('data-done')) return; opts.setAttribute('data-done', '1');
+          var ok = o === q.a; answered++; if(ok) right++;
+          Array.prototype.forEach.call(opts.children, function(x){ x.disabled = true; if(!ok && x.getAttribute('data-a')) x.className += ' reveal'; });
+          b.className += ok ? ' picked-yes' : ' picked-no';
+          setFb(fb, ok ? 'good' : 'bad', '<b>' + (ok ? 'Correct.' : 'Not quite.') + '</b> ' + esc(q.why));
+          sum();
+        };
+        opts.appendChild(b);
+      });
+      d.appendChild(opts); d.appendChild(fb); quiz.appendChild(d);
+    });
+    var s = document.createElement('div'); s.className = 'q'; s.innerHTML = '<p class="qsum" id="qsum" aria-live="polite"></p>'; quiz.appendChild(s);
+    sum();
+  }
+  function sum(){
+    var n = Q.length, t = el('qsum');
+    if(answered < n) t.textContent = right + ' correct out of ' + answered + ' answered · ' + (n - answered) + ' to go';
+    else t.textContent = 'Final: ' + right + ' of ' + n + (right === n ? '. Perfect.' : right >= n - 2 ? '. Strong work.' : '. Review the sections above for the ones you missed.');
+  }
+  el('quiz-reset').onclick = build;
+  build();
+})();
+</script>
+</body>
+</html>
