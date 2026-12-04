@@ -152,21 +152,16 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
 .lo:hover{background:transparent}
 .lo .code.off{color:var(--mute);background:var(--line-soft)}
 .wrap.wide{max-width:1200px}
-.bar .tm{margin-left:auto;display:flex;align-items:center;gap:8px}
-.clock{font-family:var(--mono);font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink);min-width:60px;text-align:right}
-.clock.low{color:var(--no)}
-.tbtn{font-size:11.5px;padding:4px 9px;background:transparent;color:var(--ink2);border-color:var(--line)}
-.tbtn:hover{background:var(--line-soft);color:var(--ink);border-color:var(--indigo)}
+.xtabs{margin-left:auto;display:flex;gap:4px}
+.xtabs button{font-size:12px;padding:6px 11px;background:transparent;color:var(--ink2);border-color:transparent;letter-spacing:.02em;white-space:nowrap}
+.xtabs button:hover{background:var(--line-soft);color:var(--ink);border-color:var(--line)}
+.xtabs button[aria-current="page"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .view{padding:26px 0 44px}
 .view-h{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:0 0 14px}
 .view-h h2{font-size:clamp(24px,3.4vw,32px)}
 .status{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0 0}
 .status .mini b{font-weight:600}
 .status .btn-row{margin-top:12px}
-.radio{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 0}
-.radio label{display:flex;gap:8px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:3px;padding:10px 12px;cursor:pointer;font-size:15px;flex:1;min-width:240px}
-.radio input{margin-top:4px}
-.radio small{display:block;color:var(--mute);font-size:13.5px}
 .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:80;background:var(--ink);color:#fff;font-family:var(--mono);font-size:13px;border-radius:3px;padding:10px 16px;box-shadow:0 6px 20px rgba(21,29,46,.25)}
 
 /* Section I: two panes, like the digital exam */
@@ -317,7 +312,8 @@ textarea[readonly]{background:var(--wash)}
   .xo{width:38px}
   .hb .r{grid-template-columns:1fr;gap:2px}
   .xnav button{padding:9px 11px}
-  .radio label{min-width:0}
+  .xtabs{margin-left:0;width:100%}
+  .xtabs button{flex:1;font-size:11.5px;padding:6px 4px;border-color:var(--line)}
 }
 @media (prefers-reduced-motion:no-preference){
   .fb.show{animation:pop .18s ease-out}
@@ -337,9 +333,9 @@ textarea[readonly]{background:var(--wash)}
 
 <nav class="bar">
   <div class="bar-in">
-    <span class="bar-title"><a href="/ap-business/unit-2/" id="bar-title">Unit 2 Practice Exam</a></span>
-    <span class="bar-sub" id="bar-sub">AP Business · Unit 2 Marketing · Topics 2.1–2.7</span>
-    <span class="tm" id="tm" hidden><span class="clock" id="clock" aria-live="off"></span><button class="tbtn" id="t-hide">Hide</button></span>
+    <span class="bar-title"><a href="/ap-business/unit-2/">Unit 2 Practice Exam</a></span>
+    <span class="bar-sub">AP Business · Unit 2 Marketing</span>
+    <span class="xtabs" id="xtabs" role="group" aria-label="Exam sections"><button data-go="intro">Overview</button><button data-go="s1">Multiple choice</button><button data-go="s2">Free response</button></span>
   </div>
 </nav>
 
@@ -349,12 +345,12 @@ textarea[readonly]{background:var(--wash)}
 <header class="hero">
   <div class="eyebrow">AP Business · Unit 2 Marketing · Practice exam</div>
   <h1>Unit 2 <em>Practice Exam</em></h1>
-  <p class="lede">A practice exam on Topics 2.1–2.7, built like the digital AP Business with Personal Finance Exam: set-based multiple choice, then free response, on the clock.</p>
+  <p class="lede">A practice exam on Topics 2.1–2.7, built like the digital AP Business with Personal Finance Exam, with set-based multiple choice and free response. There’s no timer, and you can move between the two sections whenever you like.</p>
 
   <div class="board" aria-label="What's in this practice exam">
-    <div class="lo"><span class="code">Section I</span><span class="lq">30 multiple choice</span><span class="d">35 minutes. Every question belongs to a set of 3 or 4 that share a table, chart, product page, or job posting.</span></div>
-    <div class="lo"><span class="code">Section II</span><span class="lq">Free-response Questions 2–4</span><span class="d">65 minutes: Personal Finance, Business Concept Application, and Business Decision. Score yourself with the scoring guidelines.</span></div>
-    <div class="lo"><span class="code off">Not included</span><span class="lq">Question 1</span><span class="d">The Business Canvas Project question is about your own project, which you work on in class.</span></div>
+    <div class="lo"><span class="code">Section I</span><span class="lq">30 multiple choice</span><span class="d">Every question belongs to a set of 3 or 4 that share a table, chart, product page, or job posting.</span></div>
+    <div class="lo"><span class="code">Section II</span><span class="lq">Free-response Questions 3 and 4</span><span class="d">Business Concept Application and Business Decision. Score yourself with the scoring guidelines.</span></div>
+    <div class="lo"><span class="code off">Not included</span><span class="lq">Questions 1 and 2</span><span class="d">Question 1 is about your own Business Canvas Project, which you work on in class. Question 2 is personal finance, which starts in Unit 3.</span></div>
   </div>
 </header>
 
@@ -362,18 +358,13 @@ textarea[readonly]{background:var(--wash)}
   <div class="sec-head"><span class="tag plain">Start here</span><h2>Take the exam</h2></div>
   <div class="status" id="status"></div>
 
-  <h3>Timing</h3>
-  <div class="radio" role="radiogroup" aria-label="Timing">
-    <label><input type="radio" name="timing" value="ap" id="tm-ap"><span><b>AP timing</b><small>35 minutes for Section I and 65 for Section II. Each section submits itself when time runs out, like on test day.</small></span></label>
-    <label><input type="radio" name="timing" value="none" id="tm-none"><span><b>No time limit</b><small>The clock counts up instead, so you can still see your pace.</small></span></label>
-  </div>
-
   <h3>How it works</h3>
   <ul>
-    <li>Like the digital exam, you see one question at a time, with the shared information on the left. Use <b>Back</b> and <b>Next</b>, or open the question list at the bottom to jump around.</li>
-    <li>You can change any answer until you submit the section. <b>Mark for review</b> flags a question to come back to, and the crossed-out letter next to each choice lets you rule it out.</li>
-    <li>Nothing is marked right or wrong until you submit a section. Then you get your score by topic and an explanation for every question.</li>
-    <li>For Section II, type your answers in the boxes. After you submit, check your work against the scoring guidelines, then copy or print your responses to turn in.</li>
+    <li>Use the tabs at the top to switch between <b>Multiple choice</b> and <b>Free response</b> whenever you like, and answer the questions in any order. There’s no timer.</li>
+    <li>Like the digital exam, the multiple choice shows one question at a time, with the shared information on the left. Use <b>Back</b> and <b>Next</b>, or open the question list at the bottom to jump to any question.</li>
+    <li>You can change any answer until you submit. <b>Mark for review</b> flags a question to come back to, and the crossed-out letter next to each choice lets you rule it out.</li>
+    <li>Nothing is marked right or wrong until you submit a section. Then you get your score by topic and an explanation for every question. Submitting one section doesn’t lock the other, and you can retake the multiple choice.</li>
+    <li>For the free response, type your answers in the boxes. After you submit, check your work against the scoring guidelines, then copy or print your responses to turn in.</li>
     <li>Your answers are saved in this browser, so you can close the tab and come back. Nothing is sent anywhere.</li>
   </ul>
   <div class="btn-row noprint"><button class="ghost" id="clear" hidden>Clear my answers and start over</button></div>
@@ -382,12 +373,12 @@ textarea[readonly]{background:var(--wash)}
   <div class="tbl"><table>
     <thead><tr><th></th><th>AP Exam</th><th>This practice exam</th></tr></thead>
     <tbody>
-      <tr><td><b>Section I</b><br>Multiple choice</td><td>60 questions in 70 minutes, covering Units 1–4 · 60% of the score</td><td>30 questions in 35 minutes, all on Unit 2: the same pace, about 70 seconds a question</td></tr>
+      <tr><td><b>Section I</b><br>Multiple choice</td><td>60 questions in 70 minutes, covering all five units · 60% of the score</td><td>30 questions, all on Unit 2, with no time limit</td></tr>
       <tr><td><b>Section II, Part A</b></td><td>Question 1: Business Canvas Project validation, 25 minutes · 15%</td><td>Not included</td></tr>
-      <tr><td><b>Section II, Part B</b></td><td>Questions 2–4 in 65 minutes: Personal Finance (5%), Business Concept Application (5%), and Business Decision (15%)</td><td>Questions 2–4 in 65 minutes, applied to Unit 2</td></tr>
+      <tr><td><b>Section II, Part B</b></td><td>Questions 2–4 in 65 minutes: Personal Finance (5%), Business Concept Application (5%), and Business Decision (15%)</td><td>Questions 3 and 4, applied to Unit 2, with no time limit. Question 2 isn’t included, because personal finance starts in Unit 3.</td></tr>
     </tbody>
   </table></div>
-  <p class="smallprint">On the real exam, Unit 2 is about 20–30% of the multiple-choice questions, and personal finance questions come from Units 3 and 5. Here, everything is Unit 2, and the Personal Finance question looks at marketing from the shopper’s side.</p>
+  <p class="smallprint">On the real exam, Unit 2 is about 20–30% of the multiple-choice questions. Here, everything is Unit 2.</p>
 </section>
 
 <footer>
@@ -592,25 +583,11 @@ var QS = [
 ];
 
 /* =========================================================
-   Section II content (Part B: Questions 2–4)
+   Section II content (Part B: Questions 3 and 4)
    Each part: id, l = letter, q = prompt, pts = [{n: short name, earn: what earns it, ex: example response, no: what doesn't}]
    ========================================================= */
 var FRQ = [
-  {n:2, name:'Personal Finance', mins:'about 12 minutes',
-   stim:'<p><b>Devon</b> is a high school junior who earns <b>$240 a month</b> from a part-time job. Devon’s goal is to save <b>$900 over the next 9 months</b> to buy a used laptop. Whatever Devon doesn’t spend each month goes into savings.</p>' +
-     tbl(['Devon’s monthly spending','>Cost'], [['Phone (share of a family plan)','$25'],['Gas','$60'],['Name-brand snacks and drinks','$55'],['Music streaming','$11'],['<b>Total</b>','<b>$151</b>']]) +
-     '<p>Two offers have caught Devon’s attention:</p><ul>' +
-     '<li>A new video streaming service advertises: “Just $4 a month for your first 3 months!” After that, it costs <b>$14 a month</b>.</li>' +
-     '<li>The grocery store near Devon’s school sells store-brand versions of the same snacks and drinks. Buying store brands would cost about <b>$33 a month</b> instead of $55.</li></ul>',
-   parts:[
-    {id:'2a', l:'A', q:'Calculate how much Devon will have saved after 9 months if Devon’s spending stays the same. Show your work.',
-     pts:[{n:'Savings after 9 months', earn:'Earns the point for <b>$801</b> with supporting work.', ex:'Devon saves $240 − $151 = $89 a month. $89 × 9 = $801.', no:'A correct number with no work, or $89 alone (one month).'}]},
-    {id:'2b', l:'B', q:'Describe how signing up for the new video streaming service would affect Devon’s progress toward the savings goal over the 9 months.',
-     pts:[{n:'Effect of the streaming offer', earn:'Earns the point for describing that the service would <b>reduce Devon’s savings and move Devon further from $900</b>, using the full 9-month cost or the price after the introductory offer ends.', ex:'The $4 price only lasts 3 months. Over 9 months the service costs 3 × $4 + 6 × $14 = $96, so Devon would save about $801 − $96 = $705, even further below the $900 goal.', no:'“It costs $4 a month, so it barely matters,” or a description with no link to the savings goal.'}]},
-    {id:'2c', l:'C', q:'Explain how switching to store-brand snacks and drinks could help Devon reach the savings goal.',
-     pts:[{n:'How store brands help', earn:'Earns the point for explaining that store brands <b>free up money each month that goes to savings</b>, with numbers or clear reasoning showing how that closes the gap to $900.', ex:'Store brands save $55 − $33 = $22 a month, so Devon saves $111 a month instead of $89. $111 × 9 = $999, which reaches the $900 goal. Store brands cost less because the store spends little on advertising and packaging, and they meet the same want.', no:'“Store brands are cheaper” with no link to savings or the goal.'}]}
-   ]},
-  {n:3, name:'Business Concept Application', mins:'about 13 minutes',
+  {n:3, name:'Business Concept Application',
    stim:'<p><b>Crestline Climbing Gym</b> wants to increase the number of members who renew their yearly membership. To plan, it surveyed <b>300 randomly selected members</b> and held one-on-one interviews with <b>10 members who did not renew</b> last year.</p>' +
      '<p style="margin-bottom:0"><b>Survey results</b> (average rating: 1 = poor, 5 = excellent)</p>' +
      tbl(['','>Ages 18–24','>Ages 25–40','>Ages 41 and older'], [['Value for the price','2.4','3.8','4.1'],['Variety of climbing routes','4.5','4.2','3.9'],['Class times fit my schedule','3.9','2.6','4.0'],['<b>Members who renewed last year</b>','<b>58%</b>','<b>61%</b>','<b>84%</b>']]) +
@@ -623,7 +600,7 @@ var FRQ = [
     {id:'3c', l:'C', q:'Explain one action Crestline could take, based on the data, to increase the number of members who renew.',
      pts:[{n:'Action tied to the data', earn:'Earns the point for an action that <b>addresses a problem shown in the data</b> and an explanation of <b>how it would lead more members to renew</b>.', ex:'Add early-morning and weekend beginner classes. Members ages 25–40 rated class times only 2.6 and just 61% renewed; interviews say 6 p.m. classes conflict with picking up kids. Classes that fit their schedules remove the reason they leave. (Also acceptable: a student rate or rewards program for ages 18–24, who rate value lowest at 2.4 and renew least, at 58%.)', no:'An action with no link to the data (“run more ads”), or one with no explanation of why it would raise renewals.'}]}
    ]},
-  {n:4, name:'Business Decision', mins:'about 40 minutes, including about 15 minutes to read and plan',
+  {n:4, name:'Business Decision',
    stim:'<p><b>Kettle &amp; Pine</b> makes small-batch gourmet popcorn in flavors like maple sea salt and smoked cheddar. It sells at two farmers markets and on its own website and earns a small profit. The owner, <b>Rosa</b>, started the business because she loves inventing flavors and hearing what customers think of them.</p>' +
      '<p>Rosa has two goals for next year:</p><ol><li>Earn at least <b>$4,000 in profit a month</b>.</li><li>Keep Kettle &amp; Pine known as a <b>handmade, small-batch</b> brand.</li></ol>' +
      '<p>Each bag of popcorn costs <b>$1.80</b> to make. Rosa has <b>$8,000</b> saved to invest. She is choosing between two options.</p>' +
@@ -665,28 +642,28 @@ var FRQ = [
    Exam engine
    ========================================================= */
 var TOPICS = {'2.1':['Marketing to Customers','2-1-marketing-to-customers'],'2.2':['Consumer Behavior','2-2-consumer-behavior'],'2.3':['Market Research','2-3-market-research'],'2.4':['Product','2-4-product'],'2.5':['Price','2-5-price'],'2.6':['Place and Channels','2-6-place-and-channels'],'2.7':['Promotion and Marketing Communications','2-7-promotion-and-marketing-communications']};
-var L = 'ABCD', N = QS.length, LIM = {s1:35 * 60, s2:65 * 60}, KEY = 'apbiz-u2-practice-exam-v1';
+var L = 'ABCD', N = QS.length, KEY = 'apbiz-u2-practice-exam-v1';
 var PARTS = []; FRQ.forEach(function(f){ f.parts.forEach(function(p){ PARTS.push(p); }); });
 var MAXPTS = PARTS.reduce(function(t, p){ return t + p.pts.length; }, 0);
 
 function el(id){ return document.getElementById(id); }
 function strip(h){ return String(h).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&'); }
 function escT(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-function clock(sec){ sec = Math.max(0, sec); var m = Math.floor(sec / 60), s = sec % 60; return m + ':' + (s < 10 ? '0' : '') + s; }
 function words(t){ t = (t || '').trim(); return t ? t.split(/\s+/).length : 0; }
 function setRange(si){ var f = -1, l = -1; QS.forEach(function(q, i){ if(q.s === si){ if(f < 0) f = i; l = i; } }); return (f + 1) + '–' + (l + 1); }
 
 /* ---------- saved state ---------- */
-function fresh(){ return {v:1, view:'intro', timed:true, hide:false,
-  s1:{a:[], mk:[], x:{}, cur:0, used:0, started:false, done:false, auto:false},
-  s2:{r:{}, cur:0, used:0, started:false, done:false, auto:false, pts:{}}, warned:{}}; }
+function fresh(){ return {v:1, view:'intro',
+  s1:{a:[], mk:[], x:{}, cur:0, started:false, done:false},
+  s2:{r:{}, cur:0, started:false, done:false, pts:{}}}; }
 function load(){
   var S = fresh();
   try {
     var got = JSON.parse(localStorage.getItem(KEY) || 'null');
     if(got && got.v === 1){
-      ['view','timed','hide','warned'].forEach(function(k){ if(got[k] !== undefined) S[k] = got[k]; });
-      ['s1','s2'].forEach(function(k){ if(got[k]) for(var j in got[k]) S[k][j] = got[k][j]; });
+      if(typeof got.view === 'string') S.view = got.view;
+      ['s1','s2'].forEach(function(k){ if(got[k]) for(var j in S[k]) if(got[k][j] !== undefined) S[k][j] = got[k][j]; });
+      if(S.s2.cur >= FRQ.length) S.s2.cur = 0;
     }
   } catch(e){}
   return S;
@@ -697,78 +674,43 @@ function started(){ return S.s1.started || S.s2.started; }
 
 /* ---------- views ---------- */
 var VIEWS = ['intro','s1','s1rev','r1','s2','r2'];
-var TITLES = {intro:'Unit 2 Practice Exam', s1:'Section I · Multiple Choice', s1rev:'Section I · Multiple Choice', r1:'Section I · Results', s2:'Section II · Free Response, Part B', r2:'Section II · Scoring'};
 function go(v, keepScroll){
+  if(VIEWS.indexOf(v) < 0) v = 'intro';
   if((v === 's1' || v === 's1rev') && S.s1.done) v = 'r1';
   if(v === 's2' && S.s2.done) v = 'r2';
+  if(v === 's1') S.s1.started = true;
+  if(v === 's2') S.s2.started = true;
   S.view = v; save();
   VIEWS.forEach(function(k){ el('v-' + k).hidden = k !== v; });
   el('wrap').className = 'wrap' + (v === 's1' || v === 's2' ? ' wide' : '');
-  el('bar-title').textContent = TITLES[v];
-  el('bar-sub').textContent = v === 'intro' ? 'AP Business · Unit 2 Marketing · Topics 2.1–2.7' : 'Unit 2 Practice Exam';
+  var sec = v === 'intro' ? 'intro' : v.indexOf('1') > 0 ? 's1' : 's2';
+  Array.prototype.forEach.call(el('xtabs').children, function(b){
+    if(b.getAttribute('data-go') === sec) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
   ({intro:renderIntro, s1:renderQ, s1rev:renderRev, r1:renderR1, s2:renderS2, r2:renderR2})[v]();
-  renderClock();
   if(!keepScroll) window.scrollTo(0, 0);
 }
-
-/* ---------- timer ---------- */
-function active(){
-  if((S.view === 's1' || S.view === 's1rev') && !S.s1.done) return 's1';
-  if(S.view === 's2' && !S.s2.done) return 's2';
-  return null;
-}
-function renderClock(){
-  var k = active(), tm = el('tm'), c = el('clock');
-  tm.hidden = !k; if(!k) return;
-  var left = LIM[k] - S[k].used;
-  c.hidden = S.hide;
-  c.textContent = S.timed ? clock(left) : clock(S[k].used) + ' used';
-  c.className = 'clock' + (S.timed && left <= 300 ? ' low' : '');
-  el('t-hide').textContent = S.hide ? 'Show timer' : 'Hide';
-}
+el('xtabs').onclick = function(e){ var b = e.target.closest('button[data-go]'); if(b) go(b.getAttribute('data-go')); };
 function toast(msg){ var t = el('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.id); toast.id = setTimeout(function(){ t.hidden = true; }, 4000); }
-setInterval(function(){
-  var k = active(); if(!k) return;
-  S[k].used++;
-  if(S.timed){
-    var left = LIM[k] - S[k].used;
-    if(left === 300 && !S.warned[k]){ S.warned[k] = true; toast('5 minutes left in this section'); }
-    if(left <= 0){ if(k === 's1') submit1(true); else submit2(true); return; }
-  }
-  save(); renderClock();
-}, 1000);
-el('t-hide').onclick = function(){ S.hide = !S.hide; save(); renderClock(); };
 
 /* ---------- overview ---------- */
 function renderIntro(){
-  el('tm-ap').checked = S.timed; el('tm-none').checked = !S.timed;
   var a1 = S.s1.a.filter(function(x){ return x != null; }).length, a2 = PARTS.filter(function(p){ return (S.s2.r[p.id] || '').trim(); }).length;
   var c1 = '<div class="mini"><span class="n">Section I · Multiple choice</span>', c2 = '<div class="mini"><span class="n">Section II · Free response</span>';
   if(S.s1.done){ var sc = score1(); c1 += '<h4>Submitted: ' + sc + ' of ' + N + ' correct</h4><p>See your score by topic and an explanation for every question.</p><div class="btn-row"><button data-go="r1">See Section I results</button></div>'; }
-  else if(S.s1.started) c1 += '<h4>In progress</h4><p>' + a1 + ' of ' + N + ' answered · ' + (S.timed ? clock(LIM.s1 - S.s1.used) + ' left' : clock(S.s1.used) + ' used') + '</p><div class="btn-row"><button data-go="s1">Resume Section I</button></div>';
-  else c1 += '<h4>30 questions · 35 minutes</h4><p>Eight sets of 3 or 4 questions, each set built on one table, chart, product page, or job posting.</p><div class="btn-row"><button data-go="s1">Begin Section I</button></div>';
+  else if(S.s1.started) c1 += '<h4>In progress</h4><p>' + a1 + ' of ' + N + ' answered</p><div class="btn-row"><button data-go="s1">Continue the multiple choice</button></div>';
+  else c1 += '<h4>30 questions</h4><p>Eight sets of 3 or 4 questions, each set built on one table, chart, product page, or job posting.</p><div class="btn-row"><button data-go="s1">Start the multiple choice</button></div>';
   if(S.s2.done){ var p = pts2(); c2 += '<h4>Submitted' + (p.checked ? ': self-score ' + p.n + ' of ' + MAXPTS : '') + '</h4><p>Score your responses with the scoring guidelines, then copy or print them.</p><div class="btn-row"><button data-go="r2">Open the scoring guidelines</button></div>'; }
-  else if(S.s2.started) c2 += '<h4>In progress</h4><p>' + a2 + ' of ' + PARTS.length + ' parts answered · ' + (S.timed ? clock(LIM.s2 - S.s2.used) + ' left' : clock(S.s2.used) + ' used') + '</p><div class="btn-row"><button data-go="s2">Resume Section II</button></div>';
-  else c2 += '<h4>Questions 2–4 · 65 minutes</h4><p>Personal Finance, Business Concept Application, and Business Decision. You can take this section before or after Section I.</p><div class="btn-row"><button data-go="s2">Begin Section II</button></div>';
+  else if(S.s2.started) c2 += '<h4>In progress</h4><p>' + a2 + ' of ' + PARTS.length + ' parts answered</p><div class="btn-row"><button data-go="s2">Continue the free response</button></div>';
+  else c2 += '<h4>Questions 3 and 4</h4><p>Business Concept Application and Business Decision. Do them before, after, or in between the multiple choice.</p><div class="btn-row"><button data-go="s2">Start the free response</button></div>';
   el('status').innerHTML = c1 + '</div>' + c2 + '</div>';
   el('clear').hidden = !started();
 }
-el('status').onclick = function(e){
-  var b = e.target.closest('button[data-go]'); if(!b) return;
-  var v = b.getAttribute('data-go');
-  if(v === 's1' && !S.s1.started){ S.s1.started = true; S.s1.cur = 0; }
-  if(v === 's2' && !S.s2.started){ S.s2.started = true; S.s2.cur = 0; }
-  go(v);
-};
-el('tm-ap').onchange = el('tm-none').onchange = function(){
-  S.timed = el('tm-ap').checked;
-  if(S.timed){ ['s1','s2'].forEach(function(k){ if(!S[k].done && S[k].used >= LIM[k] - 60) S[k].used = Math.max(0, LIM[k] - 60); }); }
-  save(); renderIntro();
-};
+el('status').onclick = function(e){ var b = e.target.closest('button[data-go]'); if(b) go(b.getAttribute('data-go')); };
 el('clear').onclick = function(){
   if(!confirm('Clear all of your answers and start the practice exam over? This can’t be undone.')) return;
   try { localStorage.removeItem(KEY); } catch(e){}
-  var t = S.timed; S = fresh(); S.timed = t; save(); go('intro');
+  S = fresh(); save(); go('intro');
 };
 
 /* ---------- Section I: one question at a time ---------- */
@@ -833,25 +775,22 @@ document.addEventListener('keydown', function(e){
 function renderRev(){
   var a = S.s1.a.filter(function(x){ return x != null; }).length, m = S.s1.mk.filter(Boolean).length;
   el('v-s1rev').innerHTML = '<div class="view-h"><span class="tag">Section I</span><h2>Check your work</h2></div>' +
-    '<p>On the real exam, this page shows which questions you haven’t answered or marked for review before time runs out. Select a number to go back to that question.</p>' +
+    '<p>This page shows which questions you haven’t answered or marked for review. Select a number to go back to that question.</p>' +
     '<p class="mono">Answered: ' + a + ' of ' + N + ' · Unanswered: ' + (N - a) + ' · Marked for review: ' + m + '</p>' +
     gridHTML('rvgrid', -1) +
-    '<div class="btn-row"><button class="ghost" id="rv-back">← Back to Question ' + N + '</button><button id="rv-sub">Submit Section I</button></div>' +
-    '<p class="smallprint">After you submit, you can’t change your Section I answers.</p>';
+    '<div class="btn-row"><button class="ghost" id="rv-back">← Back to Question ' + N + '</button><button id="rv-sub">Submit and see my results</button></div>' +
+    '<p class="smallprint">When you submit, you’ll see the correct answers, so your multiple-choice answers lock. This doesn’t affect the free response. Not ready? Switch to Free response at the top and come back later.</p>';
 }
 el('v-s1rev').onclick = function(e){
   var b;
   if((b = e.target.closest('.nb'))){ toQ(+b.getAttribute('data-q')); return; }
   if(e.target.closest('#rv-back')){ toQ(N - 1); return; }
-  if(e.target.closest('#rv-sub')) submit1(false);
+  if(e.target.closest('#rv-sub')) submit1();
 };
-function submit1(auto){
-  if(!auto){
-    var blank = N - S.s1.a.filter(function(x){ return x != null; }).length;
-    if(!confirm(blank ? 'You have ' + blank + ' unanswered question' + (blank > 1 ? 's' : '') + '. Submit Section I anyway?' : 'Submit Section I? You won’t be able to change your answers.')) return;
-  }
-  S.s1.done = true; S.s1.auto = auto; save(); go('r1');
-  if(auto) toast('Time’s up. Section I was submitted.');
+function submit1(){
+  var blank = N - S.s1.a.filter(function(x){ return x != null; }).length;
+  if(!confirm((blank ? 'You have ' + blank + ' unanswered question' + (blank > 1 ? 's' : '') + '. ' : '') + 'Submit the multiple choice and see the correct answers? Your answers will lock, but you can retake it.')) return;
+  S.s1.done = true; save(); go('r1');
 }
 function score1(){ return QS.reduce(function(t, q, i){ return t + (S.s1.a[i] === q.a ? 1 : 0); }, 0); }
 
@@ -862,15 +801,14 @@ function renderR1(){
   Object.keys(TOPICS).forEach(function(t){ by[t] = [0, 0]; });
   QS.forEach(function(q, i){ by[q.t][1]++; if(S.s1.a[i] === q.a) by[q.t][0]++; });
   var h = '<div class="view-h"><span class="tag">Section I</span><h2>Your results</h2></div>' +
-    (S.s1.auto ? '<div class="note">Time ran out, so Section I was submitted automatically, just like on test day.</div>' : '') +
     '<div class="big">' + sc + '<small>of ' + N + ' correct</small></div>' +
-    '<p class="mono" style="margin-top:8px">' + Math.round(sc / N * 100) + '% · time used ' + clock(S.s1.used) + (S.timed ? ' of 35:00' : '') + '</p>' +
+    '<p class="mono" style="margin-top:8px">' + Math.round(sc / N * 100) + '%</p>' +
     '<h3>By topic</h3><div class="tbl"><table><thead><tr><th>Topic</th><th class="r">Correct</th><th style="width:30%"></th><th>Review</th></tr></thead><tbody>' +
     Object.keys(TOPICS).map(function(t){ var r = by[t]; return '<tr><td><b>' + t + '</b> ' + TOPICS[t][0] + '</td><td class="r mono">' + r[0] + ' of ' + r[1] + '</td><td><div class="tbar"><div style="width:' + (r[0] / r[1] * 100) + '%"></div></div></td><td><a href="/ap-business/unit-2/' + TOPICS[t][1] + '/">Go to ' + t + '</a></td></tr>'; }).join('') +
     '</tbody></table></div>' +
     '<p class="smallprint">There’s no official way to turn a unit practice exam into a 1–5 AP score. Use the topics you missed to decide what to review.</p>' +
     '<h3>Review every question</h3><div class="filt" role="group" aria-label="Show"><button data-f="all">All 30</button><button data-f="miss">Missed or unanswered</button><button data-f="mk">Marked for review</button></div><div id="r1-list"></div>' +
-    '<div class="btn-row"><button data-go="s2">' + (S.s2.done ? 'Section II scoring' : S.s2.started ? 'Resume Section II' : 'Go to Section II') + ' →</button><button class="ghost" data-go="intro">Exam overview</button></div>';
+    '<div class="btn-row"><button data-go="s2">' + (S.s2.done ? 'Free-response scoring' : S.s2.started ? 'Continue the free response' : 'Go to the free response') + ' →</button><button class="ghost" data-go="intro">Exam overview</button><button class="ghost" id="retake">Retake the multiple choice</button></div>';
   el('v-r1').innerHTML = h; paintR1();
 }
 function paintR1(){
@@ -896,7 +834,8 @@ function paintR1(){
 el('v-r1').onclick = function(e){
   var b = e.target.closest('button'); if(!b) return;
   if(b.hasAttribute('data-f')){ filt = b.getAttribute('data-f'); paintR1(); return; }
-  if(b.hasAttribute('data-go')){ var v = b.getAttribute('data-go'); if(v === 's2' && !S.s2.started){ S.s2.started = true; S.s2.cur = 0; } go(v); }
+  if(b.hasAttribute('data-go')){ go(b.getAttribute('data-go')); return; }
+  if(b.id === 'retake' && confirm('Clear your multiple-choice answers and take it again? Your free-response answers stay.')){ S.s1 = fresh().s1; filt = 'all'; lastSet = -1; save(); go('s1'); }
 };
 
 /* ---------- Section II ---------- */
@@ -904,15 +843,15 @@ function partDone(p){ return !!(S.s2.r[p.id] || '').trim(); }
 function renderS2(){
   var f = FRQ[S.s2.cur], last = S.s2.cur === FRQ.length - 1;
   var h = '<div class="view-h"><span class="tag">Section II</span><h2>Free response · Part B</h2></div>' +
-    '<p class="smallprint" style="margin-top:0">65 minutes for Questions 2–4. Spend about 12 minutes on Question 2, about 13 on Question 3, and about 40 on Question 4. Your answers save as you type.</p>' +
+    '<p class="smallprint" style="margin-top:0">Answer the parts in any order. Your answers save as you type. Questions 3 and 4 keep their AP Exam numbers; Question 1 (your Business Canvas Project) and Question 2 (personal finance) aren’t part of this practice exam.</p>' +
     '<div class="ftabs" role="group" aria-label="Questions">' + FRQ.map(function(x, k){ return '<button data-f="' + k + '" aria-pressed="' + (k === S.s2.cur) + '"' + (x.parts.every(partDone) ? ' class="done"' : '') + '>Question ' + x.n + '<small>' + x.name + '</small></button>'; }).join('') + '</div>' +
-    '<div class="fhead"><h3 id="fh" tabindex="-1">Question ' + f.n + ': ' + f.name + '</h3><span class="fmeta">Suggested time: ' + f.mins + ' · ' + f.parts.reduce(function(t, p){ return t + p.pts.length; }, 0) + ' points</span></div>' +
+    '<div class="fhead"><h3 id="fh" tabindex="-1">Question ' + f.n + ': ' + f.name + '</h3><span class="fmeta">' + f.parts.reduce(function(t, p){ return t + p.pts.length; }, 0) + ' points</span></div>' +
     '<div class="fx"><div class="pane stim-p"><details open><summary>Information for Question ' + f.n + '</summary><div class="stim-body">' + f.stim + '</div></details></div><div class="pane">' +
     f.parts.map(function(p){ var v = S.s2.r[p.id] || ''; return '<div class="part"><p class="pq"><span class="pl">(' + p.l + ')</span>' + p.q + ' <span class="pts">' + p.pts.length + ' point' + (p.pts.length > 1 ? 's' : '') + '</span></p>' +
       '<textarea data-id="' + p.id + '" aria-label="Question ' + f.n + ', part ' + p.l + ' response" spellcheck="true">' + escT(v) + '</textarea><div class="wc" id="wc-' + p.id + '">' + words(v) + ' words</div></div>'; }).join('') +
     '</div></div>' +
     '<div class="xnav"><button class="ghost" id="fb"' + (S.s2.cur === 0 ? ' style="visibility:hidden"' : '') + '>← Question ' + (S.s2.cur ? FRQ[S.s2.cur - 1].n : '') + '</button><span></span>' +
-    (last ? '<button id="f-sub">Submit Section II</button>' : '<button id="fn">Question ' + FRQ[S.s2.cur + 1].n + ' →</button>') + '</div>';
+    (last ? '<button id="f-sub">Submit and see the scoring guidelines</button>' : '<button id="fn">Question ' + FRQ[S.s2.cur + 1].n + ' →</button>') + '</div>';
   el('v-s2').innerHTML = h;
 }
 function toF(k){ S.s2.cur = k; save(); go('s2', true); window.scrollTo(0, 0); el('fh').focus({preventScroll:true}); }
@@ -927,22 +866,22 @@ el('v-s2').onclick = function(e){
   if(b.hasAttribute('data-f')){ toF(+b.getAttribute('data-f')); return; }
   if(b.id === 'fb' && S.s2.cur > 0){ toF(S.s2.cur - 1); return; }
   if(b.id === 'fn'){ toF(S.s2.cur + 1); return; }
-  if(b.id === 'f-sub') submit2(false);
+  if(b.id === 'f-sub') submit2();
 };
-function submit2(auto){
-  if(!auto){
-    var blank = PARTS.filter(function(p){ return !partDone(p); }).length;
-    if(!confirm(blank ? 'You left ' + blank + ' part' + (blank > 1 ? 's' : '') + ' blank. Submit Section II anyway?' : 'Submit Section II? You won’t be able to change your responses.')) return;
-  }
-  S.s2.done = true; S.s2.auto = auto; save(); go('r2');
-  if(auto) toast('Time’s up. Section II was submitted.');
+function submit2(){
+  var blank = PARTS.filter(function(p){ return !partDone(p); }).length;
+  if(!confirm((blank ? 'You left ' + blank + ' part' + (blank > 1 ? 's' : '') + ' blank. ' : '') + 'Submit the free response and see the scoring guidelines? Your responses will lock.')) return;
+  S.s2.done = true; save(); go('r2');
 }
 
 /* ---------- Section II: scoring guidelines ---------- */
-function pts2(){ var n = 0, any = false; for(var k in S.s2.pts){ any = true; if(S.s2.pts[k]) n++; } return {n:n, checked:any}; }
+function pts2(){
+  var n = 0, any = false;
+  PARTS.forEach(function(p){ p.pts.forEach(function(_, k){ var v = S.s2.pts[p.id + '-' + k]; if(v !== undefined) any = true; if(v) n++; }); });
+  return {n:n, checked:any};
+}
 function renderR2(){
   var h = '<div class="view-h"><span class="tag">Section II</span><h2>Score your responses</h2></div>' +
-    (S.s2.auto ? '<div class="note">Time ran out, so Section II was submitted automatically, just like on test day.</div>' : '') +
     '<p>Read each response next to its scoring guideline and check the points it earns. Be strict: a point needs everything the guideline asks for. Each point is all or nothing.</p>' +
     '<p class="ftotal" id="ftotal" aria-live="polite"></p>' +
     '<div class="btn-row noprint"><button id="copy">Copy my responses</button><button class="ghost" id="print">Print</button><button class="ghost" data-go="intro">Exam overview</button></div>' +
