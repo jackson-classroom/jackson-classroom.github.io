@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 4 Practice Exam — Circular Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   Physics — shared page system
+   (identical block on every Unit 3 and Unit 4 page)
+   ========================================================= */
+:root{
+  --ink:#16283C; --ink2:#3D4F63; --mute:#5D6D7E;
+  --paper:#EDF1F4; --card:#FBFCFD; --line:#CBD7E1; --line-soft:#E1E8EE;
+  --acc:#1B6CA8; --acc-dk:#0F4A78; --acc-lite:#D3E4F2;
+  --warm:#9A6410; --warm-lite:#FBEFD6;
+  --ok:#1F6E4D; --ok-bg:#E3F0E8;
+  --no:#A93A2A; --no-bg:#F7E6E2;
+  /* one colour per force, used on every page */
+  --f-g:#B23A2B;    /* gravity / weight      */
+  --f-n:#1B6CA8;    /* normal                */
+  --f-f:#A86A0C;    /* friction              */
+  --f-t:#1E7F5C;    /* tension               */
+  --f-a:#6B45B0;    /* applied               */
+  --f-air:#3E7C8A;  /* air resistance / drag */
+  --display:"Space Grotesk",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;
+  background-image:linear-gradient(to right,rgba(150,178,199,.17) 1px,transparent 1px),linear-gradient(to bottom,rgba(150,178,199,.17) 1px,transparent 1px);
+  background-size:26px 26px}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+
+.bar{position:sticky;top:0;z-index:50;background:rgba(237,241,244,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:880px;margin:0 auto;padding:10px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.bar-title{font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.bar-sub{font-family:var(--mono);font-size:11.5px;color:var(--mute);letter-spacing:.02em}
+
+header.hero{padding:60px 0 40px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc-dk)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(38px,6.4vw,64px);line-height:1.02;margin:16px 0 0;letter-spacing:-.025em}
+h1 em{font-style:normal;color:var(--acc)}
+.lede{font-size:clamp(18px,2.3vw,21px);max-width:48ch;color:var(--ink2);margin:20px 0 0}
+
+.board{margin:36px 0 0;padding:22px 24px;background:var(--card);border:1px solid var(--line);border-radius:4px}
+.board-cap{font-family:var(--mono);font-size:13px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+.board svg{display:block;width:100%;height:auto}
+.sig-note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft)}
+.sig-note b{color:var(--acc-dk);font-weight:600}
+
+.jump{display:flex;gap:8px;flex-wrap:wrap;padding:0 0 8px}
+.jump a{font-family:var(--mono);font-size:12px;text-decoration:none;color:var(--ink2);border:1px solid var(--line);background:var(--card);border-radius:3px;padding:5px 10px}
+.jump a:hover{border-color:var(--acc);color:var(--acc-dk)}
+
+section{padding:44px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.tasktag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc-dk);background:var(--acc-lite);border-radius:2px;padding:3px 7px;white-space:nowrap}
+h2{font-family:var(--display);font-weight:600;font-size:clamp(27px,4.2vw,38px);line-height:1.1;margin:0;letter-spacing:-.02em}
+h3{font-family:var(--body);font-weight:600;font-size:17px;margin:26px 0 8px}
+p{margin:14px 0}
+ul,ol{margin:14px 0;padding-left:22px}
+li{margin:7px 0}
+a{color:var(--acc-dk)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.nw{white-space:nowrap}
+.note{border-left:3px solid var(--warm);background:var(--warm-lite);padding:14px 18px;border-radius:0 3px 3px 0;margin:22px 0;font-size:16px}
+.note b{font-weight:600}
+.law{font-family:var(--display);font-size:clamp(20px,2.8vw,25px);font-weight:500;line-height:1.35;letter-spacing:-.01em;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:0 4px 4px 0;padding:18px 22px;margin:22px 0}
+.law small{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:6px;font-weight:400}
+
+.rulebox{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0}
+.rulecard{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:0 4px 4px 0;padding:18px 20px}
+.rulecard h4{font-family:var(--body);font-size:15.5px;font-weight:600;margin:8px 0 6px}
+.rulecard p{margin:0;font-size:15.5px;color:var(--ink2)}
+.rulecard .form{font-family:var(--mono);font-size:17px;font-weight:500;color:var(--acc-dk);margin:2px 0 0;line-height:1.5}
+.rulecard .ex{font-family:var(--body);font-size:14.5px;color:var(--ink);background:#fff;border:1px solid var(--line-soft);border-radius:3px;padding:7px 10px;margin-top:10px}
+.rulecard.warn{border-left-color:var(--warm)}
+
+/* force labels: F with a coloured subscript tag */
+.F{font-family:var(--mono);font-weight:600;white-space:nowrap}
+.F.g{color:var(--f-g)} .F.n{color:var(--f-n)} .F.f{color:var(--f-f)} .F.t{color:var(--f-t)} .F.a{color:var(--f-a)} .F.air{color:var(--f-air)} .F.net{color:var(--ink)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px;margin:24px 0}
+.card-label{font-family:var(--mono);font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--mute);margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.score{font-family:var(--mono);font-size:12px;color:var(--mute);margin-left:auto;text-transform:none;letter-spacing:0}
+.smallprint{font-size:14.5px;color:var(--mute)}
+.setup{font-size:16px;color:var(--ink2);margin:0 0 14px}
+.scene{background:#fff;border:1px solid var(--line-soft);border-radius:3px;padding:8px}
+.scene svg{display:block;width:100%;height:auto;max-width:540px;margin:0 auto}
+
+button{font-family:var(--mono);font-size:13px;letter-spacing:.03em;cursor:pointer;background:var(--ink);color:#F5F8FA;border:1px solid var(--ink);border-radius:3px;padding:9px 15px}
+button:hover{background:var(--acc-dk);border-color:var(--acc-dk)}
+button.ghost{background:transparent;color:var(--ink2);border-color:var(--line)}
+button.ghost:hover{background:var(--line-soft);color:var(--ink);border-color:var(--acc)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2.5px solid var(--acc);outline-offset:2px}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+
+/* Input boxes: clearly fillable. Placeholder text is a short instruction, never a sample answer. */
+input[type=text]{font-family:var(--mono);font-size:19px;font-variant-numeric:tabular-nums;border:1px solid #93A6B8;border-radius:3px;padding:9px 11px;width:150px;background:#fff;color:var(--ink);box-shadow:inset 0 1px 3px rgba(22,40,60,.12)}
+::placeholder{font-family:var(--body);font-style:italic;font-size:15px;color:#7E8E9D;opacity:1}
+.field{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:10px 0 0}
+.field label{font-size:15px;color:var(--ink2);min-width:170px}
+.unit{font-family:var(--mono);font-size:15px;color:var(--ink2)}
+
+.fb{margin-top:14px;padding:12px 15px;border-radius:3px;font-size:15.5px;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--ok-bg);border-left:3px solid var(--ok);color:#1A4B35}
+.fb.bad{background:var(--no-bg);border-left:3px solid var(--no);color:#7E2A1D}
+.fb.hint{background:var(--line-soft);border-left:3px solid var(--acc);color:var(--ink2)}
+.fb b{font-weight:600}
+.fb p{margin:6px 0 0}
+.fb p:first-child{margin-top:0}
+
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:14px}
+.cbtn{background:#fff;color:var(--ink);border:1px solid var(--line);font-size:13px;padding:11px 10px;text-align:center}
+.cbtn:hover{background:#fff;color:var(--ink);border-color:var(--acc)}
+.cbtn.yes{background:var(--ok-bg);border-color:var(--ok);color:#1A4B35}
+.cbtn.no{background:var(--no-bg);border-color:var(--no);color:#7E2A1D}
+.cbtn.reveal{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.cbtn[disabled]{cursor:default}
+
+.tally-h{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:20px 0 8px}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}
+.tcell{border:1px solid var(--line-soft);border-radius:3px;padding:7px 10px;background:#fff}
+.tcell .tl{display:block;font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.04em}
+.tcell .tv{font-family:var(--mono);font-size:15px;color:var(--ink)}
+.tcell.miss{border-color:#E3B7AE;background:#FDF6F4}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.tab{font-family:var(--mono);font-size:12.5px;background:transparent;color:var(--ink2);border:1px solid var(--line);border-radius:3px;padding:7px 12px}
+.tab:hover{background:var(--line-soft);color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--ink);color:#F5F8FA;border-color:var(--ink)}
+.panel{display:none;padding-top:12px}
+.panel.on{display:block}
+
+table{border-collapse:collapse;width:100%;font-size:15px;margin:18px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+th{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);font-weight:500}
+.tbl{overflow-x:auto;margin:18px 0;-webkit-overflow-scrolling:touch}
+.tbl table{margin:0}
+
+.wo{list-style:none;padding:0;margin:20px 0}
+.wo li{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px 18px;margin:10px 0}
+.wo .myth{display:block;font-size:15px;color:var(--no);text-decoration:line-through;text-decoration-color:rgba(169,58,42,.55);margin-bottom:4px}
+.wo .fact{font-size:16px}
+
+.q{border-top:1px solid var(--line-soft);padding:20px 0 4px}
+.q:first-of-type{border-top:none}
+.q .stem{font-weight:500;margin:0 0 12px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:11px 14px;font-family:var(--body);font-size:16px;cursor:pointer;line-height:1.45;letter-spacing:0}
+.opt:hover{border-color:var(--acc);background:#fff;color:var(--ink)}
+.opt.picked-yes{background:var(--ok-bg);border-color:var(--ok)}
+.opt.picked-no{background:var(--no-bg);border-color:var(--no)}
+.opt.reveal{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.opt[disabled]{cursor:default;opacity:.95}
+.quiz-sum{font-family:var(--mono);font-size:13px;color:var(--ink2);margin-top:18px;padding-top:14px;border-top:1px solid var(--line-soft)}
+
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:14.5px}
+.next{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;background:var(--ink);color:#E9EFF4;border-radius:4px;padding:22px 24px;margin:34px 0 0}
+.next p{margin:0;font-size:16px;color:#BCCADA}
+.next .nt{font-family:var(--display);font-weight:600;font-size:24px;color:#fff;margin:0 0 4px;letter-spacing:-.01em}
+.next a{font-family:var(--mono);font-size:13px;text-decoration:none;background:#F5F8FA;color:var(--ink);border-radius:3px;padding:10px 16px;white-space:nowrap}
+.next a:hover{background:var(--acc-lite)}
+
+@media (max-width:600px){
+  body{font-size:16px}
+  .card{padding:14px}
+  .scene{padding:2px}
+  .board{padding:16px 14px}
+  .field label{min-width:auto;flex:1 1 100%}
+  .choices{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:no-preference){
+  .fb.show{animation:pop .18s ease-out}
+  @keyframes pop{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+}
+/* ======== end shared block ======== */
+/* ---- page: exam ---- */
+.bar-score{font-family:var(--mono);font-size:12px;color:var(--acc-dk);margin-left:auto;font-variant-numeric:tabular-nums}
+
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:30px 0 0}
+@media (max-width:820px){ .how{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:480px){ .how{grid-template-columns:1fr} }
+.how div{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px 16px;font-size:15px;color:var(--ink2)}
+.how b{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc-dk);font-weight:500;margin-bottom:4px}
+
+.sec-link{font-size:14.5px;color:var(--mute);margin:6px 0 0}
+.sec-note{font-size:15px;color:var(--ink2);margin:10px 0 0}
+
+/* one card per question */
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:20px 22px;margin:18px 0}
+.qcard.right{border-left:3px solid var(--ok)}
+.qcard.wrong{border-left:3px solid var(--no)}
+.qhead{display:flex;gap:10px;align-items:baseline;margin-bottom:6px}
+.qnum{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--acc-dk);white-space:nowrap}
+.qkind{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-left:auto;white-space:nowrap}
+.qcard .stem{font-weight:500;margin:0 0 12px}
+.qfig{margin:0 0 14px}
+.qfig svg{max-width:420px}
+.qfig.wide svg{max-width:520px}
+.opt .letter{font-family:var(--mono);font-size:13px;color:var(--mute);margin-right:8px}
+.qcard .field{margin:0}
+.qcard input[disabled]{background:var(--line-soft);color:var(--ink2)}
+.qcard .chk[disabled],.qcard .chk[disabled]:hover{opacity:.45;cursor:default;background:var(--ink);border-color:var(--ink)}
+.work{font-family:var(--mono);font-size:14.5px;line-height:1.7;margin:8px 0 0;padding:8px 12px;background:rgba(255,255,255,.6);border-radius:3px}
+
+/* answer in scientific notation: [number] × 10^[power] (same as page 4) */
+.sci{display:inline-flex;align-items:flex-start;gap:6px}
+.sci input.ca{width:118px}
+.sci .x10{font-family:var(--mono);font-size:18px;color:var(--ink2);padding-top:10px;white-space:nowrap}
+.sci input.ce{width:74px;font-size:15px;padding:5px 8px;margin-top:-7px}
+.sci input.ce::placeholder{font-size:13.5px}
+
+/* results */
+.results{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px;margin:24px 0}
+.big-score{font-family:var(--mono);font-size:clamp(34px,7vw,52px);font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+.big-score small{font-size:.38em;color:var(--mute);font-weight:400;margin-left:8px}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td .tag-ok{color:var(--ok);font-weight:600}
+td .tag-no{color:var(--no);font-weight:600}
+
+@media (max-width:600px){
+  .qcard{padding:16px}
+  .results{padding:16px}
+  .bar-sub{display:none}
+  .bar-score{margin-left:0;width:100%}
+  th,td{padding:7px 6px}
+}
+</style>
+</head>
+<body>
+
+<nav class="bar">
+  <div class="bar-in">
+    <span class="bar-title">Unit 4 Practice Exam</span>
+    <span class="bar-sub">28 questions · all four topics</span>
+    <span class="bar-score" id="bar-score"></span>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Unit 4 · Circular Motion · Practice exam</div>
+  <h1>All of Unit 4, <em>in one sitting.</em></h1>
+  <p class="lede">Twenty-eight questions covering all four topics, from velocity in a circle to orbit speed. Every answer is checked as soon as you give it, with an explanation, so you'll know exactly what to go back and study.</p>
+  <div class="how">
+    <div><b>Have out</b>A calculator and scratch paper. Use g = 9.8 m/s² and G = 6.67 × 10<sup>−11</sup> N·m²/kg².</div>
+    <div><b>Multiple choice</b>Click an answer. You get one try, then it shows the right answer and why.</div>
+    <div><b>Type-in</b>Type a number and press Check. You get one check. Keep two decimals in your in-between steps (three significant figures in Part 4), and round only at the end.</div>
+    <div><b>At the end</b>Your score by topic, with a link to the page to review. Your answers stay saved in this browser until you clear them.</div>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Jump to a topic" id="jump"></nav>
+
+<div id="exam"></div>
+
+<section id="results">
+  <div class="sec-head"><span class="tasktag">Your results</span><h2>How you did</h2></div>
+  <div class="results">
+    <div class="big-score" id="r-total"></div>
+    <p class="smallprint" id="r-note" style="margin-bottom:0"></p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Topic</th><th>Correct</th><th>Next step</th></tr></thead>
+        <tbody id="r-body"></tbody>
+      </table>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="ghost" id="r-reset">Clear my answers and start over</button>
+    </div>
+  </div>
+
+  <div class="next">
+    <div>
+      <div class="nt">Unit 4 — Circular Motion</div>
+      <p>Go back to any topic page to review and practice more.</p>
+    </div>
+    <a href="/physics/circular-motion/">← Back to Unit 4</a>
+  </div>
+</section>
+
+<footer>
+  <p>Unit 4 practice exam: uniform circular motion, forces in a circle, friction in a circle, and universal gravitation. Use g = 9.8 m/s² and G = 6.67 × 10<sup>−11</sup> N·m²/kg².</p>
+  <p><a href="/physics/circular-motion/">← Unit 4 — Circular Motion</a> · <a href="/physics/circular-motion/universal-gravitation/">← Page 4: Universal Gravitation</a></p>
+</footer>
+
+</div><!-- /wrap -->
+
+<script>
+/* =========================================================
+   shared helpers (same on every Unit 3 and Unit 4 page)
+   ========================================================= */
+function el(id){ return document.getElementById(id); }
+function setFb(node,kind,html){ node.className = 'fb show ' + kind; node.innerHTML = html; }
+function hideFb(node){ node.className = 'fb'; }
+function Score(node){
+  var r = 0, t = 0;
+  return { add:function(ok){ t++; if(ok) r++; node.textContent = r + ' of ' + t; } };
+}
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function randInt(lo,hi){ return lo + Math.floor(Math.random()*(hi-lo+1)); }
+var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* force colours and labels (match the CSS variables) */
+var FORCE = {
+  g:  { c:'#B23A2B', sym:'F<tspan baseline-shift="sub" font-size="70%">grav</tspan>',   html:'F<sub>grav</sub>',   name:'gravity' },
+  n:  { c:'#1B6CA8', sym:'F<tspan baseline-shift="sub" font-size="70%">norm</tspan>',   html:'F<sub>norm</sub>',   name:'normal force' },
+  f:  { c:'#A86A0C', sym:'F<tspan baseline-shift="sub" font-size="70%">frict</tspan>',   html:'F<sub>frict</sub>',   name:'friction' },
+  t:  { c:'#1E7F5C', sym:'F<tspan baseline-shift="sub" font-size="70%">tens</tspan>',   html:'F<sub>tens</sub>',   name:'tension' },
+  a:  { c:'#6B45B0', sym:'F<tspan baseline-shift="sub" font-size="70%">app</tspan>', html:'F<sub>app</sub>', name:'applied force' },
+  air:{ c:'#3E7C8A', sym:'F<tspan baseline-shift="sub" font-size="70%">air</tspan>', html:'F<sub>air</sub>', name:'air resistance' }
+};
+var SVGNS = 'http://www.w3.org/2000/svg';
+function svgEl(tag, attrs, parent){
+  var n = document.createElementNS(SVGNS, tag);
+  for(var k in attrs) n.setAttribute(k, attrs[k]);
+  if(parent) parent.appendChild(n);
+  return n;
+}
+/* Draw an arrow from (x1,y1) to (x2,y2). Returns the group. */
+function arrow(parent, x1, y1, x2, y2, color, width){
+  var g = svgEl('g', {}, parent), w = width || 4;
+  var dx = x2-x1, dy = y2-y1, L = Math.sqrt(dx*dx+dy*dy) || 1, ux = dx/L, uy = dy/L;
+  var head = Math.min(15, L*0.6), hw = head*0.55;
+  var bx = x2 - ux*head, by = y2 - uy*head;
+  svgEl('line', {x1:x1, y1:y1, x2:bx, y2:by, stroke:color, 'stroke-width':w, 'stroke-linecap':'round'}, g);
+  svgEl('path', {d:'M'+x2+' '+y2+' L'+(bx - uy*hw)+' '+(by + ux*hw)+' L'+(bx + uy*hw)+' '+(by - ux*hw)+' Z', fill:color}, g);
+  return g;
+}
+function label(parent, x, y, html, color, anchor, size){
+  var t = svgEl('text', {x:x, y:y, fill:color||'#16283C', 'font-family':'IBM Plex Mono,monospace', 'font-size':size||15, 'font-weight':600, 'text-anchor':anchor||'middle'}, parent);
+  t.innerHTML = html;
+  return t;
+}
+function clearSvg(svg){ Array.prototype.slice.call(svg.childNodes).forEach(function(n){ if(n.nodeName !== 'desc') svg.removeChild(n); }); }
+
+/* =========================================================
+   free-body diagram renderer
+   forces: [{k:'g'|'n'|'f'|'t'|'a'|'air', d:'up'|'down'|'left'|'right', m:<newtons>}]
+   Arrows start at the box edge, lengths scale with size.
+   Several forces in the same direction are drawn side by side.
+   ========================================================= */
+function drawFBD(svg, forces, opts){
+  opts = opts || {};
+  clearSvg(svg);
+  var W = 520, H = 360, cx = 260, cy = 180, half = 34, maxLen = opts.maxLen || 96, minLen = 28;
+  /* vertical and horizontal forces are each scaled to their own largest force,
+     so a small sideways push next to a heavy weight is still readable */
+  function axisMax(dirs){ return Math.max.apply(null, forces.filter(function(f){ return dirs.indexOf(f.d) >= 0; }).map(function(f){ return f.m; }).concat([1])); }
+  var sV = maxLen / axisMax(['up','down']), sH = maxLen / axisMax(['left','right']);
+  function len(m, d){ return Math.max(minLen, m * (d === 'up' || d === 'down' ? sV : sH)); }
+  /* box */
+  svgEl('rect', {x:cx-half, y:cy-half, width:half*2, height:half*2, rx:3, fill:'#fff', stroke:'#16283C', 'stroke-width':2.2}, svg);
+  if(opts.name) label(svg, cx, cy + 4, opts.name, '#5D6D7E', 'middle', 11);
+  var groups = { up:[], down:[], left:[], right:[] };
+  forces.forEach(function(f){ groups[f.d].push(f); });
+  Object.keys(groups).forEach(function(d){
+    var list = groups[d], n = list.length;
+    list.forEach(function(f, i){
+      var off = (i - (n-1)/2) * (n > 1 ? 34 : 0);
+      var L = len(f.m, d), c = FORCE[f.k].c, txt = FORCE[f.k].sym + ' ' + (f.txt || f.m + ' N');
+      if(d === 'up'){
+        arrow(svg, cx + off, cy - half, cx + off, cy - half - L, c, 4.5);
+        if(n > 1) label(svg, cx + off + (i === 0 ? -10 : 10), cy - half - L + 13, txt, c, i === 0 ? 'end' : 'start', 18);
+        else label(svg, cx + 12, cy - half - L + 12, txt, c, 'start', 18);
+      } else if(d === 'down'){
+        arrow(svg, cx + off, cy + half, cx + off, cy + half + L, c, 4.5);
+        if(n > 1) label(svg, cx + off + (i === 0 ? -10 : 10), cy + half + L - 4, txt, c, i === 0 ? 'end' : 'start', 18);
+        else label(svg, cx + 12, cy + half + L - 4, txt, c, 'start', 18);
+      } else if(d === 'right'){
+        arrow(svg, cx + half, cy + off, cx + half + L, cy + off, c, 4.5);
+        label(svg, cx + half + L + 8, cy + off + 6, txt, c, 'start', 18);
+      } else {
+        arrow(svg, cx - half, cy + off, cx - half - L, cy + off, c, 4.5);
+        label(svg, cx - half - L - 8, cy + off + 6, txt, c, 'end', 18);
+      }
+    });
+  });
+}
+function sumDir(forces, d){ return forces.filter(function(f){ return f.d === d; }).reduce(function(s,f){ return s + f.m; }, 0); }
+function listDir(forces, d){
+  var l = forces.filter(function(f){ return f.d === d; });
+  if(!l.length) return '0 N';
+  if(l.length === 1) return l[0].m + ' N';
+  return '(' + l.map(function(f){ return f.m; }).join(' + ') + ') N';
+}
+function describeForces(forces){
+  return forces.map(function(f){ return FORCE[f.k].name + ' ' + f.m + ' newtons ' + f.d; }).join(', ') + '.';
+}
+
+
+/* =========================================================
+   page helpers
+   ========================================================= */
+function fmt(x){ var r = Math.round(x*100)/100; return String(r); }
+function r2(x){ return Math.round(x*100)/100; }
+function parseNum(s){ s = String(s).replace(/,/g,'').trim(); if(!/^[-+]?(\d+\.?\d*|\.\d+)/.test(s)) return NaN; return parseFloat(s); }
+function close(x, ans){ return Math.abs(x - ans) <= Math.max(0.011, Math.abs(ans)*0.01); }
+function lock(ids, on){ ids.forEach(function(id){ el(id).disabled = on; }); }
+function onEnter(ids, fn){ ids.forEach(function(id){ el(id).addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); fn(); } }); }); }
+function renderTally(node, types, tally){
+  node.innerHTML = Object.keys(types).map(function(k){
+    var c = tally[k], miss = c.t > c.r;
+    return '<div class="tcell' + (miss ? ' miss' : '') + '"><span class="tl">' + types[k] + '</span><span class="tv">' + c.r + '/' + c.t + '</span></div>';
+  }).join('');
+}
+function newTally(types){ var t = {}; Object.keys(types).forEach(function(k){ t[k] = {r:0,t:0}; }); return t; }
+function massLabel(svg, m){ label(svg, 260, 201, m + ' kg', '#16283C', 'middle', 12); }
+
+/* =========================================================
+   circle geometry
+   Angles are in degrees, counterclockwise from the right (like a
+   unit circle). SVG y points down, so the sines flip sign.
+   ========================================================= */
+var VEL = '#16283C', CEN = '#A8199B', GREY = '#93A6B8', INK2 = '#3D4F63', MUTE = '#5D6D7E', OKC = '#1F6E4D', NOC = '#A93A2A', D2R = Math.PI/180;
+function P(cx, cy, rr, deg){ var t = deg*D2R; return { x:cx + rr*Math.cos(t), y:cy - rr*Math.sin(t) }; }
+/* unit vector along the circle, the way the object moves */
+function tanDir(deg, ccw){ var t = deg*D2R; return ccw ? { x:-Math.sin(t), y:-Math.cos(t) } : { x:Math.sin(t), y:Math.cos(t) }; }
+/* unit vector toward the center */
+function inDir(deg){ var t = deg*D2R; return { x:-Math.cos(t), y:Math.sin(t) }; }
+function neg(u){ return { x:-u.x, y:-u.y }; }
+function sub(s, x){ return s + '<tspan baseline-shift="sub" font-size="70%">' + x + '</tspan>'; }
+/* an arrow from point p along unit vector u: starts gap px out, len px long */
+function vec(parent, p, u, gap, len, color, w){ return arrow(parent, p.x + u.x*gap, p.y + u.y*gap, p.x + u.x*(gap+len), p.y + u.y*(gap+len), color, w || 4); }
+function orbit(parent, cx, cy, rr){ svgEl('circle', {cx:cx, cy:cy, r:rr, fill:'none', stroke:GREY, 'stroke-width':1.5, 'stroke-dasharray':'5 6'}, parent); }
+function ballAt(parent, p, rad){ svgEl('circle', {cx:p.x, cy:p.y, r:rad || 10, fill:'#fff', stroke:'#16283C', 'stroke-width':2.2}, parent); }
+function pivot(parent, cx, cy){ svgEl('circle', {cx:cx, cy:cy, r:4, fill:'#16283C'}, parent); }
+/* a curved arrow along a circle, from angle d1 to d2 (less than 180° apart) */
+function arcArrow(parent, cx, cy, rr, d1, d2, color, w){
+  var a = P(cx, cy, rr, d1), b = P(cx, cy, rr, d2), ccw = d2 > d1;
+  svgEl('path', {d:'M' + a.x + ' ' + a.y + ' A' + rr + ' ' + rr + ' 0 0 ' + (ccw ? 0 : 1) + ' ' + b.x + ' ' + b.y, fill:'none', stroke:color, 'stroke-width':w || 2.5, 'stroke-linecap':'round'}, parent);
+  var t = tanDir(d2, ccw), s = 11, hw = s*0.55, tx = b.x + t.x*7, ty = b.y + t.y*7, bx = tx - t.x*s, by = ty - t.y*s;
+  svgEl('path', {d:'M' + tx + ' ' + ty + ' L' + (bx - t.y*hw) + ' ' + (by + t.x*hw) + ' L' + (bx + t.y*hw) + ' ' + (by - t.x*hw) + ' Z', fill:color}, parent);
+}
+/* a text label dist px from p along u, anchored so it sits clear of p */
+function tagAt(parent, p, u, dist, html, color, size){
+  var x = p.x + u.x*dist, y = p.y + u.y*dist, a = u.x > 0.35 ? 'start' : (u.x < -0.35 ? 'end' : 'middle');
+  var dy = a !== 'middle' ? 5 : (u.y < 0 ? -2 : 14);
+  return label(parent, x, y + dy, html, color, a, size);
+}
+
+/* text along the segment a→b (kept upright), offset to the side given by unit vector `side` */
+function lineLabel(parent, a, b, side, html, color, size){
+  var ang = Math.atan2(b.y - a.y, b.x - a.x)/D2R;
+  if(ang > 90) ang -= 180; else if(ang <= -90) ang += 180;
+  var down = { x:-Math.sin(ang*D2R), y:Math.cos(ang*D2R) };   /* the text's own "down", in SVG coordinates */
+  var d = (side.x*down.x + side.y*down.y > 0) ? 17 : 6;
+  var m = { x:(a.x + b.x)/2 + side.x*d, y:(a.y + b.y)/2 + side.y*d };
+  var t = label(parent, m.x, m.y, html, color, 'middle', size);
+  t.setAttribute('transform', 'rotate(' + ang + ' ' + m.x + ' ' + m.y + ')');
+  return t;
+}
+
+/* Top view of an object going around a circle: dashed path, direction arrow
+   on the far side, radius line, and optional velocity arrow and period. */
+function drawSpin(svg, o){
+  clearSvg(svg);
+  var cx = 260, cy = 150, R = 105, p = P(cx, cy, R, o.deg), t = tanDir(o.deg, o.ccw), n = inDir(o.deg), far = o.deg + 180;
+  if(o.disk) svgEl('circle', {cx:cx, cy:cy, r:R + 20, fill:'#EEF3F6', stroke:'#C3CFD9', 'stroke-width':1.5}, svg);
+  orbit(svg, cx, cy, R);
+  arcArrow(svg, cx, cy, R, o.ccw ? far - 26 : far + 26, o.ccw ? far + 26 : far - 26, MUTE, 2.5);
+  if(o.T) tagAt(svg, P(cx, cy, R, far), neg(inDir(far)), 30, o.T, MUTE, 15);
+  svgEl('line', {x1:cx, y1:cy, x2:p.x, y2:p.y, stroke:'#16283C', 'stroke-width':1.5, 'stroke-dasharray':'4 4'}, svg);
+  pivot(svg, cx, cy);
+  /* radius label: along the radius line, on the side away from the velocity arrow */
+  lineLabel(svg, {x:cx, y:cy}, p, neg(t), o.rLabel, '#16283C', 15);
+  if(o.v){ vec(svg, p, t, 13, 58, VEL); tagAt(svg, p, t, 80, o.v, VEL, 15); }
+  ballAt(svg, p, 10);
+  if(o.obj) tagAt(svg, p, neg(n), 22, o.obj, INK2, 15);
+}
+
+/* =========================================================
+   side view of a vertical loop
+   o.kind: 'string' | 'coaster'
+   o.at:   [{pos:'top'|'bottom', forces:[{k:'t'|'n'|'g', m:<N>, txt:'...'}], slack:bool, name:'...'}]
+   Gravity is drawn down; every other force points toward the center.
+   ========================================================= */
+function drawLoop(svg, o){
+  clearSvg(svg);
+  var cx = 260, cy = 195, R = 115, coaster = o.kind === 'coaster', maxLen = o.maxLen || 80, minLen = 22;
+  var big = 1;
+  (o.at || []).forEach(function(a){ (a.forces || []).forEach(function(f){ big = Math.max(big, f.m); }); });
+  if(coaster){
+    svgEl('circle', {cx:cx, cy:cy, r:R + 19, fill:'none', stroke:'#7E8E9D', 'stroke-width':5}, svg);
+    svgEl('line', {x1:24, y1:cy + R + 19, x2:496, y2:cy + R + 19, stroke:'#7E8E9D', 'stroke-width':5, 'stroke-linecap':'round'}, svg);
+    arcArrow(svg, cx, cy, R - 34, 205, 245, MUTE, 2.5);
+  } else {
+    orbit(svg, cx, cy, R);
+    arcArrow(svg, cx, cy, R + 32, 205, 245, MUTE, 2.5);
+  }
+  pivot(svg, cx, cy);
+  label(svg, cx - 10, cy + 5, 'center', MUTE, 'end', 13);
+  (o.at || []).forEach(function(a){
+    var top = a.pos === 'top', p = { x:cx, y:top ? cy - R : cy + R };
+    if(!coaster){
+      svgEl('line', {x1:cx, y1:cy, x2:p.x, y2:p.y, stroke:a.slack ? GREY : '#16283C', 'stroke-width':1.6, 'stroke-dasharray':a.slack ? '3 5' : 'none'}, svg);
+    }
+    var groups = { up:[], down:[] };
+    (a.forces || []).forEach(function(f){
+      var d = f.k === 'g' ? 'down' : (top ? 'down' : 'up');
+      groups[d].push(f);
+    });
+    ['up','down'].forEach(function(d){
+      var list = groups[d], n = list.length;
+      list.forEach(function(f, i){
+        var off = (i - (n-1)/2) * (n > 1 ? 34 : 0), L = Math.max(minLen, f.m / big * maxLen), c = FORCE[f.k].c;
+        var txt = FORCE[f.k].sym + (f.txt ? ' ' + f.txt : '');
+        var x = p.x + off;
+        if(d === 'up'){
+          arrow(svg, x, p.y - 15, x, p.y - 15 - L, c, 4.5);
+          if(n > 1) label(svg, x + (i === 0 ? -10 : 10), p.y - 15 - L + 13, txt, c, i === 0 ? 'end' : 'start', 17);
+          else label(svg, x + 12, p.y - 15 - L + 13, txt, c, 'start', 17);
+        } else {
+          arrow(svg, x, p.y + 15, x, p.y + 15 + L, c, 4.5);
+          if(n > 1) label(svg, x + (i === 0 ? -10 : 10), p.y + 15 + L - 3, txt, c, i === 0 ? 'end' : 'start', 17);
+          else label(svg, x + 12, p.y + 15 + L - 3, txt, c, 'start', 17);
+        }
+      });
+    });
+    if(coaster){
+      var g = svgEl('g', {transform:'translate(' + p.x + ' ' + p.y + ')' + (top ? ' rotate(180)' : '')}, svg);
+      svgEl('rect', {x:-20, y:-11, width:40, height:22, rx:4, fill:'#fff', stroke:'#16283C', 'stroke-width':2.2}, g);
+      svgEl('circle', {cx:-12, cy:13, r:4, fill:'#16283C'}, g);
+      svgEl('circle', {cx:12, cy:13, r:4, fill:'#16283C'}, g);
+    } else ballAt(svg, p, 10);
+    if(a.name) label(svg, top ? p.x - 34 : p.x + 20, p.y + 5, a.name, INK2, top ? 'end' : 'start', 14);
+  });
+}
+
+/* =========================================================
+   top view of an object going around a circle, with four arrows
+   A–D (same as page 1). s.map: letter → fwd | back | in | out
+   ========================================================= */
+function drawPD(svg, s){
+  clearSvg(svg);
+  var cx = 260, cy = 195, R = 105, p = P(cx, cy, R, s.deg), t = tanDir(s.deg, s.ccw), n = inDir(s.deg), far = s.deg + 180;
+  var dirs = { fwd:t, back:neg(t), 'in':n, out:neg(n) };
+  if(s.scene === 'car'){
+    svgEl('circle', {cx:cx, cy:cy, r:R, fill:'none', stroke:'#DCE4EA', 'stroke-width':34}, svg);
+    svgEl('circle', {cx:cx, cy:cy, r:R, fill:'none', stroke:'#fff', 'stroke-width':2, 'stroke-dasharray':'9 9'}, svg);
+    svgEl('path', {d:'M' + (cx-6) + ' ' + cy + ' H' + (cx+6) + ' M' + cx + ' ' + (cy-6) + ' V' + (cy+6), stroke:MUTE, 'stroke-width':1.5}, svg);
+  } else {
+    orbit(svg, cx, cy, R);
+    if(s.scene === 'sat') svgEl('circle', {cx:cx, cy:cy, r:13, fill:'#2F6F8F'}, svg);
+  }
+  if(s.scene === 'ball'){ svgEl('line', {x1:cx, y1:cy, x2:p.x, y2:p.y, stroke:'#16283C', 'stroke-width':1.5}, svg); pivot(svg, cx, cy); }
+  arcArrow(svg, cx, cy, R, s.ccw ? far - 28 : far + 28, s.ccw ? far + 28 : far - 28, MUTE, 2.5);
+  var ang = Math.atan2(t.y, t.x)/D2R, g;
+  if(s.scene === 'car'){
+    g = svgEl('g', {transform:'translate(' + p.x + ' ' + p.y + ') rotate(' + ang + ')'}, svg);
+    svgEl('rect', {x:-15, y:-8.5, width:30, height:17, rx:4, fill:'#fff', stroke:'#16283C', 'stroke-width':2.2}, g);
+    svgEl('line', {x1:5, y1:-6, x2:5, y2:6, stroke:'#16283C', 'stroke-width':2}, g);   /* windshield: marks the front */
+  } else if(s.scene === 'sat'){
+    g = svgEl('g', {transform:'translate(' + p.x + ' ' + p.y + ') rotate(' + ang + ')'}, svg);
+    svgEl('rect', {x:-13, y:-3, width:26, height:6, fill:'#C3CFD9', stroke:'#16283C', 'stroke-width':1.2}, g);  /* solar panels */
+    svgEl('rect', {x:-6, y:-6, width:12, height:12, rx:2, fill:'#fff', stroke:'#16283C', 'stroke-width':2}, g);
+  } else ballAt(svg, p, 10);
+  ['A','B','C','D'].forEach(function(L){
+    var u = dirs[s.map[L]], c = INK2;
+    if(s.mark) c = L === s.mark.good ? OKC : (L === s.mark.bad ? NOC : '#B5C3CF');
+    vec(svg, p, u, 15, 46, c, 3.5);
+    var q = { x:p.x + u.x*76, y:p.y + u.y*76 };
+    svgEl('circle', {cx:q.x, cy:q.y, r:12, fill:'#fff', stroke:c, 'stroke-width':2}, svg);
+    label(svg, q.x, q.y + 5, L, c, 'middle', 14);
+  });
+}
+
+/* =========================================================
+   top view of a car on a flat circular road
+   The car sits on the right side of the circle, driving down the page
+   (clockwise), so the center is straight to its left.
+   o.rLabel  text on the radius line
+   o.v       text by the velocity arrow (omit for no arrow)
+   o.f       text by the friction arrow (omit for no arrow), o.fLen its length
+   o.skid    true to draw a dashed skid path off the outside of the road
+   o.note    small text in the top-left corner
+   ========================================================= */
+function drawRoad(svg, o){
+  clearSvg(svg);
+  var cx = 232, cy = 160, R = 128, deg = 0;
+  var p = P(cx, cy, R, deg), t = tanDir(deg, false), n = inDir(deg);
+  /* road */
+  svgEl('circle', {cx:cx, cy:cy, r:R, fill:'none', stroke:'#D5DEE6', 'stroke-width':36}, svg);
+  svgEl('circle', {cx:cx, cy:cy, r:R + 18, fill:'none', stroke:'#93A6B8', 'stroke-width':1.5}, svg);
+  svgEl('circle', {cx:cx, cy:cy, r:R - 18, fill:'none', stroke:'#93A6B8', 'stroke-width':1.5}, svg);
+  svgEl('circle', {cx:cx, cy:cy, r:R, fill:'none', stroke:'#fff', 'stroke-width':2, 'stroke-dasharray':'10 10'}, svg);
+  /* direction of travel, on the far side */
+  arcArrow(svg, cx, cy, R - 40, 200, 160, MUTE, 2.5);
+  /* center and radius (drawn up and to the left, clear of the car's arrows) */
+  pivot(svg, cx, cy);
+  label(svg, cx, cy + 20, 'center', MUTE, 'middle', 13);
+  var rp = P(cx, cy, R, 125);
+  svgEl('line', {x1:cx, y1:cy, x2:rp.x, y2:rp.y, stroke:'#16283C', 'stroke-width':1.5, 'stroke-dasharray':'4 4'}, svg);
+  if(o.rLabel) label(svg, (cx + rp.x)/2 + 10, (cy + rp.y)/2 + 2, o.rLabel, '#16283C', 'start', 15);
+  /* skid path: straighter than the road, so it ends up outside */
+  if(o.skid){
+    var e = { x:p.x + t.x*130 - n.x*70, y:p.y + t.y*130 - n.y*70 }, c = { x:p.x + t.x*80, y:p.y + t.y*80 };
+    svgEl('path', {d:'M' + p.x + ' ' + p.y + ' Q' + c.x + ' ' + c.y + ' ' + e.x + ' ' + e.y, fill:'none', stroke:NOC, 'stroke-width':2.5, 'stroke-dasharray':'7 6'}, svg);
+    label(svg, e.x + 6, e.y - 8, 'slides', NOC, 'start', 14);
+  }
+  /* arrows */
+  if(o.f){
+    var L = o.fLen || 64, a = { x:p.x + n.x*16, y:p.y + n.y*16 }, b = { x:p.x + n.x*(16 + L), y:p.y + n.y*(16 + L) };
+    arrow(svg, a.x, a.y, b.x, b.y, FORCE.f.c, 4.5);
+    label(svg, p.x - 26, p.y - 14, FORCE.f.sym + (o.f === true ? '' : ' ' + o.f), FORCE.f.c, 'end', 15);
+  }
+  if(o.v){ vec(svg, p, t, 24, 50, VEL); tagAt(svg, p, t, 84, o.v, VEL, 15); }
+  /* car, pointing the way it moves */
+  var ang = Math.atan2(t.y, t.x)/D2R, g = svgEl('g', {transform:'translate(' + p.x + ' ' + p.y + ') rotate(' + ang + ')'}, svg);
+  svgEl('rect', {x:-20, y:-11, width:40, height:22, rx:5, fill:'#fff', stroke:'#16283C', 'stroke-width':2.2}, g);
+  svgEl('rect', {x:5, y:-7, width:7, height:14, rx:2, fill:'#C3D3E0', stroke:'#16283C', 'stroke-width':1.2}, g);
+  if(o.obj) label(svg, p.x + 32, p.y - 4, o.obj, INK2, 'start', 14);
+  if(o.note) label(svg, 10, 332, o.note, INK2, 'start', 14);
+}
+
+/* =========================================================
+   numbers in scientific notation
+   ========================================================= */
+/* 1.98e20 → { c:'1.98', e:20 }, three significant figures */
+function sciParts(x){
+  var a = Math.abs(x), e = Math.floor(Math.log10(a)), c = a/Math.pow(10, e);
+  if(c >= 10){ e++; c /= 10; } else if(c < 1){ e--; c *= 10; }
+  var cs = c.toFixed(2);
+  if(parseFloat(cs) >= 10){ e++; cs = (c/10).toFixed(2); }
+  return { c:(x < 0 ? '−' : '') + cs, e:e };
+}
+function minus(n){ return String(n).replace('-', '−'); }
+/* A number for the page: plain from 0.01 up to 10 000, scientific notation outside that.
+   svg = true gives SVG markup instead of HTML. */
+function qty(x, svg){
+  var a = Math.abs(x);
+  if(a >= 0.01 && a < 1e4) return String(Number(x.toPrecision(3)));
+  var p = sciParts(x);
+  return p.c + ' × 10' + (svg ? '<tspan baseline-shift="super" font-size="70%">' + minus(p.e) + '</tspan>' : '<sup>' + minus(p.e) + '</sup>');
+}
+function round3(x){ return Number(x.toPrecision(3)); }
+/* random value between lo and hi (evenly spread on a log scale), three significant figures */
+function rnd3(lo, hi){ return round3(Math.exp(Math.log(lo) + Math.random()*(Math.log(hi) - Math.log(lo)))); }
+/* random value from lo to hi in steps of step */
+function stepVal(lo, hi, step){ return Number((lo + step*randInt(0, Math.round((hi - lo)/step))).toFixed(4)); }
+
+/* Reads a [number] × 10^[power] answer. The number box also takes 1.98e20 or 1.98x10^20.
+   An empty power box means no power of ten. */
+function readSci(aId, eId){
+  var a = String(el(aId).value).replace(/,/g,'').replace(/[−–]/g,'-').trim();
+  var e = eId ? String(el(eId).value).replace(/[−–]/g,'-').replace(/\s+/g,'') : '';
+  if(a === '') return { v:NaN, why:'empty' };
+  var m = a.match(/^([-+]?(?:\d+\.?\d*|\.\d+))\s*(?:[eE]\s*([-+]?\d+)|[x×*·]\s*10\s*(?:\^|\*\*)\s*\(?\s*([-+]?\d+)\s*\)?)?$/);
+  if(!m) return { v:NaN, why:'num' };
+  var p = parseInt(m[2] || m[3] || '0', 10);
+  if(e !== ''){ if(!/^[-+]?\d+$/.test(e)) return { v:NaN, why:'pow' }; p += parseInt(e, 10); }
+  return { v:Math.abs(parseFloat(m[1] + 'e' + p)) };
+}
+function readHint(why){
+  if(why === 'pow') return 'The small box takes a whole number for the power of ten, with a minus sign if it’s negative. Leave it empty if you don’t need one.';
+  if(why === 'num') return 'Type just the number in the first box. The power of ten goes in the small box, and the unit is already there.';
+  return 'Fill in every answer first. Put the number in the first box and the power of ten in the small box.';
+}
+/* right if within 1% */
+function near(x, ans){ return isFinite(x) && isFinite(ans) && Math.abs(x - ans) <= Math.abs(ans)*0.01; }
+/* first matching common-mistake tip: list of [wrong value, tip] */
+function firstTip(x, list){ for(var i = 0; i < list.length; i++){ if(near(x, list[i][0])) return list[i][1]; } return ''; }
+/* the digits are right but the power of ten is off */
+function powerTip(x, ans){
+  if(!(x > 0) || !(ans > 0)) return '';
+  var k = Math.round(Math.log10(x/ans));
+  if(k === 0 || !near(x/Math.pow(10, k), ans)) return '';
+  return 'The digits are right, but the answer is ' + (Math.abs(k) === 1 ? '10' : '10<sup>' + Math.abs(k) + '</sup>') + ' times too ' + (k > 0 ? 'big' : 'small') +
+    '. Check the power of ten' + (k === 1 ? ', and type G as 6.67 E −11, not 6.67 × 10 E −11' : ' in the small box, and how you typed each power of ten') + '.';
+}
+
+/* =========================================================
+   bodies and figures
+   ========================================================= */
+var BODY = {
+  sun:    { first:'the Sun',  ref:'the Sun',  tag:'Sun',     m:1.99e30, fill:'#F2C14E', R:46 },
+  earth:  { first:'Earth',    ref:'Earth',    tag:'Earth',   m:5.97e24, fill:'#2F6F8F', R:36 },
+  moon:   { first:'the Moon', ref:'the Moon', tag:'Moon',    m:7.35e22, fill:'#C3CFD9', R:17 },
+  mars:   { first:'Mars',     ref:'Mars',     tag:'Mars',    m:6.42e23, fill:'#C4623A', R:26 },
+  venus:  { first:'Venus',    ref:'Venus',    tag:'Venus',   m:4.87e24, fill:'#E3C27A', R:34 },
+  jupiter:{ first:'Jupiter',  ref:'Jupiter',  tag:'Jupiter', m:1.90e27, fill:'#D9B38C', R:44 },
+  io:     { first:'Io',       ref:'Io',       tag:'Io',      m:8.93e22, fill:'#E3CF6A', R:16 }
+};
+function sat(m){ return { first:'a satellite', ref:'the satellite', tag:'satellite', m:m, kind:'sat', R:17 }; }
+/* two of the same kind of thing: "one asteroid" and "another asteroid" */
+function pair(name, ms, fill, R){
+  return [ { first:'one ' + name,     ref:'the first ' + name, tag:name, m:ms[0], fill:fill, R:R },
+           { first:'another ' + name, ref:'the other ' + name, tag:name, m:ms[1], fill:fill, R:R } ];
+}
+function bodyAt(svg, x, y, b){
+  if(b.kind === 'sat'){
+    svgEl('rect', {x:x - 17, y:y - 4, width:34, height:8, fill:'#C3CFD9', stroke:'#16283C', 'stroke-width':1.2}, svg);   /* solar panels */
+    svgEl('rect', {x:x - 7, y:y - 7, width:14, height:14, rx:2, fill:'#fff', stroke:'#16283C', 'stroke-width':2}, svg);
+  } else svgEl('circle', {cx:x, cy:y, r:b.R, fill:b.fill || '#fff', stroke:'#16283C', 'stroke-width':2}, svg);
+}
+
+/* =========================================================
+   two bodies side by side (viewBox 520 × 210)
+   o.b1, o.b2  bodies {R, fill, kind, tag}
+   o.sep       center-to-center distance in px; o.x1 fixes the left center (default: centered)
+   o.m1, o.m2  mass text above each body
+   o.F         text after F_grav above the arrows (true for the symbol alone)
+   o.r         text under the distance line
+   o.nts       true to add "not to scale"
+   ========================================================= */
+function drawPair(svg, o){
+  clearSvg(svg);
+  var cy = 104, sep = o.sep || 320, x1 = o.x1 != null ? o.x1 : 260 - sep/2, x2 = x1 + sep;
+  var b1 = o.b1, b2 = o.b2, Rm = Math.max(b1.R, b2.R), fs = o.fs || 14;
+  /* the distance, center to center, under the bodies */
+  var dy = cy + Rm + 22;
+  [x1, x2].forEach(function(x){ svgEl('line', {x1:x, y1:cy, x2:x, y2:dy, stroke:GREY, 'stroke-width':1, 'stroke-dasharray':'3 4'}, svg); });
+  svgEl('line', {x1:x1, y1:dy, x2:x2, y2:dy, stroke:'#16283C', 'stroke-width':1.5}, svg);
+  [x1, x2].forEach(function(x){ svgEl('line', {x1:x, y1:dy - 6, x2:x, y2:dy + 6, stroke:'#16283C', 'stroke-width':1.5}, svg); });
+  if(o.r) label(svg, (x1 + x2)/2, dy + 21, o.r, '#16283C', 'middle', 15);
+  bodyAt(svg, x1, cy, b1); bodyAt(svg, x2, cy, b2);
+  /* gravity on each body, pointing at the other one */
+  var gap = sep - b1.R - b2.R;
+  if(gap > 34){
+    var L = Math.min(o.fLen || 56, (gap - 16)/2);
+    arrow(svg, x1 + b1.R + 4, cy, x1 + b1.R + 4 + L, cy, FORCE.g.c, 4);
+    arrow(svg, x2 - b2.R - 4, cy, x2 - b2.R - 4 - L, cy, FORCE.g.c, 4);
+    if(o.F && gap > 100) label(svg, (x1 + b1.R + x2 - b2.R)/2, cy - 22, FORCE.g.sym + (o.F === true ? '' : ' = ' + o.F), FORCE.g.c, 'middle', 15);
+  }
+  /* names and masses above */
+  var top = cy - Rm - 12;
+  [[x1, b1, o.m1], [x2, b2, o.m2]].forEach(function(s){
+    if(s[2]) label(svg, s[0], top, s[2], INK2, 'middle', fs);
+    if(s[1].tag) label(svg, s[0], top - (s[2] ? fs + 5 : 0), s[1].tag, '#16283C', 'middle', fs);
+  });
+  if(o.nts) label(svg, 514, 205, 'not to scale', MUTE, 'end', 11);
+}
+
+/* =========================================================
+   before and after, for "what's the new force?" (viewBox 520 × 270)
+   o.mA, o.mB  mass multipliers after the change; o.df distance multiplier
+   o.F0        the force before; o.after the text for the force after
+   ========================================================= */
+function fracTxt(f){ return f === 0.5 ? '½' : String(f); }
+function drawRatio(svg, o){
+  clearSvg(svg);
+  var x1 = 120, base = 110, R0 = 17;
+  svgEl('line', {x1:10, y1:140, x2:510, y2:140, stroke:'#E1E8EE', 'stroke-width':1.5}, svg);
+  [{ cy:72, tag:'Before', mA:1, mB:1, d:1, F:o.F0 + ' N' },
+   { cy:204, tag:'After', mA:o.mA, mB:o.mB, d:o.df, F:o.after }].forEach(function(w){
+    var x2 = x1 + base*w.d, RA = R0*Math.cbrt(w.mA), RB = R0*Math.cbrt(w.mB), dy = w.cy + 36;
+    label(svg, 14, w.cy - 42, w.tag.toUpperCase(), MUTE, 'start', 11);
+    /* distance */
+    [x1, x2].forEach(function(x){ svgEl('line', {x1:x, y1:w.cy, x2:x, y2:dy, stroke:GREY, 'stroke-width':1, 'stroke-dasharray':'3 4'}, svg); });
+    svgEl('line', {x1:x1, y1:dy, x2:x2, y2:dy, stroke:'#16283C', 'stroke-width':1.5}, svg);
+    [x1, x2].forEach(function(x){ svgEl('line', {x1:x, y1:dy - 5, x2:x, y2:dy + 5, stroke:'#16283C', 'stroke-width':1.5}, svg); });
+    label(svg, (x1 + x2)/2, dy + 19, (w.d === 1 ? '' : fracTxt(w.d)) + 'r', '#16283C', 'middle', 15);
+    /* bodies, labelled with their mass */
+    [[x1, RA, w.mA], [x2, RB, w.mB]].forEach(function(s){
+      svgEl('circle', {cx:s[0], cy:w.cy, r:s[1], fill:'#fff', stroke:'#16283C', 'stroke-width':2}, svg);
+      label(svg, s[0], w.cy + 5, (s[2] === 1 ? '' : fracTxt(s[2])) + 'm', '#16283C', 'middle', 13);
+    });
+    label(svg, (x1 + RA + x2 - RB)/2, w.cy - 30, 'F = ' + w.F, FORCE.g.c, 'middle', 15);
+  });
+}
+
+/* =========================================================
+   top view of an orbit (viewBox 520 × 340)
+   The orbiting object sits on the right, moving up the page (counterclockwise).
+   o.c central body, o.o orbiting body; o.M, o.m mass text; o.r, o.v labels
+   ========================================================= */
+function drawOrbitFig(svg, o){
+  clearSvg(svg);
+  var cx = 188, cy = 170, R = 167, PR = 26, p = { x:cx + R, y:cy };
+  orbit(svg, cx, cy, R);
+  arcArrow(svg, cx, cy, R, 156, 204, MUTE, 2.5);
+  /* radius, with its label under the line */
+  svgEl('line', {x1:cx, y1:cy, x2:p.x, y2:p.y, stroke:'#16283C', 'stroke-width':1.5, 'stroke-dasharray':'4 4'}, svg);
+  label(svg, (cx + PR + p.x - 17)/2, cy + 24, o.r, '#16283C', 'middle', 13);
+  /* central body */
+  svgEl('circle', {cx:cx, cy:cy, r:PR, fill:o.c.fill, stroke:'#16283C', 'stroke-width':2}, svg);
+  label(svg, cx, cy + PR + 20, o.c.tag, '#16283C', 'middle', 14);
+  if(o.M) label(svg, cx, cy + PR + 38, o.M, INK2, 'middle', 13);
+  /* gravity toward the center, velocity along the circle */
+  arrow(svg, p.x - 18, cy, p.x - 76, cy, FORCE.g.c, 4.5);
+  label(svg, p.x - 47, cy - 12, FORCE.g.sym, FORCE.g.c, 'middle', 15);
+  arrow(svg, p.x, cy - 18, p.x, cy - 74, VEL, 4);
+  label(svg, p.x, cy - 84, o.v, VEL, 'middle', 15);
+  /* the orbiting object */
+  if(o.o.kind === 'sat'){
+    var g = svgEl('g', {transform:'translate(' + p.x + ' ' + p.y + ') rotate(-90)'}, svg);
+    svgEl('rect', {x:-13, y:-3, width:26, height:6, fill:'#C3CFD9', stroke:'#16283C', 'stroke-width':1.2}, g);
+    svgEl('rect', {x:-6, y:-6, width:12, height:12, rx:2, fill:'#fff', stroke:'#16283C', 'stroke-width':2}, g);
+  } else svgEl('circle', {cx:p.x, cy:p.y, r:11, fill:o.o.fill, stroke:'#16283C', 'stroke-width':2}, svg);
+  label(svg, p.x + 20, cy - 2, o.o.tag, '#16283C', 'start', 14);
+  if(o.m) label(svg, p.x + 20, cy + 16, o.m, INK2, 'start', 13);
+  label(svg, 514, 334, 'not to scale', MUTE, 'end', 11);
+}
+
+
+/* =========================================================
+   exam helpers
+   ========================================================= */
+function each(list, fn){ Array.prototype.forEach.call(list, fn); }
+var GG = '(6.67 × 10<sup>−11</sup>)';
+/* 'F_grav' -> 'F<sub>grav</sub>' and 'a_c' -> 'a<sub>c</sub>' so the question text stays readable */
+function fx(s){ return String(s).replace(/F_(grav|norm|frict|tens|net)/g, 'F<sub>$1</sub>').replace(/\ba_c\b/g, 'a<sub>c</sub>'); }
+/* Type-ins are right within 1%, like the practice sections. Plain numbers also get
+   0.011 of slack so a two-decimal answer like 0.34 isn't marked wrong for rounding;
+   answers in scientific notation are relative only, since they can be tiny.
+   A multi-step question can allow a little more (q.tol) for rounding along the way. */
+function within(x, v, q, tol){
+  var rel = Math.abs(v) * (tol || 0.01);
+  return Math.abs(x - v) <= (q.type === 'sci' ? rel : Math.max(0.011, rel));
+}
+function matches(x, q){ return isFinite(x) && within(x, q.ans, q, q.tol); }
+function sciHint(why){
+  if(why === 'pow') return 'The small box takes a whole number for the power of ten, with a minus sign if it’s negative. Leave it empty if you don’t need one.';
+  if(why === 'num') return 'Type just the number in the first box. The power of ten goes in the small box, and the unit is already there.';
+  return 'Put the number in the first box and the power of ten in the small box.';
+}
+/* the top-view "which arrow?" figure, in words */
+function pdWords(s, what){
+  var words = { fwd:'along the circle, the way the ' + what + ' is moving', back:'along the circle, opposite to the way the ' + what + ' is moving', 'in':'toward the center of the circle', out:'away from the center of the circle' };
+  return ['A','B','C','D'].map(function(L){ return 'Arrow ' + L + ' points ' + words[s.map[L]] + '.'; }).join(' ');
+}
+function sup(n){ return ' × 10<sup>' + minus(n) + '</sup>'; }
+
+/* =========================================================
+   the exam
+   Questions are fixed so the class can go over them together.
+   If you change a question, bump STORE so old saved answers
+   don't land on the wrong question.
+   type 'mc'  : opts, ans (index), why
+   type 'num' : label, unit ('' = no unit), ans, answer, traps, work, why,
+                optional tol (default 1%, like the practice sections)
+   type 'sci' : same as 'num', answered as [number] × 10^[power]
+   traps: common wrong answers, each with a note on the mistake
+   fig: { kind, o (renderer options), desc (for screen readers) }
+   ========================================================= */
+var STORE = 'jc-physics-u4-exam-v1';
+var TOPICS = [
+  { key:'ucm',   name:'Uniform Circular Motion', page:'Page 1', url:'/physics/circular-motion/uniform-circular-motion/' },
+  { key:'loop',  name:'Forces in a Circle',      page:'Page 2', url:'/physics/circular-motion/forces-in-a-circle/' },
+  { key:'frict', name:'Friction in a Circle',    page:'Page 3', url:'/physics/circular-motion/friction-in-a-circle/' },
+  { key:'grav',  name:'Universal Gravitation',   page:'Page 4', url:'/physics/circular-motion/universal-gravitation/',
+    note:'For an answer like 1.98 × 10<sup>20</sup>, type 1.98 in the first box and 20 in the small box. Use a minus sign for a negative power. If the answer doesn’t need a power of ten, leave the small box empty. Use G = 6.67 × 10<sup>−11</sup> N·m²/kg².' }
+];
+var Q1PD = { scene:'car',  deg:45,  ccw:true,  map:{ A:'out', B:'in',  C:'fwd',  D:'back' } };
+var Q2PD = { scene:'ball', deg:210, ccw:false, map:{ A:'in',  B:'out', C:'back', D:'fwd' } };
+
+var EXAM = [
+  /* ---------------- page 1 · uniform circular motion ---------------- */
+  { topic:'ucm', type:'mc',
+    stem:'A car drives counterclockwise around a circular track at a steady speed, seen from above. Which arrow shows the car’s <b>acceleration</b>?',
+    fig:{ kind:'pd', o:Q1PD, desc:'Top view. A car moving counterclockwise around a circular track. ' + pdWords(Q1PD, 'car') },
+    opts:['Arrow A','Arrow B','Arrow C','Arrow D'],
+    ans:1,
+    why:'The car’s speed doesn’t change, but its direction does. That change in velocity points toward the center, so the acceleration does too: arrow B. Arrow C is the velocity, along the circle. Nothing about the motion points outward.' },
+  { topic:'ucm', type:'mc',
+    stem:'A ball on a string is whirled clockwise in a circle on a frictionless table, seen from above. The string breaks at the moment shown. Which way does the ball go right after?',
+    fig:{ kind:'pd', o:Q2PD, desc:'Top view. A ball on a string moving clockwise around a circle. ' + pdWords(Q2PD, 'ball') },
+    opts:['Arrow A','Arrow B','Arrow C','Arrow D'],
+    ans:3,
+    why:'Once the string breaks, nothing pulls the ball toward the center, so there’s no net force and its velocity stops changing. It goes in a straight line along the tangent, the way it was already moving: arrow D. It doesn’t fly straight out (arrow B), and it doesn’t keep curving.' },
+  { topic:'ucm', type:'num',
+    stem:'A rider on a carousel sits 4 m from the center. The carousel goes around once every 10 s. How fast is the rider moving?',
+    fig:{ kind:'spin', o:{ deg:35, ccw:true, disk:true, rLabel:'r = 4 m', obj:'rider', v:'v = ?', T:'T = 10 s' },
+          desc:'Top view of a carousel. A rider sits 4 meters from the center. The carousel turns counterclockwise once every 10 seconds. The rider’s velocity arrow points along the circle.' },
+    label:'Speed v', unit:'m/s',
+    ans:2.5133, answer:'2.51 m/s',
+    traps:[
+      { v:0.4,   m:'That leaves out the 2π. In one trip around, the rider travels the circumference, 2πr.' },
+      { v:1.26,  m:'That’s πr / T. The circumference is <b>2</b>πr.' },
+      { v:5.03,  m:'It looks like you used the diameter, 8 m. r is the distance from the center to the rider, 4 m.' },
+      { v:15.71, m:'That’s upside down. v = 2πr / T, so the radius goes on top and the period on the bottom.' }
+    ],
+    work:['v = 2πr / T','v = 2π × 4 m / 10 s = <b>2.51 m/s</b>'],
+    why:'The velocity points along the circle, the way the carousel turns. The speed stays 2.51 m/s, but the direction keeps changing.' },
+  { topic:'ucm', type:'num',
+    stem:'A runner rounds a curve in the track with a radius of 25 m at a steady 7 m/s. What is the runner’s centripetal acceleration?',
+    label:'Centripetal acceleration a_c', unit:'m/s²',
+    ans:1.96, answer:'1.96 m/s² toward the center',
+    traps:[
+      { v:0.28, m:'Square the speed first. v² / r means (v × v) / r.' },
+      { v:175,  m:'You multiplied the speed by the radius. a_c = v² / r.' },
+      { v:0.51, m:'That’s upside down. a_c = v² / r, so the radius goes on the bottom.' },
+      { v:0.98, m:'It looks like you used the diameter, 50 m. Use the radius.' }
+    ],
+    work:['a_c = v² / r','a_c = (7 m/s)² / 25 m = 49 / 25 = <b>1.96 m/s²</b> toward the center'] },
+  { topic:'ucm', type:'mc',
+    stem:'A ball on a string goes around in a circle on a frictionless table, seen from above. Which <b>horizontal</b> forces act on the ball?',
+    opts:['Only the tension, pulling toward the center','The tension toward the center, and a centrifugal force outward that balances it','The tension toward the center, and a centripetal force toward the center','The tension toward the center, and a force along the circle that keeps the ball moving'],
+    ans:0,
+    why:'The string’s pull is the only horizontal force, so it’s the net force. “Centripetal force” is just a name for that net force, not a second force. There’s no outward force: if one balanced the tension, the net force would be zero and the ball would go straight. And nothing has to push the ball along the circle to keep it moving (Newton’s first law).' },
+  { topic:'ucm', type:'mc',
+    stem:'A car takes a curve at a steady speed. Then it takes a second curve at the same speed, but the second curve’s radius is half as big. How does the car’s centripetal acceleration on the second curve compare?',
+    opts:['Half as big','The same','Twice as big','Four times as big'],
+    ans:2,
+    why:'a_c = v² / r, and r is on the bottom. Half the radius gives twice the acceleration: a tighter curve takes more acceleration at the same speed. Four times as big is what you’d get from doubling the <b>speed</b>, because the speed is squared.' },
+  { topic:'ucm', type:'num',
+    stem:'A 0.5 kg puck tied to a 1.2 m string slides in a circle on frictionless ice. It goes around once every 1.5 s. What is the net force on the puck?',
+    label:'Net force F_net', unit:'N, toward the center',
+    ans:10.5276, answer:'10.54 N toward the center', tol:0.015,
+    traps:[
+      { v:21.06, m:'That’s a_c. Multiply by the mass: F_net = m · a_c.' },
+      { v:2.1,   m:'Square the speed: a_c = v² / r.' },
+      { v:4.9,   m:'That’s the puck’s weight, m · g. The net force in a circle is m · a_c, and on flat ice gravity is cancelled by the normal force.' },
+      { v:2.51,  m:'That’s m · v. Find a_c = v² / r first, then F_net = m · a_c.' },
+      { v:5.03,  m:'That’s the speed v. Keep going: a_c = v² / r, then F_net = m · a_c.' }
+    ],
+    work:['v = 2πr / T = 2π × 1.2 m / 1.5 s = 5.03 m/s','a_c = v² / r = (5.03 m/s)² / 1.2 m = 21.08 m/s²','F_net = m · a_c = 0.5 kg × 21.08 m/s² = <b>10.54 N</b> toward the center'],
+    why:'Given the period, find the speed first, then a_c, then F_net. Here the net force is the tension in the string.' },
+
+  /* ---------------- page 2 · forces in a circle ---------------- */
+  { topic:'loop', type:'mc',
+    stem:'A car drives around a flat curve at a steady speed. The free-body diagram shows it from behind, with the center of the curve to the left. Which forces go into (toward the center) − (away from the center) = m · v² / r?',
+    fig:{ kind:'fbd', name:'car', note:'← center of the curve', forces:[{k:'n',d:'up',m:1,txt:' '},{k:'g',d:'down',m:1,txt:' '},{k:'f',d:'left',m:0.5,txt:' '}],
+          desc:'Free-body diagram of a car on a flat curve, seen from behind, with the center of the curve to the left. Normal force up, gravity down, friction to the left, toward the center.' },
+    opts:['Only F_frict','F_frict and F_norm','F_frict and F_grav','F_frict, plus a centripetal force'],
+    ans:0,
+    why:'F_norm and F_grav point up and down, at a right angle to the line to the center. They cancel each other and stay out of the equation. F_frict is the only force along that line, so F_frict = m · v² / r. There’s no separate centripetal force to add: that’s just a name for the net force.' },
+  { topic:'loop', type:'mc',
+    stem:'A roller coaster cart is upside down at the top of a loop. Which equation is right?',
+    opts:['F_norm − F_grav = m · v² / r','F_grav − F_norm = m · v² / r','F_norm + F_grav = m · v² / r','F_norm = m · v² / r'],
+    ans:2,
+    why:'At the top, the track is above the upside-down cart, so it pushes down. Gravity pulls down too. At the top, down is toward the center, so both count as positive and they add. The minus sign belongs at the <b>bottom</b>, where gravity points away from the center.' },
+  { topic:'loop', type:'num',
+    stem:'A 0.3 kg ball on a 0.6 m string is swung in a vertical circle. At the top, it’s moving at 4 m/s. Find the tension F_tens.',
+    fig:{ kind:'loop', o:{ kind:'string', at:[{ pos:'top', name:'0.3 kg', forces:[{k:'t', m:1}, {k:'g', m:1}] }] },
+          desc:'A 0.3 kilogram ball at the top of a vertical circle on a string. Tension and gravity both point down, toward the center.' },
+    label:'Tension F_tens', unit:'N',
+    ans:5.06, answer:'5.06 N',
+    traps:[
+      { v:8,     m:'That’s m · v² / r, the net force. At the top, gravity supplies part of it, so subtract F_grav.' },
+      { v:10.94, m:'You added F_grav. That’s the bottom of the loop. At the top, gravity points toward the center, so it helps the string: F_tens + F_grav = m · v² / r.' },
+      { v:7.7,   m:'You subtracted the mass. Subtract F_grav = m · g = 2.94 N.' },
+      { v:0.94,  m:'Square the speed: m · v² / r = 0.3 × 4² / 0.6.' }
+    ],
+    work:['F_grav = m · g = 0.3 kg × 9.8 m/s² = 2.94 N','m · v² / r = 0.3 kg × (4 m/s)² / 0.6 m = 8 N','Top: F_tens + F_grav = m · v² / r','F_tens + 2.94 N = 8 N','F_tens = <b>5.06 N</b>'],
+    why:'Gravity does 2.94 N of the job, so the string only has to add the rest.' },
+  { topic:'loop', type:'num',
+    stem:'At the bottom of the same circle, the ball is moving at 6 m/s. Find the tension F_tens.',
+    fig:{ kind:'loop', o:{ kind:'string', at:[{ pos:'bottom', name:'0.3 kg', forces:[{k:'t', m:2.2}, {k:'g', m:1}] }] },
+          desc:'The same ball at the bottom of the vertical circle. Tension points up, toward the center. Gravity points down, away from the center.' },
+    label:'Tension F_tens', unit:'N',
+    ans:20.94, answer:'20.94 N',
+    traps:[
+      { v:18,    m:'That’s m · v² / r, the net force. At the bottom, the string also has to cancel gravity, so add F_grav.' },
+      { v:15.06, m:'You subtracted F_grav. At the bottom, F_tens − F_grav = m · v² / r, so F_tens = m · v² / r + F_grav.' },
+      { v:18.3,  m:'You added the mass. Add F_grav = m · g = 2.94 N.' },
+      { v:5.94,  m:'Square the speed: m · v² / r = 0.3 × 6² / 0.6.' }
+    ],
+    work:['F_grav = 0.3 kg × 9.8 m/s² = 2.94 N','m · v² / r = 0.3 kg × (6 m/s)² / 0.6 m = 18 N','Bottom: F_tens − F_grav = m · v² / r','F_tens − 2.94 N = 18 N','F_tens = <b>20.94 N</b>'],
+    why:'The string has to cancel gravity <i>and</i> supply the 18 N net force. That’s why a string is most likely to break at the bottom.' },
+  { topic:'loop', type:'mc',
+    stem:'A roller coaster cart rolls through the bottom of a loop. How does the normal force from the track compare to the cart’s weight, F_grav?',
+    opts:['It’s bigger than F_grav','It’s equal to F_grav','It’s smaller than F_grav','It’s zero, because the cart is moving'],
+    ans:0,
+    why:'At the bottom, F_norm − F_grav = m · v² / r, so F_norm = F_grav + m · v² / r. The track has to hold the cart up <b>and</b> supply the net force toward the center. That’s why you feel pressed into your seat at the bottom of a loop.' },
+  { topic:'loop', type:'num',
+    stem:'A 400 kg cart moves at 15 m/s at the bottom of a loop with a radius of 12 m. Find the normal force F_norm from the track.',
+    fig:{ kind:'loop', o:{ kind:'coaster', at:[{ pos:'bottom', forces:[{k:'n', m:2.9}, {k:'g', m:1}] }] },
+          desc:'A 400 kilogram roller coaster cart at the bottom of a loop. The normal force from the track points up, toward the center. Gravity points down, away from the center.' },
+    label:'Normal force F_norm', unit:'N',
+    ans:11420, answer:'11420 N up',
+    traps:[
+      { v:7500, m:'That’s m · v² / r, the net force. At the bottom, the track also has to cancel gravity, so add F_grav.' },
+      { v:3580, m:'You subtracted F_grav. At the bottom, F_norm − F_grav = m · v² / r, so F_norm = m · v² / r + F_grav.' },
+      { v:3920, m:'That’s the cart’s weight. At the bottom of a loop, the track pushes harder than that.' },
+      { v:7900, m:'You added the mass. Add F_grav = m · g = 3920 N.' },
+      { v:4420, m:'Square the speed: m · v² / r = 400 × 15² / 12.' }
+    ],
+    work:['F_grav = 400 kg × 9.8 m/s² = 3920 N','m · v² / r = 400 kg × (15 m/s)² / 12 m = 7500 N','Bottom: F_norm − F_grav = m · v² / r','F_norm − 3920 N = 7500 N','F_norm = <b>11420 N</b> up'],
+    why:'That’s almost 3 times the cart’s weight.' },
+  { topic:'loop', type:'mc',
+    stem:'A ball on a string goes over the top of a vertical circle. You swing it harder, so it’s moving faster at the top. What happens to the tension at the top?',
+    opts:['It gets smaller','It gets bigger','It stays the same, because F_grav doesn’t change','It always equals F_grav'],
+    ans:1,
+    why:'At the top, F_tens + F_grav = m · v² / r. Moving faster makes m · v² / r bigger. Gravity’s share stays the same, so the string has to make up all of the extra.' },
+
+  /* ---------------- page 3 · friction in a circle ---------------- */
+  { topic:'frict', type:'num',
+    stem:'A 1400 kg car drives around a flat curve with a radius of 35 m at 14 m/s. Solve for the friction force.',
+    fig:{ kind:'road', o:{ rLabel:'r = 35 m', v:'14 m/s', f:true, note:'1400 kg car' },
+          desc:'Top view of a car going around a flat circular curve with a radius of 35 meters at 14 meters per second. Friction from the road points toward the center.' },
+    label:'Friction force F_frict', unit:'N',
+    ans:7840, answer:'7840 N',
+    traps:[
+      { v:560,   m:'Square the speed: m · v² / r = 1400 × 14² / 35.' },
+      { v:13720, m:'That’s the car’s weight, m · g. The friction the turn needs is m · v² / r.' },
+      { v:5.6,   m:'That’s a_c = v² / r. Multiply by the mass to get the force.' },
+      { v:3920,  m:'It looks like you used the diameter, 70 m. Use the radius.' }
+    ],
+    work:['F_frict = m · v² / r','F_frict = 1400 kg × (14 m/s)² / 35 m','F_frict = 1400 × 196 / 35 = <b>7840 N</b>'],
+    why:'Friction is the only force pointing toward the center, so it’s the whole net force. F_norm and F_grav (13720 N each) cancel.' },
+  { topic:'frict', type:'mc',
+    stem:'A 1000 kg car takes a flat curve with a radius of 45 m at 18 m/s. The coefficient of friction is 0.7. Does the car slide?',
+    opts:['No. The turn needs 7200 N, and the road can give up to 9800 N.','No. The turn needs only 400 N, and the maximum friction is 6860 N.','Yes. The turn needs 7200 N, but the maximum friction is only 6860 N.','No. Static friction always gives whatever the turn needs.'],
+    ans:2,
+    why:'Needed: m · v² / r = 1000 × 18² / 45 = 7200 N. Can give: F_norm = 1000 × 9.8 = 9800 N, and μ · F_norm = 0.7 × 9800 = 6860 N. 7200 N is more than 6860 N, so the car slides toward the outside of the curve. 9800 N is F_norm, not the maximum friction, and static friction can only grow up to μ · F_norm.' },
+  { topic:'frict', type:'num',
+    stem:'A 1500 kg car drives around a flat curve with a radius of 40 m at 14 m/s without sliding. Solve for the coefficient of friction.',
+    label:'Coefficient of friction μ', unit:'',
+    ans:0.5, answer:'0.5',
+    traps:[
+      { v:0.0357, m:'Square the speed: F_frict = m · v² / r = 1500 × 14² / 40.' },
+      { v:2,      m:'That’s upside down. μ = F_frict / F_norm.' },
+      { v:4.9,    m:'You divided by the mass. μ = F_frict / F_norm, and F_norm is a force in N.' }
+    ],
+    work:['F_frict = m · v² / r = 1500 × 14² / 40 = 7350 N','F_norm = m · g = 1500 × 9.8 = 14700 N','μ = F_frict / F_norm = 7350 N / 14700 N = <b>0.5</b>'],
+    why:'μ has no unit, because it’s one force divided by another. Any road with μ of at least 0.5 works.' },
+  { topic:'frict', type:'mc',
+    stem:'A car drives around a flat curve without sliding. What kind of friction turns it?',
+    opts:['Static friction, because the tires don’t slide sideways on the road','Kinetic friction, because the car is moving','Kinetic friction, because the tires are rolling','None. The normal force turns the car.'],
+    ans:0,
+    why:'The car is moving, but its tires don’t slide <b>sideways</b> across the road, so the friction that turns it is static. Static friction gives exactly what the turn needs, up to its limit, μ · F_norm. The normal force points straight up, so it can’t turn the car.' },
+  { topic:'frict', type:'num',
+    stem:'A 1600 kg car drives on a flat curve with a radius of 60 m. The coefficient of friction is 0.5. Solve for the maximum speed.',
+    fig:{ kind:'road', o:{ rLabel:'r = 60 m', v:'v = ?', f:true, note:'1600 kg car · μ = 0.5' },
+          desc:'Top view of a car on a flat curve with a radius of 60 meters. The coefficient of friction is 0.5. Its speed is unknown.' },
+    label:'Maximum speed v', unit:'m/s',
+    ans:17.1464, answer:'17.15 m/s',
+    traps:[
+      { v:294,   m:'That’s v². Take the square root.' },
+      { v:5.48,  m:'It looks like the maximum friction came out as μ × mass. μ multiplies F_norm, a force in N.' },
+      { v:24.25, m:'That uses all of F_norm as the friction. The maximum friction is μ · F_norm.' }
+    ],
+    work:['F_norm = m · g = 1600 kg × 9.8 m/s² = 15680 N','F_frict = μ · F_norm = 0.5 × 15680 N = 7840 N','7840 N = 1600 kg × v² / 60 m','v² = 7840 × 60 / 1600 = 294','v = √294 = <b>17.15 m/s</b>'],
+    why:'Any faster, and the turn needs more friction than the road can give.' },
+  { topic:'frict', type:'num',
+    stem:'A 1000 kg car is going 16 m/s on a flat curve. The coefficient of friction is 0.8. Solve for the minimum radius.',
+    label:'Minimum radius r', unit:'m',
+    ans:32.653, answer:'32.65 m',
+    traps:[
+      { v:2.04,   m:'Square the speed: r = m · v² / F_frict.' },
+      { v:26.12,  m:'That uses all of F_norm as the friction. The maximum friction is μ · F_norm.' },
+      { v:0.0306, m:'That’s upside down. r = m · v² / F_frict.' }
+    ],
+    work:['F_norm = 1000 kg × 9.8 m/s² = 9800 N','F_frict = μ · F_norm = 0.8 × 9800 N = 7840 N','7840 N = 1000 kg × (16 m/s)² / r','r = 1000 × 256 / 7840 = <b>32.65 m</b>'],
+    why:'A tighter curve (smaller r) would need more friction than the road can give. A wider one is fine.' },
+  { topic:'frict', type:'mc',
+    stem:'A car takes a curve at 10 m/s. Then it takes a second curve, twice as wide (twice the radius), at 20 m/s. How much friction does the second turn need, compared to the first?',
+    opts:['The same','Twice as much','Four times as much','Eight times as much'],
+    ans:1,
+    why:'F_frict = m · v² / r. Twice the speed: 2² = 4 times as much. Twice the radius: half as much. 4 ÷ 2 = 2 times as much friction.' },
+
+  /* ---------------- page 4 · universal gravitation ---------------- */
+  { topic:'grav', type:'sci',
+    stem:'The Sun (1.99 × 10<sup>30</sup> kg) and Venus (4.87 × 10<sup>24</sup> kg) are 1.08 × 10<sup>11</sup> m apart. Solve for the force of gravity between them.',
+    fig:{ kind:'pair', o:{ b1:BODY.sun, b2:BODY.venus, m1:sub('m','1') + ' = ' + qty(1.99e30, true) + ' kg', m2:sub('m','2') + ' = ' + qty(4.87e24, true) + ' kg',
+            r:'r = ' + qty(1.08e11, true) + ' m', F:'?', nts:true },
+          desc:'The Sun on the left and Venus on the right, with gravity pulling each toward the other. The force is unknown.' },
+    label:'F_grav', unit:'N',
+    ans:5.5419e22, answer:'5.54' + sup(22) + ' N',
+    traps:[
+      { v:5.9853e33, m:'Divide by r², not r. Square the distance first, with parentheses: (1.08 × 10<sup>11</sup>)².' },
+      { v:2.9926e33, m:'r² means r × r, not 2 × r.' },
+      { v:8.3087e32, m:'Multiply by G = 6.67 × 10<sup>−11</sup>.' }
+    ],
+    work:['F_grav = G · m<sub>1</sub> · m<sub>2</sub> / r²','F_grav = ' + GG + '(1.99' + sup(30) + ')(4.87' + sup(24) + ') / (1.08' + sup(11) + ')²','F_grav = <b>5.54' + sup(22) + ' N</b>'],
+    why:'Venus pulls on the Sun with the same 5.54' + sup(22) + ' N (Newton’s third law).' },
+  { topic:'grav', type:'sci',
+    stem:'A 2500 kg satellite is 7.20 × 10<sup>6</sup> m from the center of a planet. The planet pulls on it with 1.20 × 10<sup>4</sup> N. Solve for the mass of the planet.',
+    label:'Mass of the planet', unit:'kg',
+    ans:3.7306e24, answer:'3.73' + sup(24) + ' kg',
+    traps:[
+      { v:5.1814e17, m:'Square r: m<sub>2</sub> = F_grav · r² / (G · m<sub>1</sub>).' },
+      { v:2.3316e31, m:'Divide by the satellite’s mass. Don’t multiply. On the calculator, type ÷ G ÷ 2500, or put (G × 2500) in parentheses.' },
+      { v:9.3265e27, m:'Divide by the satellite’s mass too: m<sub>2</sub> = F_grav · r² / (G · m<sub>1</sub>).' },
+      { v:16597,     m:'Divide by G. Don’t multiply.' },
+      { v:2.4883e14, m:'Don’t forget G: divide by G · m<sub>1</sub>.' }
+    ],
+    work:['m<sub>2</sub> = F_grav · r² / (G · m<sub>1</sub>)','m<sub>2</sub> = (1.20' + sup(4) + ')(7.20' + sup(6) + ')² / (' + GG + '(2500))','m<sub>2</sub> = <b>3.73' + sup(24) + ' kg</b>'],
+    why:'That’s a little more than half of Earth’s mass.' },
+  { topic:'grav', type:'sci',
+    stem:'Two cargo ships, 4.00 × 10<sup>7</sup> kg and 6.00 × 10<sup>7</sup> kg, pull on each other with 4.00 N. Solve for the distance between them.',
+    label:'Distance r', unit:'m',
+    ans:200.05, answer:'200 m',
+    traps:[
+      { v:40020,     m:'That’s r². Take the square root.' },
+      { v:0.0049988, m:'That’s upside down. r² = G · m<sub>1</sub> · m<sub>2</sub> / F_grav.' },
+      { v:2.4495e7,  m:'Don’t forget G.' },
+      { v:20010,     m:'Take the square root of r². Don’t divide by 2.' }
+    ],
+    work:['r² = G · m<sub>1</sub> · m<sub>2</sub> / F_grav','r² = ' + GG + '(4.00' + sup(7) + ')(6.00' + sup(7) + ') / (4.00) = 4.00' + sup(4),'r = √(4.00' + sup(4) + ') = <b>200 m</b>'],
+    why:'200 m doesn’t need a power of ten. You could also write it as 2.00' + sup(2) + ' m. Even between two huge ships, gravity is only 4 N.' },
+  { topic:'grav', type:'mc',
+    stem:'Two moons pull on each other with 48 N. The mass of one of them triples, and the distance between them is cut in half. What is the new force?',
+    fig:{ kind:'ratio', o:{ F0:48, mA:3, mB:1, df:0.5, after:'?' },
+          desc:'Before: two moons of mass m, a distance r apart, pulling on each other with 48 newtons. After: one moon has mass 3m and the other m, and they are half as far apart. The new force is unknown.' },
+    opts:['72 N','288 N','576 N','36 N'],
+    ans:2,
+    why:'Mass × 3: force × 3. Distance × ½: force × 2² = × 4. New force = 48 N × 3 × 4 = 576 N. Closer means stronger, by the distance change squared. 288 N only doubles for the distance, and 72 N divides by 2 instead of multiplying by 4.' },
+  { topic:'grav', type:'mc',
+    stem:'Earth pulls down on a 70 kg student with a force of 686 N. How hard does the student pull on Earth?',
+    opts:['686 N','0 N. A student is too small to pull on a planet.','70 N','Much more than 686 N, because Earth has so much more mass'],
+    ans:0,
+    why:'Earth on the student and the student on Earth are an action-reaction pair (Newton’s third law), so they’re the same size: 686 N. Earth doesn’t move noticeably because its mass is so huge: the same force on a huge mass gives a tiny acceleration. 70 N is the student’s mass, not a force.' },
+  { topic:'grav', type:'sci',
+    stem:'A 1500 kg satellite orbits Mars (6.42 × 10<sup>23</sup> kg) in a circle 5.00 × 10<sup>6</sup> m from the center of Mars. Solve for its speed.',
+    fig:{ kind:'orbit', o:{ c:BODY.mars, o:{ tag:'satellite', kind:'sat' }, M:'M = ' + qty(6.42e23, true) + ' kg', m:'m = 1500 kg', r:'r = ' + qty(5e6, true) + ' m', v:'v = ?' },
+          desc:'Top view of a satellite going around Mars in a circle. Its velocity points along the circle, and gravity points toward the center of Mars. The speed is unknown.' },
+    label:'Speed v', unit:'m/s',
+    ans:2926.48, answer:'2930 m/s',
+    traps:[
+      { v:2569.3,    m:'That’s the force of gravity, in N. Now use it for the speed: v² = F_grav · r / m.' },
+      { v:8.5643e6,  m:'That’s v². Take the square root.' },
+      { v:1.4146e-7, m:'Use the satellite’s mass in v² = F_grav · r / m, not the mass of Mars.' },
+      { v:1.3088,    m:'Don’t forget r: v² = F_grav · r / m.' },
+      { v:5.853e-4,  m:'Multiply by r. Don’t divide: v² = F_grav · r / m.' }
+    ],
+    work:['F_grav = G · M · m / r² = ' + GG + '(6.42' + sup(23) + ')(1500) / (5.00' + sup(6) + ')² = 2570 N','F_grav = m · v² / r, so v² = F_grav · r / m = (2570)(5.00' + sup(6) + ') / (1500) = 8.57' + sup(6),'v = √(8.57' + sup(6) + ') = <b>2930 m/s</b>'],
+    why:'Gravity is the only force on the satellite, so it’s the net force that keeps it going in a circle. 2930 m/s is about 6,500 mph.' },
+  { topic:'grav', type:'mc',
+    stem:'Astronauts on the space station float around inside it. Why?',
+    opts:['There’s no gravity that far from Earth','Gravity there is still almost 90% as strong as on the ground. The astronauts and the station move around Earth together.','The Moon’s gravity cancels Earth’s gravity','The air inside the station holds them up'],
+    ans:1,
+    why:'At the space station, gravity is still almost 90% as strong as on the ground. It’s the net force that keeps the station, and everyone in it, going in a circle around Earth. The astronauts and the station move together, so the astronauts float inside it.' }
+];
+
+/* =========================================================
+   building and grading
+   ========================================================= */
+var STATE = [];   // per question: null (not answered) | true | false
+var SAVED = {};   // per answered question: { o } or { v, e }, kept in localStorage
+var KIND_LABEL = { mc:'Multiple choice', num:'Type-in', sci:'Type-in' };
+var LETTERS = 'ABCD';
+var FIG_BOX = { pd:'50 0 420 390', spin:'0 0 520 300', loop:'0 0 520 420', road:'0 0 520 340', fbd:'0 0 520 360', pair:'0 0 520 210', ratio:'0 0 520 270', orbit:'0 0 520 340' };
+var FIG_WIDE = { road:1, pair:1, ratio:1, orbit:1 };
+
+function save(){ try { localStorage.setItem(STORE, JSON.stringify(SAVED)); } catch(e){} }
+function load(){ try { var s = JSON.parse(localStorage.getItem(STORE) || '{}'); return s && typeof s === 'object' ? s : {}; } catch(e){ return {}; } }
+function forget(){ try { localStorage.removeItem(STORE); } catch(e){} }
+
+function figHtml(q, i){
+  if(!q.fig) return '';
+  return '<div class="scene qfig' + (FIG_WIDE[q.fig.kind] ? ' wide' : '') + '"><svg id="fig' + i + '" viewBox="' + FIG_BOX[q.fig.kind] + '" role="img" aria-labelledby="fig' + i + '-desc"><desc id="fig' + i + '-desc"></desc></svg></div>';
+}
+function drawFig(q, i){
+  if(!q.fig) return;
+  var f = q.fig, svg = el('fig' + i);
+  if(f.kind === 'pd') drawPD(svg, f.o);
+  else if(f.kind === 'spin') drawSpin(svg, f.o);
+  else if(f.kind === 'loop') drawLoop(svg, f.o);
+  else if(f.kind === 'road') drawRoad(svg, f.o);
+  else if(f.kind === 'fbd'){ drawFBD(svg, f.forces, { name:f.name, maxLen:70 }); if(f.note) label(svg, 18, 34, f.note, MUTE, 'start', 13); }
+  else if(f.kind === 'pair') drawPair(svg, f.o);
+  else if(f.kind === 'ratio') drawRatio(svg, f.o);
+  else if(f.kind === 'orbit') drawOrbitFig(svg, f.o);
+  el('fig' + i + '-desc').textContent = f.desc;
+}
+
+function inputHtml(q, i){
+  if(q.type === 'mc'){
+    return '<div class="opts">' + q.opts.map(function(o, oi){
+      return '<button type="button" class="opt" data-q="' + i + '" data-o="' + oi + '"><span class="letter">' + LETTERS[oi] + '</span>' + fx(o) + '</button>';
+    }).join('') + '</div>';
+  }
+  var h = '<div class="field"><label for="q' + i + '-in">' + fx(q.label) + '</label>';
+  if(q.type === 'sci'){
+    h += '<span class="sci"><input type="text" class="ca" id="q' + i + '-in" inputmode="decimal" autocomplete="off" placeholder="Number">' +
+      '<span class="x10">× 10</span><input type="text" class="ce" id="q' + i + '-e" autocomplete="off" placeholder="power" aria-label="Power of ten"></span>';
+  } else {
+    h += '<input type="text" id="q' + i + '-in" inputmode="decimal" autocomplete="off" placeholder="Type a number">';
+  }
+  h += '<span class="unit">' + (q.unit || '(no unit)') + '</span>';
+  return h + '</div><div class="btn-row"><button type="button" class="chk" data-q="' + i + '">Check</button></div>';
+}
+
+function buildExam(){
+  var html = '', n = 0;
+  TOPICS.forEach(function(t, ti){
+    html += '<section id="t-' + t.key + '"><div class="sec-head"><span class="tasktag">Part ' + (ti + 1) + '</span><h2>' + t.name + '</h2></div>' +
+      '<p class="sec-link">Review: <a href="' + t.url + '">' + t.page + ': ' + t.name + '</a></p>' +
+      (t.note ? '<p class="sec-note">' + t.note + '</p>' : '');
+    EXAM.forEach(function(q, i){
+      if(q.topic !== t.key) return;
+      n++;
+      html += '<div class="qcard" id="card' + i + '"><div class="qhead"><span class="qnum">Question ' + n + '</span><span class="qkind">' + KIND_LABEL[q.type] + '</span></div>' +
+        '<p class="stem">' + fx(q.stem) + '</p>' + figHtml(q, i) + inputHtml(q, i) + '<div class="fb" id="q' + i + '-fb" aria-live="polite"></div></div>';
+    });
+    html += '</section>';
+  });
+  el('exam').innerHTML = html;
+  el('jump').innerHTML = TOPICS.map(function(t){ return '<a href="#t-' + t.key + '">' + t.name + '</a>'; }).join('') + '<a href="#results">Results</a>';
+  STATE = EXAM.map(function(){ return null; });
+  SAVED = {};
+
+  EXAM.forEach(drawFig);
+  each(document.querySelectorAll('.opt'), function(b){ b.addEventListener('click', function(){ answerMc(Number(b.dataset.q), Number(b.dataset.o)); }); });
+  each(document.querySelectorAll('.chk'), function(b){ b.addEventListener('click', function(){ check(Number(b.dataset.q)); }); });
+  EXAM.forEach(function(q, i){
+    each(el('card' + i).querySelectorAll('input'), function(inp){
+      inp.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); check(i); } });
+    });
+  });
+  updateScore();
+}
+
+function finish(i, ok, html, answer){
+  STATE[i] = ok;
+  var card = el('card' + i);
+  card.classList.add(ok ? 'right' : 'wrong');
+  each(card.querySelectorAll('input, .chk'), function(x){ x.disabled = true; });
+  setFb(el('q' + i + '-fb'), ok ? 'good' : 'bad', html);
+  SAVED[i] = answer;
+  save();
+  updateScore();
+}
+function hint(i, html){ setFb(el('q' + i + '-fb'), 'hint', html); }
+
+function answerMc(i, oi){
+  if(STATE[i] !== null) return;
+  var q = EXAM[i], ok = oi === q.ans, btns = el('card' + i).querySelectorAll('.opt');
+  each(btns, function(b, bi){
+    b.disabled = true;
+    if(bi === q.ans) b.classList.add('reveal');
+  });
+  btns[oi].classList.add(ok ? 'picked-yes' : 'picked-no');
+  finish(i, ok, '<p><b>' + (ok ? 'Correct.' : 'Not this one. The answer is ' + LETTERS[q.ans] + '.') + '</b> ' + fx(q.why) + '</p>', { o:oi });
+}
+
+function check(i){
+  if(STATE[i] !== null || EXAM[i].type === 'mc') return;
+  var q = EXAM[i], raw = el('q' + i + '-in').value, pw = q.type === 'sci' ? el('q' + i + '-e').value : '', x;
+  if(q.type === 'sci'){
+    var rd = readSci('q' + i + '-in', 'q' + i + '-e');
+    if(isNaN(rd.v)){ hint(i, sciHint(rd.why) + ' This try doesn’t count.'); return; }
+    x = rd.v;
+  } else {
+    x = parseNum(raw);
+    if(isNaN(x)){ hint(i, 'Type a number in the box. ' + (q.unit ? 'The unit is already there.' : 'μ has no unit.') + ' This try doesn’t count.'); return; }
+    x = Math.abs(x);
+  }
+  var ok = matches(x, q), note = '';
+  if(!ok){
+    var trap = (q.traps || []).filter(function(t){ return within(x, t.v, q); })[0];
+    if(trap) note = fx(trap.m);
+    else if(q.type === 'sci') note = powerTip(x, q.ans);
+  }
+  var head = ok ? 'Correct: ' + q.answer + '.' : 'Not quite. The answer is ' + q.answer + '.';
+  finish(i, ok,
+    '<p><b>' + head + '</b>' + (note ? ' ' + note : '') + '</p>' +
+    (q.work ? '<div class="work">' + q.work.map(fx).join('<br>') + '</div>' : '') +
+    (q.why ? '<p>' + fx(q.why) + '</p>' : ''),
+    { v:raw, e:pw });
+}
+
+function updateScore(){
+  var done = STATE.filter(function(s){ return s !== null; }).length;
+  var right = STATE.filter(function(s){ return s === true; }).length;
+  el('bar-score').textContent = done + ' of ' + EXAM.length + ' answered · ' + right + ' correct';
+  el('r-total').innerHTML = right + '<small>of ' + EXAM.length + ' correct</small>';
+  el('r-note').textContent = done === EXAM.length
+    ? 'You’ve answered every question. ' + Math.round(right / EXAM.length * 100) + '% overall.'
+    : done + ' of ' + EXAM.length + ' answered so far. Unanswered questions aren’t counted as wrong.';
+  el('r-body').innerHTML = TOPICS.map(function(t){
+    var idx = [];
+    EXAM.forEach(function(q, i){ if(q.topic === t.key) idx.push(i); });
+    var a = idx.filter(function(i){ return STATE[i] !== null; }).length;
+    var c = idx.filter(function(i){ return STATE[i] === true; }).length;
+    var step;
+    if(a < idx.length) step = '<span class="smallprint">' + (idx.length - a) + ' still to answer</span>';
+    else if(c === idx.length) step = '<span class="tag-ok">Solid</span>';
+    else step = '<span class="tag-no">Review</span> <a href="' + t.url + '">' + t.page + ': ' + t.name + '</a>';
+    return '<tr><td><a href="#t-' + t.key + '">' + t.name + '</a></td><td class="n">' + c + ' of ' + idx.length + '</td><td>' + step + '</td></tr>';
+  }).join('');
+}
+
+/* put back answers saved in this browser, by answering them again */
+function restore(){
+  var s = load();
+  EXAM.forEach(function(q, i){
+    var a = s[i];
+    if(!a || typeof a !== 'object') return;
+    if(q.type === 'mc'){
+      if(typeof a.o === 'number' && a.o >= 0 && a.o < q.opts.length) answerMc(i, a.o);
+    } else if(typeof a.v === 'string'){
+      el('q' + i + '-in').value = a.v;
+      if(q.type === 'sci') el('q' + i + '-e').value = typeof a.e === 'string' ? a.e : '';
+      check(i);
+      if(STATE[i] === null){
+        el('q' + i + '-in').value = '';
+        if(q.type === 'sci') el('q' + i + '-e').value = '';
+        hideFb(el('q' + i + '-fb'));
+      }
+    }
+  });
+}
+
+el('r-reset').addEventListener('click', function(){
+  if(STATE.some(function(s){ return s !== null; }) && !window.confirm('Clear all of your answers and start the exam over?')) return;
+  forget();
+  buildExam();
+  window.scrollTo({ top: el('exam').offsetTop - 80, behavior: REDUCED ? 'auto' : 'smooth' });
+});
+
+buildExam();
+restore();
+</script>
+</body>
+</html>
