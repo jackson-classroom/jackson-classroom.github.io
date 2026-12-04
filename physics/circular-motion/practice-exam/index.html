@@ -1005,7 +1005,7 @@ var EXAM = [
     ans:2,
     why:'Needed: m · v² / r = 1000 × 18² / 45 = 7200 N. Can give: F_norm = 1000 × 9.8 = 9800 N, and μ · F_norm = 0.7 × 9800 = 6860 N. 7200 N is more than 6860 N, so the car slides toward the outside of the curve. 9800 N is F_norm, not the maximum friction, and static friction can only grow up to μ · F_norm.' },
   { topic:'frict', type:'num',
-    stem:'A 1500 kg car drives around a flat curve with a radius of 40 m at 14 m/s without sliding. Solve for the coefficient of friction.',
+    stem:'A 1500 kg car drives around a flat curve with a radius of 40 m at 14 m/s. At this speed, it’s just about to slide. Solve for the coefficient of friction.',
     label:'Coefficient of friction μ', unit:'',
     ans:0.5, answer:'0.5',
     traps:[
@@ -1014,7 +1014,7 @@ var EXAM = [
       { v:4.9,    m:'You divided by the mass. μ = F_frict / F_norm, and F_norm is a force in N.' }
     ],
     work:['F_frict = m · v² / r = 1500 × 14² / 40 = 7350 N','F_norm = m · g = 1500 × 9.8 = 14700 N','μ = F_frict / F_norm = 7350 N / 14700 N = <b>0.5</b>'],
-    why:'μ has no unit, because it’s one force divided by another. Any road with μ of at least 0.5 works.' },
+    why:'Just about to slide means the turn needs all the friction the road can give, so F_frict = μ · F_norm. μ has no unit, because it’s one force divided by another.' },
   { topic:'frict', type:'mc',
     stem:'A car drives around a flat curve without sliding. What kind of friction turns it?',
     opts:['Static friction, because the tires don’t slide sideways on the road','Kinetic friction, because the car is moving','Kinetic friction, because the tires are rolling','None. The normal force turns the car.'],
