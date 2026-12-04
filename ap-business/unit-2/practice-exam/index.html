@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 2 Practice Exam | AP Business</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1D2433; --ink2:#3F4859; --mute:#626B7C;
+  --wash:#F1EEE8; --card:#FCFBF9; --line:#D5CFC4; --line-soft:#E6E1D8;
+  --indigo:#3A55A0; --indigo-dk:#273C78; --indigo-lite:#DCE3F4;
+  --amber:#A8670F; --amber-dk:#7A4A08; --amber-lite:#F6E7CB;
+  --ok:#2E6B47; --ok-bg:#E3F0E7;
+  --no:#A63D2F; --no-bg:#F7E5E1;
+  --display:"Space Grotesk",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}
+body{margin:0;background:var(--wash);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+
+.bar{position:sticky;top:0;z-index:50;background:rgba(241,238,232,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:900px;margin:0 auto;padding:10px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.bar-title{font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.bar-sub{font-family:var(--mono);font-size:11.5px;color:var(--mute);letter-spacing:.02em}
+.bar a{color:inherit;text-decoration:none}
+
+header.hero{padding:60px 0 36px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--indigo-dk)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(40px,7vw,68px);line-height:1;margin:16px 0 0;letter-spacing:-.025em}
+h1 em{font-style:normal;color:var(--indigo)}
+.lede{font-size:clamp(18px,2.3vw,21px);max-width:50ch;color:var(--ink2);margin:20px 0 0}
+
+/* hero signature: the learning objectives as a path */
+.board{margin:34px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.lo{padding:18px 18px 20px;border-left:1px solid var(--line-soft);text-decoration:none;color:var(--ink);display:block;position:relative}
+.lo:first-child{border-left:none}
+.lo:hover{background:#fff}
+.lo .code{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--indigo-dk);background:var(--indigo-lite);border-radius:2px;padding:2px 7px;white-space:nowrap}
+.lo .lq{display:block;font-family:var(--display);font-weight:600;font-size:19px;line-height:1.2;margin:12px 0 6px;letter-spacing:-.01em}
+.lo .d{display:block;font-size:14px;color:var(--mute);line-height:1.45}
+
+.jump{display:flex;gap:8px;flex-wrap:wrap;padding:22px 0 8px}
+.jump a{font-family:var(--mono);font-size:12px;text-decoration:none;color:var(--ink2);border:1px solid var(--line);background:var(--card);border-radius:3px;padding:5px 10px}
+.jump a:hover{border-color:var(--indigo);color:var(--indigo-dk)}
+
+section{padding:46px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--indigo-dk);background:var(--indigo-lite);border-radius:2px;padding:3px 7px;white-space:nowrap}
+.tag.plain{color:var(--ink2);background:var(--line-soft)}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(27px,4.2vw,38px);line-height:1.08;margin:0;letter-spacing:-.02em}
+h3{font-family:var(--display);font-weight:600;font-size:20px;letter-spacing:-.01em;margin:34px 0 8px}
+p{margin:14px 0}
+ul,ol{margin:14px 0;padding-left:22px}
+li{margin:7px 0}
+a{color:var(--indigo-dk)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+.def{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:0 4px 4px 0;padding:16px 20px;margin:22px 0}
+.def .term{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.def p{margin:6px 0 0;font-size:17px}
+.def .ek{font-family:var(--mono);font-size:11px;color:var(--mute);float:right;margin-left:12px}
+
+.note{border-left:3px solid var(--amber);background:var(--amber-lite);padding:14px 18px;border-radius:0 3px 3px 0;margin:22px 0;font-size:16px}
+.note b{font-weight:600}
+.pf{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:18px 20px;margin:24px 0}
+.pf .pf-h{font-family:var(--mono);font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:22px 0}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px 18px}
+.mini .n{font-family:var(--mono);font-size:12px;color:var(--indigo-dk)}
+.mini h4{font-family:var(--body);font-size:16px;font-weight:600;margin:6px 0 4px}
+.mini p{margin:0;font-size:15.5px;color:var(--ink2)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px;margin:24px 0}
+.card-label{font-family:var(--mono);font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--mute);margin-bottom:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.score{font-family:var(--mono);font-size:12px;color:var(--mute);margin-left:auto;text-transform:none;letter-spacing:0}
+.smallprint{font-size:14.5px;color:var(--mute)}
+.prompt{font-size:clamp(18px,2.6vw,21px);font-weight:500;line-height:1.45;margin:4px 0 0}
+
+button{font-family:var(--mono);font-size:13px;letter-spacing:.03em;cursor:pointer;background:var(--ink);color:#F7F6F3;border:1px solid var(--ink);border-radius:3px;padding:9px 15px}
+button:hover{background:var(--indigo-dk);border-color:var(--indigo-dk)}
+button[disabled]{cursor:default}
+button.ghost{background:transparent;color:var(--ink2);border-color:var(--line)}
+button.ghost:hover{background:var(--line-soft);color:var(--ink);border-color:var(--indigo)}
+button:focus-visible,a:focus-visible{outline:2.5px solid var(--indigo);outline-offset:2px}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+
+/* answer buttons for the drills */
+.pk{display:grid;gap:10px;margin-top:16px}
+.pk.c3{grid-template-columns:repeat(3,1fr)}
+.pk.c4{grid-template-columns:repeat(4,1fr)}
+.pbtn{background:#fff;color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--c,var(--line));font-size:14px;padding:13px 10px;text-align:center;line-height:1.35}
+.pbtn:hover{background:#fff;color:var(--ink);border-color:var(--indigo);border-top-color:var(--c,var(--indigo))}
+.pbtn small{display:block;font-family:var(--body);font-size:13px;color:var(--mute);letter-spacing:0;margin-top:2px}
+.pbtn.yes{background:var(--ok-bg);border-color:var(--ok);color:#1C4A30}
+.pbtn.no{background:var(--no-bg);border-color:var(--no);color:#7A2B20}
+.pbtn.reveal{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+
+.fb{margin-top:14px;padding:12px 15px;border-radius:3px;font-size:15.5px;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--ok-bg);border-left:3px solid var(--ok);color:#1C4A30}
+.fb.bad{background:var(--no-bg);border-left:3px solid var(--no);color:#7A2B20}
+.fb.hint{background:var(--line-soft);border-left:3px solid var(--indigo);color:var(--ink2)}
+.fb b{font-weight:600}
+.fb p{margin:6px 0 0}
+.fb p:first-child{margin-top:0}
+
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.opt{text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:11px 14px;font-family:var(--body);font-size:16px;cursor:pointer;line-height:1.45;letter-spacing:0}
+.opt:hover{border-color:var(--indigo);background:#fff;color:var(--ink)}
+.opt.picked-yes{background:var(--ok-bg);border-color:var(--ok)}
+.opt.picked-no{background:var(--no-bg);border-color:var(--no)}
+.opt.reveal{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.opt[disabled]{cursor:default;opacity:.96}
+
+table{border-collapse:collapse;width:100%;font-size:15px;margin:18px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+th{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);font-weight:500}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.tbl{overflow-x:auto;margin:18px 0;-webkit-overflow-scrolling:touch}
+.tbl table{margin:0}
+
+.q{border-top:1px solid var(--line-soft);padding:22px 0 6px}
+.q:first-child{border-top:none;padding-top:4px}
+.q .qn{font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.06em}
+.q .stem{font-weight:500;margin:4px 0 0}
+.stim{background:#fff;border:1px solid var(--line-soft);border-radius:3px;padding:14px 16px;margin:0 0 6px}
+.stim p{margin:0 0 8px;font-size:15.5px}
+.stim table{margin:6px 0 0;font-size:14.5px}
+.qsum{font-family:var(--display);font-weight:700;font-size:22px;margin:18px 0 0}
+
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:14.5px}
+.next{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;background:var(--ink);color:#ECEDEF;border-radius:4px;padding:22px 24px;margin:34px 0 0}
+.next p{margin:0;font-size:16px;color:#BFC5CF}
+.next .nt{font-family:var(--display);font-weight:700;font-size:24px;color:#fff;margin:0 0 4px}
+.next a{font-family:var(--mono);font-size:13px;text-decoration:none;background:#F7F6F3;color:var(--ink);border-radius:3px;padding:10px 16px;white-space:nowrap}
+.next a:hover{background:var(--indigo-lite)}
+
+
+
+/* ---------- practice exam ---------- */
+.board{grid-template-columns:repeat(3,1fr)}
+.lo{cursor:default}
+.lo:hover{background:transparent}
+.lo .code.off{color:var(--mute);background:var(--line-soft)}
+.wrap.wide{max-width:1200px}
+.bar .tm{margin-left:auto;display:flex;align-items:center;gap:8px}
+.clock{font-family:var(--mono);font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink);min-width:60px;text-align:right}
+.clock.low{color:var(--no)}
+.tbtn{font-size:11.5px;padding:4px 9px;background:transparent;color:var(--ink2);border-color:var(--line)}
+.tbtn:hover{background:var(--line-soft);color:var(--ink);border-color:var(--indigo)}
+.view{padding:26px 0 44px}
+.view-h{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:0 0 14px}
+.view-h h2{font-size:clamp(24px,3.4vw,32px)}
+.status{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0 0}
+.status .mini b{font-weight:600}
+.status .btn-row{margin-top:12px}
+.radio{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 0}
+.radio label{display:flex;gap:8px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:3px;padding:10px 12px;cursor:pointer;font-size:15px;flex:1;min-width:240px}
+.radio input{margin-top:4px}
+.radio small{display:block;color:var(--mute);font-size:13.5px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:80;background:var(--ink);color:#fff;font-family:var(--mono);font-size:13px;border-radius:3px;padding:10px 16px;box-shadow:0 6px 20px rgba(21,29,46,.25)}
+
+/* Section I: two panes, like the digital exam */
+.xq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:4px}
+.xq .pane{min-width:0;padding:22px 24px;overflow:auto;max-height:calc(100vh - 175px)}
+.xq .stim-p{border-right:1px solid var(--line);background:#fff}
+.set-h{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+.stim-p details>summary{display:none}
+.qhead{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line-soft);padding-bottom:10px;margin-bottom:14px}
+.qnum{font-family:var(--mono);font-size:13px;background:var(--ink);color:#fff;border-radius:2px;padding:3px 9px}
+.qtopic{font-family:var(--mono);font-size:11.5px;color:var(--mute)}
+.mark{margin-left:auto;background:transparent;color:var(--ink2);border-color:var(--line);font-size:12px;padding:6px 10px}
+.mark:hover{background:var(--line-soft);color:var(--ink)}
+.mark[aria-pressed="true"]{background:var(--amber-lite);border-color:var(--amber);color:var(--amber-dk)}
+.stem{font-size:17.5px;font-weight:500;margin:0 0 16px;line-height:1.5}
+.choices{display:flex;flex-direction:column;gap:9px}
+.crow{display:flex;gap:8px;align-items:stretch}
+.ch{flex:1;display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:11px 14px;font-family:var(--body);font-size:16px;line-height:1.45;letter-spacing:0}
+.ch:hover{background:#fff;color:var(--ink);border-color:var(--indigo)}
+.ch .lt{flex:none;width:26px;height:26px;border:1.5px solid var(--ink2);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;font-weight:600}
+.ch[aria-pressed="true"]{border-color:var(--indigo);box-shadow:inset 0 0 0 1px var(--indigo);background:var(--indigo-lite)}
+.ch[aria-pressed="true"] .lt{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.ch.out .ct{text-decoration:line-through;color:var(--mute)}
+.xo{flex:none;width:44px;background:transparent;color:var(--mute);border:1px solid var(--line-soft);font-size:12px;padding:0;text-decoration:line-through}
+.xo:hover{background:var(--line-soft);color:var(--ink);border-color:var(--line)}
+.xo[aria-pressed="true"]{background:var(--line-soft);color:var(--ink);border-color:var(--mute)}
+.hint-row{font-size:13.5px;color:var(--mute);margin:12px 0 0}
+.xnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;position:relative}
+.xnav .mid{background:transparent;color:var(--ink);border-color:var(--line)}
+.xnav .mid:hover{background:var(--line-soft)}
+.pop{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);z-index:40;width:min(520px,100%);background:var(--card);border:1px solid var(--line);border-radius:4px;box-shadow:0 10px 30px rgba(21,29,46,.18);padding:16px}
+.ngrid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:10px 0 0}
+.nb{position:relative;font-family:var(--mono);font-size:13px;padding:8px 0;background:#fff;color:var(--ink);border:1px dashed var(--mute);letter-spacing:0}
+.nb:hover{background:#fff;color:var(--ink);border-color:var(--indigo)}
+.nb.ans{border-style:solid;border-color:var(--indigo);background:var(--indigo-lite)}
+.nb.cur{outline:2px solid var(--ink);outline-offset:1px}
+.nb.mk::after{content:"";position:absolute;top:-4px;right:-4px;width:10px;height:10px;background:var(--amber);border-radius:50%;border:1.5px solid #fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-family:var(--mono);font-size:11.5px;color:var(--ink2);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px;border:1px dashed var(--mute);background:#fff}
+.legend i.a{border:1px solid var(--indigo);background:var(--indigo-lite)}
+.legend i.m{border:none;background:var(--amber);border-radius:50%}
+
+/* stimulus pieces */
+.stim-body p{margin:0 0 10px;font-size:15.5px}
+.stim-body table{font-size:14px;margin:10px 0}
+.stim-body th,.stim-body td{padding:6px 8px}
+.mock{border:1px solid var(--line);border-radius:6px;padding:16px;margin:8px 0 10px;background:var(--card)}
+.mock .pn{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.01em}
+.mock .pr{font-family:var(--display);font-weight:700;font-size:22px;color:var(--ink)}
+.mock ul{list-style:none;padding:0;margin:10px 0 0}
+.mock li{font-size:15px;padding:7px 0;border-top:1px solid var(--line-soft);margin:0}
+.post{border:1px solid var(--line);border-radius:4px;padding:16px;margin:8px 0 10px;background:var(--card);font-size:15px}
+.post h4{font-family:var(--display);font-size:18px;margin:0}
+.post .co{color:var(--mute);font-size:14px;margin:2px 0 10px}
+.post b{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);font-weight:500;display:block;margin-top:10px}
+.post ul{margin:4px 0 0;padding-left:20px}
+.post li{margin:4px 0}
+.hb{margin:10px 0 6px}
+.hb .ttl{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.hb .r{display:grid;grid-template-columns:170px 1fr;gap:10px;align-items:center;margin:6px 0;font-size:14.5px}
+.hb .tr{display:flex;align-items:center;gap:8px}
+.hb .bx{height:22px;background:var(--indigo);border-radius:2px}
+.hb .v{font-family:var(--mono);font-size:13px}
+.hb .ax{font-size:13px;color:var(--mute);margin-top:6px}
+
+/* review page and results */
+.rvgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin:16px 0}
+.big{font-family:var(--display);font-weight:700;font-size:clamp(40px,7vw,60px);line-height:1;letter-spacing:-.02em}
+.big small{font-size:.4em;color:var(--mute);font-weight:600;letter-spacing:0;margin-left:6px}
+.tbar{height:8px;background:var(--line-soft);border-radius:2px;overflow:hidden;min-width:80px}
+.tbar div{height:100%;background:var(--ok)}
+.filt{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0}
+.filt button{background:#fff;color:var(--ink2);border-color:var(--line);font-size:12px;padding:6px 10px}
+.filt button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rset{border-top:1px solid var(--line);padding:18px 0 4px}
+.rset>details>summary{cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--indigo-dk);margin-bottom:8px}
+.rset>details .stim-body{background:#fff;border:1px solid var(--line-soft);border-radius:3px;padding:14px 16px;margin:6px 0 12px}
+.rq{padding:12px 0;border-top:1px dashed var(--line-soft)}
+.rq:first-of-type{border-top:none}
+.rq .rh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--mute)}
+.chip-ok,.chip-no,.chip-na{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-radius:2px;padding:2px 7px}
+.chip-ok{background:var(--ok-bg);color:var(--ok)}
+.chip-no{background:var(--no-bg);color:var(--no)}
+.chip-na{background:var(--line-soft);color:var(--ink2)}
+.rq .stem{font-size:16px;margin:6px 0 8px}
+.rc{font-size:15px;padding:5px 10px;border-radius:3px;margin:3px 0;border:1px solid transparent}
+.rc .lt{font-family:var(--mono);font-weight:600;margin-right:8px}
+.rc.key{background:var(--ok-bg);border-color:#B9D8C4}
+.rc.pick{background:var(--no-bg);border-color:#E6BDB5}
+.rc .tagx{font-family:var(--mono);font-size:11px;color:var(--mute);margin-left:6px;white-space:nowrap}
+.rq .why{font-size:15px;color:var(--ink2);margin:8px 0 0;padding-left:12px;border-left:3px solid var(--indigo)}
+
+/* Section II */
+.ftabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.ftabs button{background:#fff;color:var(--ink2);border-color:var(--line);font-size:12.5px;padding:8px 12px;text-align:left}
+.ftabs button small{display:block;font-size:11px;opacity:.8}
+.ftabs button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ftabs button.done::after{content:" ✓";color:var(--ok)}
+.ftabs button[aria-pressed="true"].done::after{color:#9FD3B2}
+.fhead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.fhead h3{margin:0;font-size:22px}
+.fmeta{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.fx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;background:var(--card);border:1px solid var(--line);border-radius:4px;margin-top:12px}
+.fx .pane{min-width:0;padding:20px 22px;overflow:auto;max-height:calc(100vh - 175px)}
+.fx .stim-p{border-right:1px solid var(--line);background:#fff}
+.part{margin:0 0 22px}
+.part .pq{font-size:16px;margin:0 0 8px}
+.part .pl{font-family:var(--mono);font-weight:600;margin-right:6px}
+.pts{font-family:var(--mono);font-size:11.5px;color:var(--mute);white-space:nowrap}
+textarea{width:100%;min-height:150px;font-family:var(--body);font-size:16px;line-height:1.5;color:var(--ink);padding:12px;border:1px solid var(--line);border-radius:3px;background:#fff;resize:vertical}
+textarea:focus{outline:2.5px solid var(--indigo);outline-offset:1px;border-color:var(--indigo)}
+textarea[readonly]{background:var(--wash)}
+.wc{font-family:var(--mono);font-size:11.5px;color:var(--mute);text-align:right;margin-top:2px}
+
+/* Section II scoring */
+.fres{border-top:1px solid var(--line);padding:22px 0 6px}
+.resp{white-space:pre-wrap;background:#fff;border:1px solid var(--line-soft);border-radius:3px;padding:12px 14px;font-size:15.5px;margin:6px 0 10px}
+.resp.empty{color:var(--mute);font-style:italic}
+.guide{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--ok);border-radius:0 4px 4px 0;padding:12px 16px;font-size:15px}
+.guide .gh{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+.guide p{margin:6px 0}
+.guide ul{margin:6px 0;padding-left:20px}
+.guide li{margin:3px 0}
+.pt{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:3px;padding:10px 12px;margin:8px 0 0;cursor:pointer;font-size:15px}
+.pt input{margin-top:4px;width:17px;height:17px;flex:none}
+.pt:has(input:checked){background:var(--ok-bg);border-color:var(--ok)}
+.ftotal{font-family:var(--display);font-weight:700;font-size:22px}
+
+@media (max-width:860px){
+  .xq,.fx{grid-template-columns:minmax(0,1fr)}
+  .xq .pane,.fx .pane{max-height:none;overflow:visible}
+  .xq .stim-p,.fx .stim-p{border-right:none;border-bottom:1px solid var(--line)}
+  .stim-p details>summary{display:list-item;cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--indigo-dk);margin-bottom:10px}
+  .stim-p details>.set-h{display:none}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .bar-sub{display:none}
+  .card{padding:16px}
+  .board,.status{grid-template-columns:1fr}
+  .lo{border-left:none;border-top:1px solid var(--line-soft);padding:14px}
+  .lo:first-child{border-top:none}
+  .lo .lq{font-size:17px}
+  .xq .pane,.fx .pane{padding:16px}
+  .ngrid,.rvgrid{grid-template-columns:repeat(6,1fr)}
+  .stem{font-size:16.5px}
+  .ch{font-size:15.5px;padding:10px 12px;gap:10px}
+  .xo{width:38px}
+  .hb .r{grid-template-columns:1fr;gap:2px}
+  .xnav button{padding:9px 11px}
+  .radio label{min-width:0}
+}
+@media (prefers-reduced-motion:no-preference){
+  .fb.show{animation:pop .18s ease-out}
+  @keyframes pop{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+}
+@media print{
+  body{background:#fff;font-size:12pt}
+  .bar,.btn-row,.filt,.ftabs,.xnav,.toast,.noprint{display:none !important}
+  .view{padding:0}
+  .resp{border:1px solid #999}
+  details{display:block}
+  details>*{display:block}
+}
+</style>
+</head>
+<body>
+
+<nav class="bar">
+  <div class="bar-in">
+    <span class="bar-title"><a href="/ap-business/unit-2/" id="bar-title">Unit 2 Practice Exam</a></span>
+    <span class="bar-sub" id="bar-sub">AP Business · Unit 2 Marketing · Topics 2.1–2.7</span>
+    <span class="tm" id="tm" hidden><span class="clock" id="clock" aria-live="off"></span><button class="tbtn" id="t-hide">Hide</button></span>
+  </div>
+</nav>
+
+<div class="wrap" id="wrap">
+
+<div id="v-intro">
+<header class="hero">
+  <div class="eyebrow">AP Business · Unit 2 Marketing · Practice exam</div>
+  <h1>Unit 2 <em>Practice Exam</em></h1>
+  <p class="lede">A practice exam on Topics 2.1–2.7, built like the digital AP Business with Personal Finance Exam: set-based multiple choice, then free response, on the clock.</p>
+
+  <div class="board" aria-label="What's in this practice exam">
+    <div class="lo"><span class="code">Section I</span><span class="lq">30 multiple choice</span><span class="d">35 minutes. Every question belongs to a set of 3 or 4 that share a table, chart, product page, or job posting.</span></div>
+    <div class="lo"><span class="code">Section II</span><span class="lq">Free-response Questions 2–4</span><span class="d">65 minutes: Personal Finance, Business Concept Application, and Business Decision. Score yourself with the scoring guidelines.</span></div>
+    <div class="lo"><span class="code off">Not included</span><span class="lq">Question 1</span><span class="d">The Business Canvas Project question is about your own project, which you work on in class.</span></div>
+  </div>
+</header>
+
+<section id="start">
+  <div class="sec-head"><span class="tag plain">Start here</span><h2>Take the exam</h2></div>
+  <div class="status" id="status"></div>
+
+  <h3>Timing</h3>
+  <div class="radio" role="radiogroup" aria-label="Timing">
+    <label><input type="radio" name="timing" value="ap" id="tm-ap"><span><b>AP timing</b><small>35 minutes for Section I and 65 for Section II. Each section submits itself when time runs out, like on test day.</small></span></label>
+    <label><input type="radio" name="timing" value="none" id="tm-none"><span><b>No time limit</b><small>The clock counts up instead, so you can still see your pace.</small></span></label>
+  </div>
+
+  <h3>How it works</h3>
+  <ul>
+    <li>Like the digital exam, you see one question at a time, with the shared information on the left. Use <b>Back</b> and <b>Next</b>, or open the question list at the bottom to jump around.</li>
+    <li>You can change any answer until you submit the section. <b>Mark for review</b> flags a question to come back to, and the crossed-out letter next to each choice lets you rule it out.</li>
+    <li>Nothing is marked right or wrong until you submit a section. Then you get your score by topic and an explanation for every question.</li>
+    <li>For Section II, type your answers in the boxes. After you submit, check your work against the scoring guidelines, then copy or print your responses to turn in.</li>
+    <li>Your answers are saved in this browser, so you can close the tab and come back. Nothing is sent anywhere.</li>
+  </ul>
+  <div class="btn-row noprint"><button class="ghost" id="clear" hidden>Clear my answers and start over</button></div>
+
+  <h3>How this compares to the AP Exam</h3>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>AP Exam</th><th>This practice exam</th></tr></thead>
+    <tbody>
+      <tr><td><b>Section I</b><br>Multiple choice</td><td>60 questions in 70 minutes, covering Units 1–4 · 60% of the score</td><td>30 questions in 35 minutes, all on Unit 2: the same pace, about 70 seconds a question</td></tr>
+      <tr><td><b>Section II, Part A</b></td><td>Question 1: Business Canvas Project validation, 25 minutes · 15%</td><td>Not included</td></tr>
+      <tr><td><b>Section II, Part B</b></td><td>Questions 2–4 in 65 minutes: Personal Finance (5%), Business Concept Application (5%), and Business Decision (15%)</td><td>Questions 2–4 in 65 minutes, applied to Unit 2</td></tr>
+    </tbody>
+  </table></div>
+  <p class="smallprint">On the real exam, Unit 2 is about 20–30% of the multiple-choice questions, and personal finance questions come from Units 3 and 5. Here, everything is Unit 2, and the Personal Finance question looks at marketing from the shopper’s side.</p>
+</section>
+
+<footer>
+  <p>Unit 2 practice exam, following the AP Business with Personal Finance course framework (Topics 2.1–2.7). The businesses, people, products, and numbers are fictional. The questions and their order never change, so Question 12 is Question 12 for everyone in class.</p>
+  <p><a href="/ap-business/unit-2/">← Unit 2 — Marketing</a></p>
+</footer>
+</div>
+
+<div class="view" id="v-s1" hidden></div>
+<div class="view" id="v-s1rev" hidden></div>
+<div class="view" id="v-r1" hidden></div>
+<div class="view" id="v-s2" hidden></div>
+<div class="view" id="v-r2" hidden></div>
+
+</div><!-- /wrap -->
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+/* =========================================================
+   Section I content. Fixed order: the same exam for everyone.
+   Each question: s = set index, t = topic, q = stem, c = choices A–D, a = index of the key, why = explanation
+   ========================================================= */
+function tbl(head, rows){
+  return '<div class="tbl"><table><thead><tr>' + head.map(function(h){ return '<th' + (h.charAt(0) === '>' ? ' class="r">' + h.slice(1) : '>' + h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+    rows.map(function(r){ return '<tr>' + r.map(function(c, i){ return '<td' + (head[i].charAt(0) === '>' ? ' class="r"' : '') + '>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+}
+function hbar(title, rows, max, axis){
+  return '<div class="hb" role="img" aria-label="' + title + ' ' + rows.map(function(r){ return r[0] + ': ' + r[1]; }).join(', ') + '"><div class="ttl">' + title + '</div>' +
+    rows.map(function(r){ return '<div class="r"><span>' + r[0] + '</span><span class="tr"><span class="bx" style="width:' + (r[1] / max * 85) + '%"></span><span class="v">' + r[1] + '</span></span></div>'; }).join('') +
+    '<div class="ax">' + axis + '</div></div>';
+}
+
+var SETS = [
+  /* 0 · 2.1 */
+  '<p><b>Pedal Pantry</b> delivers meal kits by bicycle in one city. To plan its marketing, it studied data from customers’ online accounts and a customer survey, then grouped its customers into three segments.</p>' +
+  tbl(['Segment','>Share of customers','Typical age','What they say matters most','>Average order'], [
+    ['Campus cooks','45%','18–24','Low prices and learning to cook','$28'],
+    ['Busy parents','35%','30–45','Saving time and healthy meals for kids','$64'],
+    ['Green commuters','20%','25–40','Low-waste packaging and food from local farms','$41']]) +
+  '<p>Last year, Pedal Pantry spent <b>$18,000</b> on marketing, advertising, and sales and gained <b>600</b> new customers. A typical busy-parent customer orders <b>twice a month</b> and stays a customer for about <b>2 years</b>.</p>',
+
+  /* 1 · 2.2 */
+  '<p>The following is part of a product page on the website of <b>Arcwave</b>, a company that sells wireless earbuds.</p>' +
+  '<div class="mock"><div class="pn">Arcwave Pulse wireless earbuds</div><div class="pr">$79</div><ul>' +
+  '<li>★★★★★ Over 40,000 five-star reviews</li>' +
+  '<li>Recommended by audiologists at the Ridgeway Hearing Institute</li>' +
+  '<li>30-hour battery life (most rival earbuds last about 8 hours)</li>' +
+  '<li><b>Only 3 left at this price!</b></li>' +
+  '<li>Join the Arcwave Insiders: “Made by commuters, for commuters.”</li></ul></div>' +
+  '<p>Earbuds with similar sound quality from two rival brands sell for $59.</p>',
+
+  /* 2 · 2.3 */
+  '<p><b>Hilltop Smoothies</b>, a food truck, is deciding whether to park outside Lakeview High School after school. Its business hypothesis is: <i>At least 30% of Lakeview students would buy a $6 smoothie after school at least once a week.</i></p>' +
+  '<p>First, the owner read the school district’s published enrollment report, which lists 1,200 students at Lakeview. Then the owner surveyed <b>25 students who follow Hilltop on social media</b>.</p>' +
+  hbar('Survey question 1: How often would you buy a $6 smoothie after school?', [['Never',3],['Less than once a week',5],['Once a week',9],['Two or more times a week',8]], 10, 'Number of students (25 surveyed)') +
+  '<p>Survey question 2: “Don’t you think Hilltop’s smoothies are the best in town?”</p>',
+
+  /* 3 · 2.4 */
+  '<p><b>Glowpath</b> makes rechargeable bike lights. Before launching, its founders hand-built 50 simple lights and sold them for $35 each to members of a local cycling club, to see whether riders would pay for them. In 2023, Glowpath registered its name and its moon-shaped logo as trademarks.</p>' +
+  '<p>The table shows Glowpath’s sales since launch.</p>' +
+  tbl(['Year','>Lights sold','>Rival brands selling similar lights'], [
+    ['2019','1,200','1'],['2020','3,500','2'],['2021','9,800','5'],['2022','21,000','9'],['2023','24,000','14'],['2024','24,500','15'],['2025','23,900','15']]),
+
+  /* 4 · 2.5 */
+  '<p><b>Riverbend Candle Co.</b> is launching a line of soy candles. Each candle has a per-unit cost of <b>$9</b>. Similar candles from established rival brands sell for $16 to $18. The owner is considering four ways to price the candles.</p>' +
+  tbl(['Option','>Price','The owner’s reasoning'], [
+    ['1','$12 for the first 3 months, then $17','Get shoppers to try a new brand'],
+    ['2','$17','Charge what rival brands charge'],
+    ['3','$13.50','Earn $4.50 on every candle'],
+    ['4','$32','A hand-poured, numbered limited series that customers in a focus group called “art for your shelf”']]),
+
+  /* 5 · 2.6 */
+  '<p><b>Basecamp Coffee Roasters</b> roasts coffee beans. A bag of beans costs Basecamp <b>$5</b> to produce, and customers pay <b>$15</b> a bag wherever they buy it. Basecamp tested three marketing channels for one month.</p>' +
+  tbl(['Channel','How it works','>Basecamp receives per bag','>Bags sold in the month'], [
+    ['Basecamp’s own café','Sells bags to customers at its counter','$15','300'],
+    ['Grocery chain','Buys bags from Basecamp and sells them to shoppers','$9','2,000'],
+    ['Food-service distributor','Buys bags from Basecamp and sells them to offices and restaurants, which brew the coffee for their workers and customers','$7.50','3,000']]),
+
+  /* 6 · 2.7 */
+  '<p><b>Brightline Bikes</b>, a bike shop, ran a one-month campaign to launch a new $1,200 electric bike. The table shows what each part of the campaign cost and what it produced.</p>' +
+  tbl(['Part of the campaign','What Brightline did','>Cost','>People reached','>E-bikes sold'], [
+    ['Social media ads','Video ads shown to people within 20 miles of the shop','$5,000','120,000','10'],
+    ['Test-ride weekends','Staff fit each rider, explained the bike, and answered questions','$3,000','400','24'],
+    ['Emails','Sent a $100-off code to past customers','$1,400','5,000','14'],
+    ['Local news story','A TV station covered Brightline’s free repair day for kids’ bikes','$600','40,000','4']]),
+
+  /* 7 · mixed */
+  '<p>The following job posting is from <b>Harvest Lane Grocery</b>, a regional chain of 40 grocery stores.</p>' +
+  '<div class="post"><h4>Marketing Coordinator</h4><div class="co">Harvest Lane Grocery · Full time</div>' +
+  '<b>About the role</b><p style="margin:4px 0 0">Help Harvest Lane grow sales of its store-brand products, which cost shoppers about 30% less than name brands.</p>' +
+  '<b>Responsibilities</b><ul><li>Run focus groups with 8 to 10 shoppers at a time to learn why they do or don’t buy store-brand products</li><li>Manage the email list and rewards-program data, including shoppers’ names, addresses, and purchase histories, and keep that data secure</li><li>Create weekly digital coupons for the Harvest Lane app</li><li>Read and reply to online reviews, including complaints, within 24 hours</li></ul>' +
+  '<b>Qualifications</b><p style="margin:4px 0 0">Strong writing skills and experience with spreadsheets and social media</p></div>'
+];
+
+var QS = [
+  /* Set 1 · Pedal Pantry */
+  {s:0, t:'2.1', q:'Which information about Pedal Pantry’s customers is psychographic data?',
+   c:['The typical age of the customers in each segment','The percentage of customers who belong to each segment','What customers in each segment say matters most','The city where all of Pedal Pantry’s customers live'], a:2,
+   why:'Psychographic data describes how people think and live: their values, interests, attitudes, and lifestyles. Caring about saving time or low-waste packaging reflects values. Age and location are demographic data, and the share of customers is just the size of each segment.'},
+  {s:0, t:'2.1', q:'What was Pedal Pantry’s customer acquisition cost (CAC) last year?',
+   c:['$3','$30','$64','$300'], a:1,
+   why:'CAC = total marketing, advertising, and sales costs ÷ customers acquired = $18,000 ÷ 600 = $30. $64 is the busy parents’ average order, not a cost.'},
+  {s:0, t:'2.1', q:'Based on the information provided, what is the estimated lifetime value of a typical busy-parent customer?',
+   c:['$128','$1,536','$3,072','$6,144'], a:2,
+   why:'Lifetime value ≈ average purchase × purchases per year × years as a customer = $64 × 24 × 2 = $3,072. $128 is one month of orders and $1,536 is one year.'},
+  {s:0, t:'2.1', q:'Pedal Pantry decides to aim its next advertising campaign at the busy-parent segment instead of at all potential customers. Which of the following best explains how this decision could benefit the business?',
+   c:['Busy parents are the largest segment, so ads aimed at them reach the most potential customers.','Ads aimed at one segment reach more people than ads aimed at everyone, so they cost less.','Targeting busy parents lowers the per-unit cost of making each meal kit, which raises profit.','Ads built around one segment’s needs, like saving time, tend to work better and cost less.'], a:3,
+   why:'Designing marketing for target customers is typically more effective and less costly than trying to appeal to everyone, and busy parents place the largest orders ($64). They aren’t the largest segment, though: campus cooks are (45%).'},
+
+  /* Set 2 · Arcwave */
+  {s:1, t:'2.2', q:'The message “Only 3 left at this price!” is designed to use which principle of influence?',
+   c:['Scarcity','Authority','Consensus','Consistency'], a:0,
+   why:'Scarcity: people want something more when it seems limited or about to run out. Authority would be an expert’s recommendation, and consensus would be lots of other people choosing it.'},
+  {s:1, t:'2.2', q:'Which part of the product page relies on the principle of consensus?',
+   c:['“Recommended by audiologists at the Ridgeway Hearing Institute”','“Over 40,000 five-star reviews”','“Only 3 left at this price!”','“Made by commuters, for commuters”'], a:1,
+   why:'Consensus works because lots of people already chose it, like thousands of reviews. The audiologists are authority, “only 3 left” is scarcity, and “made by commuters, for commuters” is unity.'},
+  {s:1, t:'2.2', q:'Earbuds with similar sound quality from two rival brands cost $59. Which factor most likely explains why many shoppers still choose Arcwave Pulse?',
+   c:['Price, because Arcwave Pulse costs less than the rival earbuds do','Availability, because shoppers can’t buy the rival earbuds online','Differentiated features, such as a much longer battery life','A consumer protection law that limits sales of rival earbuds'], a:2,
+   why:'When rival goods meet the same want, choices are shaped by price, differentiated features, availability, and advertising. Arcwave costs more ($79 vs. $59), so a feature like the 30-hour battery is what sets it apart.'},
+  {s:1, t:'2.2', q:'Before buying, Maya compares Arcwave Pulse with the two rival brands, reading reviews and comparing their prices, battery life, and return policies. Maya’s process is best described as',
+   c:['habitual decision-making, because earbuds are a small purchase she makes often','a situational influence, because she was shopping at a busy time of day','the principle of unity, because she identifies with other commuters','rational decision-making, because she systematically compares the alternatives'], a:3,
+   why:'Rational decision-making means systematically comparing alternatives using available information. It takes time and effort, which is why people save it for bigger purchases. Habitual decisions are made with little thought.'},
+
+  /* Set 3 · Hilltop */
+  {s:2, t:'2.3', q:'Based on the chart, what percentage of the students surveyed said they would buy a smoothie at least once a week?',
+   c:['32%','36%','68%','88%'], a:2,
+   why:'“Once a week” (9) plus “two or more times a week” (8) is 17 students. 17 ÷ 25 = 68%. 36% counts only “once a week,” and 88% wrongly includes “less than once a week.”'},
+  {s:2, t:'2.3', q:'Which is the most significant weakness of the owner’s sample?',
+   c:['It is biased: Hilltop’s followers probably like its smoothies more than other students do.','It is too large, so the results will change a lot each time the survey is run.','It collected qualitative data, which can’t be used to test a hypothesis stated as a percentage.','It was chosen at random, so it can’t represent the students at Lakeview.'], a:0,
+   why:'A sample should look like the population being studied. Hilltop’s followers are already fans, so the 68% almost certainly overstates interest among all 1,200 students. (The sample is also small, which makes results bounce, but a bigger sample of fans would still be biased.)'},
+  {s:2, t:'2.3', q:'Which revision of survey question 2 is the most neutral?',
+   c:['“Wouldn’t you agree that Hilltop’s smoothies taste better than the cafeteria’s?”','“How much do you love Hilltop’s smoothies compared with other drinks?”','“Most students say Hilltop’s smoothies are the best in town. Do you agree?”','“How would you rate Hilltop’s smoothies on a scale from 1 to 5?”'], a:3,
+   why:'A neutral question makes every answer, including a low one, easy to give. The others lead: they assume the person loves the smoothies or push them toward agreeing.'},
+  {s:2, t:'2.3', q:'The school district’s enrollment report that the owner read is an example of',
+   c:['primary research, because the owner read it and used it to make a business decision','secondary research, because someone else already collected the information','an A/B test, because it compares two groups of students','qualitative data, because it describes the school'], a:1,
+   why:'Secondary research is information someone else already gathered, like a government publication. It’s cheaper than primary research, which is why businesses usually start with it. The enrollment count is quantitative, not qualitative.'},
+
+  /* Set 4 · Glowpath */
+  {s:3, t:'2.4', q:'The 50 hand-built lights sold to the cycling club are best described as',
+   c:['a generic product, sold without a brand name so it could cost less','the launch stage of product development, when the final product is distributed','a minimum viable product, used to test for product-market fit','the maturity stage of the product life cycle, when sales level off'], a:2,
+   why:'An MVP is the simplest version of a product that real customers can use and pay for. Businesses use it during validation to assess whether demand is enough to make a profit (product-market fit) before spending big.'},
+  {s:3, t:'2.4', q:'From 2020 to 2022, Glowpath’s lights were most likely in which stage of the product life cycle?',
+   c:['Growth, because sales rose quickly as more rivals entered the market','Introduction, because Glowpath still had only a few rivals','Maturity, because sales in 2022 were far higher than they had been in 2019','Decline, because rivals were taking Glowpath’s customers away'], a:0,
+   why:'Sales went from 3,500 to 9,800 to 21,000, jumping by more each year, while rivals grew from 2 to 9. Fast-rising sales as rivals launch their own versions is growth.'},
+  {s:3, t:'2.4', q:'Based on the data for 2023–2025, which marketing strategy is most appropriate for Glowpath?',
+   c:['Run ads explaining what a rechargeable bike light is, since few people know it exists','Increase production sharply to keep up with rapidly rising demand for the lights','Discontinue the lights, because sales fell slightly from 2024 to 2025','Build loyalty and add new features to hold market share against rivals'], a:3,
+   why:'Sales have leveled off near 24,000 while rivals reached 15: the market is saturated, so the product is in maturity. Maturity calls for loyalty, differentiation, lower prices, and innovation. Explaining the product fits introduction, and a small dip isn’t a reason to quit.'},
+  {s:3, t:'2.4', q:'Registering the Glowpath name and logo as trademarks most directly helps the company',
+   c:['legally stop rivals from using its name and logo on similar products','set a higher price, because trademark law limits what rivals can charge','skip the validation stage the next time it develops a new product','sell its lights as generic products in stores that carry store brands'], a:0,
+   why:'Brand identity (a name, symbol, design, and so on) is often protected by trademarking, which gives the business the legal right to stop copycats from using it on similar products.'},
+
+  /* Set 5 · Riverbend */
+  {s:4, t:'2.5', q:'Option 3 is an example of which pricing strategy?',
+   c:['Value-based','Competitive','Cost-based','Penetration'], a:2,
+   why:'Cost-based pricing starts from the per-unit cost and adds the profit the business wants on each unit: $9 + $4.50 = $13.50, a 50% markup.'},
+  {s:4, t:'2.5', q:'Riverbend wants to win market share quickly in a market where established rivals already have loyal customers. Which option best fits this goal?',
+   c:['Option 1','Option 2','Option 3','Option 4'], a:0,
+   why:'Option 1 is penetration pricing: a new product launches at a low price to win customers and market share fast, and the price goes up later. Option 4 is value-based, Option 2 is competitive, and Option 3 is cost-based.'},
+  {s:4, t:'2.5', q:'Which of the following would most likely increase Riverbend’s pricing power?',
+   c:['Dozens of new candle shops that sell similar candles open in Riverbend’s town.','Customers come to see Riverbend’s candles as unique and become loyal to the brand.','Riverbend’s candles look and smell almost exactly like rivals’ candles.','Customers switch to a rival brand whenever Riverbend raises its price, even slightly.'], a:1,
+   why:'Pricing power is the ability to raise prices without losing many customers. Differentiation and brand loyalty make demand less elastic. More rivals, look-alike products, and price-sensitive customers all reduce pricing power.'},
+  {s:4, t:'2.5', q:'Riverbend and the two other candle makers in its town secretly agree that all three will charge $22 per candle. This agreement is',
+   c:['legal, because all three businesses charge the same price','illegal price gouging, because $22 is much more than the per-unit cost of a candle','legal value-based pricing, because customers value candles','illegal collusion, because rivals agreed on a price instead of competing'], a:3,
+   why:'Collusion, rivals agreeing on prices, is illegal in the United States because customers lose the benefit of competition. Charging the same price on your own is legal; the agreement is what breaks the law. Price gouging is about emergencies.'},
+
+  /* Set 6 · Basecamp */
+  {s:5, t:'2.6', q:'Selling through the food-service distributor is an example of',
+   c:['a direct business-to-consumer (B2C) channel','an indirect business-to-consumer (B2C) channel','a direct business-to-business (B2B) channel','an indirect business-to-business (B2B) channel'], a:3,
+   why:'The final customers are businesses (offices and restaurants), and a distributor, an intermediary, stands between Basecamp and those customers.'},
+  {s:5, t:'2.6', q:'Counting only the $5 production cost per bag, which channel earned Basecamp the most profit for the month?',
+   c:['Basecamp’s own café, because it receives the most per bag','The grocery chain','The food-service distributor, because it sold the most bags','All three channels earned the same profit'], a:1,
+   why:'Profit = (amount received − $5 cost) × bags sold. Café: $10 × 300 = $3,000. Grocery chain: $4 × 2,000 = $8,000. Distributor: $2.50 × 3,000 = $7,500.'},
+  {s:5, t:'2.6', q:'Which is the best evaluation of selling only through Basecamp’s own café?',
+   c:['Basecamp keeps the full $15 and controls the experience, but this channel sells the fewest bags.','The café sells the most bags, but Basecamp gives up control over its pricing and displays.','The café is an indirect channel, so intermediaries decide how the coffee is displayed and priced.','The café earns the least per bag, because Basecamp must share the price with a retailer.'], a:0,
+   why:'A direct channel keeps the whole price ($15) and control over pricing and the customer experience, but its reach can be limited: only 300 bags, the fewest of the three.'},
+
+  /* Set 7 · Brightline */
+  {s:6, t:'2.7', q:'The test-ride weekends are an example of which part of the promotional mix?',
+   c:['Media advertising','Personal selling','Sales promotion','Public relations'], a:1,
+   why:'Personal selling is one-on-one, two-way communication: staff fit each rider, explain the bike, and answer questions. It fits costly, complex purchases like a $1,200 e-bike.'},
+  {s:6, t:'2.7', q:'Which conclusion is best supported by the data?',
+   c:['The social media ads reached the most people but cost the most per e-bike sold.','The local news story sold the most e-bikes, because it reached 40,000 people.','The test-ride weekends reached the most people, because staff worked with each rider.','Every part of the campaign cost about the same amount per e-bike sold.'], a:0,
+   why:'Cost per e-bike sold: ads $5,000 ÷ 10 = $500; test rides $3,000 ÷ 24 = $125; emails $1,400 ÷ 14 = $100; news story $600 ÷ 4 = $150. The ads reached 120,000 people but cost the most per sale.'},
+  {s:6, t:'2.7', q:'Brightline’s digital marketing tools tracked how many people clicked its social media ads, visited its website, and then bought an e-bike. This information is an example of',
+   c:['secondary research','qualitative data','public relations','big data'], a:3,
+   why:'Big data is the large amount of information digital tools collect about how customers respond to marketing: views, clicks, visits, and purchases. Brightline collected it itself, so it isn’t secondary research, and click and visit counts are quantitative, not qualitative.'},
+
+  /* Set 8 · Harvest Lane job posting */
+  {s:7, t:'2.3', q:'The focus groups described in the job posting would most likely provide',
+   c:['a large amount of quantitative data that reflects the views of all shoppers','in-depth qualitative data that explains why shoppers make their choices','secondary research from government databases','the results of an A/B test comparing two prices'], a:1,
+   why:'Focus groups give in-depth qualitative data from a small group, with follow-up questions that draw out the reasons behind choices. A survey is the tool for large amounts of quantitative data.'},
+  {s:7, t:'2.1', q:'Which is the most likely consequence if the rewards-program data is not properly secured?',
+   c:['Shoppers could suffer fraud or identity theft, and Harvest Lane could lose their trust.','Harvest Lane’s customer acquisition cost would fall, because it would spend less on data security.','Shoppers would face little risk, because the data includes only names, addresses, and purchase histories.','Harvest Lane would be guilty of collusion, because rival chains could see its customer data.'], a:0,
+   why:'Data that isn’t properly secured can be stolen in a data breach, exposing customers to fraud and identity theft. The business risks losing customers and harming its reputation.'},
+  {s:7, t:'2.4', q:'Which of the following best explains why Harvest Lane sells store-brand products alongside name brands?',
+   c:['Store-brand products are protected by trademarks, while name brands are not.','Store-brand products usually cost more to make, so each sale earns more profit.','Some customers value the lower cost of generic products more than branding.','Store-brand products are in the growth stage, so they need the most advertising.'], a:2,
+   why:'Businesses sell generic products because some customers care more about the savings (here, about 30%) than about the brand. Store brands spend little on advertising and packaging, so they can cost less.'},
+  {s:7, t:'2.7', q:'Replying to online reviews within 24 hours, as described in the job posting, shows how digital tools have changed marketing communication because',
+   c:['businesses can now control what customers say about them online','customers can respond publicly, and businesses can reply quickly','a public reply to a review is a form of media advertising','most marketing messages now reach customers through newspapers and TV'], a:1,
+   why:'Digital marketing made communication two-way: customers comment, review, and message businesses, often in public, and businesses can answer right away.'}
+];
+
+/* =========================================================
+   Section II content (Part B: Questions 2–4)
+   Each part: id, l = letter, q = prompt, pts = [{n: short name, earn: what earns it, ex: example response, no: what doesn't}]
+   ========================================================= */
+var FRQ = [
+  {n:2, name:'Personal Finance', mins:'about 12 minutes',
+   stim:'<p><b>Devon</b> is a high school junior who earns <b>$240 a month</b> from a part-time job. Devon’s goal is to save <b>$900 over the next 9 months</b> to buy a used laptop. Whatever Devon doesn’t spend each month goes into savings.</p>' +
+     tbl(['Devon’s monthly spending','>Cost'], [['Phone (share of a family plan)','$25'],['Gas','$60'],['Name-brand snacks and drinks','$55'],['Music streaming','$11'],['<b>Total</b>','<b>$151</b>']]) +
+     '<p>Two offers have caught Devon’s attention:</p><ul>' +
+     '<li>A new video streaming service advertises: “Just $4 a month for your first 3 months!” After that, it costs <b>$14 a month</b>.</li>' +
+     '<li>The grocery store near Devon’s school sells store-brand versions of the same snacks and drinks. Buying store brands would cost about <b>$33 a month</b> instead of $55.</li></ul>',
+   parts:[
+    {id:'2a', l:'A', q:'Calculate how much Devon will have saved after 9 months if Devon’s spending stays the same. Show your work.',
+     pts:[{n:'Savings after 9 months', earn:'Earns the point for <b>$801</b> with supporting work.', ex:'Devon saves $240 − $151 = $89 a month. $89 × 9 = $801.', no:'A correct number with no work, or $89 alone (one month).'}]},
+    {id:'2b', l:'B', q:'Describe how signing up for the new video streaming service would affect Devon’s progress toward the savings goal over the 9 months.',
+     pts:[{n:'Effect of the streaming offer', earn:'Earns the point for describing that the service would <b>reduce Devon’s savings and move Devon further from $900</b>, using the full 9-month cost or the price after the introductory offer ends.', ex:'The $4 price only lasts 3 months. Over 9 months the service costs 3 × $4 + 6 × $14 = $96, so Devon would save about $801 − $96 = $705, even further below the $900 goal.', no:'“It costs $4 a month, so it barely matters,” or a description with no link to the savings goal.'}]},
+    {id:'2c', l:'C', q:'Explain how switching to store-brand snacks and drinks could help Devon reach the savings goal.',
+     pts:[{n:'How store brands help', earn:'Earns the point for explaining that store brands <b>free up money each month that goes to savings</b>, with numbers or clear reasoning showing how that closes the gap to $900.', ex:'Store brands save $55 − $33 = $22 a month, so Devon saves $111 a month instead of $89. $111 × 9 = $999, which reaches the $900 goal. Store brands cost less because the store spends little on advertising and packaging, and they meet the same want.', no:'“Store brands are cheaper” with no link to savings or the goal.'}]}
+   ]},
+  {n:3, name:'Business Concept Application', mins:'about 13 minutes',
+   stim:'<p><b>Crestline Climbing Gym</b> wants to increase the number of members who renew their yearly membership. To plan, it surveyed <b>300 randomly selected members</b> and held one-on-one interviews with <b>10 members who did not renew</b> last year.</p>' +
+     '<p style="margin-bottom:0"><b>Survey results</b> (average rating: 1 = poor, 5 = excellent)</p>' +
+     tbl(['','>Ages 18–24','>Ages 25–40','>Ages 41 and older'], [['Value for the price','2.4','3.8','4.1'],['Variety of climbing routes','4.5','4.2','3.9'],['Class times fit my schedule','3.9','2.6','4.0'],['<b>Members who renewed last year</b>','<b>58%</b>','<b>61%</b>','<b>84%</b>']]) +
+     '<p><b>From the interviews</b> (members ages 25–40 who did not renew):</p><ul><li>“Every beginner class starts at 6 p.m. That’s exactly when I’m picking up my kids.”</li><li>“I’d have kept my membership if there were classes before work.”</li></ul>',
+   parts:[
+    {id:'3a', l:'A', q:'Identify the age group that gave the lowest average rating for value for the price.',
+     pts:[{n:'Lowest value rating', earn:'Earns the point for <b>ages 18–24</b>.', ex:'Members ages 18–24 (2.4 out of 5).', no:'Any other age group.'}]},
+    {id:'3b', l:'B', q:'Describe one thing the interview data shows that the survey data alone does not.',
+     pts:[{n:'What the interviews add', earn:'Earns the point for describing the <b>reason behind a pattern</b> in the survey, which only the qualitative interview data shows.', ex:'The survey shows that members ages 25–40 rate class times low (2.6), but the interviews show why: classes start at 6 p.m., when parents pick up their kids, and some members want classes before work.', no:'Restating a survey number, or “the interviews give more data” without saying what they show.'}]},
+    {id:'3c', l:'C', q:'Explain one action Crestline could take, based on the data, to increase the number of members who renew.',
+     pts:[{n:'Action tied to the data', earn:'Earns the point for an action that <b>addresses a problem shown in the data</b> and an explanation of <b>how it would lead more members to renew</b>.', ex:'Add early-morning and weekend beginner classes. Members ages 25–40 rated class times only 2.6 and just 61% renewed; interviews say 6 p.m. classes conflict with picking up kids. Classes that fit their schedules remove the reason they leave. (Also acceptable: a student rate or rewards program for ages 18–24, who rate value lowest at 2.4 and renew least, at 58%.)', no:'An action with no link to the data (“run more ads”), or one with no explanation of why it would raise renewals.'}]}
+   ]},
+  {n:4, name:'Business Decision', mins:'about 40 minutes, including about 15 minutes to read and plan',
+   stim:'<p><b>Kettle &amp; Pine</b> makes small-batch gourmet popcorn in flavors like maple sea salt and smoked cheddar. It sells at two farmers markets and on its own website and earns a small profit. The owner, <b>Rosa</b>, started the business because she loves inventing flavors and hearing what customers think of them.</p>' +
+     '<p>Rosa has two goals for next year:</p><ol><li>Earn at least <b>$4,000 in profit a month</b>.</li><li>Keep Kettle &amp; Pine known as a <b>handmade, small-batch</b> brand.</li></ol>' +
+     '<p>Each bag of popcorn costs <b>$1.80</b> to make. Rosa has <b>$8,000</b> saved to invest. She is choosing between two options.</p>' +
+     '<p style="margin-bottom:4px"><b>Option A: Sell through Fieldstone Markets</b></p><ul style="margin-top:0">' +
+     '<li>Fieldstone, a regional grocery chain with 60 stores, would buy each bag for <b>$3.00</b> and sell it to shoppers for $6.00.</li>' +
+     '<li>Fieldstone charges a one-time fee of <b>$5,000</b> for shelf space.</li>' +
+     '<li>Based on sales of similar gourmet popcorn in its stores, Fieldstone expects to sell <b>6,000 bags a month</b>.</li>' +
+     '<li>Kettle &amp; Pine must pay for in-store sampling events and $1-off coupons, about <b>$1,500 a month</b>.</li>' +
+     '<li>Fieldstone decides where the popcorn goes on its shelves, and it stops carrying any product that sells fewer than 4,000 bags a month.</li>' +
+     '<li>To make 6,000 bags a month, Rosa would make much larger batches in a rented commercial kitchen. (The kitchen is included in the $1.80 cost.)</li></ul>' +
+     '<p style="margin-bottom:4px"><b>Option B: Start a “Popcorn of the Month” subscription</b></p><ul style="margin-top:0">' +
+     '<li>Customers would subscribe on Kettle &amp; Pine’s website. Each monthly box has 4 bags, including one brand-new flavor, and sells for <b>$24</b>.</li>' +
+     '<li>Shipping costs Kettle &amp; Pine <b>$5.00 per box</b>.</li>' +
+     '<li>Rosa would spend <b>$3,000 a month</b> on social media ads and on paying food and fitness creators to post about the boxes.</li>' +
+     '<li>In a survey of 200 people who already buy from Kettle &amp; Pine’s website, 41% said they would “probably” or “definitely” subscribe.</li>' +
+     '<li>Rosa projects <b>650 subscribers a month</b> by the sixth month.</li>' +
+     '<li>Subscribers would rate every flavor, so Rosa would get data on each customer’s ratings and purchases.</li></ul>',
+   parts:[
+    {id:'4a', l:'A', q:'Calculate the projected monthly profit for each option once it is running. Do not include the one-time shelf-space fee. Show your work.',
+     pts:[
+      {n:'Option A profit', earn:'One point for Option A: <b>$5,700</b> a month, with work.', ex:'($3.00 − $1.80) × 6,000 = $7,200. $7,200 − $1,500 = $5,700.', no:'$7,200 (leaves out the sampling and coupon cost), or using the $6.00 shelf price, which goes to Fieldstone, not Kettle &amp; Pine.'},
+      {n:'Option B profit', earn:'One point for Option B: <b>$4,670</b> a month, with work.', ex:'Per box: $24 − (4 × $1.80) − $5.00 = $11.80. $11.80 × 650 = $7,670. $7,670 − $3,000 = $4,670.', no:'Leaving out shipping ($7,920) or the $3,000 of marketing.'}]},
+    {id:'4b', l:'B', q:'Identify two criteria, other than monthly profit, that Rosa should use to choose between the options. Explain why each criterion matters for Kettle &amp; Pine.',
+     pts:[
+      {n:'First criterion, explained', earn:'One point for a relevant criterion <b>and</b> an explanation of why it matters to Kettle &amp; Pine (for example, tied to Rosa’s goals, her budget, or the business’s situation).', ex:'Control over the brand: Rosa wants Kettle &amp; Pine to stay known as a handmade, small-batch brand, so she needs a say in how it’s made, priced, and shown to customers.', no:'A criterion with no explanation, such as just “risk.”'},
+      {n:'Second criterion, explained', earn:'One point for a <b>different</b> relevant criterion, explained. Other good criteria: reach (how many target customers each option gets to), risk or how reliable the projections are, customer data and feedback, up-front cost compared with the $8,000 Rosa has, and whether she can produce that much.', ex:'Customer feedback: Rosa started the business to hear what customers think, and feedback helps her develop new flavors people will buy.', no:'Profit again, or a repeat of the first criterion in different words.'}]},
+    {id:'4c', l:'C', q:'Compare Option A and Option B using each of the criteria you identified in part (B). Use evidence from the scenario.',
+     pts:[
+      {n:'First comparison', earn:'One point for comparing <b>both options</b> on the first criterion, with evidence from the scenario.', ex:'Control: in Option A, Fieldstone decides shelf placement, runs coupons on Rosa’s popcorn, and can drop it below 4,000 bags, and Rosa must move to large batches. In Option B, Rosa sells on her own website, chooses what goes in each box, and keeps the small-batch approach.', no:'Describing only one option.'},
+      {n:'Second comparison', earn:'One point for comparing <b>both options</b> on the second criterion, with evidence.', ex:'Feedback: Option B gives Rosa ratings data on every flavor from every subscriber. In Option A, Fieldstone owns the relationship with shoppers, so Rosa learns little beyond how many bags sold.', no:'A comparison with no evidence from the scenario.'}]},
+    {id:'4d', l:'D', q:'Recommend one option. Justify your recommendation using evidence from the scenario. Then describe one risk of the option you recommend and one way Rosa could reduce it.',
+     pts:[
+      {n:'Recommendation, justified', earn:'One point for recommending <b>one</b> option and justifying it with evidence from the scenario. Either option can earn the point.', ex:'Option B. It meets the $4,000 goal ($4,670 a month), keeps Rosa in control of the small-batch brand, and gives her the customer feedback she started the business for, without the $5,000 shelf fee.', no:'Recommending both options, or a recommendation with no evidence.'},
+      {n:'Risk and how to reduce it', earn:'One point for a <b>risk of the recommended option</b> and a <b>realistic way to reduce it</b>.', ex:'Option B’s projection may be too high, because the survey only asked people who already buy from her website (a biased sample). Rosa could test first: offer the subscription to a small group for two months, like an MVP, before spending $3,000 a month on ads. (For Option A: Fieldstone could drop the popcorn if sales fall below 4,000 bags, so Rosa could keep selling on her website too and put the sampling budget into the launch months.)', no:'A risk of the option she didn’t pick, or a risk with no way to reduce it.'}]}
+   ]}
+];
+
+/* =========================================================
+   Exam engine
+   ========================================================= */
+var TOPICS = {'2.1':['Marketing to Customers','2-1-marketing-to-customers'],'2.2':['Consumer Behavior','2-2-consumer-behavior'],'2.3':['Market Research','2-3-market-research'],'2.4':['Product','2-4-product'],'2.5':['Price','2-5-price'],'2.6':['Place and Channels','2-6-place-and-channels'],'2.7':['Promotion and Marketing Communications','2-7-promotion-and-marketing-communications']};
+var L = 'ABCD', N = QS.length, LIM = {s1:35 * 60, s2:65 * 60}, KEY = 'apbiz-u2-practice-exam-v1';
+var PARTS = []; FRQ.forEach(function(f){ f.parts.forEach(function(p){ PARTS.push(p); }); });
+var MAXPTS = PARTS.reduce(function(t, p){ return t + p.pts.length; }, 0);
+
+function el(id){ return document.getElementById(id); }
+function strip(h){ return String(h).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&'); }
+function escT(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function clock(sec){ sec = Math.max(0, sec); var m = Math.floor(sec / 60), s = sec % 60; return m + ':' + (s < 10 ? '0' : '') + s; }
+function words(t){ t = (t || '').trim(); return t ? t.split(/\s+/).length : 0; }
+function setRange(si){ var f = -1, l = -1; QS.forEach(function(q, i){ if(q.s === si){ if(f < 0) f = i; l = i; } }); return (f + 1) + '–' + (l + 1); }
+
+/* ---------- saved state ---------- */
+function fresh(){ return {v:1, view:'intro', timed:true, hide:false,
+  s1:{a:[], mk:[], x:{}, cur:0, used:0, started:false, done:false, auto:false},
+  s2:{r:{}, cur:0, used:0, started:false, done:false, auto:false, pts:{}}, warned:{}}; }
+function load(){
+  var S = fresh();
+  try {
+    var got = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if(got && got.v === 1){
+      ['view','timed','hide','warned'].forEach(function(k){ if(got[k] !== undefined) S[k] = got[k]; });
+      ['s1','s2'].forEach(function(k){ if(got[k]) for(var j in got[k]) S[k][j] = got[k][j]; });
+    }
+  } catch(e){}
+  return S;
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+var S = load();
+function started(){ return S.s1.started || S.s2.started; }
+
+/* ---------- views ---------- */
+var VIEWS = ['intro','s1','s1rev','r1','s2','r2'];
+var TITLES = {intro:'Unit 2 Practice Exam', s1:'Section I · Multiple Choice', s1rev:'Section I · Multiple Choice', r1:'Section I · Results', s2:'Section II · Free Response, Part B', r2:'Section II · Scoring'};
+function go(v, keepScroll){
+  if((v === 's1' || v === 's1rev') && S.s1.done) v = 'r1';
+  if(v === 's2' && S.s2.done) v = 'r2';
+  S.view = v; save();
+  VIEWS.forEach(function(k){ el('v-' + k).hidden = k !== v; });
+  el('wrap').className = 'wrap' + (v === 's1' || v === 's2' ? ' wide' : '');
+  el('bar-title').textContent = TITLES[v];
+  el('bar-sub').textContent = v === 'intro' ? 'AP Business · Unit 2 Marketing · Topics 2.1–2.7' : 'Unit 2 Practice Exam';
+  ({intro:renderIntro, s1:renderQ, s1rev:renderRev, r1:renderR1, s2:renderS2, r2:renderR2})[v]();
+  renderClock();
+  if(!keepScroll) window.scrollTo(0, 0);
+}
+
+/* ---------- timer ---------- */
+function active(){
+  if((S.view === 's1' || S.view === 's1rev') && !S.s1.done) return 's1';
+  if(S.view === 's2' && !S.s2.done) return 's2';
+  return null;
+}
+function renderClock(){
+  var k = active(), tm = el('tm'), c = el('clock');
+  tm.hidden = !k; if(!k) return;
+  var left = LIM[k] - S[k].used;
+  c.hidden = S.hide;
+  c.textContent = S.timed ? clock(left) : clock(S[k].used) + ' used';
+  c.className = 'clock' + (S.timed && left <= 300 ? ' low' : '');
+  el('t-hide').textContent = S.hide ? 'Show timer' : 'Hide';
+}
+function toast(msg){ var t = el('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.id); toast.id = setTimeout(function(){ t.hidden = true; }, 4000); }
+setInterval(function(){
+  var k = active(); if(!k) return;
+  S[k].used++;
+  if(S.timed){
+    var left = LIM[k] - S[k].used;
+    if(left === 300 && !S.warned[k]){ S.warned[k] = true; toast('5 minutes left in this section'); }
+    if(left <= 0){ if(k === 's1') submit1(true); else submit2(true); return; }
+  }
+  save(); renderClock();
+}, 1000);
+el('t-hide').onclick = function(){ S.hide = !S.hide; save(); renderClock(); };
+
+/* ---------- overview ---------- */
+function renderIntro(){
+  el('tm-ap').checked = S.timed; el('tm-none').checked = !S.timed;
+  var a1 = S.s1.a.filter(function(x){ return x != null; }).length, a2 = PARTS.filter(function(p){ return (S.s2.r[p.id] || '').trim(); }).length;
+  var c1 = '<div class="mini"><span class="n">Section I · Multiple choice</span>', c2 = '<div class="mini"><span class="n">Section II · Free response</span>';
+  if(S.s1.done){ var sc = score1(); c1 += '<h4>Submitted: ' + sc + ' of ' + N + ' correct</h4><p>See your score by topic and an explanation for every question.</p><div class="btn-row"><button data-go="r1">See Section I results</button></div>'; }
+  else if(S.s1.started) c1 += '<h4>In progress</h4><p>' + a1 + ' of ' + N + ' answered · ' + (S.timed ? clock(LIM.s1 - S.s1.used) + ' left' : clock(S.s1.used) + ' used') + '</p><div class="btn-row"><button data-go="s1">Resume Section I</button></div>';
+  else c1 += '<h4>30 questions · 35 minutes</h4><p>Eight sets of 3 or 4 questions, each set built on one table, chart, product page, or job posting.</p><div class="btn-row"><button data-go="s1">Begin Section I</button></div>';
+  if(S.s2.done){ var p = pts2(); c2 += '<h4>Submitted' + (p.checked ? ': self-score ' + p.n + ' of ' + MAXPTS : '') + '</h4><p>Score your responses with the scoring guidelines, then copy or print them.</p><div class="btn-row"><button data-go="r2">Open the scoring guidelines</button></div>'; }
+  else if(S.s2.started) c2 += '<h4>In progress</h4><p>' + a2 + ' of ' + PARTS.length + ' parts answered · ' + (S.timed ? clock(LIM.s2 - S.s2.used) + ' left' : clock(S.s2.used) + ' used') + '</p><div class="btn-row"><button data-go="s2">Resume Section II</button></div>';
+  else c2 += '<h4>Questions 2–4 · 65 minutes</h4><p>Personal Finance, Business Concept Application, and Business Decision. You can take this section before or after Section I.</p><div class="btn-row"><button data-go="s2">Begin Section II</button></div>';
+  el('status').innerHTML = c1 + '</div>' + c2 + '</div>';
+  el('clear').hidden = !started();
+}
+el('status').onclick = function(e){
+  var b = e.target.closest('button[data-go]'); if(!b) return;
+  var v = b.getAttribute('data-go');
+  if(v === 's1' && !S.s1.started){ S.s1.started = true; S.s1.cur = 0; }
+  if(v === 's2' && !S.s2.started){ S.s2.started = true; S.s2.cur = 0; }
+  go(v);
+};
+el('tm-ap').onchange = el('tm-none').onchange = function(){
+  S.timed = el('tm-ap').checked;
+  if(S.timed){ ['s1','s2'].forEach(function(k){ if(!S[k].done && S[k].used >= LIM[k] - 60) S[k].used = Math.max(0, LIM[k] - 60); }); }
+  save(); renderIntro();
+};
+el('clear').onclick = function(){
+  if(!confirm('Clear all of your answers and start the practice exam over? This can’t be undone.')) return;
+  try { localStorage.removeItem(KEY); } catch(e){}
+  var t = S.timed; S = fresh(); S.timed = t; save(); go('intro');
+};
+
+/* ---------- Section I: one question at a time ---------- */
+var lastSet = -1;
+function renderQ(){
+  var i = S.s1.cur, q = QS[i], box = el('v-s1');
+  var oldDet = box.querySelector('.stim-p details'), open = q.s !== lastSet || !oldDet || oldDet.open;
+  lastSet = q.s;
+  var rng = setRange(q.s);
+  box.innerHTML = '<div class="xq">' +
+    '<div class="pane stim-p"><details' + (open ? ' open' : '') + '><summary>Information for Questions ' + rng + '</summary><div class="set-h">Questions ' + rng + ' refer to the following information.</div><div class="stim-body">' + SETS[q.s] + '</div></details></div>' +
+    '<div class="pane"><div class="qhead"><span class="qnum">' + (i + 1) + '</span><button class="mark" id="mk"></button></div>' +
+    '<p class="stem" id="stem" tabindex="-1">' + q.q + '</p><div class="choices" role="group" aria-label="Answer choices">' +
+    q.c.map(function(c, j){ return '<div class="crow"><button class="ch" data-j="' + j + '"><span class="lt">' + L[j] + '</span><span class="ct">' + c + '</span></button><button class="xo" data-x="' + j + '" title="Cross out choice ' + L[j] + '" aria-label="Cross out choice ' + L[j] + '">' + L[j] + '</button></div>'; }).join('') +
+    '</div><p class="hint-row">Select an answer. The crossed-out letter on the right rules a choice out.</p></div></div>' +
+    '<div class="xnav"><button class="ghost" id="bk"' + (i === 0 ? ' disabled style="visibility:hidden"' : '') + '>← Back</button>' +
+    '<button class="mid" id="nv" aria-expanded="false">Question ' + (i + 1) + ' of ' + N + ' ▴</button>' +
+    '<button id="nx">' + (i === N - 1 ? 'Check your work →' : 'Next →') + '</button><div class="pop" id="pop" hidden></div></div>';
+  paintQ();
+}
+function paintQ(){
+  var i = S.s1.cur, box = el('v-s1');
+  Array.prototype.forEach.call(box.querySelectorAll('.ch'), function(b){
+    var j = +b.getAttribute('data-j');
+    b.setAttribute('aria-pressed', S.s1.a[i] === j ? 'true' : 'false');
+    b.classList.toggle('out', !!S.s1.x[i + '-' + j]);
+  });
+  Array.prototype.forEach.call(box.querySelectorAll('.xo'), function(b){ b.setAttribute('aria-pressed', S.s1.x[i + '-' + b.getAttribute('data-x')] ? 'true' : 'false'); });
+  var mk = el('mk'), on = !!S.s1.mk[i];
+  mk.setAttribute('aria-pressed', on ? 'true' : 'false'); mk.textContent = on ? '⚑ Marked for review' : '⚐ Mark for review';
+}
+function gridHTML(cls, cur){
+  return '<div class="' + cls + '">' + QS.map(function(q, i){
+    return '<button class="nb' + (S.s1.a[i] != null ? ' ans' : '') + (S.s1.mk[i] ? ' mk' : '') + (i === cur ? ' cur' : '') + '" data-q="' + i + '" aria-label="Question ' + (i + 1) + (S.s1.a[i] != null ? ', answered' : ', unanswered') + (S.s1.mk[i] ? ', marked for review' : '') + '">' + (i + 1) + '</button>';
+  }).join('') + '</div><div class="legend"><span><i></i>Unanswered</span><span><i class="a"></i>Answered</span><span><i class="m"></i>Marked for review</span></div>';
+}
+function toQ(i){ S.s1.cur = i; save(); go('s1', true); window.scrollTo(0, 0); var s = el('stem'); if(s) s.focus({preventScroll:true}); }
+el('v-s1').onclick = function(e){
+  var t = e.target, i = S.s1.cur, b;
+  if((b = t.closest('.ch'))){ var j = +b.getAttribute('data-j'); S.s1.a[i] = j; delete S.s1.x[i + '-' + j]; save(); paintQ(); return; }
+  if((b = t.closest('.xo'))){ var k = i + '-' + b.getAttribute('data-x'); if(S.s1.x[k]) delete S.s1.x[k]; else { S.s1.x[k] = true; if(S.s1.a[i] === +b.getAttribute('data-x')) S.s1.a[i] = null; } save(); paintQ(); return; }
+  if(t.closest('#mk')){ S.s1.mk[i] = !S.s1.mk[i]; save(); paintQ(); return; }
+  if(t.closest('#bk')){ if(i > 0) toQ(i - 1); return; }
+  if(t.closest('#nx')){ if(i < N - 1) toQ(i + 1); else go('s1rev'); return; }
+  if(t.closest('#nv')){
+    var pop = el('pop'), open = pop.hidden;
+    if(open) pop.innerHTML = '<div class="card-label" style="margin:0">Questions 1–' + N + '</div>' + gridHTML('ngrid', i) + '<div class="btn-row"><button class="ghost" id="to-rev">Go to the Check Your Work page</button></div>';
+    pop.hidden = !open; el('nv').setAttribute('aria-expanded', open ? 'true' : 'false');
+    return;
+  }
+  if((b = t.closest('.nb'))){ toQ(+b.getAttribute('data-q')); return; }
+  if(t.closest('#to-rev')){ go('s1rev'); return; }
+};
+document.addEventListener('click', function(e){
+  var pop = el('pop'); if(pop && !pop.hidden && !e.target.closest('#pop') && !e.target.closest('#nv')){ pop.hidden = true; el('nv').setAttribute('aria-expanded', 'false'); }
+});
+document.addEventListener('keydown', function(e){
+  var pop = el('pop'); if(e.key === 'Escape' && pop && !pop.hidden){ pop.hidden = true; el('nv').setAttribute('aria-expanded', 'false'); el('nv').focus(); }
+});
+
+/* ---------- Section I: check your work ---------- */
+function renderRev(){
+  var a = S.s1.a.filter(function(x){ return x != null; }).length, m = S.s1.mk.filter(Boolean).length;
+  el('v-s1rev').innerHTML = '<div class="view-h"><span class="tag">Section I</span><h2>Check your work</h2></div>' +
+    '<p>On the real exam, this page shows which questions you haven’t answered or marked for review before time runs out. Select a number to go back to that question.</p>' +
+    '<p class="mono">Answered: ' + a + ' of ' + N + ' · Unanswered: ' + (N - a) + ' · Marked for review: ' + m + '</p>' +
+    gridHTML('rvgrid', -1) +
+    '<div class="btn-row"><button class="ghost" id="rv-back">← Back to Question ' + N + '</button><button id="rv-sub">Submit Section I</button></div>' +
+    '<p class="smallprint">After you submit, you can’t change your Section I answers.</p>';
+}
+el('v-s1rev').onclick = function(e){
+  var b;
+  if((b = e.target.closest('.nb'))){ toQ(+b.getAttribute('data-q')); return; }
+  if(e.target.closest('#rv-back')){ toQ(N - 1); return; }
+  if(e.target.closest('#rv-sub')) submit1(false);
+};
+function submit1(auto){
+  if(!auto){
+    var blank = N - S.s1.a.filter(function(x){ return x != null; }).length;
+    if(!confirm(blank ? 'You have ' + blank + ' unanswered question' + (blank > 1 ? 's' : '') + '. Submit Section I anyway?' : 'Submit Section I? You won’t be able to change your answers.')) return;
+  }
+  S.s1.done = true; S.s1.auto = auto; save(); go('r1');
+  if(auto) toast('Time’s up. Section I was submitted.');
+}
+function score1(){ return QS.reduce(function(t, q, i){ return t + (S.s1.a[i] === q.a ? 1 : 0); }, 0); }
+
+/* ---------- Section I: results ---------- */
+var filt = 'all';
+function renderR1(){
+  var sc = score1(), by = {};
+  Object.keys(TOPICS).forEach(function(t){ by[t] = [0, 0]; });
+  QS.forEach(function(q, i){ by[q.t][1]++; if(S.s1.a[i] === q.a) by[q.t][0]++; });
+  var h = '<div class="view-h"><span class="tag">Section I</span><h2>Your results</h2></div>' +
+    (S.s1.auto ? '<div class="note">Time ran out, so Section I was submitted automatically, just like on test day.</div>' : '') +
+    '<div class="big">' + sc + '<small>of ' + N + ' correct</small></div>' +
+    '<p class="mono" style="margin-top:8px">' + Math.round(sc / N * 100) + '% · time used ' + clock(S.s1.used) + (S.timed ? ' of 35:00' : '') + '</p>' +
+    '<h3>By topic</h3><div class="tbl"><table><thead><tr><th>Topic</th><th class="r">Correct</th><th style="width:30%"></th><th>Review</th></tr></thead><tbody>' +
+    Object.keys(TOPICS).map(function(t){ var r = by[t]; return '<tr><td><b>' + t + '</b> ' + TOPICS[t][0] + '</td><td class="r mono">' + r[0] + ' of ' + r[1] + '</td><td><div class="tbar"><div style="width:' + (r[0] / r[1] * 100) + '%"></div></div></td><td><a href="/ap-business/unit-2/' + TOPICS[t][1] + '/">Go to ' + t + '</a></td></tr>'; }).join('') +
+    '</tbody></table></div>' +
+    '<p class="smallprint">There’s no official way to turn a unit practice exam into a 1–5 AP score. Use the topics you missed to decide what to review.</p>' +
+    '<h3>Review every question</h3><div class="filt" role="group" aria-label="Show"><button data-f="all">All 30</button><button data-f="miss">Missed or unanswered</button><button data-f="mk">Marked for review</button></div><div id="r1-list"></div>' +
+    '<div class="btn-row"><button data-go="s2">' + (S.s2.done ? 'Section II scoring' : S.s2.started ? 'Resume Section II' : 'Go to Section II') + ' →</button><button class="ghost" data-go="intro">Exam overview</button></div>';
+  el('v-r1').innerHTML = h; paintR1();
+}
+function paintR1(){
+  Array.prototype.forEach.call(el('v-r1').querySelectorAll('.filt button'), function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-f') === filt ? 'true' : 'false'); });
+  var out = '';
+  SETS.forEach(function(st, si){
+    var qs = []; QS.forEach(function(q, i){ if(q.s !== si) return; var ok = S.s1.a[i] === q.a;
+      if(filt === 'all' || (filt === 'miss' && !ok) || (filt === 'mk' && S.s1.mk[i])) qs.push(i); });
+    if(!qs.length) return;
+    out += '<div class="rset"><details><summary>Show the information for Questions ' + setRange(si) + '</summary><div class="stim-body">' + st + '</div></details>' +
+      qs.map(function(i){
+        var q = QS[i], pick = S.s1.a[i], ok = pick === q.a;
+        return '<div class="rq"><div class="rh"><span>QUESTION ' + (i + 1) + ' · ' + q.t + ' ' + TOPICS[q.t][0] + '</span>' +
+          (pick == null ? '<span class="chip-na">Unanswered</span>' : ok ? '<span class="chip-ok">Correct</span>' : '<span class="chip-no">Incorrect</span>') + (S.s1.mk[i] ? '<span>⚑ marked</span>' : '') + '</div>' +
+          '<p class="stem">' + q.q + '</p>' +
+          q.c.map(function(c, j){ return '<div class="rc' + (j === q.a ? ' key' : j === pick ? ' pick' : '') + '"><span class="lt">' + L[j] + '</span>' + c +
+            (j === q.a ? '<span class="tagx">correct answer' + (ok ? ' · your answer' : '') + '</span>' : j === pick ? '<span class="tagx">your answer</span>' : '') + '</div>'; }).join('') +
+          '<p class="why">' + q.why + '</p></div>';
+      }).join('') + '</div>';
+  });
+  el('r1-list').innerHTML = out || '<p class="smallprint">Nothing to show here.</p>';
+}
+el('v-r1').onclick = function(e){
+  var b = e.target.closest('button'); if(!b) return;
+  if(b.hasAttribute('data-f')){ filt = b.getAttribute('data-f'); paintR1(); return; }
+  if(b.hasAttribute('data-go')){ var v = b.getAttribute('data-go'); if(v === 's2' && !S.s2.started){ S.s2.started = true; S.s2.cur = 0; } go(v); }
+};
+
+/* ---------- Section II ---------- */
+function partDone(p){ return !!(S.s2.r[p.id] || '').trim(); }
+function renderS2(){
+  var f = FRQ[S.s2.cur], last = S.s2.cur === FRQ.length - 1;
+  var h = '<div class="view-h"><span class="tag">Section II</span><h2>Free response · Part B</h2></div>' +
+    '<p class="smallprint" style="margin-top:0">65 minutes for Questions 2–4. Spend about 12 minutes on Question 2, about 13 on Question 3, and about 40 on Question 4. Your answers save as you type.</p>' +
+    '<div class="ftabs" role="group" aria-label="Questions">' + FRQ.map(function(x, k){ return '<button data-f="' + k + '" aria-pressed="' + (k === S.s2.cur) + '"' + (x.parts.every(partDone) ? ' class="done"' : '') + '>Question ' + x.n + '<small>' + x.name + '</small></button>'; }).join('') + '</div>' +
+    '<div class="fhead"><h3 id="fh" tabindex="-1">Question ' + f.n + ': ' + f.name + '</h3><span class="fmeta">Suggested time: ' + f.mins + ' · ' + f.parts.reduce(function(t, p){ return t + p.pts.length; }, 0) + ' points</span></div>' +
+    '<div class="fx"><div class="pane stim-p"><details open><summary>Information for Question ' + f.n + '</summary><div class="stim-body">' + f.stim + '</div></details></div><div class="pane">' +
+    f.parts.map(function(p){ var v = S.s2.r[p.id] || ''; return '<div class="part"><p class="pq"><span class="pl">(' + p.l + ')</span>' + p.q + ' <span class="pts">' + p.pts.length + ' point' + (p.pts.length > 1 ? 's' : '') + '</span></p>' +
+      '<textarea data-id="' + p.id + '" aria-label="Question ' + f.n + ', part ' + p.l + ' response" spellcheck="true">' + escT(v) + '</textarea><div class="wc" id="wc-' + p.id + '">' + words(v) + ' words</div></div>'; }).join('') +
+    '</div></div>' +
+    '<div class="xnav"><button class="ghost" id="fb"' + (S.s2.cur === 0 ? ' style="visibility:hidden"' : '') + '>← Question ' + (S.s2.cur ? FRQ[S.s2.cur - 1].n : '') + '</button><span></span>' +
+    (last ? '<button id="f-sub">Submit Section II</button>' : '<button id="fn">Question ' + FRQ[S.s2.cur + 1].n + ' →</button>') + '</div>';
+  el('v-s2').innerHTML = h;
+}
+function toF(k){ S.s2.cur = k; save(); go('s2', true); window.scrollTo(0, 0); el('fh').focus({preventScroll:true}); }
+el('v-s2').oninput = function(e){
+  var t = e.target; if(t.tagName !== 'TEXTAREA') return;
+  var id = t.getAttribute('data-id'); S.s2.r[id] = t.value; save();
+  el('wc-' + id).textContent = words(t.value) + ' words';
+  var f = FRQ[S.s2.cur], tab = el('v-s2').querySelector('.ftabs button[data-f="' + S.s2.cur + '"]'); if(tab) tab.classList.toggle('done', f.parts.every(partDone));
+};
+el('v-s2').onclick = function(e){
+  var b = e.target.closest('button'); if(!b) return;
+  if(b.hasAttribute('data-f')){ toF(+b.getAttribute('data-f')); return; }
+  if(b.id === 'fb' && S.s2.cur > 0){ toF(S.s2.cur - 1); return; }
+  if(b.id === 'fn'){ toF(S.s2.cur + 1); return; }
+  if(b.id === 'f-sub') submit2(false);
+};
+function submit2(auto){
+  if(!auto){
+    var blank = PARTS.filter(function(p){ return !partDone(p); }).length;
+    if(!confirm(blank ? 'You left ' + blank + ' part' + (blank > 1 ? 's' : '') + ' blank. Submit Section II anyway?' : 'Submit Section II? You won’t be able to change your responses.')) return;
+  }
+  S.s2.done = true; S.s2.auto = auto; save(); go('r2');
+  if(auto) toast('Time’s up. Section II was submitted.');
+}
+
+/* ---------- Section II: scoring guidelines ---------- */
+function pts2(){ var n = 0, any = false; for(var k in S.s2.pts){ any = true; if(S.s2.pts[k]) n++; } return {n:n, checked:any}; }
+function renderR2(){
+  var h = '<div class="view-h"><span class="tag">Section II</span><h2>Score your responses</h2></div>' +
+    (S.s2.auto ? '<div class="note">Time ran out, so Section II was submitted automatically, just like on test day.</div>' : '') +
+    '<p>Read each response next to its scoring guideline and check the points it earns. Be strict: a point needs everything the guideline asks for. Each point is all or nothing.</p>' +
+    '<p class="ftotal" id="ftotal" aria-live="polite"></p>' +
+    '<div class="btn-row noprint"><button id="copy">Copy my responses</button><button class="ghost" id="print">Print</button><button class="ghost" data-go="intro">Exam overview</button></div>' +
+    FRQ.map(function(f){
+      return '<div class="fres"><div class="fhead"><h3>Question ' + f.n + ': ' + f.name + '</h3><span class="fmeta">' + f.parts.reduce(function(t, p){ return t + p.pts.length; }, 0) + ' points</span></div>' +
+        '<div class="rset" style="border:none;padding-top:8px"><details><summary>Show the information for Question ' + f.n + '</summary><div class="stim-body">' + f.stim + '</div></details></div>' +
+        f.parts.map(function(p){
+          var v = (S.s2.r[p.id] || '').trim();
+          return '<div class="part"><p class="pq"><span class="pl">(' + p.l + ')</span>' + p.q + '</p>' +
+            '<div class="resp' + (v ? '' : ' empty') + '">' + (v ? escT(v) : 'No response') + '</div>' +
+            '<div class="guide"><div class="gh">Scoring guideline · ' + p.pts.length + ' point' + (p.pts.length > 1 ? 's' : '') + '</div>' +
+            p.pts.map(function(pt, k){
+              var id = p.id + '-' + k;
+              return '<p>' + pt.earn + '</p><ul><li><b>Example:</b> ' + pt.ex + '</li><li><b>Doesn’t earn it:</b> ' + pt.no + '</li></ul>' +
+                '<label class="pt"><input type="checkbox" data-pt="' + id + '"' + (S.s2.pts[id] ? ' checked' : '') + '><span>' + (p.pts.length > 1 ? pt.n + ': my response earns this point' : 'My response earns this point') + '</span></label>';
+            }).join('') + '</div></div>';
+        }).join('') + '</div>';
+    }).join('');
+  el('v-r2').innerHTML = h; paintTotal();
+}
+function paintTotal(){ var p = pts2(); el('ftotal').textContent = 'Self-score: ' + p.n + ' of ' + MAXPTS + ' points'; }
+el('v-r2').onchange = function(e){ var t = e.target; if(!t.hasAttribute('data-pt')) return; S.s2.pts[t.getAttribute('data-pt')] = t.checked; save(); paintTotal(); };
+function plain(){
+  var p = pts2(), lines = ['AP Business · Unit 2 Practice Exam · Section II responses', 'Self-score: ' + p.n + ' of ' + MAXPTS + ' points', ''];
+  FRQ.forEach(function(f){
+    lines.push('QUESTION ' + f.n + ': ' + f.name.toUpperCase());
+    f.parts.forEach(function(pt){
+      var got = pt.pts.filter(function(_, k){ return S.s2.pts[pt.id + '-' + k]; }).length;
+      lines.push('(' + pt.l + ') ' + strip(pt.q) + '  [' + got + ' of ' + pt.pts.length + ']');
+      lines.push((S.s2.r[pt.id] || '').trim() || '(no response)'); lines.push('');
+    });
+  });
+  return lines.join('\n');
+}
+el('v-r2').onclick = function(e){
+  var b = e.target.closest('button'); if(!b) return;
+  if(b.id === 'print'){ window.print(); return; }
+  if(b.hasAttribute('data-go')){ go(b.getAttribute('data-go')); return; }
+  if(b.id === 'copy'){
+    var text = plain();
+    function fallback(){ var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch(err){} document.body.removeChild(ta); toast(ok ? 'Copied. Paste your responses wherever your teacher wants them.' : 'Couldn’t copy. Use Print instead.'); }
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){ toast('Copied. Paste your responses wherever your teacher wants them.'); }, fallback);
+    else fallback();
+  }
+};
+
+go(S.view || 'intro', true);
+</script>
+</body>
+</html>
