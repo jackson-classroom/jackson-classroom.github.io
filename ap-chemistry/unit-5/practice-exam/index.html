@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 5 Practice Exam | AP Chemistry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Colors and type follow /ap-chemistry/topic.css. The layout follows the AP Business Unit 2 practice exam. */
+:root{
+  --ink:#151D2E; --ink2:#3A4558; --mute:#5B6577;
+  --wash:#ECEEF2; --card:#FBFCFD; --line:#C9D0DA; --line-soft:#DFE4EB;
+  --acc:#1D5FA8; --acc-dk:#174C86; --acc-lite:#DCE7F5;
+  --amber:#A8670F; --amber-dk:#7A4A08; --amber-lite:#F6E7CB;
+  --ok:#2E6B47; --ok-bg:#E3F0E7;
+  --no:#A63D2F; --no-bg:#F7E5E1;
+  --display:"Space Grotesk",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}
+body{margin:0;background:var(--wash);
+  background-image:linear-gradient(to right, rgba(150,170,195,.16) 1px, transparent 1px),linear-gradient(to bottom, rgba(150,170,195,.16) 1px, transparent 1px);
+  background-size:26px 26px;color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+a{color:var(--acc-dk)}
+:focus-visible{outline:3px solid #F2A104;outline-offset:2px}
+
+.bar{position:sticky;top:0;z-index:50;background:rgba(236,238,242,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1200px;margin:0 auto;padding:10px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.bar-title{font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase}
+.bar-title a{color:var(--ink);text-decoration:none}
+.bar-sub{font-family:var(--mono);font-size:11.5px;color:var(--mute);letter-spacing:.02em}
+
+header.hero{padding:60px 0 36px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc-dk)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(38px,6.5vw,64px);line-height:1.02;margin:16px 0 0;letter-spacing:-.025em}
+h1 em{font-style:normal;color:var(--acc)}
+.lede{font-size:clamp(18px,2.3vw,21px);max-width:52ch;color:var(--ink2);margin:20px 0 0}
+
+.board{margin:34px 0 0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.idea{padding:18px 18px 20px;border-left:1px solid var(--line-soft)}
+.idea:first-child{border-left:none}
+.idea .code{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--acc-dk);background:var(--acc-lite);border-radius:2px;padding:2px 7px;white-space:nowrap}
+.idea .lq{display:block;font-family:var(--display);font-weight:600;font-size:19px;line-height:1.2;margin:12px 0 6px;letter-spacing:-.01em}
+.idea .d{display:block;font-size:14.5px;color:var(--mute);line-height:1.45}
+.board-foot{grid-column:1/-1;border-top:1px solid var(--line-soft);padding:10px 18px;font-family:var(--mono);font-size:12px;color:var(--ink2);display:flex;gap:6px 18px;flex-wrap:wrap}
+.board-foot b{color:var(--acc-dk);font-weight:600}
+
+section{padding:46px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc-dk);background:var(--acc-lite);border-radius:2px;padding:3px 7px;white-space:nowrap}
+.tag.plain{color:var(--ink2);background:var(--line-soft)}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(27px,4.2vw,38px);line-height:1.08;margin:0;letter-spacing:-.02em}
+h3{font-family:var(--display);font-weight:600;font-size:20px;letter-spacing:-.01em;margin:34px 0 8px}
+p{margin:14px 0}
+ul,ol{margin:14px 0;padding-left:22px}
+li{margin:7px 0}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.smallprint{font-size:14.5px;color:var(--mute)}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px 18px}
+.mini .n{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc-dk)}
+.mini h4{font-family:var(--body);font-size:16.5px;font-weight:600;margin:6px 0 4px}
+.mini p{margin:0;font-size:15.5px;color:var(--ink2)}
+.card-label{font-family:var(--mono);font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--mute);margin-bottom:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+
+button{font-family:var(--mono);font-size:13px;letter-spacing:.03em;cursor:pointer;background:var(--ink);color:#F7F8FA;border:1px solid var(--ink);border-radius:3px;padding:9px 15px}
+button:hover{background:var(--acc-dk);border-color:var(--acc-dk)}
+button[disabled]{cursor:default}
+button.ghost{background:transparent;color:var(--ink2);border-color:var(--line)}
+button.ghost:hover{background:var(--line-soft);color:var(--ink);border-color:var(--acc)}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+
+table{border-collapse:collapse;width:100%;font-size:15px;margin:18px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+th{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--mute);font-weight:500}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.tbl{overflow-x:auto;margin:18px 0;-webkit-overflow-scrolling:touch}
+.tbl table{margin:0}
+
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:14.5px}
+
+/* chemical notation, drawn by /ap-chemistry/topic.js */
+.eqn{font-family:var(--body);font-size:17px;white-space:normal;line-height:1.9}
+.eqn .sp{white-space:nowrap}
+.eqn .arr{margin:0 .35em}
+.eqn sub,.eqn sup{font-size:.72em;line-height:0}
+.eqline{background:var(--card);border:1px solid var(--line-soft);border-radius:3px;padding:6px 14px;margin:8px 0;overflow-x:auto}
+.mech{background:var(--card);border:1px solid var(--line-soft);border-radius:3px;padding:4px 14px;margin:10px 0;overflow-x:auto}
+.mech .st{display:grid;grid-template-columns:4.7em minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:5px 0}
+.mech .st+.st{border-top:1px dashed var(--line-soft)}
+.mech .sn{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.mech .spd{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-radius:2px;padding:2px 7px;white-space:nowrap;color:var(--ink2);background:var(--line-soft)}
+.mech .spd.slow{background:var(--amber-lite);color:var(--amber-dk)}
+.mlab{font-weight:600;margin:14px 0 0 !important}
+sub,sup{line-height:0}
+
+/* graphs */
+.plot{display:block;width:100%;max-width:520px;height:auto;background:#fff;border:1px solid var(--line-soft);border-radius:3px;margin:10px 0}
+.plot text{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:13px;fill:#3A4558}
+.plot .tick{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;fill:#5B6577}
+.plot .lab{font-weight:600}
+
+/* ---------- practice exam ---------- */
+.wrap.wide{max-width:1200px}
+.xtabs{margin-left:auto;display:flex;gap:4px;align-items:center}
+.xtabs button{font-size:12px;padding:6px 11px;background:transparent;color:var(--ink2);border-color:transparent;letter-spacing:.02em;white-space:nowrap}
+.xtabs button:hover{background:var(--line-soft);color:var(--ink);border-color:var(--line)}
+.xtabs button[aria-current="page"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.xtabs .refb{border-color:var(--line);margin-left:6px}
+.xtabs .refb[aria-expanded="true"]{background:var(--acc-lite);color:var(--acc-dk);border-color:var(--acc)}
+.view{padding:26px 0 44px}
+.view-h{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:0 0 14px}
+.view-h h2{font-size:clamp(24px,3.4vw,32px)}
+.status{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0 0}
+.status .mini b{font-weight:600}
+.status .btn-row{margin-top:12px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:80;background:var(--ink);color:#fff;font-family:var(--mono);font-size:13px;border-radius:3px;padding:10px 16px;box-shadow:0 6px 20px rgba(21,29,46,.25)}
+
+/* the Reference panel, like Bluebook's */
+.refpop{position:fixed;top:58px;right:16px;z-index:70;width:min(400px,calc(100% - 32px));max-height:calc(100vh - 80px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:4px;box-shadow:0 10px 30px rgba(21,29,46,.2);padding:16px 18px}
+.refpop .rh{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.refpop .rh b{font-family:var(--mono);font-size:12px;letter-spacing:.11em;text-transform:uppercase;font-weight:500}
+.refpop .rh button{margin-left:auto;font-size:12px;padding:5px 10px}
+.refpop h4{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc-dk);font-weight:500;margin:14px 0 6px}
+.refpop .eqs{background:#fff;border:1px solid var(--line-soft);border-radius:3px;padding:8px 14px;font-size:16.5px;line-height:2}
+.refpop .key{font-size:14px;color:var(--ink2);margin:6px 0 0}
+.refpop p{font-size:14px;color:var(--mute);margin:8px 0 0}
+
+/* Section I: two panes, like the digital exam; one pane for a question that stands alone */
+.xq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:4px}
+.xq .pane{min-width:0;padding:22px 24px;overflow:auto;max-height:calc(100vh - 175px)}
+.xq .stim-p{border-right:1px solid var(--line);background:#fff}
+.xq.solo{grid-template-columns:minmax(0,1fr)}
+.xq.solo .pane{max-width:780px;width:100%;margin:0 auto}
+.set-h{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+.stim-p details>summary{display:none}
+.qhead{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line-soft);padding-bottom:10px;margin-bottom:14px}
+.qnum{font-family:var(--mono);font-size:13px;background:var(--ink);color:#fff;border-radius:2px;padding:3px 9px}
+.mark{margin-left:auto;background:transparent;color:var(--ink2);border-color:var(--line);font-size:12px;padding:6px 10px}
+.mark:hover{background:var(--line-soft);color:var(--ink)}
+.mark[aria-pressed="true"]{background:var(--amber-lite);border-color:var(--amber);color:var(--amber-dk)}
+.stem{font-size:17.5px;font-weight:500;margin:0 0 16px;line-height:1.5}
+.stem .mech,.stem .eqline{font-weight:400}
+.choices{display:flex;flex-direction:column;gap:9px}
+.crow{display:flex;gap:8px;align-items:stretch}
+.ch{flex:1;display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:11px 14px;font-family:var(--body);font-size:16px;line-height:1.45;letter-spacing:0}
+.ch:hover{background:#fff;color:var(--ink);border-color:var(--acc)}
+.ch .lt{flex:none;width:26px;height:26px;border:1.5px solid var(--ink2);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;font-weight:600}
+.ch .eqn,.rc .eqn{font-size:16px;line-height:1.6}
+.ch[aria-pressed="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:var(--acc-lite)}
+.ch[aria-pressed="true"] .lt{background:var(--acc);border-color:var(--acc);color:#fff}
+.ch.out .ct{text-decoration:line-through;color:var(--mute)}
+.xo{flex:none;width:44px;background:transparent;color:var(--mute);border:1px solid var(--line-soft);font-size:12px;padding:0;text-decoration:line-through}
+.xo:hover{background:var(--line-soft);color:var(--ink);border-color:var(--line)}
+.xo[aria-pressed="true"]{background:var(--line-soft);color:var(--ink);border-color:var(--mute)}
+.hint-row{font-size:13.5px;color:var(--mute);margin:12px 0 0}
+.xnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;position:relative}
+.xnav .mid{background:transparent;color:var(--ink);border-color:var(--line)}
+.xnav .mid:hover{background:var(--line-soft)}
+.pop{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);z-index:40;width:min(520px,100%);background:var(--card);border:1px solid var(--line);border-radius:4px;box-shadow:0 10px 30px rgba(21,29,46,.18);padding:16px}
+.ngrid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:10px 0 0}
+.nb{position:relative;font-family:var(--mono);font-size:13px;padding:8px 0;background:#fff;color:var(--ink);border:1px dashed var(--mute);letter-spacing:0}
+.nb:hover{background:#fff;color:var(--ink);border-color:var(--acc)}
+.nb.ans{border-style:solid;border-color:var(--acc);background:var(--acc-lite)}
+.nb.cur{outline:2px solid var(--ink);outline-offset:1px}
+.nb.mk::after{content:"";position:absolute;top:-4px;right:-4px;width:10px;height:10px;background:var(--amber);border-radius:50%;border:1.5px solid #fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-family:var(--mono);font-size:11.5px;color:var(--ink2);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px;border:1px dashed var(--mute);background:#fff}
+.legend i.a{border:1px solid var(--acc);background:var(--acc-lite)}
+.legend i.m{border:none;background:var(--amber);border-radius:50%}
+
+/* stimulus pieces */
+.stim-body p{margin:0 0 10px;font-size:15.5px}
+.stim-body table{font-size:14.5px;margin:10px 0}
+.stim-body th,.stim-body td{padding:6px 8px}
+
+/* review page and results */
+.rvgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin:16px 0}
+.big{font-family:var(--display);font-weight:700;font-size:clamp(40px,7vw,60px);line-height:1;letter-spacing:-.02em}
+.big small{font-size:.4em;color:var(--mute);font-weight:600;letter-spacing:0;margin-left:6px}
+.tbar{height:8px;background:var(--line-soft);border-radius:2px;overflow:hidden;min-width:80px}
+.tbar div{height:100%;background:var(--ok)}
+.filt{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0}
+.filt button{background:#fff;color:var(--ink2);border-color:var(--line);font-size:12px;padding:6px 10px}
+.filt button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rset{border-top:1px solid var(--line);padding:18px 0 4px}
+.rset details>summary{cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc-dk);margin-bottom:8px}
+.rset details .stim-body{background:#fff;border:1px solid var(--line-soft);border-radius:3px;padding:14px 16px;margin:6px 0 12px}
+.rq{padding:12px 0;border-top:1px dashed var(--line-soft)}
+.rq:first-of-type{border-top:none}
+.rq .rh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--mute)}
+.chip-ok,.chip-no,.chip-na{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-radius:2px;padding:2px 7px}
+.chip-ok{background:var(--ok-bg);color:var(--ok)}
+.chip-no{background:var(--no-bg);color:var(--no)}
+.chip-na{background:var(--line-soft);color:var(--ink2)}
+.rq .stem{font-size:16px;margin:6px 0 8px}
+.rc{font-size:15px;padding:5px 10px;border-radius:3px;margin:3px 0;border:1px solid transparent}
+.rc .lt{font-family:var(--mono);font-weight:600;margin-right:8px}
+.rc.key{background:var(--ok-bg);border-color:#B9D8C4}
+.rc.pick{background:var(--no-bg);border-color:#E6BDB5}
+.rc .tagx{font-family:var(--mono);font-size:11px;color:var(--mute);margin-left:6px;white-space:nowrap}
+.rq .why{font-size:15px;color:var(--ink2);margin:8px 0 0;padding-left:12px;border-left:3px solid var(--acc)}
+
+/* Section II */
+.ftabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.ftabs button{background:#fff;color:var(--ink2);border-color:var(--line);font-size:12.5px;padding:8px 12px;text-align:left}
+.ftabs button small{display:block;font-size:11px;opacity:.8}
+.ftabs button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ftabs button.done::after{content:" ✓";color:var(--ok)}
+.ftabs button[aria-pressed="true"].done::after{color:#9FD3B2}
+.fhead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.fhead h3{margin:0;font-size:22px}
+.fmeta{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.fx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;background:var(--card);border:1px solid var(--line);border-radius:4px;margin-top:12px}
+.fx .pane{min-width:0;padding:20px 22px;overflow:auto;max-height:calc(100vh - 175px)}
+.fx .stim-p{border-right:1px solid var(--line);background:#fff}
+.part{margin:0 0 22px}
+.part .pq{font-size:16px;margin:0 0 8px}
+.part .pl{font-family:var(--mono);font-weight:600;margin-right:6px}
+.pts{font-family:var(--mono);font-size:11.5px;color:var(--mute);white-space:nowrap}
+textarea{width:100%;min-height:130px;font-family:var(--body);font-size:16px;line-height:1.5;color:var(--ink);padding:12px;border:1px solid var(--line);border-radius:3px;background:#fff;resize:vertical}
+textarea:focus{outline:2.5px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
+.wc{font-family:var(--mono);font-size:11.5px;color:var(--mute);text-align:right;margin-top:2px}
+
+/* Section II scoring */
+.fres{border-top:1px solid var(--line);padding:22px 0 6px}
+.resp{white-space:pre-wrap;background:#fff;border:1px solid var(--line-soft);border-radius:3px;padding:12px 14px;font-size:15.5px;margin:6px 0 10px}
+.resp.empty{color:var(--mute);font-style:italic}
+.guide{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--ok);border-radius:0 4px 4px 0;padding:12px 16px;font-size:15px}
+.guide .gh{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ok);margin-bottom:4px;display:flex;gap:10px;flex-wrap:wrap}
+.guide .gh a{margin-left:auto;text-transform:none;letter-spacing:0;font-size:12px}
+.guide p{margin:6px 0}
+.guide ul{margin:6px 0;padding-left:20px}
+.guide li{margin:3px 0}
+.pt{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:3px;padding:10px 12px;margin:8px 0 0;cursor:pointer;font-size:15px}
+.pt input{margin-top:4px;width:17px;height:17px;flex:none;accent-color:var(--ok)}
+.pt:has(input:checked){background:var(--ok-bg);border-color:var(--ok)}
+.ftotal{font-family:var(--display);font-weight:700;font-size:22px}
+
+@media (max-width:860px){
+  .xq,.fx{grid-template-columns:minmax(0,1fr)}
+  .xq .pane,.fx .pane{max-height:none;overflow:visible}
+  .xq .stim-p,.fx .stim-p{border-right:none;border-bottom:1px solid var(--line)}
+  .stim-p details>summary{display:list-item;cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc-dk);margin-bottom:10px}
+  .stim-p details>.set-h{display:none}
+}
+@media (max-width:720px){
+  .board,.status{grid-template-columns:1fr}
+  .idea{border-left:none;border-top:1px solid var(--line-soft)}
+  .idea:first-child{border-top:none}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .bar-sub{display:none}
+  header.hero{padding:40px 0 28px}
+  .idea{padding:14px}
+  .idea .lq{font-size:17px}
+  .xq .pane,.fx .pane{padding:16px}
+  .ngrid,.rvgrid{grid-template-columns:repeat(6,1fr)}
+  .stem{font-size:16.5px}
+  .ch{font-size:15.5px;padding:10px 12px;gap:10px}
+  .xo{width:38px}
+  .xnav button{padding:9px 11px}
+  .xtabs{margin-left:0;width:100%}
+  .xtabs button{flex:1 1 0;min-width:0;white-space:normal;line-height:1.25;font-size:11.5px;padding:6px 4px;border-color:var(--line);letter-spacing:0}
+  .xtabs .refb{margin-left:0}
+  .eqn{font-size:16px}
+  .mech .st{grid-template-columns:minmax(0,1fr) auto}
+  .mech .sn{grid-column:1/-1}
+}
+@media print{
+  body{background:#fff;background-image:none;font-size:12pt}
+  .bar,.btn-row,.filt,.ftabs,.xnav,.toast,.refpop,.noprint{display:none !important}
+  .view{padding:0}
+  .resp{border:1px solid #999}
+  details{display:block}
+  details>*{display:block}
+}
+</style>
+</head>
+<body>
+
+<nav class="bar">
+  <div class="bar-in">
+    <span class="bar-title"><a href="/ap-chemistry/unit-5/">Unit 5 Practice Exam</a></span>
+    <span class="bar-sub">AP Chemistry · Unit 5 Kinetics</span>
+    <span class="xtabs" id="xtabs" role="group" aria-label="Exam sections"><button data-go="intro">Overview</button><button data-go="s1">Multiple choice</button><button data-go="s2">Free response</button><button class="refb" id="refb" aria-expanded="false" aria-controls="ref">Reference</button></span>
+  </div>
+</nav>
+
+<div class="refpop" id="ref" role="dialog" aria-labelledby="ref-h" hidden>
+  <div class="rh"><b id="ref-h">Reference</b><button class="ghost" id="ref-x">Close ✕</button></div>
+  <p style="margin-top:0">The kinetics equations from the AP Chemistry equations and constants sheet. On the AP Exam, you get the whole sheet and a periodic table.</p>
+  <h4>Kinetics</h4>
+  <div class="eqs">ln[A]<sub><i>t</i></sub> − ln[A]<sub>0</sub> = −<i>kt</i><br>1/[A]<sub><i>t</i></sub> − 1/[A]<sub>0</sub> = <i>kt</i><br><i>t</i><sub>½</sub> = 0.693/<i>k</i></div>
+  <p class="key"><i>k</i> = rate constant · <i>t</i> = time · <i>t</i><sub>½</sub> = half-life · [A]<sub>0</sub> = concentration at the start · [A]<sub><i>t</i></sub> = concentration at time <i>t</i></p>
+  <h4>Absorbance</h4>
+  <div class="eqs"><i>A</i> = <i>εbc</i></div>
+  <p class="key"><i>A</i> = absorbance · <i>ε</i> = molar absorptivity · <i>b</i> = path length · <i>c</i> = concentration</p>
+</div>
+
+<div class="wrap" id="wrap">
+
+<div id="v-intro">
+<header class="hero">
+  <div class="eyebrow">AP Chemistry · Unit 5 Kinetics · Practice exam</div>
+  <h1>Unit 5 <em>Practice Exam</em></h1>
+  <p class="lede">A practice exam on Topics 5.1–5.11, built like the digital AP Chemistry Exam, with multiple choice and free response in separate sections. There’s no timer, and you can move between the two sections whenever you like.</p>
+
+  <div class="board" aria-label="What's in this practice exam">
+    <div class="idea"><span class="code">Section I</span><span class="lq">30 multiple choice</span><span class="d">Some questions share a data table, a graph, an energy profile, or a mechanism. The rest stand alone.</span></div>
+    <div class="idea"><span class="code">Section II</span><span class="lq">3 free response</span><span class="d">One long question (10 points) and two short ones (4 points each). Score yourself with the scoring guidelines.</span></div>
+    <div class="idea"><span class="code">Have ready</span><span class="lq">Calculator and paper</span><span class="d">The multiple-choice numbers work out by hand. <b>Reference</b> at the top opens the kinetics equations from the AP equations sheet.</span></div>
+    <div class="board-foot"><span><b>Unit 5</b> Kinetics · 7–9% of the AP Exam</span><span><b>Covers</b> Topics 5.1–5.11</span></div>
+  </div>
+</header>
+
+<section id="start">
+  <div class="sec-head"><span class="tag plain">Start here</span><h2>Take the exam</h2></div>
+  <div class="status" id="status"></div>
+
+  <h3>How it works</h3>
+  <ul>
+    <li>Use the tabs at the top to switch between <b>Multiple choice</b> and <b>Free response</b> whenever you like, and answer the questions in any order. There’s no timer.</li>
+    <li>Like the digital exam, the multiple choice shows one question at a time. When several questions share a data table, graph, or mechanism, it’s on the left. Use <b>Back</b> and <b>Next</b>, or open the question list at the bottom to jump to any question.</li>
+    <li>You can change any answer until you submit. <b>Mark for review</b> flags a question to come back to, and the crossed-out letter next to each choice lets you rule it out.</li>
+    <li><b>Reference</b> opens the kinetics equations from the AP equations sheet, as it does in Bluebook.</li>
+    <li>Nothing is marked right or wrong until you submit a section. Then you get your score by topic and an explanation for every question. Submitting one section doesn’t lock the other, and you can retake the multiple choice.</li>
+    <li>For the free response, type your answers in the boxes and show your work for calculations. After you submit, check your work against the scoring guidelines, then copy or print your responses to turn in.</li>
+    <li>Your answers are saved in this browser, so you can close the tab and come back. Nothing is sent anywhere.</li>
+  </ul>
+  <div class="btn-row noprint"><button class="ghost" id="clear" hidden>Clear my answers and start over</button></div>
+
+  <h3>How this compares to the AP Exam</h3>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>AP Exam</th><th>This practice exam</th></tr></thead>
+    <tbody>
+      <tr><td><b>Section I</b><br>Multiple choice</td><td>60 questions in 90 minutes, covering all nine units · 50% of the score</td><td>30 questions, all on Unit 5, with no time limit</td></tr>
+      <tr><td><b>Section II</b><br>Free response</td><td>7 questions in 105 minutes: 3 long (10 points each) and 4 short (4 points each) · 50% of the score</td><td>1 long and 2 short questions on Unit 5 (18 points), with no time limit</td></tr>
+      <tr><td><b>Answering</b></td><td>Multiple choice in the Bluebook app. The free-response questions appear in Bluebook, and you write your answers by hand in a paper booklet.</td><td>Both sections on this page. Type your free-response answers, or work them out on paper and type your final answers.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="smallprint">On the real exam, Unit 5 is about 7–9% of the multiple-choice questions, about 4 or 5 of the 60. Here, everything is Unit 5.</p>
+</section>
+
+<footer>
+  <p>Unit 5 practice exam, following the AP Chemistry course framework (Topics 5.1–5.11). Every question is original, written for this site in the style of the AP Exam. The reactions are standard textbook examples, and the data are made up for practice from rounded rate constants. The questions and their order never change, so Question 12 is Question 12 for everyone in class.</p>
+  <p><a href="/ap-chemistry/unit-5/">← Unit 5 — Kinetics</a></p>
+</footer>
+</div>
+
+<div class="view" id="v-s1" hidden></div>
+<div class="view" id="v-s1rev" hidden></div>
+<div class="view" id="v-r1" hidden></div>
+<div class="view" id="v-s2" hidden></div>
+<div class="view" id="v-r2" hidden></div>
+
+</div><!-- /wrap -->
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="/ap-chemistry/topic.js"></script>
+<script>
+/* =========================================================
+   Writing chemistry in the content below
+     {ClO2}, {OH^-}   a formula in running text: digits become subscripts, ^- / ^2+ a charge
+     [[2NO(g) + Cl2(g) -> 2NOCl(g)]]   an equation or species with states (APC.rich in topic.js)
+     rl('[NO]^2[Cl2]')   "rate = k[NO]²[Cl₂]"
+     sci(2.4, -3)        "2.4 × 10⁻³"
+   Every string is run through fx() once, at load.
+   ========================================================= */
+function form(f){
+  var z = '', m = /\^(\d*[+-])$/.exec(f);
+  if(m){ z = '<sup>' + m[1].replace('-', '−') + '</sup>'; f = f.slice(0, m.index); }
+  return f.replace(/([A-Za-z)])(\d+)/g, '$1<sub>$2</sub>') + z;
+}
+function fx(s){ return APC.rich(String(s).replace(/\{([^{}]+)\}/g, function(_, f){ return form(f); })); }
+function conc(s){ return s.replace(/\[([^\]]+)\](?:\^(\d))?/g, function(_, f, p){ return '[' + form(f) + ']' + (p ? '<sup>' + p + '</sup>' : ''); }); }
+function rl(s, k){ return 'rate = <i>k</i>' + (k || '') + conc(s); }
+function sci(m, e){ return m + ' × 10<sup>' + (e < 0 ? '−' + (-e) : e) + '</sup>'; }
+var MS = ' <i>M</i>/s';
+function mech(steps){ return APC.mech(steps.map(function(s){ var b = s.split('|'); return {eq:b[0].trim(), s:(b[1] || '').trim()}; })); }
+
+function tbl(head, rows){
+  return '<div class="tbl"><table><thead><tr>' + head.map(function(h){ return '<th' + (h.charAt(0) === '>' ? ' class="r">' + h.slice(1) : '>' + h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+    rows.map(function(r){ return '<tr>' + r.map(function(c, i){ return '<td' + (head[i].charAt(0) === '>' ? ' class="r"' : '') + '>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+}
+
+/* =========================================================
+   Figures
+   ========================================================= */
+var BLUE = '#1D5FA8', AMBER = '#A8670F', GREEN = '#2E6B47', INK = '#151D2E', GRAY = '#5B6577';
+function q1(v){ return v.toFixed(1); }
+function tl(n){ return '<tspan style="font-style:italic">T</tspan><tspan dy="4" font-size="10">' + n + '</tspan>'; }
+function svg(w, h, aria, inner){ return '<svg class="plot" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + aria + '">' + inner + '</svg>'; }
+
+/* Maxwell–Boltzmann distributions of kinetic energy (energies in units of RT at T1), as in Topic 5.5 */
+function mbFig(){
+  var W = 520, H = 300, L = 40, R = 16, T = 14, B = 40, XMAX = 7, YMAX = 0.52, EA = 3.5;
+  function mb(E, t){ return E <= 0 ? 0 : 1.1283792 * Math.sqrt(E) * Math.pow(t, -1.5) * Math.exp(-E / t); }
+  function X(E){ return L + E / XMAX * (W - L - R); }
+  function Y(f){ return T + (1 - f / YMAX) * (H - T - B); }
+  var h = '', y0 = Y(0);
+  [{t:1.6, c:AMBER, dash:'7 4', lab:tl(2), at:[2.6, 6, -12]}, {t:1, c:BLUE, lab:tl(1), at:[0.75, 8, -4]}].forEach(function(c){
+    var d = '';
+    for(var i = 0; i <= 350; i++){ var E = XMAX * i / 350; d += (i ? 'L' : 'M') + q1(X(E)) + ' ' + q1(Y(mb(E, c.t))); }
+    h += '<path d="' + d + '" fill="none" stroke="' + c.c + '" stroke-width="2.5"' + (c.dash ? ' stroke-dasharray="' + c.dash + '"' : '') + ' stroke-linejoin="round"/>';
+    h += '<text class="lab" x="' + q1(X(c.at[0]) + c.at[1]) + '" y="' + q1(Y(mb(c.at[0], c.t)) + c.at[2]) + '" style="fill:' + c.c + '">' + c.lab + '</text>';
+  });
+  h += '<line x1="' + L + '" y1="' + y0 + '" x2="' + (W - R) + '" y2="' + y0 + '" stroke="#5B6577" stroke-width="1.5"/><path d="M' + (W - R + 2) + ' ' + y0 + ' l-9 -4.5 v9 Z" fill="#5B6577"/>' +
+       '<line x1="' + L + '" y1="' + y0 + '" x2="' + L + '" y2="' + T + '" stroke="#5B6577" stroke-width="1.5"/><path d="M' + L + ' ' + (T - 2) + ' l-4.5 9 h9 Z" fill="#5B6577"/>' +
+       '<text x="' + (L + (W - L - R) / 2) + '" y="' + (H - 12) + '" text-anchor="middle">Kinetic energy</text>' +
+       '<text transform="translate(' + (L - 14) + ' ' + (T + (y0 - T) / 2) + ') rotate(-90)" text-anchor="middle">Fraction of molecules</text>';
+  var xe = q1(X(EA));
+  h += '<line x1="' + xe + '" y1="' + y0 + '" x2="' + xe + '" y2="' + (T + 22) + '" stroke="' + INK + '" stroke-width="1.75" stroke-dasharray="6 4"/>' +
+       '<text class="lab" x="' + xe + '" y="' + (T + 14) + '" text-anchor="middle" style="font-style:italic">E<tspan dy="4" font-size="10" style="font-style:normal">a</tspan></text>';
+  return svg(W, H, 'Two Maxwell–Boltzmann curves for the same gas sample. The solid T1 curve has a tall, narrow peak at low kinetic energy. The dashed T2 curve is lower and broader, with its peak at a higher kinetic energy and a longer tail to the right. A dashed vertical line marks the activation energy, Ea, far out in the tails, where the T2 curve is higher than the T1 curve.', h);
+}
+
+/* Energy profiles. paths: [{lv:[R, TS1, I1, TS2, ..., P], c, dash, w}]; peaks and valleys are spaced evenly.
+   tick: gridline spacing (numbers on the axis); omit for a sketch with arrowheads. */
+function profile(o){
+  var W = o.W || 520, H = o.H || 330, L = o.tick ? 64 : 40, R = 16, T = 14, B = 40, lo = o.ymin, hi = o.ymax, h = '';
+  var XA = .03, XB = .16, XC = .80, XD = .95;
+  function X(f){ return L + f * (W - L - R); }
+  function Y(E){ return T + (hi - E) / (hi - lo) * (H - T - B); }
+  function spots(n){ var a = []; for(var i = 1; i <= n; i++) a.push(XB + i * (XC - XB) / (n + 1)); return a; }
+  var y0 = H - B;
+  if(o.tick) for(var e = lo; e <= hi + 1e-9; e += o.tick){
+    h += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + q1(Y(e)) + '" y2="' + q1(Y(e)) + '" stroke="#E4E8EE"/>' +
+         '<text class="tick" x="' + (L - 8) + '" y="' + q1(Y(e) + 4) + '" text-anchor="end">' + e + '</text>';
+  }
+  h += '<line x1="' + L + '" y1="' + y0 + '" x2="' + (W - R) + '" y2="' + y0 + '" stroke="#5B6577" stroke-width="1.5"/>' +
+       '<line x1="' + L + '" y1="' + y0 + '" x2="' + L + '" y2="' + T + '" stroke="#5B6577" stroke-width="1.5"/>';
+  if(!o.tick) h += '<path d="M' + (W - R + 2) + ' ' + y0 + ' l-9 -4.5 v9 Z" fill="#5B6577"/><path d="M' + L + ' ' + (T - 2) + ' l-4.5 9 h9 Z" fill="#5B6577"/>';
+  h += '<text x="' + (L + (W - L - R) / 2) + '" y="' + (H - 12) + '" text-anchor="middle">Reaction coordinate</text>' +
+       '<text transform="translate(' + (o.tick ? 16 : L - 14) + ' ' + (T + (y0 - T) / 2) + ') rotate(-90)" text-anchor="middle">Potential energy' + (o.tick ? ' (kJ/mol)' : '') + '</text>';
+  o.paths.forEach(function(p){
+    var lv = p.lv, xs = [XB].concat(spots(lv.length - 2), [XC]);
+    var d = 'M' + q1(X(XA)) + ' ' + q1(Y(lv[0])) + ' H' + q1(X(XB));
+    for(var i = 1; i < lv.length; i++){
+      var x1 = xs[i - 1], x2 = xs[i], g = (x2 - x1) * .5;
+      d += ' C' + q1(X(x1 + g)) + ' ' + q1(Y(lv[i - 1])) + ' ' + q1(X(x2 - g)) + ' ' + q1(Y(lv[i])) + ' ' + q1(X(x2)) + ' ' + q1(Y(lv[i]));
+    }
+    d += ' H' + q1(X(XD));
+    h += '<path d="' + d + '" fill="none" stroke="' + (p.c || INK) + '" stroke-width="' + (p.w || 2.75) + '"' + (p.dash ? ' stroke-dasharray="' + p.dash + '"' : '') + ' stroke-linejoin="round" stroke-linecap="round"/>';
+  });
+  var lv0 = o.paths[0].lv;
+  h += '<text x="' + q1(X((XA + XB) / 2)) + '" y="' + q1(Y(lv0[0]) + 20) + '" text-anchor="middle">Reactants</text>' +
+       '<text x="' + q1(X((XC + XD) / 2)) + '" y="' + q1(Y(lv0[lv0.length - 1]) + 20) + '" text-anchor="middle">Products</text>';
+  (o.legend || []).forEach(function(g, k){
+    var ly = T + 14 + k * 20, lx = X(.6);
+    h += '<line x1="' + q1(lx) + '" x2="' + q1(lx + 34) + '" y1="' + (ly - 4) + '" y2="' + (ly - 4) + '" stroke="' + g[1] + '" stroke-width="2.5"' + (g[2] ? ' stroke-dasharray="' + g[2] + '"' : '') + '/>' +
+         '<text x="' + q1(lx + 42) + '" y="' + ly + '">' + g[0] + '</text>';
+  });
+  return h;
+}
+function profFig(){
+  return svg(520, 340, 'Energy profile on a grid, potential energy from 0 to 200 kilojoules per mole. The reactants are at 80. The curve climbs to a first peak at 160, drops to a valley at 40, climbs to a second peak at 140, and drops to the products at 20.',
+    profile({W:520, H:340, ymin:0, ymax:200, tick:20, paths:[{lv:[80, 160, 40, 140, 20]}]}));
+}
+function catFig(){
+  return svg(520, 320, 'Sketch of two energy profiles, not to scale, from the same reactant level to the same, much lower product level. Without NO, a dashed gray path climbs one tall hill. With NO, a solid green path climbs a lower first hill, drops into a valley below the reactants, climbs a small second hill, and drops to the products.',
+    profile({W:520, H:320, ymin:-120, ymax:55, paths:[{lv:[0, 40, -100], c:GRAY, dash:'7 5', w:2.5}, {lv:[0, 26, -50, -44, -100], c:GREEN}],
+             legend:[['Without NO', GRAY, '7 5'], ['With NO', GREEN]]}));
+}
+
+/* ln[CV+] against time for free-response Question 1 */
+var CV = [[0, '2.00', -5, -10.820], [40, '1.10', -5, -11.418], [80, '6.02', -6, -12.020], [120, '3.31', -6, -12.619], [160, '1.81', -6, -13.222]];
+function lnFig(){
+  var W = 520, H = 320, L = 66, R = 18, T = 16, B = 46, x1 = 160, ylo = -13.5, yhi = -10.5, h = '';
+  function X(t){ return L + t / x1 * (W - L - R); }
+  function Y(v){ return T + (yhi - v) / (yhi - ylo) * (H - T - B); }
+  for(var t = 0; t <= x1; t += 20) h += '<line x1="' + q1(X(t)) + '" x2="' + q1(X(t)) + '" y1="' + T + '" y2="' + (H - B) + '" stroke="' + (t % 40 ? '#EEF1F5' : '#E0E5EC') + '"/>';
+  for(var v = ylo; v <= yhi + 1e-9; v += 0.25) h += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + q1(Y(v)) + '" y2="' + q1(Y(v)) + '" stroke="' + (Math.abs(v * 2 - Math.round(v * 2)) < 1e-9 ? '#E0E5EC' : '#EEF1F5') + '"/>';
+  for(t = 0; t <= x1; t += 40) h += '<text class="tick" x="' + q1(X(t)) + '" y="' + (H - B + 17) + '" text-anchor="middle">' + t + '</text>';
+  for(v = ylo; v <= yhi + 1e-9; v += 0.5) h += '<text class="tick" x="' + (L - 8) + '" y="' + q1(Y(v) + 4) + '" text-anchor="end">−' + Math.abs(v).toFixed(1) + '</text>';
+  h += '<line x1="' + L + '" y1="' + (H - B) + '" x2="' + (W - R) + '" y2="' + (H - B) + '" stroke="#5B6577" stroke-width="1.5"/>' +
+       '<line x1="' + L + '" y1="' + (H - B) + '" x2="' + L + '" y2="' + T + '" stroke="#5B6577" stroke-width="1.5"/>' +
+       '<text x="' + (L + (W - L - R) / 2) + '" y="' + (H - 8) + '" text-anchor="middle">Time (s)</text>' +
+       '<text transform="translate(16 ' + (T + (H - B - T) / 2) + ') rotate(-90)" text-anchor="middle">ln[CV<tspan dy="-5" font-size="10">+</tspan><tspan dy="5">]</tspan></text>';
+  h += '<line x1="' + q1(X(0)) + '" y1="' + q1(Y(-10.820)) + '" x2="' + q1(X(160)) + '" y2="' + q1(Y(-10.820 - 0.01501 * 160)) + '" stroke="' + BLUE + '" stroke-width="1.75"/>';
+  CV.forEach(function(r){ h += '<circle cx="' + q1(X(r[0])) + '" cy="' + q1(Y(r[3])) + '" r="4.5" fill="' + BLUE + '"/>'; });
+  return svg(W, H, 'Graph of the natural log of the crystal violet concentration against time, from 0 to 160 seconds. The five data points, from −10.820 at 0 seconds down to −13.222 at 160 seconds, lie on a straight line that slopes downward.', h);
+}
+
+/* =========================================================
+   Section I content. Fixed order: the same exam for everyone.
+   SETS: information shared by a group of questions.
+   Each question: s = set index (−1 if it stands alone), t = topic, q = stem, c = choices A–D, a = index of the key, why = explanation
+   ========================================================= */
+var SETS = [
+  /* 0 · initial rates */
+  '<p>Chlorine dioxide reacts with hydroxide ions in water:</p><div class="eqline">[[2ClO2(aq) + 2OH^-(aq) -> ClO3^-(aq) + ClO2^-(aq) + H2O(l)]]</div>' +
+  '<p>A student measures the initial rate of formation of {ClO3^-} in three trials at 25 °C.</p>' +
+  tbl(['Trial', '>[{ClO2}] (<i>M</i>)', '>[{OH^-}] (<i>M</i>)', '>Initial rate of formation of {ClO3^-} (<i>M</i>/s)'], [
+    ['1', '0.020', '0.030', sci('2.4', -3)], ['2', '0.040', '0.030', sci('9.6', -3)], ['3', '0.020', '0.090', sci('7.2', -3)]]),
+
+  /* 1 · concentration over time */
+  '<p>Methyl isocyanide, {CH3NC}, rearranges into acetonitrile, {CH3CN}, when it is heated:</p><div class="eqline">[[CH3NC(g) -> CH3CN(g)]]</div>' +
+  '<p>A sample is kept at a constant temperature, and the concentration of {CH3NC} is measured every 100 seconds.</p>' +
+  tbl(['>Time (s)', '>[{CH3NC}] (<i>M</i>)', '>ln[{CH3NC}]', '>1/[{CH3NC}] (<i>M</i><sup>−1</sup>)'], [
+    ['0', '0.0800', '−2.526', '12.5'], ['100', '0.0566', '−2.872', '17.7'], ['200', '0.0400', '−3.219', '25.0'], ['300', '0.0283', '−3.565', '35.3'], ['400', '0.0200', '−3.912', '50.0']]),
+
+  /* 2 · Maxwell–Boltzmann */
+  '<p>The graph shows the distribution of kinetic energies of the molecules in one gas sample at two temperatures, <i>T</i><sub>1</sub> and <i>T</i><sub>2</sub>. The activation energy, <i>E</i><sub>a</sub>, for a reaction between the molecules is marked.</p>' + mbFig(),
+
+  /* 3 · multistep energy profile */
+  '<p>The energy profile for a reaction is shown.</p>' + profFig(),
+
+  /* 4 · catalyzed mechanism */
+  '<p>Cerium(IV) ions oxidize thallium(I) ions very slowly in water. When a small amount of {Mn^2+} is added, the reaction is much faster. The proposed mechanism for the faster reaction is shown.</p>' +
+  mech(['Ce^4+(aq) + Mn^2+(aq) -> Ce^3+(aq) + Mn^3+(aq) | slow', 'Ce^4+(aq) + Mn^3+(aq) -> Ce^3+(aq) + Mn^4+(aq) | fast', 'Mn^4+(aq) + Tl^+(aq) -> Tl^3+(aq) + Mn^2+(aq) | fast'])
+];
+
+var QS = [
+  /* Set 0 · initial rates */
+  {s:0, t:'5.2', q:'Which of the following is the rate law for the reaction?',
+   c:[rl('[ClO2][OH^-]'), rl('[ClO2]^2[OH^-]'), rl('[ClO2][OH^-]^2'), rl('[ClO2]^2[OH^-]^2')], a:1,
+   why:'Trials 1 and 2: [{ClO2}] doubles while [{OH^-}] stays the same, and the rate goes up 4 times (9.6 ÷ 2.4), so the reaction is second order in {ClO2}. Trials 1 and 3: [{OH^-}] triples while [{ClO2}] stays the same, and the rate triples (7.2 ÷ 2.4), so it’s first order in {OH^-}. The orders come from the data, not the equation: {OH^-} has a coefficient of 2 but an order of 1.'},
+  {s:0, t:'5.2', q:'What is the value of the rate constant, <i>k</i>, for the reaction at 25 °C?',
+   c:['4.0 <i>M</i><sup>−1</sup> s<sup>−1</sup>', '0.080 s<sup>−1</sup>', sci('2.0', 2) + ' <i>M</i><sup>−1</sup> s<sup>−1</sup>', sci('2.0', 2) + ' <i>M</i><sup>−2</sup> s<sup>−1</sup>'], a:3,
+   why:'<i>k</i> = rate ÷ ([{ClO2}]<sup>2</sup>[{OH^-}]) = (' + sci('2.4', -3) + MS + ') ÷ ((0.020 <i>M</i>)<sup>2</sup>(0.030 <i>M</i>)) = ' + sci('2.0', 2) + ' <i>M</i><sup>−2</sup> s<sup>−1</sup>. The reaction is third order overall, so the units of <i>k</i> are <i>M</i><sup>−2</sup> s<sup>−1</sup>. 4.0 <i>M</i><sup>−1</sup> s<sup>−1</sup> treats the reaction as first order in {ClO2}, and 0.080 s<sup>−1</sup> leaves {ClO2} out.'},
+  {s:0, t:'5.2', q:'In a fourth trial at 25 °C, [{ClO2}] = 0.010 <i>M</i> and [{OH^-}] = 0.060 <i>M</i>. What is the initial rate of formation of {ClO3^-}?',
+   c:[sci('6.0', -4) + MS, sci('1.2', -3) + MS, sci('2.4', -3) + MS, sci('4.8', -3) + MS], a:1,
+   why:'Compared with trial 1, [{ClO2}] is halved, which multiplies the rate by (½)<sup>2</sup> = ¼, and [{OH^-}] is doubled, which multiplies it by 2. ¼ × 2 = ½, so the rate is ½ × ' + sci('2.4', -3) + ' = ' + sci('1.2', -3) + MS + '. ' + sci('6.0', -4) + ' leaves out the change in [{OH^-}], and ' + sci('2.4', -3) + ' treats both reactants as first order.'},
+  {s:0, t:'5.1', q:'In trial 1, at what rate is {ClO2} consumed?',
+   c:[sci('1.2', -3) + MS, sci('2.4', -3) + MS, sci('4.8', -3) + MS, sci('9.6', -3) + MS], a:2,
+   why:'The balanced equation uses 2 {ClO2} for every 1 {ClO3^-} that forms, so {ClO2} disappears twice as fast as {ClO3^-} appears: 2 × ' + sci('2.4', -3) + ' = ' + sci('4.8', -3) + MS + '. The species with the larger coefficient changes faster.'},
+
+  {s:-1, t:'5.1', q:'A 0.10 g piece of magnesium ribbon is added to 50.0 mL of 1.0 <i>M</i> HCl(aq), which is in excess. Which of the following changes would make {H2}(g) form faster at first without changing the total amount of {H2}(g) produced?',
+   c:['Using 0.10 g of magnesium powder instead of the ribbon', 'Using 0.20 g of magnesium ribbon instead of 0.10 g', 'Using 50.0 mL of 0.50 <i>M</i> HCl(aq) instead of 1.0 <i>M</i> HCl(aq)', 'Using 100.0 mL of 1.0 <i>M</i> HCl(aq) instead of 50.0 mL'], a:0,
+   why:'Powder has much more surface area, so more Mg atoms are exposed to {H^+} ions and collide with them each second. The amount of {H2} is still set by the 0.10 g of Mg, the limiting reactant. More magnesium makes more {H2}, a lower acid concentration slows the reaction down, and more acid at the same concentration doesn’t change the rate.'},
+  {s:-1, t:'5.1', q:'Ammonia burns in oxygen: [[4NH3(g) + 5O2(g) -> 4NO(g) + 6H2O(g)]]. At one moment, {O2} is being consumed at a rate of 0.25' + MS + '. At what rate is {H2O} being formed at that moment?',
+   c:['0.21' + MS, '0.25' + MS, '0.30' + MS, '0.38' + MS], a:2,
+   why:'Every 5 {O2} consumed make 6 {H2O}, so {H2O} forms 6/5 as fast: 0.25 × 6/5 = 0.30' + MS + '. 0.21' + MS + ' flips the ratio. A quick check: {H2O} has the larger coefficient, so its rate should be the larger number.'},
+
+  /* Set 1 · CH3NC */
+  {s:1, t:'5.3', q:'Which of the following identifies the order of the reaction and gives a valid justification?',
+   c:['Zero order, because [{CH3NC}] decreases during every 100 s interval', 'Second order, because 1/[{CH3NC}] increases during every 100 s interval', 'Second order, because the reaction slows down as [{CH3NC}] decreases', 'First order, because ln[{CH3NC}] decreases by the same amount during every 100 s interval'], a:3,
+   why:'ln[{CH3NC}] drops by 0.346 or 0.347 every 100 s, so a graph of ln[{CH3NC}] versus time is a straight line: first order. [{CH3NC}] drops by less each time (0.0234, 0.0166, 0.0117, 0.0083 <i>M</i>) and 1/[{CH3NC}] rises by more each time, so neither of those graphs is straight. A first-order reaction also slows down as the reactant is used up, so slowing down doesn’t point to second order.'},
+  {s:1, t:'5.3', q:'What is the value of the rate constant for the reaction at this temperature?',
+   c:[sci('3.5', -3) + ' s<sup>−1</sup>', '−' + sci('3.5', -3) + ' s<sup>−1</sup>', sci('3.5', -3) + ' <i>M</i><sup>−1</sup> s<sup>−1</sup>', sci('1.5', -4) + ' <i>M</i> s<sup>−1</sup>'], a:0,
+   why:'For a first-order reaction, the slope of ln[A] versus time is −<i>k</i>. Slope = (−3.912 − (−2.526)) ÷ (400 s − 0 s) = −1.386 ÷ 400 s = −' + sci('3.5', -3) + ' s<sup>−1</sup>, so <i>k</i> = ' + sci('3.5', -3) + ' s<sup>−1</sup>. (Or: the half-life is 200 s, and <i>k</i> = 0.693 ÷ 200 s.) A rate constant is positive, and a first-order <i>k</i> has units of s<sup>−1</sup>. ' + sci('1.5', -4) + ' <i>M</i> s<sup>−1</sup> is the slope of [{CH3NC}] versus time, which would only give <i>k</i> for a zero-order reaction.'},
+  {s:1, t:'5.3', q:'If the temperature stays the same, what will [{CH3NC}] be at 800 s?',
+   c:['0 <i>M</i>', '0.0025 <i>M</i>', '0.0050 <i>M</i>', '0.0100 <i>M</i>'], a:2,
+   why:'[{CH3NC}] halves every 200 s (0.0800 → 0.0400 → 0.0200 <i>M</i>), so the half-life is 200 s. 800 s is four half-lives: 0.0800 <i>M</i> × (½)<sup>4</sup> = 0.0050 <i>M</i>. 0.0100 <i>M</i> counts the 400 s after the table ends as one half-life instead of two. A first-order reactant keeps halving, so it never reaches 0 <i>M</i>.'},
+  {s:1, t:'5.3', q:'In a second run at the same temperature, the initial concentration of {CH3NC} is 0.160 <i>M</i>. How long will it take [{CH3NC}] to fall to 0.0200 <i>M</i>?',
+   c:['200 s', '400 s', '600 s', '800 s'], a:2,
+   why:'The half-life of a first-order reaction doesn’t depend on the starting concentration, so it’s still 200 s. 0.160 → 0.0800 → 0.0400 → 0.0200 <i>M</i> is three half-lives: 3 × 200 s = 600 s. 400 s is how long 0.0800 → 0.0200 <i>M</i> took in the table, and 800 s assumes the half-life doubles when the starting concentration doubles.'},
+
+  {s:-1, t:'5.3', q:'At 200 °C, the rate of the reaction [[NO2(g) + CO(g) -> NO(g) + CO2(g)]] doesn’t depend on [CO], and the rate constant has units of <i>M</i><sup>−1</sup> s<sup>−1</sup>. In one run, [{NO2}] is measured over time. Which of the following graphs of the data would be a straight line?',
+   c:['[{NO2}] versus time, with a slope of −<i>k</i>', 'ln[{NO2}] versus time, with a slope of −<i>k</i>', '1/[{NO2}] versus time, with a slope of −<i>k</i>', '1/[{NO2}] versus time, with a slope of +<i>k</i>'], a:3,
+   why:'Units of <i>M</i><sup>−1</sup> s<sup>−1</sup> mean the reaction is second order overall, and [CO] has no effect, so ' + rl('[NO2]^2') + '. For a second-order reactant, 1/[A] versus time is a straight line. 1/[{NO2}] goes up as {NO2} is used up, so the slope is positive and equal to <i>k</i>: 1/[A]<sub><i>t</i></sub> − 1/[A]<sub>0</sub> = <i>kt</i>.'},
+  {s:-1, t:'5.5', q:'At high temperatures, the reaction [[NO2(g) + CO(g) -> NO(g) + CO2(g)]] happens in a single collision in which an oxygen atom moves from {NO2} to CO. Which of the following collisions is most likely to form products?',
+   c:['The O atom of CO hits an O atom of {NO2}, with energy greater than the activation energy.', 'The C atom of CO hits an O atom of {NO2}, with energy greater than the activation energy.', 'The C atom of CO hits an O atom of {NO2}, with energy less than the activation energy.', 'The O atom of CO hits the N atom of {NO2}, with energy greater than the activation energy.'], a:1,
+   why:'An effective collision needs enough energy (at least <i>E</i><sub>a</sub>) and an orientation that lets the new bond form. The new bond is between C and O, so the C atom of CO has to meet an O atom of {NO2}. A and D have enough energy but the wrong orientation. C has the right orientation but not enough energy.'},
+
+  /* Set 2 · Maxwell–Boltzmann */
+  {s:2, t:'5.5', q:'Which of the following correctly compares the two temperatures?',
+   c:['<i>T</i><sub>1</sub> is higher, because the <i>T</i><sub>1</sub> curve has a taller peak.', '<i>T</i><sub>1</sub> and <i>T</i><sub>2</sub> are equal, because the areas under the two curves are equal.', '<i>T</i><sub>2</sub> is higher, because the <i>T</i><sub>2</sub> curve is lower and broader, with its peak at a higher kinetic energy.', '<i>T</i><sub>2</sub> is higher, because the area under the <i>T</i><sub>2</sub> curve is larger.'], a:2,
+   why:'At a higher temperature the average kinetic energy is greater, so the curve spreads out toward higher energies, and its peak moves right and drops. Both curves describe the same sample, so the areas under them are equal: the same number of molecules.'},
+  {s:2, t:'5.5', q:'Which of the following best explains why the reaction is faster at <i>T</i><sub>2</sub> than at <i>T</i><sub>1</sub>?',
+   c:['Every collision at <i>T</i><sub>2</sub> has energy equal to or greater than <i>E</i><sub>a</sub>.', 'The activation energy is lower at <i>T</i><sub>2</sub>.', 'There are more molecules in the sample at <i>T</i><sub>2</sub>.', 'A greater fraction of collisions at <i>T</i><sub>2</sub> have energy equal to or greater than <i>E</i><sub>a</sub>.'], a:3,
+   why:'At <i>T</i><sub>2</sub>, a larger area under the curve lies to the right of the <i>E</i><sub>a</sub> line, so a greater fraction of collisions have enough energy to react. <i>E</i><sub>a</sub> belongs to the reaction and doesn’t change with temperature, and most collisions at <i>T</i><sub>2</sub> still have less energy than <i>E</i><sub>a</sub>.'},
+  {s:2, t:'5.11', q:'A catalyst is added to the sample at <i>T</i><sub>1</sub>. Which of the following describes how the graph would change?',
+   c:['The <i>T</i><sub>1</sub> curve stays the same, and the <i>E</i><sub>a</sub> line moves to a lower energy, so a larger area lies to the right of it.', 'The <i>T</i><sub>1</sub> curve shifts toward higher energies to look like the <i>T</i><sub>2</sub> curve, and the <i>E</i><sub>a</sub> line stays where it is.', 'The <i>T</i><sub>1</sub> curve stays the same, and the <i>E</i><sub>a</sub> line moves to a higher energy.', 'The <i>T</i><sub>1</sub> curve gets taller and narrower, and the <i>E</i><sub>a</sub> line stays where it is.'], a:0,
+   why:'A catalyst doesn’t change the temperature, so it doesn’t change the molecules’ energies: the curve stays exactly the same. It provides a different reaction pathway with a lower activation energy, so the <i>E</i><sub>a</sub> line moves left and a greater fraction of collisions have enough energy.'},
+
+  {s:-1, t:'5.6', q:'Two elementary reactions, X and Y, take place at the same temperature. Their reactant particles collide equally often and with the same chance of a good orientation. The activation energy is 50 kJ/mol for reaction X and 90 kJ/mol for reaction Y. Which of the following is true?',
+   c:['X has the larger rate constant, because a larger fraction of its collisions have energy equal to or greater than its activation energy.', 'Y has the larger rate constant, because its collisions have to be more energetic to react.', 'X and Y have the same rate constant, because they take place at the same temperature.', 'X has the larger rate constant, because a reaction with a lower activation energy releases more energy.'], a:0,
+   why:'At the same temperature, the particles have the same spread of energies. A lower activation energy means more collisions have enough energy to get over the hill, so <i>k</i> is larger. (In the Arrhenius equation, <i>k</i> = <i>Ae</i><sup>−<i>E</i><sub>a</sub>/<i>RT</i></sup>, a smaller <i>E</i><sub>a</sub> gives a larger <i>k</i>.) The activation energy says nothing about how much energy a reaction releases. That’s Δ<i>H</i>.'},
+  {s:-1, t:'5.4', q:'The decomposition of nitrosyl bromide is proposed to be an elementary reaction: [[2NOBr(g) -> 2NO(g) + Br2(g)]]. Which of the following gives the molecularity of the reaction and its rate law?',
+   c:['Unimolecular; ' + rl('[NOBr]'), 'Termolecular; ' + rl('[NO]^2[Br2]'), 'Bimolecular; ' + rl('[NOBr]^2'), 'Bimolecular; ' + rl('[NOBr]')], a:2,
+   why:'For an elementary reaction, the reactant coefficients give the molecularity and the exponents in the rate law. Two NOBr molecules collide, so the step is bimolecular and ' + rl('[NOBr]^2') + '. Products don’t appear in the rate law for a forward reaction.'},
+  {s:-1, t:'5.4', q:'For the reaction [[2NO(g) + O2(g) -> 2NO2(g)]], a student writes the rate law ' + rl('[NO]^2[O2]') + ' by using the coefficients in the balanced equation as exponents. Experiments show that this rate law is correct. Which of the following is the best evaluation of the student’s method?',
+   c:['The method is valid, because the rate law it gives agrees with the experimental data.', 'The method is valid, because the exponents in a rate law always equal the coefficients in the balanced equation.', 'The method is not valid, because a reaction with three reactant molecules must be second order overall.', 'The method is not valid, because the orders have to be found from experimental data unless the equation is known to be an elementary step.'], a:3,
+   why:'Coefficients give the rate law only for an elementary step. An overall equation doesn’t say how a reaction happens, so its orders have to come from experiment. Here the guess happens to match, but the same method fails for the {ClO2} reaction in Questions 1–4, where {OH^-} has a coefficient of 2 and an order of 1.'},
+  {s:-1, t:'5.7', q:'In a proposed two-step mechanism, a species X is produced in the first step and consumed in the second step. X does not appear in the overall equation. Which of the following is true about X?',
+   c:['X is an intermediate, and detecting X while the reaction is running would be evidence that supports the mechanism.', 'X is a catalyst, because it does not appear in the overall equation.', 'X is a transition state, so it could never be detected.', 'X must appear in the rate law for the overall reaction.'], a:0,
+   why:'A species made in one step and used up in a later step is an intermediate. A catalyst is the other way around: used up first, then made again. An intermediate can sometimes last long enough to be detected, which is evidence for the mechanism. A transition state sits at the top of a hill and can’t be isolated, and a rate law for the overall reaction is written without intermediates.'},
+
+  /* Set 3 · energy profile */
+  {s:3, t:'5.10', q:'The energy profile is consistent with a mechanism that has',
+   c:['one elementary step and one intermediate', 'two elementary steps and one intermediate', 'two elementary steps and two intermediates', 'three elementary steps and two intermediates'], a:1,
+   why:'Each peak is the transition state of one elementary step, and each valley between two peaks is an intermediate. Two peaks and one valley: two steps and one intermediate. The flat stretches at the two ends are the reactants and products, not intermediates.'},
+  {s:3, t:'5.10', q:'Which step is the rate-limiting step, and why?',
+   c:['Step 1, because its transition state has the highest potential energy on the profile', 'Step 1, because it is the first step of the mechanism', 'Step 2, because it has the larger activation energy', 'Step 2, because the reaction is exothermic overall'], a:2,
+   why:'Measure each step’s climb from the level where that step starts. Step 1: 160 − 80 = 80 kJ/mol. Step 2 starts from the intermediate in the valley: 140 − 40 = 100 kJ/mol. Step 2 has the larger activation energy, so fewer collisions can get over its hill, and it’s the slowest step, even though its peak is lower than step 1’s.'},
+  {s:3, t:'5.6', q:'What is Δ<i>H</i> for the overall reaction?',
+   c:['+60 kJ/mol', '+20 kJ/mol', '−40 kJ/mol', '−60 kJ/mol'], a:3,
+   why:'Δ<i>H</i> = products − reactants = 20 − 80 = −60 kJ/mol. The products are lower than the reactants, so the reaction is exothermic. −40 kJ/mol is Δ<i>H</i> for step 1 alone (40 − 80), and +20 kJ/mol is just the level of the products.'},
+  {s:3, t:'5.6', q:'What is the activation energy for the reverse of step 2?',
+   c:['100 kJ/mol', '120 kJ/mol', '140 kJ/mol', '160 kJ/mol'], a:1,
+   why:'In reverse, step 2 starts from the products, at 20 kJ/mol, and climbs to the same transition state, at 140 kJ/mol: 140 − 20 = 120 kJ/mol. 100 kJ/mol is the activation energy for the forward direction of step 2, measured from the valley.'},
+
+  /* Set 4 · Ce/Mn/Tl */
+  {s:4, t:'5.7', q:'Which of the following is the overall equation for the reaction?',
+   c:['[[2Ce^4+(aq) + Tl^+(aq) -> 2Ce^3+(aq) + Tl^3+(aq)]]', '[[Ce^4+(aq) + Mn^2+(aq) -> Ce^3+(aq) + Mn^3+(aq)]]', '[[2Ce^4+(aq) + Tl^+(aq) + Mn^2+(aq) -> 2Ce^3+(aq) + Tl^3+(aq) + Mn^2+(aq)]]', '[[2Ce^4+(aq) + Mn^2+(aq) -> 2Ce^3+(aq) + Mn^4+(aq)]]'], a:0,
+   why:'Add the three steps and cancel anything that appears on both sides. {Mn^2+}, {Mn^3+}, and {Mn^4+} each appear once on each side, leaving 2{Ce^4+} + {Tl^+} → 2{Ce^3+} + {Tl^3+}. The charge balances, 9+ on each side. Choice B is only the slow step, and choice C leaves {Mn^2+} uncanceled.'},
+  {s:4, t:'5.11', q:'Which of the following correctly identifies the catalyst and the intermediates in the mechanism?',
+   c:['Catalyst: {Mn^3+}; intermediates: {Mn^2+} and {Mn^4+}', 'Catalyst: {Ce^4+}; intermediates: {Ce^3+} and {Mn^3+}', 'Catalyst: {Mn^2+}; intermediates: {Mn^3+} and {Mn^4+}', 'Catalyst: {Mn^4+}; intermediates: {Mn^2+} and {Mn^3+}'], a:2,
+   why:'{Mn^2+} is used up in step 1 and made again in step 3, so it’s the catalyst: it’s there at the start and at the end. {Mn^3+} (made in step 1, used in step 2) and {Mn^4+} (made in step 2, used in step 3) are intermediates. {Ce^4+} is a reactant and {Ce^3+} is a product.'},
+  {s:4, t:'5.8', q:'Which of the following rate laws is consistent with the mechanism?',
+   c:[rl('[Ce^4+]^2[Tl^+]'), rl('[Ce^4+][Tl^+]'), rl('[Ce^4+][Mn^3+]'), rl('[Ce^4+][Mn^2+]')], a:3,
+   why:'Step 1 is the slow step and comes first, so it sets the rate law. One {Ce^4+} and one {Mn^2+} collide in it, so ' + rl('[Ce^4+][Mn^2+]') + '. The catalyst appears in the rate law, which is why adding {Mn^2+} speeds the reaction up. Choice A uses the coefficients of the overall equation, and choice C contains an intermediate.'},
+  {s:4, t:'5.8', q:'If [{Tl^+}] is doubled while all other concentrations stay the same, what happens to the initial rate of the reaction?',
+   c:['It doubles, because {Tl^+} is a reactant in the overall equation.', 'It stays the same, because {Tl^+} reacts only in a fast step that comes after the rate-limiting step.', 'It doubles, because {Tl^+} makes the catalyst again in step 3.', 'It increases by a factor of 4, because two {Ce^4+} ions react for every {Tl^+} ion.'], a:1,
+   why:'{Tl^+} isn’t in the rate law. It reacts in step 3, which just waits for steps 1 and 2 to make {Mn^4+}. Adding {Tl^+} can’t speed up step 1, so the rate stays the same: the reaction is zero order in {Tl^+}.'},
+
+  {s:-1, t:'5.9', q:'The reaction [[H2(g) + I2(g) -> 2HI(g)]] is proposed to take place by the mechanism shown. Which of the following rate laws is consistent with the mechanism?' +
+     mech(['I2(g) <=> 2I(g) | fast, reversible', 'H2(g) + 2I(g) -> 2HI(g) | slow']),
+   c:[rl('[H2][I2]'), rl('[I2]'), rl('[H2][I]^2'), rl('[H2]')], a:0,
+   why:'The slow step gives ' + rl('[H2][I]^2', '<sub>2</sub>') + ', but I is an intermediate, so it has to be replaced. The fast, reversible step is at equilibrium, so its forward and reverse rates are equal: <i>k</i><sub>1</sub>[{I2}] = <i>k</i><sub>−1</sub>[I]<sup>2</sup>, and [I]<sup>2</sup> = (<i>k</i><sub>1</sub>/<i>k</i><sub>−1</sub>)[{I2}]. Substituting: rate = <i>k</i><sub>2</sub>(<i>k</i><sub>1</sub>/<i>k</i><sub>−1</sub>)[{H2}][{I2}] = <i>k</i>[{H2}][{I2}]. Choice C still contains the intermediate.'},
+  {s:-1, t:'5.9', q:'In a mechanism, a fast, reversible first step makes an intermediate that is used up in a slow second step. Why can’t the rate law for the slow step be used as the rate law for the reaction without changing it?',
+   c:['Because the fast step is the rate-limiting step when it comes first.', 'Because a slow step can’t be an elementary reaction, so its coefficients can’t be used as exponents.', 'Because the intermediate is a catalyst, and a catalyst can never appear in a rate law.', 'Because it contains the intermediate, whose concentration can’t be set or measured, so the fast step’s equilibrium is used to replace it.'], a:3,
+   why:'The slowest step is the rate-limiting step whether or not it comes first, and it’s elementary, so its coefficients become exponents. But its rate law contains the intermediate. A rate law has to be testable with species you can put in the flask, so the intermediate is replaced using the fast step, where the forward rate equals the reverse rate.'},
+  {s:-1, t:'5.11', q:'Adding a catalyst to a reaction mixture changes which of the following?',
+   c:['Δ<i>H</i> for the reaction', 'The activation energy of the reverse reaction', 'The distribution of kinetic energies of the molecules at a given temperature', 'The balanced equation for the overall reaction'], a:1,
+   why:'A catalyst provides a new pathway whose highest point is lower. The reverse reaction climbs the same path from the other side, so its activation energy drops by the same amount. The reactant and product levels don’t move, so Δ<i>H</i> stays the same. Only temperature changes the energy distribution, and the catalyst cancels out of the overall equation.'}
+];
+
+/* =========================================================
+   Section II content: one long and two short questions
+   Each part: id, l = letter, t = topic to review, q = prompt, pts = [{n: short name, earn: what earns it, ex: example response, no: what doesn't}]
+   ========================================================= */
+var FRQ = [
+  {n:1, kind:'Long', name:'Crystal violet and hydroxide',
+   stim:'<p>Crystal violet is a purple dye. In a basic solution, the crystal violet cation, represented as {CV^+}, reacts with hydroxide ions to form a colorless product.</p><div class="eqline">[[CV^+(aq) + OH^-(aq) -> CVOH(aq)]]</div>' +
+     '<p>A student mixes solutions so that at 25 °C the initial concentrations are [{CV^+}] = ' + sci('2.00', -5) + ' <i>M</i> and [{OH^-}] = 0.100 <i>M</i>. There is so much more {OH^-} than {CV^+} that [{OH^-}] stays essentially constant during the run, so the rate depends only on [{CV^+}]: rate = <i>k</i>′[{CV^+}]<sup><i>m</i></sup>, where <i>k</i>′ is the rate constant for that run.</p>' +
+     '<p>The student follows the reaction with a spectrophotometer set to 590 nm, a wavelength that {CV^+} absorbs, and uses each absorbance to find [{CV^+}].</p>' +
+     tbl(['>Time (s)', '>[{CV^+}] (<i>M</i>)', '>ln[{CV^+}]'], CV.map(function(r){ return [String(r[0]), sci(r[1], r[2]), '−' + Math.abs(r[3]).toFixed(3)]; })) +
+     '<p>The graph shows ln[{CV^+}] versus time for the same data.</p>' + lnFig(),
+   parts:[
+    {id:'1a', l:'a', t:'5.1', q:'Explain why the absorbance at 590 nm can be used to follow [{CV^+}] as the reaction proceeds.',
+     pts:[{n:'Absorbance and concentration', earn:'Earns the point for stating that absorbance is <b>proportional to the concentration of {CV^+}</b> (the Beer–Lambert law), so the absorbance falls as [{CV^+}] falls.', ex:'By the Beer–Lambert law, <i>A</i> = <i>εbc</i>, so the absorbance is proportional to [{CV^+}]. The product is colorless and doesn’t absorb at 590 nm, so the absorbance follows [{CV^+}] alone.', no:'“The purple color fades,” with no link between absorbance and concentration.'}]},
+    {id:'1b', l:'b', t:'5.1', q:'Calculate the average rate of disappearance of {CV^+} during the first 40 seconds. Include units.',
+     pts:[{n:'Average rate', earn:'Earns the point for <b>' + sci('2.25', -7) + MS + '</b> (or <i>M</i> s<sup>−1</sup>), with work.', ex:'(' + sci('2.00', -5) + ' <i>M</i> − ' + sci('1.10', -5) + ' <i>M</i>) ÷ (40 s − 0 s) = ' + sci('9.0', -6) + ' <i>M</i> ÷ 40 s = ' + sci('2.25', -7) + MS, no:'No units, or using the ln values instead of the concentrations. (A negative value is fine if the response calls it the rate of change of [{CV^+}].)'}]},
+    {id:'1c', l:'c', t:'5.5', q:'The average rate of disappearance of {CV^+} between 120 s and 160 s is much smaller than it is during the first 40 s. Explain why, in terms of collisions between particles.',
+     pts:[{n:'Fewer collisions', earn:'Earns the point for linking the <b>lower [{CV^+}]</b> to <b>fewer collisions</b> between {CV^+} and {OH^-} ions per second, so fewer effective collisions per second.', ex:'By 120 s, most of the {CV^+} has been used up, so [{CV^+}] is lower. With fewer {CV^+} ions in the same volume, they collide with {OH^-} ions less often, so there are fewer effective collisions each second and the reaction is slower.', no:'“The reactant is used up” or “the reaction slows down over time,” with no mention of concentration and collisions; or saying the activation energy changes.'}]},
+    {id:'1d', l:'d', t:'5.3', q:'(i) Based on the graph, what is the order of the reaction with respect to {CV^+}? Justify your answer.<br>(ii) Determine the value of the rate constant, <i>k</i>′, for this run. Include units.',
+     pts:[{n:'Order, justified', earn:'One point for <b>first order</b>, justified by the <b>straight-line graph of ln[{CV^+}] versus time</b>.', ex:'First order. The graph of ln[{CV^+}] versus time is a straight line, which happens only when the reaction is first order in that reactant. (The ln values also drop by about 0.600 every 40 s.)', no:'“First order” with no justification, or a justification based only on [{CV^+}] decreasing.'},
+          {n:'Rate constant with units', earn:'One point for <b><i>k</i>′ = 0.0150 s<sup>−1</sup></b>, positive and with units, from the slope.', ex:'Slope = (−13.222 − (−10.820)) ÷ (160 s − 0 s) = −2.402 ÷ 160 s = −0.0150 s<sup>−1</sup>. For a first-order reaction, slope = −<i>k</i>′, so <i>k</i>′ = 0.0150 s<sup>−1</sup>.', no:'A negative rate constant, units other than s<sup>−1</sup>, or no units.'}]},
+    {id:'1e', l:'e', t:'5.3', q:'Calculate the half-life of {CV^+} under these conditions.',
+     pts:[{n:'Half-life', earn:'Earns the point for <b>46.2 s</b> (about 46 s), or a half-life consistent with the <i>k</i>′ from part (d).', ex:'<i>t</i><sub>½</sub> = 0.693 ÷ <i>k</i>′ = 0.693 ÷ 0.0150 s<sup>−1</sup> = 46.2 s', no:'Using the half-life equation for a different order, or a value with no work.'}]},
+    {id:'1f', l:'f', t:'5.2', q:'The student repeats the experiment at 25 °C with the same initial [{CV^+}] but with [{OH^-}] = 0.200 <i>M</i>. The graph of ln[{CV^+}] versus time is again a straight line, and this time <i>k</i>′ = 0.0300 s<sup>−1</sup>.<br>(i) Determine the order of the reaction with respect to {OH^-}. Justify your answer.<br>(ii) Write the rate law for the reaction.',
+     pts:[{n:'Order in hydroxide, justified', earn:'One point for <b>first order in {OH^-}</b>, justified by comparing the two runs: doubling [{OH^-}] doubles <i>k</i>′, which doubles the rate at the same [{CV^+}].', ex:'[{OH^-}] doubled (0.100 → 0.200 <i>M</i>) and <i>k</i>′ doubled (0.0150 → 0.0300 s<sup>−1</sup>). Both runs start at the same [{CV^+}], so the initial rate doubled too. 2<sup><i>n</i></sup> = 2, so <i>n</i> = 1.', no:'“First order” with no comparison of the two runs, or an order taken from the coefficient of {OH^-} in the equation.'},
+          {n:'Rate law', earn:'One point for <b>' + rl('[CV^+][OH^-]') + '</b>, or a rate law consistent with the orders given in parts (d) and (f)(i).', ex:rl('[CV^+][OH^-]'), no:'A rate law with the product in it, or one that leaves out [{OH^-}].'}]},
+    {id:'1g', l:'g', t:'5.5', q:'The student repeats the first run at 35 °C instead of 25 °C, and the purple color fades faster. Explain this observation in terms of collisions between {CV^+} and {OH^-} ions.',
+     pts:[{n:'Temperature and collisions', earn:'Earns the point for explaining that at the higher temperature, a <b>greater fraction of collisions have energy equal to or greater than the activation energy</b>.', ex:'At 35 °C the ions have a higher average kinetic energy. A greater fraction of the collisions between {CV^+} and {OH^-} have enough energy to get over the activation energy, so more collisions are effective each second. (The ions also collide a little more often.)', no:'Only “the particles move faster, so they collide more,” without the fraction of collisions with enough energy; or saying the activation energy gets lower.'}]},
+    {id:'1h', l:'h', t:'5.8', q:'A classmate says, “The rate law matches the coefficients in the balanced equation, so the reaction must happen in a single elementary step.” Do you agree or disagree? Justify your answer.',
+     pts:[{n:'Rate law and mechanism', earn:'Earns the point for <b>disagreeing</b>, with a justification that a rate law can show a mechanism is <b>consistent</b> with the data but can’t prove it, for example because a mechanism with more steps could give the same rate law.', ex:'Disagree. A one-step mechanism is consistent with the rate law, but that doesn’t prove it. A mechanism with more than one step would give the same rate law if its slow first step were the collision of one {CV^+} with one {OH^-}, so the data can’t tell the two apart.', no:'Agreeing, or disagreeing only because “rate laws never match the coefficients.”'}]}
+   ]},
+
+  {n:2, kind:'Short', name:'Two mechanisms for NOCl',
+   stim:'<p>Nitrogen monoxide reacts with chlorine to form nitrosyl chloride:</p><div class="eqline">[[2NO(g) + Cl2(g) -> 2NOCl(g)]]</div>' +
+     '<p>Experiments show that the rate law for the reaction is ' + rl('[NO]^2[Cl2]') + '. Two mechanisms are proposed.</p>' +
+     '<p class="mlab">Mechanism I</p>' + mech(['2NO(g) + Cl2(g) -> 2NOCl(g) | one step']) +
+     '<p class="mlab">Mechanism II</p>' + mech(['NO(g) + Cl2(g) <=> NOCl2(g) | fast, reversible', 'NOCl2(g) + NO(g) -> 2NOCl(g) | slow']),
+   parts:[
+    {id:'2a', l:'a', t:'5.7', q:'Identify the intermediate in Mechanism II. Justify your answer.',
+     pts:[{n:'Intermediate', earn:'Earns the point for <b>{NOCl2}</b>, justified because it is <b>made in step 1 and used up in step 2</b>, so it isn’t in the overall equation.', ex:'{NOCl2} is the intermediate. Step 1 makes it and step 2 uses it up, so it cancels when the steps are added.', no:'NO or {Cl2} (they’re reactants), or {NOCl2} with no justification.'}]},
+    {id:'2b', l:'b', t:'5.9', q:'Show that Mechanism II is consistent with the experimental rate law.',
+     pts:[{n:'Rate law of the slow step', earn:'One point for the rate law of the slow step: <b>' + rl('[NOCl2][NO]', '<sub>2</sub>') + '</b>.', ex:'Step 2 is the slow, rate-limiting step, and it’s elementary, so ' + rl('[NOCl2][NO]', '<sub>2</sub>') + '.', no:'Using the rate law of step 1 as the rate law for the reaction.'},
+          {n:'Replacing the intermediate', earn:'One point for using the <b>fast equilibrium</b> in step 1 to replace [{NOCl2}], ending with <b>' + rl('[NO]^2[Cl2]') + '</b>.', ex:'Step 1 is fast and reversible, so its forward and reverse rates are equal: <i>k</i><sub>1</sub>[NO][{Cl2}] = <i>k</i><sub>−1</sub>[{NOCl2}], so [{NOCl2}] = (<i>k</i><sub>1</sub>/<i>k</i><sub>−1</sub>)[NO][{Cl2}]. Substituting: rate = <i>k</i><sub>2</sub>(<i>k</i><sub>1</sub>/<i>k</i><sub>−1</sub>)[NO][{Cl2}][NO] = <i>k</i>[NO]<sup>2</sup>[{Cl2}], which matches the experiment.', no:'Leaving [{NOCl2}] in the final rate law, or writing the right rate law without showing the substitution.'}]},
+    {id:'2c', l:'c', t:'5.4', q:'Both mechanisms are consistent with the rate law. Explain why Mechanism II is more likely than Mechanism I to be the actual mechanism.',
+     pts:[{n:'Three particles at once', earn:'Earns the point for explaining that Mechanism I needs <b>three particles to collide at the same time</b> (a termolecular step), which is <b>rare</b>.', ex:'Mechanism I needs two NO molecules and a {Cl2} molecule to collide at the same instant, with enough energy and the right orientation. Collisions of three particles at once are rare. Mechanism II uses only collisions between two particles.', no:'“Mechanism II has more steps” or “Mechanism II has a slow step,” with no mention of how many particles have to collide.'}]}
+   ]},
+
+  {n:3, kind:'Short', name:'Ozone and nitrogen monoxide',
+   stim:'<p>High in the atmosphere, ozone reacts with oxygen atoms:</p><div class="eqline">[[O3(g) + O(g) -> 2O2(g)]]</div>' +
+     '<p>Nitrogen monoxide, NO, released by high-flying aircraft, speeds up this reaction. The proposed mechanism for the reaction in the presence of NO is shown.</p>' +
+     mech(['NO(g) + O3(g) -> NO2(g) + O2(g) | slow', 'NO2(g) + O(g) -> NO(g) + O2(g) | fast']) +
+     '<p>The diagram compares the energy profiles for the reaction with and without NO. It is a sketch, not drawn to scale.</p>' + catFig(),
+   parts:[
+    {id:'3a', l:'a', t:'5.11', q:'Identify the catalyst and the intermediate in the mechanism. Justify your answers.',
+     pts:[{n:'Catalyst and intermediate', earn:'Earns the point for <b>NO as the catalyst</b> and <b>{NO2} as the intermediate</b>, each with a justification.', ex:'NO is the catalyst: it’s used up in step 1 and made again in step 2, so its amount doesn’t change. {NO2} is the intermediate: it’s made in step 1 and used up in step 2.', no:'Only one of the two identified correctly, or no justification.'}]},
+    {id:'3b', l:'b', t:'5.8', q:'Write the rate law for the reaction in the presence of NO that is consistent with the mechanism.',
+     pts:[{n:'Rate law', earn:'Earns the point for <b>' + rl('[NO][O3]') + '</b>.', ex:'Step 1 is the slow step and comes first, so its rate law is the rate law for the reaction: ' + rl('[NO][O3]') + '.', no:rl('[O3][O]') + ' (from the overall equation), or a rate law with [{NO2}] in it.'}]},
+    {id:'3c', l:'c', t:'5.11', q:'Using the energy profile, explain how NO increases the rate of the reaction at the same temperature.',
+     pts:[{n:'Lower activation energy', earn:'Earns the point for explaining that the pathway with NO has a <b>lower activation energy</b>, so a <b>greater fraction of collisions</b> have enough energy to react.', ex:'The highest point on the path with NO is lower than the top of the single hill without NO, so the activation energy is lower. At the same temperature, a greater fraction of collisions have energy equal to or greater than the activation energy, so more collisions are effective each second.', no:'“NO gives the molecules more energy,” or “NO lowers the activation energy” with no link to collisions.'}]},
+    {id:'3d', l:'d', t:'5.6', q:'A student says that the reaction releases more energy when NO is present, because the reaction is faster. Do you agree or disagree? Justify your answer using the energy profile.',
+     pts:[{n:'Same ΔH', earn:'Earns the point for <b>disagreeing</b>, because the reactants and products are at the <b>same energies on both paths</b>, so Δ<i>H</i> is the same.', ex:'Disagree. Both paths start at the same reactant level and end at the same product level, so the energy released, Δ<i>H</i>, is the same. NO changes the path, not where it starts or ends.', no:'Disagreeing without referring to the reactant and product levels or to Δ<i>H</i>.'}]}
+   ]}
+];
+
+/* Format all of the content once */
+SETS = SETS.map(fx);
+QS.forEach(function(q){ q.q = fx(q.q); q.c = q.c.map(fx); q.why = fx(q.why); });
+FRQ.forEach(function(f){ f.stim = fx(f.stim); f.parts.forEach(function(p){ p.q = fx(p.q); p.pts.forEach(function(pt){ pt.earn = fx(pt.earn); pt.ex = fx(pt.ex); pt.no = fx(pt.no); }); }); });
+
+/* =========================================================
+   Exam engine
+   ========================================================= */
+var TOPICS = {'5.1':['Reaction Rates','5-1-reaction-rates'],'5.2':['Introduction to Rate Law','5-2-introduction-to-rate-law'],
+  '5.3':['Concentration Changes Over Time','5-3-concentration-changes-over-time'],'5.4':['Elementary Reactions','5-4-elementary-reactions'],
+  '5.5':['Collision Model','5-5-collision-model'],'5.6':['Reaction Energy Profile','5-6-reaction-energy-profile'],
+  '5.7':['Introduction to Reaction Mechanisms','5-7-introduction-to-reaction-mechanisms'],'5.8':['Reaction Mechanism and Rate Law','5-8-reaction-mechanism-and-rate-law'],
+  '5.9':['Pre-Equilibrium Approximation','5-9-pre-equilibrium-approximation'],'5.10':['Multistep Reaction Energy Profile','5-10-multistep-reaction-energy-profile'],
+  '5.11':['Catalysis','5-11-catalysis']};
+function topicURL(t){ return '/ap-chemistry/unit-5/' + TOPICS[t][1] + '/'; }
+var L = 'ABCD', N = QS.length, KEY = 'apchem-u5-practice-exam-v1';
+var PARTS = []; FRQ.forEach(function(f){ f.parts.forEach(function(p){ PARTS.push(p); }); });
+function fpts(f){ return f.parts.reduce(function(t, p){ return t + p.pts.length; }, 0); }
+var MAXPTS = PARTS.reduce(function(t, p){ return t + p.pts.length; }, 0);
+
+function el(id){ return document.getElementById(id); }
+function strip(h){
+  return String(h).replace(/<sup>(.*?)<\/sup>/g, '^$1').replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '')
+    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+}
+function escT(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function words(t){ t = (t || '').trim(); return t ? t.split(/\s+/).length : 0; }
+function setRange(si){ var f = -1, l = -1; QS.forEach(function(q, i){ if(q.s === si){ if(f < 0) f = i; l = i; } }); return (f + 1) + '–' + (l + 1); }
+
+/* ---------- saved state ---------- */
+function fresh(){ return {v:1, view:'intro',
+  s1:{a:[], mk:[], x:{}, cur:0, started:false, done:false},
+  s2:{r:{}, cur:0, started:false, done:false, pts:{}}}; }
+function load(){
+  var S = fresh();
+  try {
+    var got = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if(got && got.v === 1){
+      if(typeof got.view === 'string') S.view = got.view;
+      ['s1','s2'].forEach(function(k){ if(got[k]) for(var j in S[k]) if(got[k][j] !== undefined) S[k][j] = got[k][j]; });
+      if(!(S.s1.cur >= 0 && S.s1.cur < N)) S.s1.cur = 0;
+      if(!(S.s2.cur >= 0 && S.s2.cur < FRQ.length)) S.s2.cur = 0;
+    }
+  } catch(e){}
+  return S;
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+var S = load();
+function started(){ return S.s1.started || S.s2.started; }
+
+/* ---------- views ---------- */
+var VIEWS = ['intro','s1','s1rev','r1','s2','r2'];
+function go(v, keepScroll){
+  if(VIEWS.indexOf(v) < 0) v = 'intro';
+  if((v === 's1' || v === 's1rev') && S.s1.done) v = 'r1';
+  if(v === 's2' && S.s2.done) v = 'r2';
+  if(v === 's1') S.s1.started = true;
+  if(v === 's2') S.s2.started = true;
+  S.view = v; save();
+  VIEWS.forEach(function(k){ el('v-' + k).hidden = k !== v; });
+  el('wrap').className = 'wrap' + (v === 's1' || v === 's2' ? ' wide' : '');
+  var sec = v === 'intro' ? 'intro' : v.indexOf('1') > 0 ? 's1' : 's2';
+  Array.prototype.forEach.call(el('xtabs').querySelectorAll('button[data-go]'), function(b){
+    if(b.getAttribute('data-go') === sec) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+  ({intro:renderIntro, s1:renderQ, s1rev:renderRev, r1:renderR1, s2:renderS2, r2:renderR2})[v]();
+  if(!keepScroll) window.scrollTo(0, 0);
+}
+el('xtabs').onclick = function(e){ var b = e.target.closest('button[data-go]'); if(b) go(b.getAttribute('data-go')); };
+function toast(msg){ var t = el('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.id); toast.id = setTimeout(function(){ t.hidden = true; }, 4000); }
+
+/* ---------- Reference panel ---------- */
+function setRef(open){ el('ref').hidden = !open; el('refb').setAttribute('aria-expanded', open ? 'true' : 'false'); }
+el('refb').onclick = function(){ setRef(el('ref').hidden); };
+el('ref-x').onclick = function(){ setRef(false); el('refb').focus(); };
+
+/* ---------- overview ---------- */
+function renderIntro(){
+  var a1 = S.s1.a.filter(function(x){ return x != null; }).length, a2 = PARTS.filter(function(p){ return (S.s2.r[p.id] || '').trim(); }).length;
+  var c1 = '<div class="mini"><span class="n">Section I · Multiple choice</span>', c2 = '<div class="mini"><span class="n">Section II · Free response</span>';
+  if(S.s1.done){ var sc = score1(); c1 += '<h4>Submitted: ' + sc + ' of ' + N + ' correct</h4><p>See your score by topic and an explanation for every question.</p><div class="btn-row"><button data-go="r1">See Section I results</button></div>'; }
+  else if(S.s1.started) c1 += '<h4>In progress</h4><p>' + a1 + ' of ' + N + ' answered</p><div class="btn-row"><button data-go="s1">Continue the multiple choice</button></div>';
+  else c1 += '<h4>30 questions</h4><p>Five sets of questions that share a data table, a graph, an energy profile, or a mechanism, plus 11 questions that stand alone.</p><div class="btn-row"><button data-go="s1">Start the multiple choice</button></div>';
+  if(S.s2.done){ var p = pts2(); c2 += '<h4>Submitted' + (p.checked ? ': self-score ' + p.n + ' of ' + MAXPTS : '') + '</h4><p>Score your responses with the scoring guidelines, then copy or print them.</p><div class="btn-row"><button data-go="r2">Open the scoring guidelines</button></div>'; }
+  else if(S.s2.started) c2 += '<h4>In progress</h4><p>' + a2 + ' of ' + PARTS.length + ' parts answered</p><div class="btn-row"><button data-go="s2">Continue the free response</button></div>';
+  else c2 += '<h4>Questions 1–3</h4><p>One long and two short free-response questions, ' + MAXPTS + ' points. Do them before, after, or in between the multiple choice.</p><div class="btn-row"><button data-go="s2">Start the free response</button></div>';
+  el('status').innerHTML = c1 + '</div>' + c2 + '</div>';
+  el('clear').hidden = !started();
+}
+el('status').onclick = function(e){ var b = e.target.closest('button[data-go]'); if(b) go(b.getAttribute('data-go')); };
+el('clear').onclick = function(){
+  if(!confirm('Clear all of your answers and start the practice exam over? This can’t be undone.')) return;
+  try { localStorage.removeItem(KEY); } catch(e){}
+  S = fresh(); save(); go('intro');
+};
+
+/* ---------- Section I: one question at a time ---------- */
+var lastSet = -2;
+function renderQ(){
+  var i = S.s1.cur, q = QS[i], box = el('v-s1'), solo = q.s < 0, left = '';
+  if(!solo){
+    var oldDet = box.querySelector('.stim-p details'), open = q.s !== lastSet || !oldDet || oldDet.open, rng = setRange(q.s);
+    left = '<div class="pane stim-p"><details' + (open ? ' open' : '') + '><summary>Information for Questions ' + rng + '</summary><div class="set-h">Questions ' + rng + ' refer to the following information.</div><div class="stim-body">' + SETS[q.s] + '</div></details></div>';
+  }
+  lastSet = q.s;
+  box.innerHTML = '<div class="xq' + (solo ? ' solo' : '') + '">' + left +
+    '<div class="pane"><div class="qhead"><span class="qnum">' + (i + 1) + '</span><button class="mark" id="mk"></button></div>' +
+    '<div class="stem" id="stem" tabindex="-1">' + q.q + '</div><div class="choices" role="group" aria-label="Answer choices">' +
+    q.c.map(function(c, j){ return '<div class="crow"><button class="ch" data-j="' + j + '"><span class="lt">' + L[j] + '</span><span class="ct">' + c + '</span></button><button class="xo" data-x="' + j + '" title="Cross out choice ' + L[j] + '" aria-label="Cross out choice ' + L[j] + '">' + L[j] + '</button></div>'; }).join('') +
+    '</div><p class="hint-row">Select an answer. The crossed-out letter on the right rules a choice out.</p></div></div>' +
+    '<div class="xnav"><button class="ghost" id="bk"' + (i === 0 ? ' disabled style="visibility:hidden"' : '') + '>← Back</button>' +
+    '<button class="mid" id="nv" aria-expanded="false">Question ' + (i + 1) + ' of ' + N + ' ▴</button>' +
+    '<button id="nx">' + (i === N - 1 ? 'Check your work →' : 'Next →') + '</button><div class="pop" id="pop" hidden></div></div>';
+  paintQ();
+}
+function paintQ(){
+  var i = S.s1.cur, box = el('v-s1');
+  Array.prototype.forEach.call(box.querySelectorAll('.ch'), function(b){
+    var j = +b.getAttribute('data-j');
+    b.setAttribute('aria-pressed', S.s1.a[i] === j ? 'true' : 'false');
+    b.classList.toggle('out', !!S.s1.x[i + '-' + j]);
+  });
+  Array.prototype.forEach.call(box.querySelectorAll('.xo'), function(b){ b.setAttribute('aria-pressed', S.s1.x[i + '-' + b.getAttribute('data-x')] ? 'true' : 'false'); });
+  var mk = el('mk'), on = !!S.s1.mk[i];
+  mk.setAttribute('aria-pressed', on ? 'true' : 'false'); mk.textContent = on ? '⚑ Marked for review' : '⚐ Mark for review';
+}
+function gridHTML(cls, cur){
+  return '<div class="' + cls + '">' + QS.map(function(q, i){
+    return '<button class="nb' + (S.s1.a[i] != null ? ' ans' : '') + (S.s1.mk[i] ? ' mk' : '') + (i === cur ? ' cur' : '') + '" data-q="' + i + '" aria-label="Question ' + (i + 1) + (S.s1.a[i] != null ? ', answered' : ', unanswered') + (S.s1.mk[i] ? ', marked for review' : '') + '">' + (i + 1) + '</button>';
+  }).join('') + '</div><div class="legend"><span><i></i>Unanswered</span><span><i class="a"></i>Answered</span><span><i class="m"></i>Marked for review</span></div>';
+}
+function toQ(i){ S.s1.cur = i; save(); go('s1', true); window.scrollTo(0, 0); var s = el('stem'); if(s) s.focus({preventScroll:true}); }
+el('v-s1').onclick = function(e){
+  var t = e.target, i = S.s1.cur, b;
+  if((b = t.closest('.ch'))){ var j = +b.getAttribute('data-j'); S.s1.a[i] = j; delete S.s1.x[i + '-' + j]; save(); paintQ(); return; }
+  if((b = t.closest('.xo'))){ var k = i + '-' + b.getAttribute('data-x'); if(S.s1.x[k]) delete S.s1.x[k]; else { S.s1.x[k] = true; if(S.s1.a[i] === +b.getAttribute('data-x')) S.s1.a[i] = null; } save(); paintQ(); return; }
+  if(t.closest('#mk')){ S.s1.mk[i] = !S.s1.mk[i]; save(); paintQ(); return; }
+  if(t.closest('#bk')){ if(i > 0) toQ(i - 1); return; }
+  if(t.closest('#nx')){ if(i < N - 1) toQ(i + 1); else go('s1rev'); return; }
+  if(t.closest('#nv')){
+    var pop = el('pop'), open = pop.hidden;
+    if(open) pop.innerHTML = '<div class="card-label" style="margin:0">Questions 1–' + N + '</div>' + gridHTML('ngrid', i) + '<div class="btn-row"><button class="ghost" id="to-rev">Go to the Check Your Work page</button></div>';
+    pop.hidden = !open; el('nv').setAttribute('aria-expanded', open ? 'true' : 'false');
+    return;
+  }
+  if((b = t.closest('.nb'))){ toQ(+b.getAttribute('data-q')); return; }
+  if(t.closest('#to-rev')){ go('s1rev'); return; }
+};
+document.addEventListener('click', function(e){
+  var pop = el('pop'); if(pop && !pop.hidden && !e.target.closest('#pop') && !e.target.closest('#nv')){ pop.hidden = true; el('nv').setAttribute('aria-expanded', 'false'); }
+});
+document.addEventListener('keydown', function(e){
+  if(e.key !== 'Escape') return;
+  var pop = el('pop'); if(pop && !pop.hidden){ pop.hidden = true; el('nv').setAttribute('aria-expanded', 'false'); el('nv').focus(); return; }
+  if(!el('ref').hidden){ setRef(false); el('refb').focus(); }
+});
+
+/* ---------- Section I: check your work ---------- */
+function renderRev(){
+  var a = S.s1.a.filter(function(x){ return x != null; }).length, m = S.s1.mk.filter(Boolean).length;
+  el('v-s1rev').innerHTML = '<div class="view-h"><span class="tag">Section I</span><h2>Check your work</h2></div>' +
+    '<p>This page shows which questions you haven’t answered or marked for review. Select a number to go back to that question.</p>' +
+    '<p class="mono">Answered: ' + a + ' of ' + N + ' · Unanswered: ' + (N - a) + ' · Marked for review: ' + m + '</p>' +
+    gridHTML('rvgrid', -1) +
+    '<div class="btn-row"><button class="ghost" id="rv-back">← Back to Question ' + N + '</button><button id="rv-sub">Submit and see my results</button></div>' +
+    '<p class="smallprint">When you submit, you’ll see the correct answers, so your multiple-choice answers lock. This doesn’t affect the free response. Not ready? Switch to Free response at the top and come back later.</p>';
+}
+el('v-s1rev').onclick = function(e){
+  var b;
+  if((b = e.target.closest('.nb'))){ toQ(+b.getAttribute('data-q')); return; }
+  if(e.target.closest('#rv-back')){ toQ(N - 1); return; }
+  if(e.target.closest('#rv-sub')) submit1();
+};
+function submit1(){
+  var blank = N - S.s1.a.filter(function(x){ return x != null; }).length;
+  if(!confirm((blank ? 'You have ' + blank + ' unanswered question' + (blank > 1 ? 's' : '') + '. ' : '') + 'Submit the multiple choice and see the correct answers? Your answers will lock, but you can retake it.')) return;
+  S.s1.done = true; save(); go('r1');
+}
+function score1(){ return QS.reduce(function(t, q, i){ return t + (S.s1.a[i] === q.a ? 1 : 0); }, 0); }
+
+/* ---------- Section I: results ---------- */
+var filt = 'all';
+function renderR1(){
+  var sc = score1(), by = {};
+  Object.keys(TOPICS).forEach(function(t){ by[t] = [0, 0]; });
+  QS.forEach(function(q, i){ by[q.t][1]++; if(S.s1.a[i] === q.a) by[q.t][0]++; });
+  var h = '<div class="view-h"><span class="tag">Section I</span><h2>Your results</h2></div>' +
+    '<div class="big">' + sc + '<small>of ' + N + ' correct</small></div>' +
+    '<p class="mono" style="margin-top:8px">' + Math.round(sc / N * 100) + '%</p>' +
+    '<h3>By topic</h3><div class="tbl"><table><thead><tr><th>Topic</th><th class="r">Correct</th><th style="width:26%"></th><th>Review</th></tr></thead><tbody>' +
+    Object.keys(TOPICS).map(function(t){ var r = by[t]; return '<tr><td><b>' + t + '</b> ' + TOPICS[t][0] + '</td><td class="r mono">' + r[0] + ' of ' + r[1] + '</td><td><div class="tbar"><div style="width:' + (r[0] / r[1] * 100) + '%"></div></div></td><td><a href="' + topicURL(t) + '">Go to ' + t + '</a></td></tr>'; }).join('') +
+    '</tbody></table></div>' +
+    '<p class="smallprint">There’s no official way to turn a unit practice exam into a 1–5 AP score. Use the topics you missed to decide what to review.</p>' +
+    '<h3>Review every question</h3><div class="filt" role="group" aria-label="Show"><button data-f="all">All 30</button><button data-f="miss">Missed or unanswered</button><button data-f="mk">Marked for review</button></div><div id="r1-list"></div>' +
+    '<div class="btn-row"><button data-go="s2">' + (S.s2.done ? 'Free-response scoring' : S.s2.started ? 'Continue the free response' : 'Go to the free response') + ' →</button><button class="ghost" data-go="intro">Exam overview</button><button class="ghost" id="retake">Retake the multiple choice</button></div>';
+  el('v-r1').innerHTML = h; paintR1();
+}
+function paintR1(){
+  Array.prototype.forEach.call(el('v-r1').querySelectorAll('.filt button'), function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-f') === filt ? 'true' : 'false'); });
+  /* groups in exam order: a set's questions together, each stand-alone question on its own */
+  var groups = [];
+  QS.forEach(function(q, i){
+    var g = groups[groups.length - 1];
+    if(q.s >= 0 && g && g.s === q.s) g.qs.push(i); else groups.push({s:q.s, qs:[i]});
+  });
+  var out = '';
+  groups.forEach(function(g){
+    var qs = g.qs.filter(function(i){ var ok = S.s1.a[i] === QS[i].a; return filt === 'all' || (filt === 'miss' && !ok) || (filt === 'mk' && S.s1.mk[i]); });
+    if(!qs.length) return;
+    out += '<div class="rset">' + (g.s >= 0 ? '<details><summary>Show the information for Questions ' + setRange(g.s) + '</summary><div class="stim-body">' + SETS[g.s] + '</div></details>' : '') +
+      qs.map(function(i){
+        var q = QS[i], pick = S.s1.a[i], ok = pick === q.a;
+        return '<div class="rq"><div class="rh"><span>QUESTION ' + (i + 1) + ' · ' + q.t + ' ' + TOPICS[q.t][0] + '</span>' +
+          (pick == null ? '<span class="chip-na">Unanswered</span>' : ok ? '<span class="chip-ok">Correct</span>' : '<span class="chip-no">Incorrect</span>') + (S.s1.mk[i] ? '<span>⚑ marked</span>' : '') + '</div>' +
+          '<div class="stem">' + q.q + '</div>' +
+          q.c.map(function(c, j){ return '<div class="rc' + (j === q.a ? ' key' : j === pick ? ' pick' : '') + '"><span class="lt">' + L[j] + '</span>' + c +
+            (j === q.a ? '<span class="tagx">correct answer' + (ok ? ' · your answer' : '') + '</span>' : j === pick ? '<span class="tagx">your answer</span>' : '') + '</div>'; }).join('') +
+          '<p class="why">' + q.why + '</p></div>';
+      }).join('') + '</div>';
+  });
+  el('r1-list').innerHTML = out || '<p class="smallprint">Nothing to show here.</p>';
+}
+el('v-r1').onclick = function(e){
+  var b = e.target.closest('button'); if(!b) return;
+  if(b.hasAttribute('data-f')){ filt = b.getAttribute('data-f'); paintR1(); return; }
+  if(b.hasAttribute('data-go')){ go(b.getAttribute('data-go')); return; }
+  if(b.id === 'retake' && confirm('Clear your multiple-choice answers and take it again? Your free-response answers stay.')){ S.s1 = fresh().s1; filt = 'all'; lastSet = -2; save(); go('s1'); }
+};
+
+/* ---------- Section II ---------- */
+function partDone(p){ return !!(S.s2.r[p.id] || '').trim(); }
+function renderS2(){
+  var f = FRQ[S.s2.cur], last = S.s2.cur === FRQ.length - 1;
+  var h = '<div class="view-h"><span class="tag">Section II</span><h2>Free response</h2></div>' +
+    '<p class="smallprint" style="margin-top:0">Answer the parts in any order, and show your work for calculations. Your answers save as you type. On the AP Exam, Questions 1–3 are long (10 points each) and Questions 4–7 are short (4 points each); this practice exam has one long question and two short ones.</p>' +
+    '<div class="ftabs" role="group" aria-label="Questions">' + FRQ.map(function(x, k){ return '<button data-f="' + k + '" aria-pressed="' + (k === S.s2.cur) + '"' + (x.parts.every(partDone) ? ' class="done"' : '') + '>Question ' + x.n + '<small>' + x.kind + ' · ' + fpts(x) + ' points</small></button>'; }).join('') + '</div>' +
+    '<div class="fhead"><h3 id="fh" tabindex="-1">Question ' + f.n + ': ' + f.name + '</h3><span class="fmeta">' + f.kind + ' · ' + fpts(f) + ' points</span></div>' +
+    '<div class="fx"><div class="pane stim-p"><details open><summary>Information for Question ' + f.n + '</summary><div class="stim-body">' + f.stim + '</div></details></div><div class="pane">' +
+    f.parts.map(function(p){ var v = S.s2.r[p.id] || ''; return '<div class="part"><p class="pq"><span class="pl">(' + p.l + ')</span>' + p.q + ' <span class="pts">' + p.pts.length + ' point' + (p.pts.length > 1 ? 's' : '') + '</span></p>' +
+      '<textarea data-id="' + p.id + '" aria-label="Question ' + f.n + ', part ' + p.l + ' response" spellcheck="true">' + escT(v) + '</textarea><div class="wc" id="wc-' + p.id + '">' + words(v) + ' words</div></div>'; }).join('') +
+    '</div></div>' +
+    '<div class="xnav"><button class="ghost" id="fb"' + (S.s2.cur === 0 ? ' style="visibility:hidden"' : '') + '>← Question ' + (S.s2.cur ? FRQ[S.s2.cur - 1].n : '') + '</button><span></span>' +
+    (last ? '<button id="f-sub">Submit and see the scoring guidelines</button>' : '<button id="fn">Question ' + FRQ[S.s2.cur + 1].n + ' →</button>') + '</div>';
+  el('v-s2').innerHTML = h;
+}
+function toF(k){ S.s2.cur = k; save(); go('s2', true); window.scrollTo(0, 0); el('fh').focus({preventScroll:true}); }
+el('v-s2').oninput = function(e){
+  var t = e.target; if(t.tagName !== 'TEXTAREA') return;
+  var id = t.getAttribute('data-id'); S.s2.r[id] = t.value; save();
+  el('wc-' + id).textContent = words(t.value) + ' words';
+  var f = FRQ[S.s2.cur], tab = el('v-s2').querySelector('.ftabs button[data-f="' + S.s2.cur + '"]'); if(tab) tab.classList.toggle('done', f.parts.every(partDone));
+};
+el('v-s2').onclick = function(e){
+  var b = e.target.closest('button'); if(!b) return;
+  if(b.hasAttribute('data-f')){ toF(+b.getAttribute('data-f')); return; }
+  if(b.id === 'fb' && S.s2.cur > 0){ toF(S.s2.cur - 1); return; }
+  if(b.id === 'fn'){ toF(S.s2.cur + 1); return; }
+  if(b.id === 'f-sub') submit2();
+};
+function submit2(){
+  var blank = PARTS.filter(function(p){ return !partDone(p); }).length;
+  if(!confirm((blank ? 'You left ' + blank + ' part' + (blank > 1 ? 's' : '') + ' blank. ' : '') + 'Submit the free response and see the scoring guidelines? Your responses will lock.')) return;
+  S.s2.done = true; save(); go('r2');
+}
+
+/* ---------- Section II: scoring guidelines ---------- */
+function pts2(){
+  var n = 0, any = false;
+  PARTS.forEach(function(p){ p.pts.forEach(function(_, k){ var v = S.s2.pts[p.id + '-' + k]; if(v !== undefined) any = true; if(v) n++; }); });
+  return {n:n, checked:any};
+}
+function renderR2(){
+  var h = '<div class="view-h"><span class="tag">Section II</span><h2>Score your responses</h2></div>' +
+    '<p>Read each response next to its scoring guideline and check the points it earns. Be strict: a point needs everything the guideline asks for, and each point is all or nothing. Where a later part uses an earlier answer, it can still earn the point if the work is right for the value you used.</p>' +
+    '<p class="ftotal" id="ftotal" aria-live="polite"></p>' +
+    '<div class="btn-row noprint"><button id="copy">Copy my responses</button><button class="ghost" id="print">Print</button><button class="ghost" data-go="intro">Exam overview</button></div>' +
+    FRQ.map(function(f){
+      return '<div class="fres"><div class="fhead"><h3>Question ' + f.n + ': ' + f.name + '</h3><span class="fmeta">' + f.kind + ' · ' + fpts(f) + ' points</span></div>' +
+        '<div class="rset" style="border:none;padding-top:8px"><details><summary>Show the information for Question ' + f.n + '</summary><div class="stim-body">' + f.stim + '</div></details></div>' +
+        f.parts.map(function(p){
+          var v = (S.s2.r[p.id] || '').trim();
+          return '<div class="part"><p class="pq"><span class="pl">(' + p.l + ')</span>' + p.q + '</p>' +
+            '<div class="resp' + (v ? '' : ' empty') + '">' + (v ? escT(v) : 'No response') + '</div>' +
+            '<div class="guide"><div class="gh"><span>Scoring guideline · ' + p.pts.length + ' point' + (p.pts.length > 1 ? 's' : '') + '</span><a href="' + topicURL(p.t) + '">Review ' + p.t + ' ' + TOPICS[p.t][0] + '</a></div>' +
+            p.pts.map(function(pt, k){
+              var id = p.id + '-' + k;
+              return '<p>' + pt.earn + '</p><ul><li><b>Example:</b> ' + pt.ex + '</li><li><b>Doesn’t earn it:</b> ' + pt.no + '</li></ul>' +
+                '<label class="pt"><input type="checkbox" data-pt="' + id + '"' + (S.s2.pts[id] ? ' checked' : '') + '><span>' + (p.pts.length > 1 ? pt.n + ': my response earns this point' : 'My response earns this point') + '</span></label>';
+            }).join('') + '</div></div>';
+        }).join('') + '</div>';
+    }).join('');
+  el('v-r2').innerHTML = h; paintTotal();
+}
+function paintTotal(){ var p = pts2(); el('ftotal').textContent = 'Self-score: ' + p.n + ' of ' + MAXPTS + ' points'; }
+el('v-r2').onchange = function(e){ var t = e.target; if(!t.hasAttribute('data-pt')) return; S.s2.pts[t.getAttribute('data-pt')] = t.checked; save(); paintTotal(); };
+function plain(){
+  var p = pts2(), lines = ['AP Chemistry · Unit 5 Practice Exam · Section II responses', 'Self-score: ' + p.n + ' of ' + MAXPTS + ' points', ''];
+  FRQ.forEach(function(f){
+    lines.push('QUESTION ' + f.n + ': ' + f.name.toUpperCase() + ' (' + f.kind.toLowerCase() + ', ' + fpts(f) + ' points)');
+    f.parts.forEach(function(pt){
+      var got = pt.pts.filter(function(_, k){ return S.s2.pts[pt.id + '-' + k]; }).length;
+      lines.push('(' + pt.l + ') ' + strip(pt.q) + '  [' + got + ' of ' + pt.pts.length + ']');
+      lines.push((S.s2.r[pt.id] || '').trim() || '(no response)'); lines.push('');
+    });
+  });
+  return lines.join('\n');
+}
+el('v-r2').onclick = function(e){
+  var b = e.target.closest('button'); if(!b) return;
+  if(b.id === 'print'){ window.print(); return; }
+  if(b.hasAttribute('data-go')){ go(b.getAttribute('data-go')); return; }
+  if(b.id === 'copy'){
+    var text = plain();
+    function fallback(){ var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch(err){} document.body.removeChild(ta); toast(ok ? 'Copied. Paste your responses wherever your teacher wants them.' : 'Couldn’t copy. Use Print instead.'); }
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){ toast('Copied. Paste your responses wherever your teacher wants them.'); }, fallback);
+    else fallback();
+  }
+};
+
+go(S.view || 'intro', true);
+</script>
+</body>
+</html>
