@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 4 Practice Exam — Moles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#131E1D; --ink2:#3B4A48; --mute:#5F6D6B;
+  --wash:#E3E9E8; --card:#FBFCFB; --line:#C9D3D1; --line-soft:#E0E7E6;
+  --water:#12727F; --water-dk:#0B4E58; --water-lite:#BFDEE2;
+  --brass:#9A6E22; --brass-lite:#F5E9CF;
+  --ok:#26694A; --ok-bg:#E4F0E8;
+  --no:#A93A2A; --no-bg:#F7E6E2;
+  --lcd-ink:#BFEFD0;
+  --display:"Instrument Serif",Georgia,serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wash);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+
+.bar{position:sticky;top:0;z-index:50;background:rgba(227,233,232,.93);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:880px;margin:0 auto;padding:10px 20px;display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap}
+.bar-title{font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.bar-sub{font-family:var(--mono);font-size:11.5px;color:var(--mute);letter-spacing:.02em}
+.bar-score{font-family:var(--mono);font-size:12px;color:var(--water-dk);font-variant-numeric:tabular-nums}
+.bar button.pt-btn{margin-left:auto;font-size:12px;padding:5px 10px}
+.pt-panel{border-top:1px solid var(--line);background:var(--wash);max-height:min(64vh,560px);overflow:auto}
+.pt-panel-in{max-width:880px;margin:0 auto;padding:6px 20px 16px}
+
+header.hero{padding:64px 0 36px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--water-dk)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(42px,7.4vw,74px);line-height:1;margin:16px 0 0;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--water-dk)}
+.lede{font-size:clamp(18px,2.3vw,21px);max-width:50ch;color:var(--ink2);margin:20px 0 0}
+
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:28px 0 0}
+@media (max-width:820px){ .how{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:480px){ .how{grid-template-columns:1fr} }
+.how div{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px 16px;font-size:15px;color:var(--ink2)}
+.how b{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--water-dk);font-weight:500;margin-bottom:4px}
+
+.jump{display:flex;gap:8px;flex-wrap:wrap;padding:28px 0 8px}
+.jump a{font-family:var(--mono);font-size:12px;text-decoration:none;color:var(--ink2);border:1px solid var(--line);background:var(--card);border-radius:3px;padding:5px 10px}
+.jump a:hover{border-color:var(--water);color:var(--water-dk)}
+
+section{padding:40px 0 16px;border-top:1px solid var(--line);scroll-margin-top:56px}
+.sec-head{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
+.tasktag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--water-dk);background:var(--water-lite);border-radius:2px;padding:3px 7px;white-space:nowrap}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,4.4vw,40px);line-height:1.08;margin:0;letter-spacing:-.01em}
+.sec-link{font-size:14.5px;color:var(--mute);margin:6px 0 0}
+p{margin:14px 0}
+a{color:var(--water-dk)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.smallprint{font-size:14.5px;color:var(--mute)}
+
+/* one card per question */
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:20px 22px;margin:18px 0;scroll-margin-top:64px}
+.qcard.right{border-left:3px solid var(--ok)}
+.qcard.wrong{border-left:3px solid var(--no)}
+.qhead{display:flex;gap:10px;align-items:baseline;margin-bottom:6px}
+.qnum{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--water-dk);white-space:nowrap}
+.qkind{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-left:auto;white-space:nowrap}
+.qcard.frq .qkind{color:var(--brass)}
+.stem{font-weight:500;margin:0 0 12px;line-height:1.75}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:10px 14px;font-family:var(--body);font-size:16px;cursor:pointer;line-height:1.7}
+.opt:hover{border-color:var(--water);background:#fff;color:var(--ink)}
+.opt .letter{font-family:var(--mono);font-size:13px;color:var(--mute);margin-right:8px}
+.opt.picked-yes{background:var(--ok-bg);border-color:var(--ok)}
+.opt.picked-no{background:var(--no-bg);border-color:var(--no)}
+.opt.reveal{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.opt[disabled]{cursor:default;opacity:.94}
+
+button{font-family:var(--mono);font-size:13px;letter-spacing:.03em;cursor:pointer;background:var(--ink);color:#F6F8F7;border:1px solid var(--ink);border-radius:3px;padding:9px 15px}
+button:hover{background:var(--water-dk);border-color:var(--water-dk)}
+button.ghost{background:transparent;color:var(--ink2);border-color:var(--line)}
+button.ghost:hover{background:var(--line-soft);color:var(--ink);border-color:var(--water)}
+button[disabled]{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2.5px solid var(--water);outline-offset:2px}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+
+input[type=text]{font-family:var(--mono);font-size:18px;font-variant-numeric:tabular-nums;border:1px solid #93A5A2;border-radius:3px;padding:8px 10px;background:#fff;color:var(--ink);box-shadow:inset 0 1px 3px rgba(19,30,29,.12)}
+input[type=text][disabled]{background:var(--line-soft);color:var(--ink2)}
+input.num{width:150px}
+input.fx-in{width:240px}
+.field{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.field label{font-size:15px;color:var(--ink2);min-width:150px}
+.unit-tag{font-family:var(--mono);font-size:15px;color:var(--mute)}
+::placeholder{font-family:var(--body);font-style:italic;font-size:14.5px;color:#7F8D8B;opacity:1}
+.typing-tip{font-size:14px;color:var(--mute);margin:8px 0 0}
+.typing-tip kbd{font-family:var(--mono);font-size:13px;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:3px;padding:1px 5px}
+.fx-prev{font-size:14.5px;color:var(--mute);min-height:1.6em}
+.fx-prev b{font-family:var(--body);font-size:20px;font-weight:600;color:var(--ink)}
+
+/* number × 10^power */
+.sci{display:inline-flex;align-items:flex-start;gap:6px}
+.sci input.ca{width:118px}
+.sci .x10{font-family:var(--mono);font-size:18px;color:var(--ink2);padding-top:10px;white-space:nowrap}
+.sci input.ce{width:74px;font-size:15px;padding:5px 8px;margin-top:-7px}
+.sci input.ce::placeholder{font-size:13.5px}
+
+.fb{margin-top:14px;padding:12px 15px;border-radius:3px;font-size:15.5px;display:none;line-height:1.7}
+.fb.show{display:block}
+.fb.good{background:var(--ok-bg);border-left:3px solid var(--ok);color:#1B4E36}
+.fb.bad{background:var(--no-bg);border-left:3px solid var(--no);color:#7E2A1D}
+.fb.hint{background:var(--line-soft);border-left:3px solid var(--water);color:var(--ink2)}
+.fb b{font-weight:600}
+.fb p{margin:0}
+.fb p+p{margin-top:8px}
+.work{font-family:var(--mono);font-size:14.5px;line-height:1.7;margin:8px 0 0;padding:8px 12px;background:rgba(255,255,255,.6);border-radius:3px;color:var(--ink)}
+.work div+div{margin-top:6px}
+.work-lab{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin:10px 0 0}
+
+/* chemistry text */
+.eq{font-family:var(--mono);font-size:1.02em}
+.st{font-size:.68em;color:var(--mute);font-weight:400}
+.co{color:var(--water-dk)}
+.opx{color:var(--mute);margin:0 .05em}
+.nw{white-space:nowrap}
+
+/* factor-label fractions */
+.ifrac{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;vertical-align:middle;font-family:var(--mono);font-size:14.5px;font-variant-numeric:tabular-nums;line-height:1.5}
+.ifrac>span{padding:1px 6px;white-space:nowrap}
+.ifrac>span:first-child{border-bottom:2px solid var(--ink)}
+.ichain{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:var(--mono);font-size:14.5px;font-variant-numeric:tabular-nums;vertical-align:middle}
+.ichain .x{color:var(--mute)}
+.ichain .ifrac{font-size:13.5px}
+.opt .ifrac{font-size:15px}
+.opt.opt-row{display:flex;align-items:center}
+.opt.opt-row .letter{flex:none}
+.opt.opt-row .ichain{flex:1 1 auto;min-width:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* periodic table */
+.tile{position:relative;width:118px;height:136px;background:#fff;border:2px solid var(--ink);border-radius:5px;font-family:var(--body);text-align:center}
+.tile .tz{position:absolute;top:8px;left:11px;font-family:var(--mono);font-size:16px;color:var(--ink2);line-height:1.1}
+.tile .ts{display:block;font-size:44px;font-weight:600;line-height:1;padding-top:32px}
+.tile .tn{display:block;font-size:14px;color:var(--ink2);margin-top:4px}
+.tile .tm{display:inline-block;font-family:var(--mono);font-size:16px;color:var(--ok);background:var(--ok-bg);border-radius:3px;padding:0 6px;margin-top:4px}
+.pt-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;margin-top:6px}
+.pt{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));grid-template-rows:repeat(7,auto) 10px auto auto;gap:2px;min-width:640px}
+.pt .el{font-family:var(--mono);padding:3px 0 2px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:2px;text-align:center;line-height:1.15;letter-spacing:0;min-width:0}
+.pt .el:hover{border-color:var(--water);background:#F2F8F8;color:var(--ink)}
+.pt .el .z{display:block;font-size:8.5px;color:var(--mute)}
+.pt .el .s{display:block;font-family:var(--body);font-weight:600;font-size:13.5px}
+.pt .el .m{display:block;font-size:8.5px;color:var(--ink2)}
+.pt .el.rad{background:#EEF2F1}
+.pt .el.rad .s{color:var(--ink2)}
+.pt .el.on,.pt .el.on:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.pt .el.on .z,.pt .el.on .m{color:var(--lcd-ink)}
+.pt .gap{font-family:var(--mono);font-size:9px;color:var(--mute);display:flex;align-items:center;justify-content:center;border:1px dashed var(--line);border-radius:2px;text-align:center;line-height:1.1}
+.pt-detail{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.pt-facts{font-size:15.5px;min-width:0}
+.pt-facts .mm{font-family:var(--mono);font-size:clamp(22px,4vw,28px);font-weight:500;color:var(--ok)}
+.pt-facts p{margin:6px 0}
+.pt-facts .aside{font-size:14.5px;color:var(--mute)}
+
+/* results */
+.results{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px;margin:24px 0}
+.big-score{font-family:var(--mono);font-size:clamp(34px,7vw,52px);font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+.big-score small{font-size:.38em;color:var(--mute);font-weight:400;margin-left:8px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:18px 0 6px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line-soft)}
+th{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);font-weight:500}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td .tag-ok{color:var(--ok);font-weight:600}
+td .tag-no{color:var(--no);font-weight:600}
+
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:14.5px}
+.next{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;background:var(--ink);color:#EDF2F1;border-radius:4px;padding:22px 24px;margin:34px 0 0}
+.next p{margin:0;font-size:16px;color:#C3D0CE}
+.next .nt{font-family:var(--display);font-size:26px;color:#fff;margin:0 0 4px}
+.next a{font-family:var(--mono);font-size:13px;text-decoration:none;background:#F6F8F7;color:var(--ink);border-radius:3px;padding:10px 16px;white-space:nowrap}
+.next a:hover{background:var(--water-lite)}
+
+@media (max-width:600px){
+  body{font-size:16px}
+  .bar-sub{display:none}
+  .bar-score{width:100%}
+  .qcard{padding:16px}
+  .results{padding:16px}
+  .field label{min-width:auto;flex:1 1 100%}
+  .pt-detail{grid-template-columns:1fr}
+  th,td{padding:7px 6px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .fb.show{animation:pop .18s ease-out}
+  @keyframes pop{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+
+<nav class="bar" aria-label="Exam">
+  <div class="bar-in">
+    <span class="bar-title">Unit 4 Practice Exam</span>
+    <span class="bar-sub">30 questions · all seven topics</span>
+    <button type="button" class="ghost pt-btn" id="pt-btn" aria-expanded="false" aria-controls="pt-panel">Periodic table</button>
+    <span class="bar-score" id="bar-score" aria-live="polite"></span>
+  </div>
+  <div class="pt-panel" id="pt-panel" hidden>
+    <div class="pt-panel-in" id="pt-host"></div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Unit 4 · Practice exam</div>
+  <h1>All of Unit 4, in <em>one</em> sitting.</h1>
+  <p class="lede">Thirty questions covering all seven topics, from the mole to stoichiometry. Most are multiple choice, and each part ends with a free-response problem. Every answer is checked as soon as you give it, with an explanation, so you’ll know exactly what to go back and study.</p>
+  <div class="how">
+    <div><b>Have out</b>A calculator and a periodic table. The Periodic table button at the top opens one with the same molar masses as the unit pages.</div>
+    <div><b>Multiple choice</b>23 questions. Click an answer. You get one try, then it shows the right answer and why.</div>
+    <div><b>Free response</b>7 problems, one at the end of each part. Work it out on paper, type your answer, and press Check. You get one check, then you see the full worked solution.</div>
+    <div><b>At the end</b>Your score by topic, with a link to the page to review for anything you missed. Your answers stay saved in this browser until you clear them.</div>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Jump to a topic" id="jump"></nav>
+
+<div id="exam"></div>
+
+<section id="results">
+  <div class="sec-head"><span class="tasktag">Your results</span><h2>How you did</h2></div>
+  <div class="results">
+    <div class="big-score" id="r-total"></div>
+    <p class="smallprint" id="r-note" style="margin-bottom:0"></p>
+    <table>
+      <thead><tr><th>Topic</th><th>Correct</th><th>Next step</th></tr></thead>
+      <tbody id="r-body"></tbody>
+    </table>
+    <div class="btn-row">
+      <button type="button" class="ghost" id="r-reset">Clear my answers and start over</button>
+    </div>
+  </div>
+
+  <div class="next">
+    <div>
+      <div class="nt">Unit 4 — Moles</div>
+      <p>Go back to any topic page to review and practice more.</p>
+    </div>
+    <a href="/chemistry/moles/">&#8592; Back to Unit 4</a>
+  </div>
+</section>
+
+<footer>
+  <p>Unit 4 practice exam: the mole, molar mass and molar volume, percent composition, empirical and molecular formulas, hydrates, mole ratios and stoichiometry. Element data are standard atomic weights rounded to two decimal places, and gases at STP use 22.4 L/mol.</p>
+  <p><a href="/chemistry/moles/stoichiometry/">&#8592; Page 7: Stoichiometry</a> &nbsp;·&nbsp; <a href="/chemistry/moles/">Unit 4 — Moles</a></p>
+</footer>
+
+</div><!-- /wrap -->
+
+<script>
+/* =========================================================
+   helpers
+   ========================================================= */
+function el(id){ return document.getElementById(id); }
+function each(list, fn){ Array.prototype.forEach.call(list, fn); }
+function setFb(node,kind,html){ node.className = 'fb show ' + kind; node.innerHTML = html; }
+function hideFb(node){ node.className = 'fb'; node.innerHTML = ''; }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/*CORE-START*/
+/* =========================================================
+   core: elements, formulas, numbers (no DOM)
+   ========================================================= */
+/* symbol, name, standard atomic weight to 2 decimals ; (n) = mass number of a long-lived isotope, no stable isotopes */
+var EL_DATA = 'H,Hydrogen,1.01;He,Helium,4.00;Li,Lithium,6.94;Be,Beryllium,9.01;B,Boron,10.81;C,Carbon,12.01;N,Nitrogen,14.01;O,Oxygen,16.00;F,Fluorine,19.00;Ne,Neon,20.18;Na,Sodium,22.99;Mg,Magnesium,24.31;Al,Aluminum,26.98;Si,Silicon,28.09;P,Phosphorus,30.97;S,Sulfur,32.06;Cl,Chlorine,35.45;Ar,Argon,39.95;K,Potassium,39.10;Ca,Calcium,40.08;Sc,Scandium,44.96;Ti,Titanium,47.87;V,Vanadium,50.94;Cr,Chromium,52.00;Mn,Manganese,54.94;Fe,Iron,55.85;Co,Cobalt,58.93;Ni,Nickel,58.69;Cu,Copper,63.55;Zn,Zinc,65.38;Ga,Gallium,69.72;Ge,Germanium,72.63;As,Arsenic,74.92;Se,Selenium,78.97;Br,Bromine,79.90;Kr,Krypton,83.80;Rb,Rubidium,85.47;Sr,Strontium,87.62;Y,Yttrium,88.91;Zr,Zirconium,91.22;Nb,Niobium,92.91;Mo,Molybdenum,95.95;Tc,Technetium,(98);Ru,Ruthenium,101.07;Rh,Rhodium,102.91;Pd,Palladium,106.42;Ag,Silver,107.87;Cd,Cadmium,112.41;In,Indium,114.82;Sn,Tin,118.71;Sb,Antimony,121.76;Te,Tellurium,127.60;I,Iodine,126.90;Xe,Xenon,131.29;Cs,Cesium,132.91;Ba,Barium,137.33;La,Lanthanum,138.91;Ce,Cerium,140.12;Pr,Praseodymium,140.91;Nd,Neodymium,144.24;Pm,Promethium,(145);Sm,Samarium,150.36;Eu,Europium,151.96;Gd,Gadolinium,157.25;Tb,Terbium,158.93;Dy,Dysprosium,162.50;Ho,Holmium,164.93;Er,Erbium,167.26;Tm,Thulium,168.93;Yb,Ytterbium,173.05;Lu,Lutetium,174.97;Hf,Hafnium,178.49;Ta,Tantalum,180.95;W,Tungsten,183.84;Re,Rhenium,186.21;Os,Osmium,190.23;Ir,Iridium,192.22;Pt,Platinum,195.08;Au,Gold,196.97;Hg,Mercury,200.59;Tl,Thallium,204.38;Pb,Lead,207.2;Bi,Bismuth,208.98;Po,Polonium,(209);At,Astatine,(210);Rn,Radon,(222);Fr,Francium,(223);Ra,Radium,(226);Ac,Actinium,(227);Th,Thorium,232.04;Pa,Protactinium,231.04;U,Uranium,238.03;Np,Neptunium,(237);Pu,Plutonium,(244);Am,Americium,(243);Cm,Curium,(247);Bk,Berkelium,(247);Cf,Californium,(251);Es,Einsteinium,(252);Fm,Fermium,(257);Md,Mendelevium,(258);No,Nobelium,(259);Lr,Lawrencium,(262);Rf,Rutherfordium,(267);Db,Dubnium,(268);Sg,Seaborgium,(269);Bh,Bohrium,(270);Hs,Hassium,(269);Mt,Meitnerium,(278);Ds,Darmstadtium,(281);Rg,Roentgenium,(282);Cn,Copernicium,(285);Nh,Nihonium,(286);Fl,Flerovium,(289);Mc,Moscovium,(290);Lv,Livermorium,(293);Ts,Tennessine,(294);Og,Oganesson,(294)';
+var ELEMENTS = EL_DATA.split(';').map(function(r, i){
+  var p = r.split(','), br = p[2].charAt(0) === '(';
+  return { sym:p[0], name:p[1], z:i + 1, ms:p[2], M:parseFloat(br ? p[2].slice(1) : p[2]), br:br };
+});
+var EL = {};
+ELEMENTS.forEach(function(e){ EL[e.sym] = e; });
+var DIATOMIC = { H:1, N:1, O:1, F:1, Cl:1, Br:1, I:1 };
+function plainDigits(s){ return String(s).replace(/[₀-₉]/g, function(ch){ return String(ch.charCodeAt(0) - 0x2080); }); }
+
+/* parseFormula('Ca(NO3)2') -> { ok, f, counts:{Ca:1,N:2,O:6} } or { ok:false, err } ; same rules as the unit pages */
+function parseFormula(str){
+  var s = plainDigits(str).replace(/\s+/g, ''), i = 0;
+  if(!s) return { ok:false, err:'nothing in it' };
+  function num(){
+    var m = /^\d+/.exec(s.slice(i));
+    if(!m) return 1;
+    i += m[0].length;
+    var n = parseInt(m[0], 10);
+    if(n === 0) throw 'a subscript of 0';
+    if(m[0].charAt(0) === '0') throw 'a subscript that starts with 0. If you meant the letter O, type a capital O';
+    return n;
+  }
+  function group(depth){
+    var items = [];
+    while(i < s.length){
+      var ch = s.charAt(i);
+      if(ch === '(' || ch === '['){
+        var close = ch === '(' ? ')' : ']';
+        i++;
+        var inner = group(depth + 1);
+        if(s.charAt(i) !== close) throw (s.charAt(i) ? 'brackets that don’t match' : 'a parenthesis that never closes');
+        i++;
+        var k = num();
+        if(!inner.length) throw 'empty parentheses';
+        inner.forEach(function(o){ o.n *= k; });
+        items = items.concat(inner);
+      } else if(ch === ')' || ch === ']'){
+        if(depth === 0) throw 'an extra closing parenthesis';
+        return items;
+      } else if(/[A-Z]/.test(ch)){
+        var sym = ch; i++;
+        if(/[a-z]/.test(s.charAt(i))){ sym += s.charAt(i); i++; }
+        if(!EL[sym]) throw '“' + sym + '”, which isn’t an element symbol';
+        items.push({ el:sym, n:num() });
+      } else if(/[a-z]/.test(ch)){
+        throw 'a lowercase “' + ch + '”. Element symbols start with a capital letter';
+      } else if(/\d/.test(ch)){
+        throw 'a number in front. Leave out coefficients and type just the formula';
+      } else {
+        throw 'the character “' + ch + '”';
+      }
+    }
+    if(depth > 0) throw 'a parenthesis that never closes';
+    return items;
+  }
+  try {
+    var counts = {};
+    group(0).forEach(function(o){ counts[o.el] = (counts[o.el] || 0) + o.n; });
+    return { ok:true, f:s, counts:counts };
+  } catch(e){
+    return { ok:false, err:String(e) };
+  }
+}
+function sameCounts(a, b){
+  var ka = Object.keys(a), kb = Object.keys(b);
+  return ka.length === kb.length && ka.every(function(s){ return a[s] === b[s]; });
+}
+/* b is a whole-number multiple (k > 1) of a -> k, else 0 */
+function multipleOf(a, b){
+  var ka = Object.keys(a);
+  if(ka.length !== Object.keys(b).length || !ka.every(function(s){ return b[s]; })) return 0;
+  var k = b[ka[0]] / a[ka[0]];
+  return k > 1 && Math.round(k) === k && ka.every(function(s){ return a[s] * k === b[s]; }) ? k : 0;
+}
+
+var DOT = /[·.•*⋅∙]/;
+/* 'CuSO4.5H2O' -> { ok, salt:'CuSO4', pf, x:5 } or { ok:false, code, err } */
+function parseHydrate(raw){
+  var s = plainDigits(String(raw || '')).replace(/\s+/g, '');
+  if(!s) return { ok:false, code:'empty' };
+  var parts = s.split(DOT);
+  if(parts.length === 1) return { ok:false, code:'noDot' };
+  if(parts.length > 2 || !parts[0]) return { ok:false, code:'form' };
+  var pf = parseFormula(parts[0]);
+  if(!pf.ok) return { ok:false, code:'parse', err:pf.err };
+  var m = /^(\d*)H2O$/.exec(parts[1]);
+  if(!m) return { ok:false, code:'water' };
+  var x = m[1] ? parseInt(m[1], 10) : 1;
+  if(x < 1) return { ok:false, code:'water' };
+  return { ok:true, salt:parts[0], pf:pf, x:x };
+}
+
+/* a typed number: '3.58', '3.58 g', '46.65%', '1.26 mol Cl2', '8.7e1' -> number or NaN */
+function parseNum(str){
+  var s = String(str == null ? '' : str).replace(/,/g,'').replace(/[−–]/g,'-').trim();
+  var m = /^([-+]?(?:\d+\.?\d*|\.\d+))\s*(?:[eE]\s*([-+]?\d+)|[x×*·]\s*10\s*(?:\^|\*\*)\s*\(?\s*([-+]?\d+)\s*\)?)?(.*)$/.exec(s);
+  if(!m) return NaN;
+  var rest = m[4].trim();
+  if(rest && !/^[A-Za-z%µ]/.test(rest)) return NaN;
+  return parseFloat(m[1] + 'e' + (m[2] || m[3] || '0'));
+}
+/* [number] × 10^[power] ; the number box also takes 3.24e23 or 3.24x10^23, and an empty power box means no power of ten */
+function readSci(a, e){
+  a = String(a == null ? '' : a).replace(/,/g,'').replace(/[−–]/g,'-').trim();
+  e = String(e == null ? '' : e).replace(/[−–]/g,'-').replace(/\s+/g,'');
+  if(a === '') return { v:NaN, why:'empty' };
+  var m = /^([-+]?(?:\d+\.?\d*|\.\d+))\s*(?:[eE]\s*([-+]?\d+)|[x×*·]\s*10\s*(?:\^|\*\*)\s*\(?\s*([-+]?\d+)\s*\)?)?\s*(?:[A-Za-z]+)?$/.exec(a);
+  if(!m) return { v:NaN, why:'num' };
+  var p = parseInt(m[2] || m[3] || '0', 10);
+  if(e !== ''){ if(!/^[-+]?\d+$/.test(e)) return { v:NaN, why:'pow' }; p += parseInt(e, 10); }
+  return { v:parseFloat(m[1] + 'e' + p) };
+}
+/* right within 1%, like the practice sections ; q.tolAbs for percents (within 0.1, like page 3) */
+function within(x, v, q){
+  if(!isFinite(x)) return false;
+  var tol = q.tolAbs != null ? q.tolAbs + 1e-9 : Math.abs(v) * 0.01 + 1e-12;
+  return Math.abs(x - v) <= tol;
+}
+/*CORE-END*/
+
+/* =========================================================
+   rendering chemistry
+   ========================================================= */
+/* 'Na2CO3·10H2O' -> Na<sub>2</sub>CO<sub>3</sub>·10H<sub>2</sub>O : the number after a dot counts waters, so it stays full size */
+function fHtml(f){
+  return String(f).split('·').map(function(part, i){
+    var m = i > 0 ? /^(\d*)(.*)$/.exec(part) : ['', '', part];
+    return m[1] + esc(m[2]).replace(/(\d+)/g, '<sub>$1</sub>');
+  }).join('·');
+}
+/* 'Fe2O3(s)' or '2H2O(l)' -> html */
+function termHtml(t){
+  var m = /^(\d*)(.+?)(?:\((s|l|g|aq)\))?$/.exec(t.trim());
+  if(!m) return esc(t);
+  return (m[1] ? '<span class="co">' + m[1] + '</span>' : '') + fHtml(m[2]) + (m[3] ? '<span class="st">(' + m[3] + ')</span>' : '');
+}
+function eqHtml(src){
+  var sides = src.split('->');
+  /* each term stays on one line; an equation may wrap between terms on a narrow screen */
+  function side(x){ return x.trim().split(/\s\+\s/).map(function(t){ return '<span class="nw">' + termHtml(t) + '</span>'; }).join(' <span class="opx">+</span> '); }
+  return '<span class="eq">' + side(sides[0]) + (sides.length > 1 ? ' <span class="opx">→</span> ' + side(sides[1]) : '') + '</span>';
+}
+/* {{equation}}  [[formula(state)]] */
+function fmt(s){
+  return String(s).replace(/\{\{([^}]+)\}\}/g, function(_, x){ return eqHtml(x); })
+                  .replace(/\[\[([^\]]+)\]\]/g, function(_, x){ return '<span class="eq nw">' + termHtml(x) + '</span>'; });
+}
+/* factor-label pieces: a fraction, and a chain of them */
+function fr(top, bottom){ return '<span class="ifrac"><span>' + top + '</span><span class="sr"> over </span><span>' + bottom + '</span></span>'; }
+function chain(start, fracs, end){
+  return '<span class="ichain"><span>' + start + '</span>' + fracs.map(function(f){ return '<span class="x">×</span>' + f; }).join('') +
+    (end ? '<span class="x">=</span><span>' + end + '</span>' : '') + '</span>';
+}
+var AV = '6.02 × 10<sup>23</sup>';
+
+/* =========================================================
+   periodic table (same tiles and masses as the unit pages)
+   ========================================================= */
+function ptPos(z){
+  if(z === 1) return [1, 1];
+  if(z === 2) return [1, 18];
+  if(z <= 10) return [2, z <= 4 ? z - 2 : z + 8];
+  if(z <= 18) return [3, z <= 12 ? z - 10 : z];
+  if(z <= 36) return [4, z - 18];
+  if(z <= 54) return [5, z - 36];
+  if(z <= 56) return [6, z - 54];
+  if(z <= 71) return [9, z - 54];
+  if(z <= 86) return [6, z - 68];
+  if(z <= 88) return [7, z - 86];
+  if(z <= 103) return [10, z - 86];
+  return [7, z - 100];
+}
+function tileHTML(e){
+  return '<div class="tile" aria-hidden="true"><span class="tz">' + e.z + '</span><span class="ts">' + e.sym + '</span><span class="tn">' + e.name + '</span><span class="tm">' + e.ms + '</span></div>';
+}
+function ptFacts(e){
+  if(e.br) return '<p><b>' + e.name + '</b> has no stable isotopes. The number in parentheses, ' + e.ms + ', is the mass number of a long-lived isotope, not an average. You won’t need these.</p>';
+  var h = '<div class="mm">' + e.ms + ' g/mol</div><p>1 mol ' + e.sym + ' atoms = <b>' + e.ms + ' g</b></p>';
+  if(DIATOMIC[e.sym]) h += '<p class="aside">' + e.name + ' gas is ' + e.sym + '₂ molecules, ' + (2 * e.M).toFixed(2) + ' g/mol. In a compound you count single ' + e.sym + ' atoms, so use ' + e.ms + ' g/mol.</p>';
+  return h;
+}
+function buildPT(host){
+  var cells = '';
+  ELEMENTS.forEach(function(e){
+    var p = ptPos(e.z);
+    cells += '<button type="button" class="el' + (e.br ? ' rad' : '') + '" data-s="' + e.sym + '" style="grid-row:' + p[0] + ';grid-column:' + p[1] + '" aria-label="' + e.name + ', ' + (e.br ? 'no stable isotopes' : e.ms + ' grams per mole') + '">' +
+      '<span class="z">' + e.z + '</span><span class="s">' + e.sym + '</span><span class="m">' + e.ms + '</span></button>';
+  });
+  cells += '<div class="gap" style="grid-row:6;grid-column:3">57–71</div><div class="gap" style="grid-row:7;grid-column:3">89–103</div>';
+  host.innerHTML = '<div class="pt-scroll"><div class="pt">' + cells + '</div></div><div class="pt-detail" aria-live="polite"><p class="smallprint" style="margin:0">Click an element to see its molar mass. The table scrolls sideways on a phone.</p></div>';
+  var detail = host.querySelector('.pt-detail');
+  each(host.querySelectorAll('.el'), function(b){
+    b.addEventListener('click', function(){
+      each(host.querySelectorAll('.el'), function(o){ o.classList.toggle('on', o === b); });
+      detail.innerHTML = tileHTML(EL[b.dataset.s]) + '<div class="pt-facts">' + ptFacts(EL[b.dataset.s]) + '</div>';
+    });
+  });
+}
+function setPT(open){
+  var panel = el('pt-panel'), host = el('pt-host'), btn = el('pt-btn');
+  if(open && !host.dataset.built){ buildPT(host); host.dataset.built = '1'; }
+  panel.hidden = !open;
+  btn.setAttribute('aria-expanded', String(open));
+  btn.textContent = open ? 'Close table' : 'Periodic table';
+}
+el('pt-btn').addEventListener('click', function(){ setPT(el('pt-panel').hidden); });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !el('pt-panel').hidden){ setPT(false); el('pt-btn').focus(); } });
+
+/* =========================================================
+   the exam
+   Questions are fixed so the class can go over them together.
+   If you change a question, bump STORE so old saved answers
+   don't land on the wrong question.
+   type 'mc'      : opts, ans (index), why
+   type 'num'     : label, unit, ans, answer, work, why, traps ; optional tolAbs
+   type 'sci'     : same as 'num', answered as [number] × 10^[power]
+   type 'formula' : want (formula) or hyd:{ salt, x } ; answer, work, why, traps
+   traps: common wrong answers, each with a note on the mistake
+   ========================================================= */
+var STORE = 'jc-chem-u4-exam-v1';
+var TOPICS = [
+  { key:'mole',   name:'The Mole',                        page:'Page 1', url:'/chemistry/moles/the-mole/' },
+  { key:'mm',     name:'Molar Mass and Molar Volume',     page:'Page 2', url:'/chemistry/moles/molar-mass-and-molar-volume/' },
+  { key:'pct',    name:'Percent Composition',             page:'Page 3', url:'/chemistry/moles/percent-composition/' },
+  { key:'ef',     name:'Empirical Formula',               page:'Page 4', url:'/chemistry/moles/empirical-formula/' },
+  { key:'mf',     name:'Molecular Formulas and Hydrates', page:'Page 5', url:'/chemistry/moles/molecular-formulas-and-hydrates/' },
+  { key:'ratio',  name:'Mole Ratios',                     page:'Page 6', url:'/chemistry/moles/mole-ratios/' },
+  { key:'stoich', name:'Stoichiometry',                   page:'Page 7', url:'/chemistry/moles/stoichiometry/' }
+];
+
+var EXAM = [
+  /* ---------------- the mole ---------------- */
+  { topic:'mole', type:'mc',
+    stem:'Which sample contains the most atoms?',
+    opts:['1.50 mol of copper, Cu','95.0 g of iron, Fe','1.20 × 10<sup>24</sup> atoms of gold, Au','185 g of silver, Ag'],
+    ans:2,
+    why:'Put every sample in moles, because more moles means more atoms. Copper: 1.50 mol. Iron: 95.0 g ÷ 55.85 g/mol = 1.70 mol. Gold: 1.20 × 10<sup>24</sup> ÷ ' + AV + ' = 1.99 mol. Silver: 185 g ÷ 107.87 g/mol = 1.72 mol. The silver has the biggest mass, but silver atoms are heavy, so the gold has the most atoms.' },
+  { topic:'mole', type:'mc',
+    stem:'What is the mass of 3.01 × 10<sup>23</sup> atoms of calcium?',
+    opts:['20.0 g','40.1 g','80.2 g','1.21 × 10<sup>25</sup> g'],
+    ans:0,
+    why:'Atoms to moles first: 3.01 × 10<sup>23</sup> ÷ ' + AV + ' = 0.500 mol Ca. Then moles to grams: 0.500 mol × 40.08 g/mol = 20.0 g. 40.1 g is a whole mole, 80.2 g divides upside down (' + AV + ' ÷ 3.01 × 10<sup>23</sup> = 2), and 1.21 × 10<sup>25</sup> g multiplies atoms by the molar mass without going through moles.' },
+  { topic:'mole', type:'mc',
+    stem:'You know the mass of a sample of an element in grams. How do you find the number of atoms in it?',
+    opts:['Multiply by the molar mass, then multiply by ' + AV,'Divide by ' + AV + ', then multiply by the molar mass','Multiply by ' + AV + '. You don’t need the molar mass.','Divide by the molar mass, then multiply by ' + AV],
+    ans:3,
+    why:'There’s no direct road from grams to atoms. You always go through moles: grams ÷ molar mass = moles, and moles × ' + AV + ' = atoms. Check the units: g ÷ (g/mol) leaves mol, and mol × (atoms/mol) leaves atoms.' },
+  { topic:'mole', type:'sci',
+    stem:'An empty aluminum can has a mass of 14.5 g. Treat it as pure aluminum. How many aluminum atoms are in the can?',
+    label:'Aluminum atoms', unit:'atoms',
+    ans:3.2354e23, answer:'3.24 × 10<sup>23</sup> atoms',
+    work:[ chain('14.5 g Al', [fr('1 mol Al','26.98 g Al'), fr(AV + ' atoms','1 mol Al')], '3.24 × 10<sup>23</sup> atoms Al') ],
+    why:'Grams to moles with aluminum’s molar mass (14.5 ÷ 26.98 = 0.5374 mol), then moles to atoms with Avogadro’s number. A little over half a mole is a little over half of ' + AV + ' atoms.',
+    traps:[
+      { v:8.729e24,   m:'You multiplied grams by Avogadro’s number. Grams have to become moles first: divide by the molar mass, 26.98 g/mol.' },
+      { v:2.3551e26,  m:'You multiplied by the molar mass. Going from grams to moles, you divide: g ÷ (g/mol) leaves mol.' },
+      { v:8.9275e-25, m:'You divided by Avogadro’s number. Going from moles to atoms, you multiply: every mole has ' + AV + ' atoms.' },
+      { v:6.7146e23,  m:'You used 13, aluminum’s atomic number. The molar mass is the number with decimals, 26.98 g/mol.' },
+      { v:0.5374,     m:'That’s the number of moles. One more step: multiply by ' + AV + ' atoms/mol.' }
+    ] },
+
+  /* ---------------- molar mass and molar volume ---------------- */
+  { topic:'mm', type:'mc',
+    stem:'What is the molar mass of calcium phosphate, [[Ca3(PO4)2]]?',
+    opts:['215.21 g/mol','279.21 g/mol','310.18 g/mol','430.42 g/mol'],
+    ans:2,
+    why:'The 2 after the parentheses doubles everything inside: 2 P and 8 O. 3(40.08) + 2(30.97) + 8(16.00) = 120.24 + 61.94 + 128.00 = 310.18 g/mol. 215.21 ignores the 2 after the parentheses, 279.21 doubles the O but not the P, and 430.42 doubles the calcium too.' },
+  { topic:'mm', type:'mc',
+    stem:'How many moles are in 25.0 g of sodium hydroxide, [[NaOH]]?',
+    opts:['0.625 mol','1.60 mol','1.00 × 10<sup>3</sup> mol','3.76 × 10<sup>23</sup> mol'],
+    ans:0,
+    why:'Molar mass first: 22.99 + 16.00 + 1.01 = 40.00 g/mol. Then 25.0 g ÷ 40.00 g/mol = 0.625 mol. 1.60 divides upside down, 1.00 × 10<sup>3</sup> multiplies grams by the molar mass, and 3.76 × 10<sup>23</sup> is a number of formula units, not moles.' },
+  { topic:'mm', type:'mc',
+    stem:'A balloon holds 5.60 L of helium gas at STP. How many moles of helium are in it?',
+    opts:['0.0625 mol','0.250 mol','4.00 mol','125 mol'],
+    ans:1,
+    why:'At STP, one mole of any gas takes up 22.4 L: 5.60 L ÷ 22.4 L/mol = 0.250 mol. 125 multiplies by 22.4 instead of dividing, 4.00 divides upside down, and 0.0625 also divides by helium’s molar mass, which a volume problem doesn’t use.' },
+  { topic:'mm', type:'mc',
+    stem:'Which sample takes up 22.4 L at STP?',
+    opts:['18.02 g of water, [[H2O]]','16.00 g of oxygen gas, [[O2]]','58.44 g of sodium chloride, [[NaCl]]','32.00 g of oxygen gas, [[O2]]'],
+    ans:3,
+    why:'22.4 L is one mole of a gas. Oxygen gas is diatomic, O<sub>2</sub>, so one mole of it is 2 × 16.00 = 32.00 g. 16.00 g of O<sub>2</sub> is only half a mole, 11.2 L. The water and the NaCl are each one mole too, but water is a liquid and NaCl is a solid, and 22.4 L/mol is only for gases.' },
+  { topic:'mm', type:'num',
+    stem:'Natural gas is mostly methane, [[CH4]]. A sample of methane takes up 5.00 L at STP. What is its mass?',
+    label:'Mass of CH<sub>4</sub>', unit:'g',
+    ans:3.5826, answer:'3.58 g',
+    work:[ 'Molar mass of [[CH4]]: 12.01 + 4(1.01) = 16.05 g/mol',
+           chain('5.00 L [[CH4]]', [fr('1 mol [[CH4]]','22.4 L [[CH4]]'), fr('16.05 g [[CH4]]','1 mol [[CH4]]')], '3.58 g [[CH4]]') ],
+    why:'Liters to moles with 22.4 L/mol (0.2232 mol), then moles to grams with methane’s molar mass. Sense check: 5.00 L is a little under a quarter of a mole, and a quarter mole of methane is about 4 g.',
+    traps:[
+      { v:80.25,    m:'You multiplied liters by the molar mass. Liters have to become moles first: divide by 22.4 L/mol.' },
+      { v:1797.6,   m:'You multiplied by 22.4. Going from liters to moles, you divide.' },
+      { v:0.013907, m:'You divided by the molar mass at the end. Going from moles to grams, you multiply.' },
+      { v:0.22321,  m:'That’s the number of moles. One more step: multiply by the molar mass, 16.05 g/mol.' },
+      { v:2.9063,   m:'Check the molar mass. CH<sub>4</sub> has 4 hydrogens: 12.01 + 4(1.01) = 16.05 g/mol.' }
+    ] },
+
+  /* ---------------- percent composition ---------------- */
+  { topic:'pct', type:'mc',
+    stem:'What is the percent by mass of sulfur in sulfuric acid, [[H2SO4]]?',
+    opts:['14.29%','32.69%','50.09%','65.25%'],
+    ans:1,
+    why:'Molar mass: 2(1.01) + 32.06 + 4(16.00) = 98.08 g/mol. Sulfur’s share: 32.06 ÷ 98.08 × 100 = 32.69%. 14.29% counts atoms (1 of 7), 50.09% divides by the oxygen instead of the whole compound, and 65.25% is the percent oxygen.' },
+  { topic:'pct', type:'mc',
+    stem:'When 1.35 g of aluminum reacts completely with chlorine, 6.67 g of aluminum chloride forms. What is the percent by mass of chlorine in the product?',
+    opts:['20.2%','75.0%','79.8%','83.2%'],
+    ans:2,
+    why:'The aluminum is already part of the 6.67 g, so the chlorine is 6.67 − 1.35 = 5.32 g, and 5.32 ÷ 6.67 × 100 = 79.8%. 20.2% is the aluminum, 75.0% counts atoms (3 of the 4 in AlCl<sub>3</sub>), and 83.2% adds the product to what made it. The formula agrees with the lab: 3(35.45) ÷ 133.33 × 100 = 79.8%.' },
+  { topic:'pct', type:'mc',
+    stem:'Calcium carbonate, [[CaCO3]], is 40.04% calcium by mass. How many grams of calcium are in 2.50 g of calcium carbonate?',
+    opts:['1.00 g','1.50 g','6.24 g','1.00 × 10<sup>2</sup> g'],
+    ans:0,
+    why:'40.04% means 40.04 g of calcium in every 100 g of CaCO<sub>3</sub>: 2.50 g × (40.04 g Ca ÷ 100 g CaCO<sub>3</sub>) = 1.00 g Ca. 1.50 g is everything except the calcium, 6.24 g turns the factor upside down, and 1.00 × 10<sup>2</sup> g uses 40.04 as a plain number instead of dividing by 100.' },
+  { topic:'pct', type:'num',
+    stem:'Urea, [[CO(NH2)2]], is a common fertilizer. What is its percent by mass of nitrogen? Keep two decimal places.',
+    label:'Percent nitrogen', unit:'% N',
+    ans:46.65, tolAbs:0.1, answer:'46.65% N',
+    work:[ 'Count the atoms: 1 C, 1 O, 2 N and 4 H. The 2 after the parentheses doubles everything inside.',
+           'Molar mass: 12.01 + 16.00 + 2(14.01) + 4(1.01) = 60.07 g/mol',
+           'Nitrogen in one mole: 2(14.01) = 28.02 g',
+           '28.02 ÷ 60.07 × 100 = 46.65% N' ],
+    why:'Part ÷ whole × 100: the part is all of the nitrogen in one mole, and the whole is the molar mass. Almost half of urea’s mass is nitrogen, which is why it’s such a popular fertilizer.',
+    traps:[
+      { v:23.32, m:'You counted only one nitrogen. The 2 after the parentheses doubles everything inside, so there are 2 N: 2(14.01) = 28.02 g.' },
+      { v:48.27, m:'Check the hydrogens. The 2 after the parentheses doubles NH<sub>2</sub>, so there are 4 H, and the molar mass is 60.07 g/mol.' },
+      { v:31.81, m:'You left off the 2 after the parentheses. It doubles everything inside: 2 N and 4 H, so the molar mass is 60.07 g/mol.' },
+      { v:25.00, m:'You counted atoms: 2 N out of 8 atoms. Percent composition is by mass.' }
+    ] },
+
+  /* ---------------- empirical formula ---------------- */
+  { topic:'ef', type:'mc',
+    stem:'A compound is 40.0% sulfur and 60.0% oxygen by mass. What is its empirical formula?',
+    opts:['[[SO]]','[[SO2]]','[[S2O3]]','[[SO3]]'],
+    ans:3,
+    why:'Assume 100 g: 40.0 g S and 60.0 g O. Moles: 40.0 ÷ 32.06 = 1.248 mol S and 60.0 ÷ 16.00 = 3.750 mol O. Divide by the smallest: 1 : 3.005, so SO<sub>3</sub>. S<sub>2</sub>O<sub>3</sub> compares grams (40 : 60 = 2 : 3) instead of moles, and it’s also what you get if you use 32.00 g/mol for oxygen.' },
+  { topic:'ef', type:'mc',
+    stem:'After dividing by the smallest number of moles, a student gets P 1.00 : O 2.50. What is the empirical formula?',
+    opts:['[[P2O5]]','[[PO2]]','[[PO3]]','[[P4O10]]'],
+    ans:0,
+    why:'2.50 isn’t within 0.1 of a whole number, so don’t round it. It’s a half, so multiply every number by 2: P 2 : O 5, which is P<sub>2</sub>O<sub>5</sub>. PO<sub>2</sub> and PO<sub>3</sub> round the 2.50. P<sub>4</sub>O<sub>10</sub> has the right ratio, but it isn’t the simplest one, so it isn’t the empirical formula. (It happens to be this compound’s molecular formula.)' },
+  { topic:'ef', type:'mc',
+    stem:'A 1.46 g strip of magnesium is heated in nitrogen gas and forms 2.02 g of magnesium nitride. What is the empirical formula of the product?',
+    opts:['[[MgN]]','[[Mg3N2]]','[[Mg2N]]','[[Mg3N]]'],
+    ans:1,
+    why:'Nitrogen first: 2.02 − 1.46 = 0.56 g N. Moles: 1.46 ÷ 24.31 = 0.06006 mol Mg and 0.56 ÷ 14.01 = 0.03997 mol N. Divide by the smallest: Mg 1.50 : N 1. That’s a half, so multiply by 2: Mg<sub>3</sub>N<sub>2</sub>. Mg<sub>2</sub>N rounds the 1.50, and Mg<sub>3</sub>N uses 28.02 g/mol for nitrogen. In a compound you count single N atoms, so use 14.01 g/mol.' },
+  { topic:'ef', type:'formula',
+    stem:'Vitamin C is 40.91% carbon, 4.59% hydrogen and 54.50% oxygen by mass. What is its empirical formula?',
+    label:'Empirical formula', want:'C3H4O3', answer:'[[C3H4O3]]',
+    work:[ 'Assume 100 g: 40.91 g C, 4.59 g H and 54.50 g O',
+           'C: 40.91 ÷ 12.01 = 3.406 mol &nbsp;·&nbsp; H: 4.59 ÷ 1.01 = 4.545 mol &nbsp;·&nbsp; O: 54.50 ÷ 16.00 = 3.406 mol',
+           'Divide by the smallest, 3.406: C 1.000 : H 1.334 : O 1.000',
+           '1.334 is a third, so multiply every number by 3: C 3 : H 4 : O 3' ],
+    why:'Percent to mass, mass to mole, divide by small, multiply ’til whole. Check it: 3(12.01) ÷ 88.07 × 100 = 40.91% C. ✓',
+    traps:[
+      { f:'CHO',    m:'H 1.334 isn’t within 0.1 of a whole number, so it can’t be rounded to 1. It’s a third: multiply every number by 3.' },
+      { f:'C3H3O3', m:'Multiply every number by 3, including the 1.334 for hydrogen: 1.334 × 3 = 4.' },
+      { f:'C2H3O2', m:'1.334 is a third, not a half. Multiplying by 2 gives 2.67, which still isn’t whole. Multiply by 3 instead.' }
+    ] },
+
+  /* ---------------- molecular formulas and hydrates ---------------- */
+  { topic:'mf', type:'mc',
+    stem:'Butane has the empirical formula [[C2H5]] and a molar mass of 58.14 g/mol. What is its molecular formula?',
+    opts:['[[C2H5]]','[[C4H5]]','[[C4H7]]','[[C4H10]]'],
+    ans:3,
+    why:'Empirical formula mass: 2(12.01) + 5(1.01) = 29.07 g/mol. n = 58.14 ÷ 29.07 = 2, so multiply every subscript by 2: C<sub>4</sub>H<sub>10</sub>. C<sub>2</sub>H<sub>5</sub> stops at the empirical formula, C<sub>4</sub>H<sub>5</sub> multiplies only the carbon, and C<sub>4</sub>H<sub>7</sub> adds 2 instead of multiplying.' },
+  { topic:'mf', type:'mc',
+    stem:'What is the formula of magnesium chloride hexahydrate?',
+    opts:['[[MgCl·6H2O]]','[[MgCl2·6H2O]]','[[MgCl2·5H2O]]','[[MgCl2·8H2O]]'],
+    ans:1,
+    why:'The salt first: Mg<sup>2+</sup> needs two Cl<sup>−</sup> ions, so it’s MgCl<sub>2</sub>. Hexa means 6, so there are six waters for each MgCl<sub>2</sub>: MgCl<sub>2</sub>·6H<sub>2</sub>O. Penta means 5 and octa means 8.' },
+  { topic:'mf', type:'mc',
+    stem:'What is the molar mass of sodium carbonate decahydrate, [[Na2CO3·10H2O]]?',
+    opts:['105.99 g/mol','124.01 g/mol','286.19 g/mol','1240.10 g/mol'],
+    ans:2,
+    why:'The water is part of the compound. Na<sub>2</sub>CO<sub>3</sub>: 2(22.99) + 12.01 + 3(16.00) = 105.99 g/mol. Add 18.02 g/mol for each of the 10 waters: 105.99 + 10(18.02) = 105.99 + 180.20 = 286.19 g/mol. 105.99 leaves the water out, 124.01 adds only one water, and 1240.10 multiplies the salt by 10 too. The 10 belongs to the H<sub>2</sub>O only.' },
+  { topic:'mf', type:'formula',
+    stem:'Cobalt(II) chloride is pink when it’s hydrated and turns blue when the water is driven off. A 2.50 g sample of the hydrate, CoCl<sub>2</sub>·<i>x</i>H<sub>2</sub>O, is heated until all of the water is gone, and 1.36 g of anhydrous [[CoCl2]] is left. What is the formula of the hydrate?',
+    label:'Formula of the hydrate', hyd:{ salt:'CoCl2', x:6 }, answer:'[[CoCl2·6H2O]]',
+    work:[ 'Water lost: 2.50 − 1.36 = 1.14 g [[H2O]]',
+           'Molar mass of [[CoCl2]]: 58.93 + 2(35.45) = 129.83 g/mol',
+           '[[CoCl2]]: 1.36 ÷ 129.83 = 0.01048 mol &nbsp;·&nbsp; [[H2O]]: 1.14 ÷ 18.02 = 0.06326 mol',
+           'x = 0.06326 ÷ 0.01048 = 6.04, which rounds to 6' ],
+    why:'What’s left after heating is the anhydrous salt, and the mass that was lost is the water. Then compare moles: waters for every 1 formula unit of salt. This is cobalt(II) chloride hexahydrate.',
+    traps:[
+      { x:3,  m:'You divided by the moles in 2.50 g, but the 2.50 g includes the water. Only the 1.36 g left after heating is CoCl<sub>2</sub>.' },
+      { x:9,  m:'You swapped the masses. What’s left after heating (1.36 g) is the salt, and the water is what was lost (1.14 g).' },
+      { x:13, m:'You used the whole 2.50 g as the water. The water is only what was lost: 2.50 − 1.36 = 1.14 g.' }
+    ] },
+
+  /* ---------------- mole ratios ---------------- */
+  { topic:'ratio', type:'mc',
+    stem:'Ethane burns in oxygen: {{2C2H6 + 7O2 -> 4CO2 + 6H2O}}. You have moles of O<sub>2</sub> and want moles of H<sub>2</sub>O. Which mole ratio do you multiply by?',
+    opts:[ fr('7 mol [[O2]]','6 mol [[H2O]]'), fr('2 mol [[H2O]]','2 mol [[O2]]'), fr('6 mol [[H2O]]','2 mol [[C2H6]]'), fr('6 mol [[H2O]]','7 mol [[O2]]') ],
+    ans:3,
+    why:'Wanted on top, given on the bottom, using the coefficients: 6 mol H<sub>2</sub>O over 7 mol O<sub>2</sub>. The first ratio is upside down, so mol O<sub>2</sub> wouldn’t cancel. The 2s in the second are subscripts, not coefficients. The third is a real ratio from this equation, but it starts from C<sub>2</sub>H<sub>6</sub>, not O<sub>2</sub>.' },
+  { topic:'ratio', type:'mc',
+    stem:'Ammonia burns in oxygen: {{4NH3 + 5O2 -> 4NO + 6H2O}}. How many moles of O<sub>2</sub> react with 2.40 mol NH<sub>3</sub>?',
+    opts:['1.92 mol','2.40 mol','3.00 mol','12.0 mol'],
+    ans:2,
+    why:'2.40 mol NH<sub>3</sub> × (5 mol O<sub>2</sub> ÷ 4 mol NH<sub>3</sub>) = 3.00 mol O<sub>2</sub>. O<sub>2</sub> has the bigger coefficient, so the answer should be more than 2.40. 1.92 flips the ratio, 2.40 treats it as 1 : 1, and 12.0 multiplies by 5 but never divides by 4.' },
+  { topic:'ratio', type:'mc',
+    stem:'{{2SO2 + O2 -> 2SO3}}. A student says that 4.00 mol O<sub>2</sub> makes 2.00 mol SO<sub>3</sub>. Without doing the math, how can you tell that’s wrong?',
+    opts:['SO<sub>3</sub> has a bigger coefficient than O<sub>2</sub>, so there should be more moles of SO<sub>3</sub> than O<sub>2</sub>, not fewer.',
+          'The moles of product always have to equal the moles of reactant.',
+          'Every mole ratio is 1 : 1, so 4.00 mol O<sub>2</sub> has to make 4.00 mol SO<sub>3</sub>.',
+          'The 2 in O<sub>2</sub> makes the ratio 2 mol O<sub>2</sub> : 2 mol SO<sub>3</sub>, so the answer should be 4.00 mol.'],
+    ans:0,
+    why:'Each mole of O<sub>2</sub> makes 2 mol SO<sub>3</sub>, so 4.00 mol O<sub>2</sub> makes 8.00 mol SO<sub>3</sub>. The student flipped the ratio. Moles don’t have to add up (only atoms do), mole ratios come from the coefficients rather than being 1 : 1, and the 2 in O<sub>2</sub> is a subscript, not a coefficient.' },
+  { topic:'ratio', type:'num',
+    stem:'Iron reacts with chlorine gas to make iron(III) chloride. The skeleton equation is {{Fe + Cl2 -> FeCl3}}. How many moles of Cl<sub>2</sub> are needed to make 0.840 mol FeCl<sub>3</sub>?',
+    label:'Moles of Cl<sub>2</sub>', unit:'mol',
+    ans:1.26, answer:'1.26 mol Cl<sub>2</sub>',
+    work:[ 'Balance first: {{2Fe + 3Cl2 -> 2FeCl3}}',
+           chain('0.840 mol [[FeCl3]]', [fr('3 mol [[Cl2]]','2 mol [[FeCl3]]')], '1.26 mol [[Cl2]]') ],
+    why:'The mole ratio comes from the coefficients, so balance before you use it. In the skeleton equation every ratio looks like 1 : 1. Cl<sub>2</sub> has the bigger coefficient, so you need more moles of it than the 0.840 mol of FeCl<sub>3</sub> you make.',
+    traps:[
+      { v:0.840, m:'That uses the skeleton equation, where every ratio looks like 1 : 1. Balance it first: 2Fe + 3Cl<sub>2</sub> → 2FeCl<sub>3</sub>.' },
+      { v:0.560, m:'The ratio is upside down. Wanted on top: 3 mol Cl<sub>2</sub> over 2 mol FeCl<sub>3</sub>.' },
+      { v:2.52,  m:'You multiplied by 3 but didn’t divide by 2. The ratio is 3 mol Cl<sub>2</sub> over 2 mol FeCl<sub>3</sub>.' }
+    ] },
+
+  /* ---------------- stoichiometry ---------------- */
+  { topic:'stoich', type:'mc',
+    stem:'Sodium reacts with chlorine: {{2Na + Cl2 -> 2NaCl}}. Which setup gives the grams of NaCl that form from 5.00 g Na?',
+    opts:[ chain('5.00 g Na', [fr('22.99 g Na','1 mol Na'), fr('2 mol NaCl','2 mol Na'), fr('58.44 g NaCl','1 mol NaCl')]),
+           chain('5.00 g Na', [fr('2 mol NaCl','2 mol Na'), fr('58.44 g NaCl','1 mol NaCl')]),
+           chain('5.00 g Na', [fr('1 mol Na','22.99 g Na'), fr('1 mol [[Cl2]]','2 mol Na'), fr('70.90 g [[Cl2]]','1 mol [[Cl2]]')]),
+           chain('5.00 g Na', [fr('1 mol Na','22.99 g Na'), fr('2 mol NaCl','2 mol Na'), fr('58.44 g NaCl','1 mol NaCl')]) ],
+    ans:3,
+    why:'Grams to moles, moles to moles, moles to grams. Divide by sodium’s molar mass (grams on the bottom, so they cancel), use the mole ratio with NaCl on top, then multiply by the molar mass of NaCl: 12.7 g. The first setup has the molar mass upside down, so grams never cancel. The second sends grams through the mole ratio. The third is set up right, but for grams of Cl<sub>2</sub>, not NaCl.' },
+  { topic:'stoich', type:'mc',
+    stem:'In photosynthesis, plants make glucose: {{6CO2 + 6H2O -> C6H12O6 + 6O2}}. How many grams of glucose form from 3.00 mol CO<sub>2</sub>?',
+    opts:['90.1 g','132 g','541 g','3.24 × 10<sup>3</sup> g'],
+    ans:0,
+    why:'You’re given moles, so skip the first leg. 3.00 mol CO<sub>2</sub> × (1 mol C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> ÷ 6 mol CO<sub>2</sub>) = 0.500 mol glucose. Its molar mass is 6(12.01) + 12(1.01) + 6(16.00) = 180.18 g/mol, so 0.500 mol × 180.18 g/mol = 90.1 g. 132 g uses the molar mass of CO<sub>2</sub>, 541 g skips the mole ratio, and 3.24 × 10<sup>3</sup> g flips it.' },
+  { topic:'stoich', type:'mc',
+    stem:'Zinc reacts with hydrochloric acid: {{Zn(s) + 2HCl(aq) -> ZnCl2(aq) + H2(g)}}. What volume of H<sub>2</sub> at STP forms when 6.54 g Zn reacts?',
+    opts:['1.12 L','2.24 L','4.48 L','146 L'],
+    ans:1,
+    why:'6.54 g Zn ÷ 65.38 g/mol = 0.100 mol Zn. × (1 mol H<sub>2</sub> ÷ 1 mol Zn) = 0.100 mol H<sub>2</sub>. × 22.4 L/mol = 2.24 L. 1.12 L and 4.48 L put the 2 from HCl into the mole ratio, but this trip goes from Zn to H<sub>2</sub>, which is 1 : 1. 146 L multiplies grams by 22.4 without going through moles.' },
+  { topic:'stoich', type:'mc',
+    stem:'Hydrogen peroxide breaks down: {{2H2O2(aq) -> 2H2O(l) + O2(g)}}. How many grams of H<sub>2</sub>O<sub>2</sub> must break down to make 1.12 L of O<sub>2</sub> at STP?',
+    opts:['0.851 g','1.70 g','3.40 g','38.1 g'],
+    ans:2,
+    why:'1.12 L O<sub>2</sub> ÷ 22.4 L/mol = 0.0500 mol O<sub>2</sub>. × (2 mol H<sub>2</sub>O<sub>2</sub> ÷ 1 mol O<sub>2</sub>) = 0.100 mol H<sub>2</sub>O<sub>2</sub>. × 34.02 g/mol = 3.40 g. 0.851 g flips the mole ratio, 1.70 g skips it, and 38.1 g multiplies liters by the molar mass without going through moles.' },
+  { topic:'stoich', type:'num',
+    stem:'In a blast furnace, iron ore is turned into iron: {{Fe2O3(s) + 3CO(g) -> 2Fe(l) + 3CO2(g)}}. How many grams of iron can be made from 125 g of Fe<sub>2</sub>O<sub>3</sub>?',
+    label:'Mass of Fe', unit:'g',
+    ans:87.43, answer:'87.4 g Fe',
+    work:[ 'Molar mass of [[Fe2O3]]: 2(55.85) + 3(16.00) = 159.70 g/mol',
+           chain('125 g [[Fe2O3]]', [fr('1 mol [[Fe2O3]]','159.70 g [[Fe2O3]]'), fr('2 mol Fe','1 mol [[Fe2O3]]'), fr('55.85 g Fe','1 mol Fe')], '87.4 g Fe') ],
+    why:'Grams to moles, moles to moles, moles to grams: 0.7827 mol Fe<sub>2</sub>O<sub>3</sub>, then 1.565 mol Fe, then 87.4 g Fe. Sense check: the iron can’t weigh more than the ore it came from, and Fe<sub>2</sub>O<sub>3</sub> is about 70% iron by mass.',
+    traps:[
+      { v:43.71,  m:'You skipped the mole ratio. Each Fe<sub>2</sub>O<sub>3</sub> holds 2 Fe, so multiply by 2 mol Fe over 1 mol Fe<sub>2</sub>O<sub>3</sub>.' },
+      { v:21.86,  m:'The mole ratio is upside down. Wanted on top: 2 mol Fe over 1 mol Fe<sub>2</sub>O<sub>3</sub>.' },
+      { v:174.86, m:'You used the 2 twice. The mole ratio already has it, so the molar mass of iron is just 55.85 g/mol, not 2 × 55.85.' },
+      { v:250,    m:'You sent grams through the mole ratio. Coefficients count moles, so change grams of Fe<sub>2</sub>O<sub>3</sub> to moles first.' },
+      { v:1.565,  m:'That’s moles of iron. One more step: multiply by 55.85 g/mol.' }
+    ] }
+];
+
+/* =========================================================
+   building and grading
+   ========================================================= */
+var STATE = [];   // per question: null (not answered) | true | false
+var SAVED = {};   // per answered question: { o } or { v, e }, kept in localStorage
+var KIND_LABEL = { mc:'Multiple choice', num:'Free response', sci:'Free response', formula:'Free response' };
+var LETTERS = 'ABCD';
+
+function save(){ try { localStorage.setItem(STORE, JSON.stringify(SAVED)); } catch(e){} }
+function load(){ try { var s = JSON.parse(localStorage.getItem(STORE) || '{}'); return s && typeof s === 'object' ? s : {}; } catch(e){ return {}; } }
+function forget(){ try { localStorage.removeItem(STORE); } catch(e){} }
+
+var INPUT_ATTRS = ' autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"';
+function inputHtml(q, i){
+  var id = 'q' + i;
+  if(q.type === 'mc'){
+    return '<div class="opts">' + q.opts.map(function(o, oi){
+      return '<button type="button" class="opt' + (/ichain/.test(o) ? ' opt-row' : '') + '" data-q="' + i + '" data-o="' + oi + '"><span class="letter">' + LETTERS[oi] + '</span>' + fmt(o) + '</button>';
+    }).join('') + '</div>';
+  }
+  var h = '<div class="field"><label for="' + id + '-in">' + q.label + '</label>', tip;
+  if(q.type === 'sci'){
+    h += '<span class="sci"><input type="text" class="ca" id="' + id + '-in" inputmode="decimal"' + INPUT_ATTRS + ' placeholder="Number">' +
+      '<span class="x10">× 10</span><input type="text" class="ce" id="' + id + '-e"' + INPUT_ATTRS + ' placeholder="power" aria-label="Power of ten"></span>' +
+      '<span class="unit-tag">' + q.unit + '</span>';
+    tip = 'Put the number in the first box and the power of ten in the small box. For ' + AV + ', type <kbd>6.02</kbd> and <kbd>23</kbd>.';
+  } else if(q.type === 'formula'){
+    h += '<input type="text" class="fx-in" id="' + id + '-in"' + INPUT_ATTRS + ' placeholder="Type a formula"><span class="fx-prev" id="' + id + '-prev" aria-hidden="true"></span>';
+    tip = q.hyd ? 'Type subscripts as plain numbers and a period for the dot, like <kbd>CuSO4.5H2O</kbd>.'
+                : 'Type subscripts as plain numbers, like <kbd>C6H12O6</kbd>. You can write the elements in any order.';
+  } else {
+    h += '<input type="text" class="num" id="' + id + '-in" inputmode="decimal"' + INPUT_ATTRS + ' placeholder="Type a number"><span class="unit-tag">' + q.unit + '</span>';
+    tip = q.tolAbs != null ? 'Type the percent as a number, like <kbd>12.34</kbd>.' : 'Round your answer to 3 significant figures. The unit is already there.';
+  }
+  return h + '</div><p class="typing-tip">' + tip + '</p><div class="btn-row"><button type="button" class="chk" data-q="' + i + '">Check</button></div>';
+}
+
+/* live preview of a typed formula, with subscripts and the hydrate dot */
+function prettyTyped(v){
+  var s = plainDigits(v).replace(/\s+/g, '');
+  if(DOT.test(s)){ var r = parseHydrate(s); return r.ok ? fHtml(r.salt + '·' + (r.x > 1 ? r.x : '') + 'H2O') : ''; }
+  return s && parseFormula(s).ok ? fHtml(s) : '';
+}
+
+function buildExam(){
+  var html = '', n = 0;
+  TOPICS.forEach(function(t, ti){
+    html += '<section id="t-' + t.key + '"><div class="sec-head"><span class="tasktag">Part ' + (ti + 1) + '</span><h2>' + t.name + '</h2></div>' +
+      '<p class="sec-link">Review: <a href="' + t.url + '">' + t.page + ': ' + t.name + '</a></p>';
+    EXAM.forEach(function(q, i){
+      if(q.topic !== t.key) return;
+      n++;
+      html += '<div class="qcard' + (q.type === 'mc' ? '' : ' frq') + '" id="card' + i + '"><div class="qhead"><span class="qnum">Question ' + n + '</span><span class="qkind">' + KIND_LABEL[q.type] + '</span></div>' +
+        '<p class="stem">' + fmt(q.stem) + '</p>' + inputHtml(q, i) + '<div class="fb" id="q' + i + '-fb" aria-live="polite"></div></div>';
+    });
+    html += '</section>';
+  });
+  el('exam').innerHTML = html;
+  el('jump').innerHTML = TOPICS.map(function(t){ return '<a href="#t-' + t.key + '">' + t.name + '</a>'; }).join('') + '<a href="#results">Results</a>';
+  STATE = EXAM.map(function(){ return null; });
+  SAVED = {};
+
+  each(document.querySelectorAll('.opt'), function(b){ b.addEventListener('click', function(){ answerMc(Number(b.dataset.q), Number(b.dataset.o)); }); });
+  each(document.querySelectorAll('.chk'), function(b){ b.addEventListener('click', function(){ check(Number(b.dataset.q)); }); });
+  EXAM.forEach(function(q, i){
+    each(el('card' + i).querySelectorAll('input'), function(inp){
+      inp.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); check(i); } });
+    });
+    if(q.type === 'formula'){
+      var inp = el('q' + i + '-in'), out = el('q' + i + '-prev');
+      inp.addEventListener('input', function(){ var h = prettyTyped(inp.value); out.innerHTML = h ? 'reads as <b>' + h + '</b>' : ''; });
+    }
+  });
+  updateScore();
+}
+
+function finish(i, ok, html, answer){
+  STATE[i] = ok;
+  var card = el('card' + i);
+  card.classList.add(ok ? 'right' : 'wrong');
+  each(card.querySelectorAll('input, .chk'), function(x){ x.disabled = true; });
+  setFb(el('q' + i + '-fb'), ok ? 'good' : 'bad', html);
+  SAVED[i] = answer;
+  save();
+  updateScore();
+}
+function hint(i, html){ setFb(el('q' + i + '-fb'), 'hint', html + ' This try doesn’t count.'); }
+
+function answerMc(i, oi){
+  if(STATE[i] !== null) return;
+  var q = EXAM[i], ok = oi === q.ans, btns = el('card' + i).querySelectorAll('.opt');
+  each(btns, function(b, bi){
+    b.disabled = true;
+    if(bi === q.ans) b.classList.add('reveal');
+  });
+  btns[oi].classList.add(ok ? 'picked-yes' : 'picked-no');
+  finish(i, ok, '<p><b>' + (ok ? 'Correct.' : 'Not this one. The answer is ' + LETTERS[q.ans] + '.') + '</b> ' + fmt(q.why) + '</p>', { o:oi });
+}
+
+/* the digits are right but the power of ten is off */
+function powerTip(x, ans){
+  if(!(x > 0) || !(ans > 0)) return '';
+  var k = Math.round(Math.log10(x / ans));
+  if(k === 0 || Math.abs(x / Math.pow(10, k) - ans) > ans * 0.01) return '';
+  return 'The digits are right, but your answer is ' + (Math.abs(k) === 1 ? '10' : '10<sup>' + Math.abs(k) + '</sup>') + ' times too ' + (k > 0 ? 'big' : 'small') + '. Check the power of ten.';
+}
+
+/* -> { soft:html } for input the checker can't use, or { ok, note } */
+function judgeFormula(q, raw){
+  var s = plainDigits(String(raw || '')).replace(/\s+/g, '');
+  if(!s) return { soft:'Type your answer first.' };
+  if(q.hyd){
+    var r = parseHydrate(s), h = q.hyd;
+    if(!r.ok){
+      if(r.code === 'parse') return { soft:'That formula has ' + r.err + '.' };
+      if(r.code === 'water') return { soft:'After the dot, type the number of waters and then H2O, like <kbd>CuSO4.5H2O</kbd>.' };
+      return { soft:'<b>Write the whole hydrate:</b> the salt, a period for the dot, then the number of waters, like <kbd>CuSO4.5H2O</kbd>.' };
+    }
+    if(!sameCounts(r.pf.counts, parseFormula(h.salt).counts)) return { ok:false, note:'The salt is cobalt(II) chloride, CoCl<sub>2</sub>. Co<sup>2+</sup> needs two Cl<sup>−</sup> ions.' };
+    if(r.x === h.x) return { ok:true };
+    var t = (q.traps || []).filter(function(tr){ return tr.x === r.x; })[0];
+    return { ok:false, note:t ? t.m : '' };
+  }
+  if(/\d\.\d/.test(s)) return { soft:'<b>Subscripts are whole numbers.</b> If a ratio came out with a decimal like 1.33, multiply every number until they’re all whole.' };
+  if(DOT.test(s)) return { soft:'This compound isn’t a hydrate. Type one formula, like <kbd>C6H12O6</kbd>.' };
+  var pf = parseFormula(s);
+  if(!pf.ok) return { soft:'That formula has ' + pf.err + '. Type it like <kbd>C6H12O6</kbd>: a capital letter starts each element, and plain numbers are subscripts.' };
+  var want = parseFormula(q.want).counts;
+  if(sameCounts(pf.counts, want)) return { ok:true };
+  var k = multipleOf(want, pf.counts);
+  if(k) return { ok:false, note:'That has the right ratio, but it isn’t the simplest one. Divide every subscript by ' + k + '.' };
+  var tr2 = (q.traps || []).filter(function(tr){ return sameCounts(parseFormula(tr.f).counts, pf.counts); })[0];
+  if(tr2) return { ok:false, note:tr2.m };
+  var wantEls = Object.keys(want).sort().join(','), gotEls = Object.keys(pf.counts).sort().join(',');
+  if(wantEls !== gotEls) return { ok:false, note:'The compound contains carbon, hydrogen and oxygen, and nothing else.' };
+  return { ok:false, note:'' };
+}
+
+function check(i){
+  var q = EXAM[i];
+  if(STATE[i] !== null || q.type === 'mc') return;
+  var raw = el('q' + i + '-in').value, pw = q.type === 'sci' ? el('q' + i + '-e').value : '', ok, note = '';
+  if(q.type === 'formula'){
+    var j = judgeFormula(q, raw);
+    if(j.soft){ hint(i, j.soft); return; }
+    ok = j.ok; note = j.note || '';
+  } else {
+    var x;
+    if(q.type === 'sci'){
+      var rd = readSci(raw, pw);
+      if(isNaN(rd.v)){
+        hint(i, rd.why === 'pow' ? 'The small box takes a whole number for the power of ten, with a minus sign if it’s negative.'
+              : rd.why === 'num' ? 'Type just the number in the first box, like <kbd>6.02</kbd>. The power of ten goes in the small box.'
+              : 'Type your answer first: the number in the first box and the power of ten in the small box.');
+        return;
+      }
+      x = rd.v;
+    } else {
+      x = parseNum(raw);
+      if(isNaN(x)){ hint(i, 'Type a number in the box. The unit is already there.'); return; }
+    }
+    ok = within(x, q.ans, q);
+    if(!ok){
+      var trap = (q.traps || []).filter(function(t){ return within(x, t.v, q); })[0];
+      if(trap) note = trap.m;
+      else if(q.type === 'sci') note = powerTip(x, q.ans);
+    }
+  }
+  var head = ok ? 'Correct: ' + q.answer + '.' : 'Not quite. The answer is ' + q.answer + '.';
+  finish(i, ok,
+    '<p><b>' + fmt(head) + '</b>' + (note ? ' ' + fmt(note) : '') + '</p>' +
+    '<div class="work-lab">Worked solution</div><div class="work">' + q.work.map(function(w){ return '<div>' + fmt(w) + '</div>'; }).join('') + '</div>' +
+    '<p>' + fmt(q.why) + '</p>',
+    q.type === 'sci' ? { v:raw, e:pw } : { v:raw });
+}
+
+function updateScore(){
+  var done = STATE.filter(function(s){ return s !== null; }).length;
+  var right = STATE.filter(function(s){ return s === true; }).length;
+  el('bar-score').textContent = done + ' of ' + EXAM.length + ' answered · ' + right + ' correct';
+  el('r-total').innerHTML = right + '<small>of ' + EXAM.length + ' correct</small>';
+  el('r-note').textContent = done === EXAM.length
+    ? 'You’ve answered every question. ' + Math.round(right / EXAM.length * 100) + '% overall.'
+    : done + ' of ' + EXAM.length + ' answered so far. Unanswered questions aren’t counted as wrong.';
+  el('r-body').innerHTML = TOPICS.map(function(t){
+    var idx = [];
+    EXAM.forEach(function(q, i){ if(q.topic === t.key) idx.push(i); });
+    var a = idx.filter(function(i){ return STATE[i] !== null; }).length;
+    var c = idx.filter(function(i){ return STATE[i] === true; }).length;
+    var step;
+    if(a < idx.length) step = '<span class="smallprint">' + (idx.length - a) + ' still to answer</span>';
+    else if(c === idx.length) step = '<span class="tag-ok">Solid</span>';
+    else step = '<span class="tag-no">Review</span> <a href="' + t.url + '">' + t.page + ': ' + t.name + '</a>';
+    return '<tr><td><a href="#t-' + t.key + '">' + t.name + '</a></td><td class="n">' + c + ' of ' + idx.length + '</td><td>' + step + '</td></tr>';
+  }).join('');
+}
+
+/* put back answers saved in this browser, by answering them again */
+function restore(){
+  var s = load();
+  EXAM.forEach(function(q, i){
+    var a = s[i];
+    if(!a || typeof a !== 'object') return;
+    if(q.type === 'mc'){
+      if(typeof a.o === 'number' && a.o >= 0 && a.o < q.opts.length) answerMc(i, a.o);
+    } else if(typeof a.v === 'string'){
+      el('q' + i + '-in').value = a.v;
+      if(q.type === 'sci') el('q' + i + '-e').value = typeof a.e === 'string' ? a.e : '';
+      check(i);
+      if(STATE[i] === null){
+        el('q' + i + '-in').value = '';
+        if(q.type === 'sci') el('q' + i + '-e').value = '';
+        hideFb(el('q' + i + '-fb'));
+      } else if(q.type === 'formula'){
+        var h = prettyTyped(a.v);
+        el('q' + i + '-prev').innerHTML = h ? 'reads as <b>' + h + '</b>' : '';
+      }
+    }
+  });
+}
+
+el('r-reset').addEventListener('click', function(){
+  if(STATE.some(function(s){ return s !== null; }) && !window.confirm('Clear all of your answers and start the exam over?')) return;
+  forget();
+  buildExam();
+  window.scrollTo({ top: el('exam').offsetTop - 80, behavior: REDUCED ? 'auto' : 'smooth' });
+});
+
+buildExam();
+restore();
+</script>
+</body>
+</html>
