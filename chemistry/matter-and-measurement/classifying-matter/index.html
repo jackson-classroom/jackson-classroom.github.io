@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classifying Matter — Elements, Compounds, Mixtures and Changes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#131E1D; --ink2:#3B4A48; --mute:#5F6D6B;
+  --wash:#E3E9E8; --card:#FBFCFB; --line:#C9D3D1; --line-soft:#E0E7E6;
+  --water:#12727F; --water-dk:#0B4E58; --water-lite:#BFDEE2;
+  --brass:#9A6E22; --brass-lite:#F5E9CF;
+  --ok:#26694A; --ok-bg:#E4F0E8;
+  --no:#A93A2A; --no-bg:#F7E6E2;
+  --lcd:#1E2B29; --lcd-ink:#BFEFD0;
+  --display:"Instrument Serif",Georgia,serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wash);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+sup,sub{line-height:0;font-size:.72em}
+
+.bar{position:sticky;top:0;z-index:50;background:rgba(227,233,232,.93);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:880px;margin:0 auto;padding:10px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.bar-title{font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.bar-sub{font-family:var(--mono);font-size:11.5px;color:var(--mute);letter-spacing:.02em}
+
+header.hero{padding:64px 0 44px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--water-dk)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(42px,7.4vw,74px);line-height:1;margin:16px 0 0;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--water-dk)}
+.lede{font-size:clamp(18px,2.3vw,21px);max-width:47ch;color:var(--ink2);margin:20px 0 0}
+
+/* hero signature: the four kinds of matter */
+.sig-readout{margin:38px 0 0;padding:24px 26px;background:var(--card);border:1px solid var(--line);border-radius:4px}
+.sig-calc{font-family:var(--mono);font-size:13px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.sig-note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin-top:16px}
+.sig-note b{color:var(--water-dk);font-weight:600}
+.tree{margin-top:14px}
+.t-rootwrap{display:flex;justify-content:center;position:relative;padding-bottom:14px}
+.t-rootwrap::after{content:"";position:absolute;left:50%;bottom:0;height:14px;border-left:1.5px solid #9FB0AD}
+.t-root{font-family:var(--display);font-size:28px;line-height:1;background:var(--ink);color:#fff;border-radius:4px;padding:8px 22px}
+.t-branches{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;position:relative;padding-top:18px}
+.t-branches::before{content:"";position:absolute;top:0;left:calc(25% - 5px);right:calc(25% - 5px);height:18px;border:1.5px solid #9FB0AD;border-bottom:none;border-radius:4px 4px 0 0}
+.t-mid{position:relative;text-align:center;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--water-dk);background:var(--water-lite);border-radius:3px;padding:6px 8px;margin-bottom:14px}
+.t-mid span{display:block;font-size:11.5px;letter-spacing:.02em;text-transform:none;color:var(--ink2)}
+.t-mid::after{content:"";position:absolute;left:50%;bottom:-14px;height:14px;border-left:1.5px solid #9FB0AD}
+.t-leaves{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;position:relative;padding-top:14px}
+.t-leaves::before{content:"";position:absolute;top:0;left:calc(25% - 2.5px);right:calc(25% - 2.5px);height:14px;border:1.5px solid #9FB0AD;border-bottom:none;border-radius:4px 4px 0 0}
+.t-leaf{background:#fff;border:1px solid var(--line);border-radius:4px;padding:10px 8px 9px;text-align:center;min-width:0}
+.t-leaf svg{display:block;width:100%;max-width:92px;height:auto;margin:0 auto 6px}
+.t-leaf b{display:block;font-family:var(--display);font-weight:400;font-size:21px;line-height:1.05}
+.t-leaf span{display:block;font-family:var(--mono);font-size:11.5px;color:var(--mute);margin-top:4px;line-height:1.35}
+
+.jump{display:flex;gap:8px;flex-wrap:wrap;padding:0 0 8px}
+.jump a{font-family:var(--mono);font-size:12px;text-decoration:none;color:var(--ink2);border:1px solid var(--line);background:var(--card);border-radius:3px;padding:5px 10px}
+.jump a:hover{border-color:var(--water);color:var(--water-dk)}
+
+section{padding:44px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.tasktag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--water-dk);background:var(--water-lite);border-radius:2px;padding:3px 7px;white-space:nowrap}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,4.4vw,40px);line-height:1.08;margin:0;letter-spacing:-.01em}
+h3{font-family:var(--body);font-weight:600;font-size:17px;margin:26px 0 8px}
+p{margin:14px 0}
+ul,ol{margin:14px 0;padding-left:22px}
+li{margin:7px 0}
+a{color:var(--water-dk)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--brass);background:var(--brass-lite);padding:14px 18px;border-radius:0 3px 3px 0;margin:22px 0;font-size:16px}
+.note b{font-weight:600}
+.rulebox{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:24px 0}
+.rulebox.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.rulebox.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.rulecard{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--water);border-radius:0 4px 4px 0;padding:18px 20px;min-width:0}
+.rulecard .op{font-family:var(--display);font-size:30px;line-height:1.05;color:var(--water-dk)}
+.rulecard h4{font-family:var(--body);font-size:15.5px;font-weight:600;margin:8px 0 6px}
+.rulecard p{margin:0;font-size:15.5px;color:var(--ink2)}
+.rulecard p + p{margin-top:8px}
+.rulecard .ex{font-family:var(--mono);font-size:13.5px;color:var(--water-dk);margin-top:8px}
+.rulecard.chem{border-left-color:var(--brass)}
+.rulecard.chem .op{color:var(--brass)}
+.rulecard.miss{border-left-color:var(--no)}
+.rulecard.miss h4{margin-top:0}
+.rulecard .wrong{font-family:var(--mono);font-size:14.5px;color:var(--mute);text-decoration:line-through;text-decoration-color:var(--no);text-decoration-thickness:2px;margin:6px 0}
+.rulecard .right{font-family:var(--mono);font-size:14.5px;color:var(--ok);margin:6px 0}
+.rulecard ul{margin:6px 0 0;padding-left:18px;font-size:15px;color:var(--ink2)}
+.rulecard li{margin:3px 0}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px;margin:24px 0}
+.card-label{font-family:var(--mono);font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--mute);margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.score{font-family:var(--mono);font-size:12px;color:var(--mute);margin-left:auto;text-transform:none;letter-spacing:0}
+.smallprint{font-size:14.5px;color:var(--mute)}
+.setup{font-size:15px;color:var(--ink2);margin:0 0 14px}
+
+button{font-family:var(--mono);font-size:13px;letter-spacing:.03em;cursor:pointer;background:var(--ink);color:#F6F8F7;border:1px solid var(--ink);border-radius:3px;padding:9px 15px}
+button:hover{background:var(--water-dk);border-color:var(--water-dk)}
+button.ghost{background:transparent;color:var(--ink2);border-color:var(--line)}
+button.ghost:hover{background:var(--line-soft);color:var(--ink);border-color:var(--water)}
+button[disabled]{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2.5px solid var(--water);outline-offset:2px}
+button.small{font-size:12px;padding:6px 11px}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+
+.fb{margin-top:14px;padding:12px 15px;border-radius:3px;font-size:15.5px;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--ok-bg);border-left:3px solid var(--ok);color:#1B4E36}
+.fb.bad{background:var(--no-bg);border-left:3px solid var(--no);color:#7E2A1D}
+.fb.hint{background:var(--line-soft);border-left:3px solid var(--water);color:var(--ink2)}
+.fb b{font-weight:600}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.tab{font-family:var(--mono);font-size:12.5px;background:transparent;color:var(--ink2);border:1px solid var(--line);border-radius:3px;padding:7px 12px}
+.tab[aria-selected="true"]{background:var(--ink);color:#F6F8F7;border-color:var(--ink)}
+
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:18px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+th{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);font-weight:500}
+td.rh{font-weight:600;color:var(--ink)}
+
+.q{border-top:1px solid var(--line-soft);padding:20px 0 4px}
+.q:first-of-type{border-top:none}
+.q .stem{font-weight:500;margin:0 0 12px}
+.q .qfig{display:block;width:170px;margin:10px 0 0}
+.q .qfig svg{display:block;width:100%;height:auto}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:11px 14px;font-family:var(--body);font-size:16px;cursor:pointer;line-height:1.45}
+.opt:hover{border-color:var(--water);background:#fff;color:var(--ink)}
+.opt.picked-yes{background:var(--ok-bg);border-color:var(--ok)}
+.opt.picked-no{background:var(--no-bg);border-color:var(--no)}
+.opt.reveal{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.opt[disabled]{cursor:default;opacity:.94}
+
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:14.5px}
+.next{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;background:var(--ink);color:#EDF2F1;border-radius:4px;padding:22px 24px;margin:34px 0 0}
+.next p{margin:0;font-size:16px;color:#C3D0CE}
+.next .nt{font-family:var(--display);font-size:26px;color:#fff;margin:0 0 4px}
+.next a{font-family:var(--mono);font-size:13px;text-decoration:none;background:#F6F8F7;color:var(--ink);border-radius:3px;padding:10px 16px;white-space:nowrap}
+.next a:hover{background:var(--water-lite)}
+
+.prob{font-size:17.5px;line-height:1.55;margin:4px 0 0}
+.prob b{font-weight:600}
+.typing-tip{font-size:14px;color:var(--mute);margin:8px 0 0}
+.typing-tip kbd{font-family:var(--mono);font-size:13px;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:3px;padding:1px 5px}
+
+/* ---------- choice buttons (one-tap classifiers) ---------- */
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:14px}
+.types.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tbtn{background:#fff;color:var(--ink);border:1px solid var(--line);font-size:13px;padding:11px 10px;text-align:center;line-height:1.3}
+.tbtn:hover{background:#fff;color:var(--ink);border-color:var(--water)}
+.tbtn.yes{background:var(--ok-bg);border-color:var(--ok);color:#1B4E36}
+.tbtn.no{background:var(--no-bg);border-color:var(--no);color:#7E2A1D}
+.tbtn.reveal{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.tbtn[disabled]{cursor:default;opacity:1}
+.chk{display:flex;align-items:flex-start;gap:9px;font-size:15px;color:var(--ink2);margin:0;cursor:pointer;background:#fff;border:1px solid var(--line-soft);border-radius:3px;padding:8px 11px;line-height:1.35}
+.chk input{width:17px;height:17px;accent-color:var(--water);margin:1px 0 0;flex:none}
+.evs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:6px}
+
+/* ---------- tap-to-sort bins ---------- */
+.srt-cur{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;padding:14px 16px;background:#fff;border:1.5px dashed var(--water);border-radius:4px;min-height:62px}
+.srt-k{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.srt-item{font-family:var(--display);font-size:clamp(24px,4vw,30px);line-height:1.1}
+.srt-item small{font-family:var(--body);font-size:15px;color:var(--ink2)}
+.srt-prompt{font-size:14.5px;color:var(--mute);margin:10px 0 0}
+.srt-bins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.srt-bins.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.srt-bins.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.srt-bin{display:flex;flex-direction:column;align-items:stretch;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:10px;font-family:var(--body);font-size:14px;letter-spacing:0;min-height:92px;min-width:0}
+.srt-bin:hover{background:#F2F8F8;color:var(--ink);border-color:var(--water)}
+.srt-bin[disabled]{opacity:1}
+.srt-bin .bl{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--water-dk);line-height:1.3}
+.srt-bin .bc{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.srt-bin .chip{display:inline-block;font-size:12.5px;background:#fff;border:1px solid var(--line);border-radius:3px;padding:2px 6px;line-height:1.3;color:var(--ink)}
+.srt-bin .chip.miss{border-color:var(--no);color:var(--no);border-style:dashed}
+.srt-bin.flash{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+
+/* ---------- states of matter ---------- */
+.st-wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:center;margin-top:12px}
+.st-fig svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line-soft);border-radius:3px}
+.readrows{display:grid;gap:2px;margin:0}
+.readrows div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:5px 0;font-size:15px}
+.readrows div span:first-child{color:var(--mute);font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding-top:2px;white-space:nowrap}
+.readrows div span:last-child{text-align:right}
+.st-name{font-family:var(--display);font-size:clamp(26px,4vw,32px);line-height:1.1;color:var(--water-dk);margin:0 0 6px}
+.st-msg{font-size:15px;color:var(--ink2);margin:12px 0 0;min-height:3em}
+
+/* ---------- Na + Cl2 -> NaCl ---------- */
+.rx{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch;margin:20px 0}
+.rx .rxc{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px 14px 12px;text-align:center;min-width:0}
+.rx .rxc b{display:block;font-family:var(--display);font-weight:400;font-size:24px;line-height:1.1}
+.rx .rxc .f{display:block;font-family:var(--mono);font-size:14px;color:var(--water-dk);margin:2px 0 6px}
+.rx .rxc span{font-size:14.5px;color:var(--ink2);line-height:1.4;display:block}
+.rx .rxc.prod{border-color:var(--water);background:#F2F8F8}
+.rx .sym{align-self:center;font-family:var(--display);font-size:30px;color:var(--mute);text-align:center}
+
+/* ---------- flowchart ---------- */
+.fc-sample{font-size:17px;margin:0 0 14px}
+.fc-sample b{font-family:var(--display);font-weight:400;font-size:clamp(24px,4vw,30px);color:var(--water-dk)}
+.fc-node{background:#fff;border:1.5px solid var(--line);border-radius:6px;padding:11px 12px;text-align:center;transition:opacity .2s,border-color .2s,background .2s}
+.fc-node .fc-k{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.fc-node p{margin:4px 0 0;font-size:15.5px;font-weight:500;line-height:1.4}
+.fc-node .fc-ans{display:block;font-family:var(--mono);font-size:12.5px;color:var(--ink);margin-top:6px}
+.fc-btns{display:none;gap:8px;justify-content:center;margin-top:10px}
+.fc-btns button{min-width:84px}
+.fc-node.on{border-color:var(--water);box-shadow:0 0 0 3px var(--water-lite)}
+.fc-node.on .fc-btns{display:flex}
+.fc-node.done{border-color:var(--ink);background:var(--line-soft)}
+.fc-node.off{opacity:.4}
+.fc-node.hit{background:var(--ok-bg);border-color:var(--ok);box-shadow:0 0 0 3px #C5E0CF}
+.fc-root{max-width:440px;margin:0 auto}
+.fc-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.fc-col{min-width:0}
+.fc-edge{font-family:var(--mono);font-size:12px;color:var(--mute);text-align:center;padding:2px 0 6px}
+.fc-edge::before{content:"";display:block;width:0;height:14px;margin:0 auto 2px;border-left:1.5px solid #9FB0AD}
+.fc-edge.done{color:var(--ink);font-weight:600}
+.m-only{display:none}
+.fc-edge.done::before{border-left:2.5px solid var(--ink)}
+.fc-leaves{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.fc-leaf b{display:block;font-family:var(--display);font-weight:400;font-size:21px;line-height:1.1}
+.fc-leaf span{display:block;font-size:13px;color:var(--mute);line-height:1.35;margin-top:3px}
+
+/* ---------- particle diagrams ---------- */
+.pd-gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 16px;margin:20px 0}
+.pd-gal figure{margin:0;min-width:0}
+.pd-gal svg{display:block;width:100%;max-width:190px;height:auto;margin:0 auto}
+.pd-gal figcaption{font-size:14px;color:var(--ink2);margin-top:6px;line-height:1.4}
+.pd-gal figcaption b{display:block;color:var(--ink);font-weight:600}
+.pd-legend{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:14px;color:var(--ink2);background:#fff;border:1px solid var(--line-soft);border-radius:3px;padding:8px 12px;margin:14px 0}
+.pd-legend svg{vertical-align:-4px}
+.pd-wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;align-items:start}
+.pd-box svg{display:block;width:100%;height:auto}
+.pd-box .cap{font-size:12.5px;color:var(--mute);margin:6px 0 0;line-height:1.35}
+.pd-wrap .types{margin-top:0;grid-template-columns:minmax(0,1fr)}
+
+/* ---------- property tagger ---------- */
+.ptag{display:grid;gap:6px;margin-top:12px}
+.ptag-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;background:#fff;border:1px solid var(--line-soft);border-radius:3px;padding:9px 12px}
+.ptag-row .ptxt{font-size:15.5px}
+.ptag-row .pbtn{display:flex;gap:6px}
+.ptag-row .pbtn button{font-size:12px;padding:6px 10px}
+.ptag-row .pwhy{grid-column:1 / -1;font-size:14.5px;color:var(--ink2);margin:0}
+.ptag-row.ok{border-color:var(--ok);background:var(--ok-bg)}
+.ptag-row.no{border-color:var(--no);background:var(--no-bg)}
+.ptag-row .tagged{font-family:var(--mono);font-size:12px;font-weight:600;white-space:nowrap}
+.ptag-row.ok .tagged{color:var(--ok)}
+.ptag-row.no .tagged{color:var(--no)}
+.ptag-sum{font-family:var(--mono);font-size:12.5px;color:var(--mute);margin:12px 0 0}
+
+/* ---------- change sorter ---------- */
+.scn{font-size:18px;line-height:1.5;margin:0;padding:14px 16px;background:#fff;border:1px solid var(--line-soft);border-radius:3px;min-height:4.4em}
+.step2{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.step-lab{font-family:var(--mono);font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--water-dk);margin:0 0 8px}
+
+/* ---------- practice choices ---------- */
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin-top:14px}
+.pick{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:3px;padding:10px 12px;cursor:pointer;font-size:16px;line-height:1.3}
+.pick:hover{border-color:var(--water)}
+.pick input{width:17px;height:17px;accent-color:var(--water);margin:0;flex:none}
+.pick.sel{border-color:var(--water);box-shadow:inset 0 0 0 1px var(--water)}
+.pick.right{background:var(--ok-bg);border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.pick.wrong{background:var(--no-bg);border-color:var(--no)}
+.p-fig{max-width:220px;margin:14px 0 0}
+.p-fig svg{display:block;width:100%;height:auto}
+.p-fig .cap{font-size:12.5px;color:var(--mute);margin:6px 0 0;line-height:1.35}
+
+@media (max-width:760px){
+  .st-wrap{grid-template-columns:1fr}
+  .st-fig{max-width:420px}
+}
+@media (max-width:640px){
+  .pd-gal{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pd-wrap{grid-template-columns:1fr}
+  .pd-wrap .pd-box{max-width:230px}
+  .rx{grid-template-columns:1fr;gap:6px}
+  .rx .sym{line-height:1}
+  .srt-bins.c3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .card{padding:16px}
+  .sig-readout{padding:20px 14px}
+  .t-branches{grid-template-columns:1fr;gap:18px;padding-top:0}
+  .t-branches::before,.t-rootwrap::after{display:none}
+  .t-rootwrap{padding-bottom:14px}
+  .srt-bins{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fc-split{grid-template-columns:1fr;gap:6px}
+  .fc-split .fc-col + .fc-col{border-top:1.5px dashed var(--line);margin-top:12px;padding-top:4px}
+  .m-only{display:inline}
+  .ptag-row{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){
+  .fb.show{animation:pop .18s ease-out}
+  @keyframes pop{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){
+  .fc-node{transition:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="bar">
+  <div class="bar-in">
+    <span class="bar-title">Classifying Matter</span>
+    <span class="bar-sub">Elements, compounds and mixtures · particle diagrams · physical vs. chemical</span>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Unit 1 · Classifying matter</div>
+  <h1>Every kind of stuff fits in one of <em>four</em> boxes.</h1>
+  <p class="lede">Chemistry is the study of matter and how it changes. The first question a chemist asks about any sample is what kind of matter it is: one pure substance, or several mixed together? By the end of this page you’ll be able to sort anything, from a gold ring to a bowl of soup, and tell a physical change from a chemical one.</p>
+
+  <div class="sig-readout">
+    <div class="sig-calc">All matter, sorted</div>
+    <div class="tree">
+      <div class="t-rootwrap"><div class="t-root">Matter</div></div>
+      <div class="t-branches">
+        <div>
+          <div class="t-mid">Pure substances<span>one kind of particle</span></div>
+          <div class="t-leaves">
+            <div class="t-leaf"><span id="hero-el"></span><b>Element</b><span>Cu · O<sub>2</sub> · He</span></div>
+            <div class="t-leaf"><span id="hero-cp"></span><b>Compound</b><span>H<sub>2</sub>O · NaCl · CO<sub>2</sub></span></div>
+          </div>
+        </div>
+        <div>
+          <div class="t-mid">Mixtures<span>two or more substances, not bonded</span></div>
+          <div class="t-leaves">
+            <div class="t-leaf"><span id="hero-ho"></span><b>Homo&shy;geneous</b><span>air · salt water</span></div>
+            <div class="t-leaf"><span id="hero-he"></span><b>Hetero&shy;geneous</b><span>sand and water · granite</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sig-note"><b>Pure substances</b> have a fixed makeup. <b>Mixtures</b> are substances blended together, and the amounts can vary.</div>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Jump to a section">
+  <a href="#matter">What is matter?</a>
+  <a href="#states">States of matter</a>
+  <a href="#kinds">Elements, compounds, mixtures</a>
+  <a href="#flow">Flowchart</a>
+  <a href="#particles">Particle diagrams</a>
+  <a href="#props">Properties</a>
+  <a href="#changes">Changes</a>
+  <a href="#separate">Separating mixtures</a>
+  <a href="#watch">Watch-outs</a>
+  <a href="#practice">Practice</a>
+  <a href="#check">Check yourself</a>
+</nav>
+
+<!-- ============ MATTER ============ -->
+<section id="matter">
+  <div class="sec-head"><span class="tasktag">The idea</span><h2>What is matter?</h2></div>
+  <p><b>Matter</b> is anything that has mass and takes up space. Your desk, the air in the room, a drop of water and your own body are all matter. Some things you can sense are not matter: light, heat and sound are forms of energy, and an idea has no mass at all.</p>
+  <p><b>Chemistry</b> is the study of matter and how it changes. Before you can study how something changes, you need to know what kind of matter it is. That’s what this page is about.</p>
+
+  <div class="card">
+    <div class="card-label"><span>Matter or not?</span><span class="score" id="m-score">0 of 0</span></div>
+    <div id="m-sorter"></div>
+  </div>
+</section>
+
+<!-- ============ STATES ============ -->
+<section id="states">
+  <div class="sec-head"><span class="tasktag">Particles</span><h2>States of matter</h2></div>
+  <p>All matter is made of tiny particles: atoms, or groups of atoms bonded together called <b>molecules</b>. The three states you see every day, <b>solid</b>, <b>liquid</b> and <b>gas</b>, differ in how close the particles are and how they move. Switch the state below and watch the water molecules.</p>
+
+  <div class="card">
+    <div class="card-label"><span>One substance, three states</span></div>
+    <div class="tabs" role="tablist" aria-label="State of water" id="st-tabs">
+      <button type="button" class="tab" role="tab" data-s="s" aria-selected="true">Solid (ice)</button>
+      <button type="button" class="tab" role="tab" data-s="l" aria-selected="false">Liquid (water)</button>
+      <button type="button" class="tab" role="tab" data-s="g" aria-selected="false">Gas (steam)</button>
+    </div>
+    <div class="st-wrap">
+      <div class="st-fig" id="st-fig"></div>
+      <div>
+        <p class="st-name" id="st-name"></p>
+        <div class="readrows" id="st-rows"></div>
+        <p class="st-msg" id="st-msg" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <p>Every molecule in that box is H<sub>2</sub>O, whether it’s ice, water or steam. That’s the key idea: <b>a change of state is a physical change</b>. The substance stays the same; only the spacing and motion of its particles change.</p>
+  <div class="tbl-scroll">
+    <table>
+      <thead><tr><th>Change of state</th><th>From → to</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td class="rh">Melting</td><td>solid → liquid</td><td>An ice cube melts in your drink.</td></tr>
+        <tr><td class="rh">Freezing</td><td>liquid → solid</td><td>Water turns to ice in the freezer.</td></tr>
+        <tr><td class="rh">Boiling (vaporizing)</td><td>liquid → gas</td><td>Water boils in a pot. Evaporation is the slow version.</td></tr>
+        <tr><td class="rh">Condensing</td><td>gas → liquid</td><td>Drops form on a cold glass.</td></tr>
+        <tr><td class="rh">Sublimation</td><td>solid → gas</td><td>Dry ice turns straight into carbon dioxide gas.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="smallprint">A fourth state, plasma, is found in stars and lightning. You won’t need it in this course.</p>
+</section>
+
+<!-- ============ KINDS ============ -->
+<section id="kinds">
+  <div class="sec-head"><span class="tasktag">Classify</span><h2>Elements, compounds and mixtures</h2></div>
+  <p>Every sample of matter is either a <b>pure substance</b> or a <b>mixture</b>.</p>
+
+  <h3>Pure substances</h3>
+  <p>A pure substance has the same makeup in every sample. Pure water is H<sub>2</sub>O whether it came from a glacier or a lab. There are two kinds.</p>
+  <div class="rulebox two">
+    <div class="rulecard">
+      <div class="op">Element</div>
+      <p>Made of only <b>one kind of atom</b>. It can’t be broken down into anything simpler by a chemical change. Every element is on the periodic table.</p>
+      <p>Some elements exist as single atoms, like helium (He). Others exist as molecules of two or more of the <i>same</i> atom, like oxygen (O<sub>2</sub>).</p>
+      <div class="ex">Cu · Fe · He · O<sub>2</sub> · N<sub>2</sub></div>
+    </div>
+    <div class="rulecard">
+      <div class="op">Compound</div>
+      <p><b>Two or more elements chemically combined in a fixed ratio.</b> Water is always 2 hydrogen atoms to 1 oxygen atom. A compound can only be broken down by a chemical change, and its properties are different from the elements that make it.</p>
+      <div class="ex">H<sub>2</sub>O · NaCl · CO<sub>2</sub> · C<sub>12</sub>H<sub>22</sub>O<sub>11</sub></div>
+    </div>
+  </div>
+  <p>Here’s how different a compound can be from its elements. Two dangerous elements combine to make something you sprinkle on your food:</p>
+  <div class="rx" aria-label="Sodium plus chlorine makes sodium chloride">
+    <div class="rxc"><b>Sodium</b><span class="f">Na</span><span>A soft, shiny metal that reacts violently with water.</span></div>
+    <div class="sym" aria-hidden="true">+</div>
+    <div class="rxc"><b>Chlorine</b><span class="f">Cl<sub>2</sub></span><span>A poisonous yellow-green gas.</span></div>
+    <div class="sym" aria-hidden="true">→</div>
+    <div class="rxc prod"><b>Sodium chloride</b><span class="f">NaCl</span><span>Table salt: white crystals that are safe to eat.</span></div>
+  </div>
+
+  <h3>Mixtures</h3>
+  <p>A <b>mixture</b> is two or more substances physically combined, not chemically bonded. Each part keeps its own properties: the salt in salt water still tastes salty. The amounts can vary: you can add a little salt or a lot. And the parts can be separated by physical means, like evaporating the water.</p>
+  <div class="rulebox two">
+    <div class="rulecard">
+      <div class="op">Homogeneous</div>
+      <p><b>Uniform throughout.</b> Every part looks the same and has the same makeup. You can’t see separate pieces. A homogeneous mixture is also called a <b>solution</b>.</p>
+      <div class="ex">salt water · air · brass · vinegar · sugar water</div>
+    </div>
+    <div class="rulecard">
+      <div class="op">Heterogeneous</div>
+      <p><b>Not uniform.</b> You can see different parts, or the parts separate into layers when it sits.</p>
+      <div class="ex">trail mix · sand and water · oil and vinegar dressing · granite · chicken noodle soup</div>
+    </div>
+  </div>
+  <p>The word parts help: <i>homo-</i> means “same” and <i>hetero-</i> means “different.”</p>
+
+  <div class="tbl-scroll">
+    <table>
+      <thead><tr><th></th><th>Compound</th><th>Mixture</th></tr></thead>
+      <tbody>
+        <tr><td class="rh">The parts are</td><td>chemically bonded</td><td>physically mixed, not bonded</td></tr>
+        <tr><td class="rh">Makeup</td><td>fixed ratio (a formula)</td><td>can vary</td></tr>
+        <tr><td class="rh">Properties</td><td>new, different from its elements</td><td>each part keeps its own</td></tr>
+        <tr><td class="rh">Separated by</td><td>a chemical change only</td><td>physical means</td></tr>
+        <tr><td class="rh">Example</td><td>water, H<sub>2</sub>O</td><td>salt water</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-label"><span>Tap to sort</span><span class="score" id="g-score">0 of 0</span></div>
+    <div id="g-sorter"></div>
+  </div>
+</section>
+
+<!-- ============ FLOW ============ -->
+<section id="flow">
+  <div class="sec-head"><span class="tasktag">Decide</span><h2>The classification flowchart</h2></div>
+  <p>Two yes-or-no questions sort any sample. First: can it be separated into different substances by physical means? If yes, it’s a mixture. If no, it’s a pure substance. Then one more question on each side. Walk a sample through the chart by answering each question.</p>
+
+  <div class="card">
+    <div class="card-label"><span>Walk it through</span><span class="score" id="f-score">0 of 0</span></div>
+    <p class="fc-sample">Sample: <b id="f-name"></b></p>
+    <div class="fc">
+      <div class="fc-node fc-root" id="f-q1">
+        <span class="fc-k">Any matter</span>
+        <p>Can it be separated into different substances by physical means?</p>
+        <span class="fc-ans" id="f-q1-ans"></span>
+        <div class="fc-btns"><button type="button" data-n="q1" data-a="1">Yes</button><button type="button" data-n="q1" data-a="0">No</button></div>
+      </div>
+      <div class="fc-split">
+        <div class="fc-col">
+          <div class="fc-edge" id="f-e-p"><span class="m-only">First question: </span>No</div>
+          <div class="fc-node" id="f-qp">
+            <span class="fc-k">Pure substance</span>
+            <p>Can a chemical change break it down into simpler substances?</p>
+            <span class="fc-ans" id="f-qp-ans"></span>
+            <div class="fc-btns"><button type="button" data-n="qp" data-a="1">Yes</button><button type="button" data-n="qp" data-a="0">No</button></div>
+          </div>
+          <div class="fc-leaves">
+            <div><div class="fc-edge" id="f-e-cp">Yes</div><div class="fc-node fc-leaf" id="f-cp"><b>Compound</b><span>elements chemically combined</span></div></div>
+            <div><div class="fc-edge" id="f-e-el">No</div><div class="fc-node fc-leaf" id="f-el"><b>Element</b><span>one kind of atom</span></div></div>
+          </div>
+        </div>
+        <div class="fc-col">
+          <div class="fc-edge" id="f-e-m"><span class="m-only">First question: </span>Yes</div>
+          <div class="fc-node" id="f-qm">
+            <span class="fc-k">Mixture</span>
+            <p>Is it uniform, the same all the way through?</p>
+            <span class="fc-ans" id="f-qm-ans"></span>
+            <div class="fc-btns"><button type="button" data-n="qm" data-a="1">Yes</button><button type="button" data-n="qm" data-a="0">No</button></div>
+          </div>
+          <div class="fc-leaves">
+            <div><div class="fc-edge" id="f-e-ho">Yes</div><div class="fc-node fc-leaf" id="f-ho"><b>Homo&shy;geneous</b><span>a solution</span></div></div>
+            <div><div class="fc-edge" id="f-e-he">No</div><div class="fc-node fc-leaf" id="f-he"><b>Hetero&shy;geneous</b><span>visibly different parts</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fb" id="f-fb" aria-live="polite"></div>
+    <div class="btn-row"><button type="button" class="ghost" id="f-new">Next sample</button></div>
+  </div>
+  <div class="note"><b>A shortcut for pure substances.</b> If its formula has one element symbol (Fe, O<sub>2</sub>), it’s an element. If it has two or more different symbols (H<sub>2</sub>O, NaCl), it’s a compound.</div>
+</section>
+
+<!-- ============ PARTICLES ============ -->
+<section id="particles">
+  <div class="sec-head"><span class="tasktag">Atoms’ eye view</span><h2>Particle diagrams</h2></div>
+  <p>Chemists often draw matter as a box of particles. Each circle is an atom. Each color is a different element. Atoms that touch are bonded together into one particle, a molecule. To classify a diagram, ask two questions:</p>
+  <ol>
+    <li><b>How many different kinds of particles are in the box?</b> One kind means a pure substance. Two or more kinds means a mixture.</li>
+    <li><b>For each kind, are its atoms all the same color?</b> Same color means an element. Different colors bonded together means a compound.</li>
+  </ol>
+  <div class="pd-legend" id="pd-legend"></div>
+
+  <div class="pd-gal" id="pd-gal"></div>
+
+  <div class="card">
+    <div class="card-label"><span>Classify the diagram</span><span class="score" id="d-score">0 of 0</span></div>
+    <div class="pd-wrap">
+      <div class="pd-box"><div id="d-fig"></div><p class="cap">Each color is a different element. Touching atoms are bonded.</p></div>
+      <div>
+        <div class="types" id="d-opts" role="group" aria-label="What the diagram shows"></div>
+        <div class="fb" id="d-fb" aria-live="polite"></div>
+        <div class="btn-row"><button type="button" class="ghost" id="d-new">New diagram</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROPERTIES ============ -->
+<section id="props">
+  <div class="sec-head"><span class="tasktag">Describe</span><h2>Physical and chemical properties</h2></div>
+  <p>A <b>property</b> describes what a substance is like or what it can do. Properties come in two kinds, and the test is whether you have to turn the substance into something new to see it.</p>
+  <div class="rulebox two">
+    <div class="rulecard">
+      <div class="op">Physical property</div>
+      <p>Can be observed or measured <b>without changing what the substance is</b>.</p>
+      <ul><li>color, odor, state (solid, liquid, gas)</li><li>density, melting point, boiling point</li><li>hardness, malleability (can be hammered flat)</li><li>solubility (dissolves in water), conductivity, magnetism</li></ul>
+    </div>
+    <div class="rulecard chem">
+      <div class="op">Chemical property</div>
+      <p>A substance’s <b>ability to change into new substances</b>. You can only see it by trying the reaction.</p>
+      <ul><li>flammability (can burn)</li><li>reacts with acid, oxygen or water</li><li>tarnishes, rusts</li><li>and the reverse: does <i>not</i> burn, does <i>not</i> react</li></ul>
+    </div>
+  </div>
+  <p>Pick a substance and tag each of its properties.</p>
+
+  <div class="card">
+    <div class="card-label"><span>Tag the properties</span><span class="score" id="t-score">0 of 0</span></div>
+    <div class="tabs" role="tablist" aria-label="Substance" id="t-tabs">
+      <button type="button" class="tab" role="tab" data-k="cu" aria-selected="true">Copper</button>
+      <button type="button" class="tab" role="tab" data-k="fe" aria-selected="false">Iron</button>
+      <button type="button" class="tab" role="tab" data-k="na" aria-selected="false">Sodium</button>
+      <button type="button" class="tab" role="tab" data-k="bs" aria-selected="false">Baking soda</button>
+    </div>
+    <div class="ptag" id="t-list"></div>
+    <p class="ptag-sum" id="t-sum" aria-live="polite"></p>
+  </div>
+  <div class="note"><b>Property or change?</b> A property is a description: “iron <i>can</i> rust,” “water boils at 100 °C.” A change is an event that actually happens to a sample: “the nail rusted,” “the water boiled.”</div>
+</section>
+
+<!-- ============ CHANGES ============ -->
+<section id="changes">
+  <div class="sec-head"><span class="tasktag">Change</span><h2>Physical and chemical changes</h2></div>
+  <div class="rulebox two">
+    <div class="rulecard">
+      <div class="op">Physical change</div>
+      <p><b>The substance is the same afterward.</b> Only its size, shape or state changes. Changes of state and dissolving are physical.</p>
+      <div class="ex">melting · boiling · freezing · cutting · crushing · dissolving · bending</div>
+    </div>
+    <div class="rulecard chem">
+      <div class="op">Chemical change</div>
+      <p><b>A new substance forms</b>, with new properties. The atoms rearrange into different substances. Also called a chemical reaction.</p>
+      <div class="ex">burning · rusting · cooking an egg · baking · digesting · fermenting · tarnishing</div>
+    </div>
+  </div>
+
+  <h3>Evidence of a chemical change</h3>
+  <p>You can’t see atoms rearrange, so you look for clues:</p>
+  <div class="rulebox three">
+    <div class="rulecard chem"><h4>Gas or bubbles</h4><p>Bubbles you didn’t expect, like baking soda fizzing in vinegar.</p></div>
+    <div class="rulecard chem"><h4>Color change</h4><p>A new color appears, like a silver spoon turning black.</p></div>
+    <div class="rulecard chem"><h4>Precipitate</h4><p>A solid forms when two liquids are mixed.</p></div>
+    <div class="rulecard chem"><h4>Temperature change or light</h4><p>It gets hot or cold on its own, or gives off light, like a glow stick.</p></div>
+    <div class="rulecard chem"><h4>New odor</h4><p>A new smell, like milk going sour.</p></div>
+  </div>
+  <div class="note"><b>Evidence suggests; it doesn’t prove.</b> Boiling water makes bubbles, but the bubbles are just water vapor. Food coloring changes the color of water, but nothing new forms. A change is only chemical if a <b>new substance</b> forms. Ask: “Is it still the same stuff?”</div>
+
+  <div class="card">
+    <div class="card-label"><span>Physical or chemical?</span><span class="score" id="c-score">0 of 0</span></div>
+    <p class="scn" id="c-text" aria-live="polite"></p>
+    <div class="types two" id="c-opts" role="group" aria-label="Kind of change">
+      <button type="button" class="tbtn" data-k="p">Physical change</button>
+      <button type="button" class="tbtn" data-k="c">Chemical change</button>
+    </div>
+    <div class="fb" id="c-fb" aria-live="polite"></div>
+    <div class="step2" id="c-ev" hidden>
+      <p class="step-lab">Step 2 · What’s the evidence?</p>
+      <p class="setup">Which signs of a chemical change does the description give? Check all that apply.</p>
+      <div class="evs" id="c-evs"></div>
+      <div class="btn-row"><button type="button" id="c-evcheck">Check evidence</button></div>
+      <div class="fb" id="c-evfb" aria-live="polite"></div>
+    </div>
+    <div class="btn-row"><button type="button" class="ghost" id="c-next">Next change</button></div>
+  </div>
+</section>
+
+<!-- ============ SEPARATE ============ -->
+<section id="separate">
+  <div class="sec-head"><span class="tasktag">Separate</span><h2>Separating mixtures</h2></div>
+  <p>The parts of a mixture aren’t bonded, so you can pull them apart with physical means. Each method takes advantage of a physical property that the parts don’t share.</p>
+  <div class="rulebox three">
+    <div class="rulecard"><h4>Filtration</h4><p>Pour the mixture through a filter. The liquid passes through; the solid pieces are trapped. Uses particle size.</p><div class="ex">coffee grounds from coffee</div></div>
+    <div class="rulecard"><h4>Evaporation</h4><p>Let the liquid evaporate (or heat it). The dissolved solid is left behind. Uses boiling point.</p><div class="ex">salt from salt water</div></div>
+    <div class="rulecard"><h4>Distillation</h4><p>Boil the mixture, then cool the vapor so it condenses in a separate container. Uses boiling point, and you keep the liquid.</p><div class="ex">pure water from salt water</div></div>
+    <div class="rulecard"><h4>Magnet</h4><p>A magnet pulls out iron and leaves everything else. Uses magnetism.</p><div class="ex">iron filings from sand</div></div>
+    <div class="rulecard"><h4>Decanting</h4><p>Let the solid settle or the liquids form layers, then carefully pour off the top. Uses density.</p><div class="ex">water off settled sand</div></div>
+    <div class="rulecard"><h4>Chromatography</h4><p>A liquid creeps up a strip of paper and carries each dye a different distance. Uses how strongly each one sticks to the paper.</p><div class="ex">the dyes in marker ink</div></div>
+  </div>
+  <p>None of these can split a compound. Filtering or boiling salt water gets the salt back, but no physical method will separate salt into sodium and chlorine. That takes a chemical change.</p>
+
+  <div class="card">
+    <div class="card-label"><span>Which method?</span><span class="score" id="s-score">0 of 0</span></div>
+    <div id="s-sorter"></div>
+  </div>
+</section>
+
+<!-- ============ WATCH ============ -->
+<section id="watch">
+  <div class="sec-head"><span class="tasktag">Common mistakes</span><h2>Watch-outs</h2></div>
+  <div class="rulebox">
+    <div class="rulecard miss">
+      <h4>“Two atoms bonded means compound”</h4>
+      <p>O<sub>2</sub> has two atoms, but both are oxygen. A compound needs two or more <i>different</i> elements.</p>
+      <div class="wrong">O<sub>2</sub> is a compound</div>
+      <div class="right">O<sub>2</sub> is an element</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>“It looks uniform, so it’s pure”</h4>
+      <p>Salt water looks just like pure water, but it’s two substances. Uniform mixtures are still mixtures.</p>
+      <div class="wrong">salt water is a pure substance</div>
+      <div class="right">salt water is a homogeneous mixture</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Mixed is not bonded</h4>
+      <p>Hydrogen gas and oxygen gas in a balloon are a mixture. They only become water if they react.</p>
+      <div class="wrong">H<sub>2</sub> + O<sub>2</sub> in a balloon is water</div>
+      <div class="right">H<sub>2</sub> + O<sub>2</sub> in a balloon is a mixture of elements</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>“Dissolving makes a new substance”</h4>
+      <p>Sugar seems to disappear in water, but evaporate the water and the sugar is still sugar.</p>
+      <div class="wrong">dissolving is a chemical change</div>
+      <div class="right">dissolving is a physical change</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>“Bubbles mean a chemical change”</h4>
+      <p>Boiling water bubbles, but the bubbles are water vapor. Ask whether a new substance formed.</p>
+      <div class="wrong">boiling water is a chemical change</div>
+      <div class="right">boiling is a physical change (still H<sub>2</sub>O)</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Mixing up a property and a change</h4>
+      <p>A property describes what a substance is like. A change is something that happens to it.</p>
+      <div class="wrong">“ice melted” is a physical property</div>
+      <div class="right">“ice melts at 0 °C” is a physical property; “ice melted” is a physical change</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>“100% pure” on a label</h4>
+      <p>Ads use “pure” to mean nothing was added. To a chemist, pure means one substance.</p>
+      <div class="wrong">100% pure orange juice is a pure substance</div>
+      <div class="right">orange juice is a mixture (water, sugars, acids and more)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRACTICE ============ -->
+<section id="practice">
+  <div class="sec-head"><span class="tasktag">Practice</span><h2>Classifying practice</h2></div>
+  <p>Pick a kind of problem, or mix them up. Choose an answer and press Check. If you miss, the feedback tells you what to look at, and you can try again.</p>
+  <p class="smallprint">Your score counts a problem as solved when your first check is right. Using “Show answer” counts as a miss.</p>
+
+  <div class="card">
+    <div class="card-label"><span>Generated problems</span><span class="score" id="p-score">0 of 0</span></div>
+    <div class="tabs" role="tablist" aria-label="Kind of problem" id="p-tabs">
+      <button type="button" class="tab" role="tab" data-k="cm" aria-selected="true">Classify the matter</button>
+      <button type="button" class="tab" role="tab" data-k="pd" aria-selected="false">Particle diagrams</button>
+      <button type="button" class="tab" role="tab" data-k="pc" aria-selected="false">Property or change?</button>
+      <button type="button" class="tab" role="tab" data-k="mix" aria-selected="false">Mix it up</button>
+    </div>
+    <p class="prob" id="p-prob" style="margin-top:16px"></p>
+    <div class="p-fig" id="p-fig" hidden></div>
+    <div class="picks" id="p-picks" role="radiogroup" aria-labelledby="p-prob"></div>
+    <p class="typing-tip">Pick an answer, then press <kbd>Check</kbd> or <kbd>Enter</kbd>.</p>
+    <div class="btn-row">
+      <button type="button" id="p-check">Check</button>
+      <button type="button" class="ghost" id="p-show">Show answer</button>
+      <button type="button" class="ghost" id="p-new">New problem</button>
+    </div>
+    <div class="fb" id="p-fb" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ CHECK ============ -->
+<section id="check">
+  <div class="sec-head"><h2>Check yourself</h2></div>
+  <p>Ten questions on matter, pure substances and mixtures, particle diagrams, properties and changes.</p>
+  <div class="card" id="quiz"></div>
+
+  <div class="next">
+    <div>
+      <div class="nt">Next: Taking Measurements</div>
+      <p>Read a graduated cylinder, ruler or balance correctly, and learn why every measurement ends in an estimated digit.</p>
+    </div>
+    <a href="/chemistry/matter-and-measurement/taking-measurements/">Go to page 2 &#8594;</a>
+  </div>
+</section>
+
+<footer>
+  <p>What matter is, the states of matter, elements, compounds and mixtures, particle diagrams, physical and chemical properties and changes, and separating mixtures. The practice problems and particle diagrams are generated fresh every time.</p>
+  <p><a href="/chemistry/matter-and-measurement/">← Unit 1 — Matter and Measurement</a></p>
+</footer>
+
+</div><!-- /wrap -->
+
+<script>
+/* =========================================================
+   helpers
+   ========================================================= */
+function el(id){ return document.getElementById(id); }
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+function setFb(node,kind,html){ node.className = 'fb show ' + kind; node.innerHTML = html; }
+function hideFb(node){ node.className = 'fb'; node.innerHTML = ''; }
+function Score(node){
+  var r = 0, t = 0;
+  return { add:function(ok){ t++; if(ok) r++; node.textContent = r + ' of ' + t; } };
+}
+function each(list, fn){ Array.prototype.forEach.call(list, fn); }
+function tabs(host, onPick){
+  each(host.querySelectorAll('.tab'), function(b){
+    b.addEventListener('click', function(){
+      each(host.querySelectorAll('.tab'), function(o){ o.setAttribute('aria-selected', String(o === b)); });
+      onPick(b);
+    });
+  });
+}
+var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/*CORE-START*/
+/* =========================================================
+   core: data, particle diagrams, judging (no DOM)
+   ========================================================= */
+function shuffle(a, R){
+  R = R || Math.random; a = a.slice();
+  for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(R()*(i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function F(s){ return String(s).replace(/(\d+)/g, '<sub>$1</sub>'); }
+function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+function seeded(seed){
+  return function(){
+    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+    var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+/* ---------- named samples of matter ----------
+   c: el element, cp compound, ho homogeneous mixture, he heterogeneous mixture
+   f: formula (pure substances), d: what it's made of, h: short description shown with the name,
+   see: what you'd see (mixtures), x: an extra note */
+var CAT = { el:'element', cp:'compound', ho:'homogeneous mixture', he:'heterogeneous mixture' };
+var MATTER = [
+  { n:'Copper', c:'el', f:'Cu', d:'copper' },
+  { n:'Gold', c:'el', f:'Au', d:'gold' },
+  { n:'Helium gas', c:'el', f:'He', d:'helium' },
+  { n:'Neon gas', c:'el', f:'Ne', d:'neon' },
+  { n:'Iron', c:'el', f:'Fe', d:'iron' },
+  { n:'Silver', c:'el', f:'Ag', d:'silver' },
+  { n:'Aluminum', c:'el', f:'Al', d:'aluminum' },
+  { n:'Sulfur', c:'el', f:'S', d:'sulfur' },
+  { n:'Oxygen gas', c:'el', f:'O2', d:'oxygen' },
+  { n:'Nitrogen gas', c:'el', f:'N2', d:'nitrogen' },
+  { n:'Hydrogen gas', c:'el', f:'H2', d:'hydrogen' },
+  { n:'Chlorine gas', c:'el', f:'Cl2', d:'chlorine' },
+  { n:'Mercury', c:'el', f:'Hg', d:'mercury', h:'the liquid metal', x:'It’s a liquid at room temperature, but it’s still one element.' },
+  { n:'Diamond', c:'el', f:'C', d:'carbon', h:'a crystal made of carbon atoms', x:'Every atom in a diamond is carbon, bonded only to other carbon atoms.' },
+  { n:'Water', c:'cp', f:'H2O', d:'hydrogen and oxygen' },
+  { n:'Distilled water', c:'cp', f:'H2O', d:'hydrogen and oxygen', x:'Distilling removes everything that was dissolved in the water, leaving only H<sub>2</sub>O.' },
+  { n:'Ice', c:'cp', f:'H2O', d:'hydrogen and oxygen', x:'Ice is still H<sub>2</sub>O. Freezing doesn’t change what a substance is.' },
+  { n:'Table salt', c:'cp', f:'NaCl', d:'sodium and chlorine', h:'sodium chloride' },
+  { n:'Carbon dioxide', c:'cp', f:'CO2', d:'carbon and oxygen' },
+  { n:'Dry ice', c:'cp', f:'CO2', d:'carbon and oxygen', h:'solid carbon dioxide', x:'Being a solid doesn’t change what it is.' },
+  { n:'Carbon monoxide', c:'cp', f:'CO', d:'carbon and oxygen' },
+  { n:'Table sugar', c:'cp', f:'C12H22O11', d:'carbon, hydrogen and oxygen', h:'sucrose' },
+  { n:'Baking soda', c:'cp', f:'NaHCO3', d:'sodium, hydrogen, carbon and oxygen', h:'sodium bicarbonate' },
+  { n:'Calcium carbonate', c:'cp', f:'CaCO3', d:'calcium, carbon and oxygen' },
+  { n:'Salt water', c:'ho', d:'salt and water', see:'The salt is dissolved, so the water looks clear and the same all the way through.' },
+  { n:'Sugar water', c:'ho', d:'sugar and water', see:'The sugar dissolves completely, so every drop looks the same and is equally sweet.' },
+  { n:'Air', c:'ho', d:'nitrogen, oxygen, argon and a little carbon dioxide', see:'The gases are spread evenly, so a sample from anywhere in the room has the same makeup.' },
+  { n:'Brass', c:'ho', d:'copper and zinc', h:'a metal made from copper and zinc', see:'It looks the same all the way through. You can’t see separate bits of copper or zinc, and the amount of zinc can vary.' },
+  { n:'Vinegar', c:'ho', d:'acetic acid and water', h:'acetic acid dissolved in water', see:'The acetic acid is dissolved, so vinegar is clear and uniform.' },
+  { n:'Tap water', c:'ho', d:'water and small amounts of dissolved minerals', h:'water with dissolved minerals', see:'The minerals are dissolved, so you can’t see them and every drop is the same.' },
+  { n:'Steel', c:'ho', d:'iron and a small amount of carbon', h:'iron with a little carbon blended in', see:'The carbon is spread evenly through the iron, so it looks the same all the way through.' },
+  { n:'Gasoline', c:'ho', d:'many different liquid compounds', h:'a blend of many liquids', see:'The liquids are blended evenly, so it’s clear and uniform.' },
+  { n:'Rubbing alcohol', c:'ho', d:'isopropyl alcohol and water', h:'isopropyl alcohol and water', see:'The two liquids mix completely. There are no layers or separate parts.' },
+  { n:'14-karat gold', c:'ho', d:'gold and other metals, such as silver and copper', h:'gold melted together with other metals', see:'The metals are blended evenly, so it looks the same all the way through.' },
+  { n:'Trail mix', c:'he', d:'nuts, raisins and chocolate pieces', see:'You can see the different pieces and pick them out.' },
+  { n:'Sand and water', c:'he', d:'sand and water', see:'The sand doesn’t dissolve. It settles to the bottom.' },
+  { n:'Oil and vinegar salad dressing', c:'he', d:'oil and vinegar', see:'The oil floats in a separate layer on top of the vinegar.' },
+  { n:'Granite', c:'he', d:'crystals of several different minerals', h:'a speckled rock', see:'You can see specks of different colors.' },
+  { n:'Chicken noodle soup', c:'he', d:'broth, noodles, chicken and vegetables', see:'You can see noodles, chicken and vegetables floating in the broth.' },
+  { n:'Pizza', c:'he', d:'crust, sauce, cheese and toppings', see:'The different parts are easy to see.' },
+  { n:'Concrete', c:'he', d:'cement, sand and gravel', see:'You can see the pieces of gravel in it.' },
+  { n:'Iron filings and sulfur powder', c:'he', d:'iron and sulfur', see:'You can see gray specks of iron among the yellow sulfur.', x:'It isn’t a compound: the iron and sulfur aren’t bonded, and a magnet can pull the iron right out.' },
+  { n:'Muddy water', c:'he', d:'water, soil and clay', see:'If it sits, the dirt settles to the bottom.' },
+  { n:'Fruit salad', c:'he', d:'pieces of different fruits', see:'You can see and pick out each kind of fruit.' },
+  { n:'A chocolate chip cookie', c:'he', d:'cookie dough and chocolate chips', see:'You can see the chocolate chips.' }
+];
+function isPure(c){ return c === 'el' || c === 'cp'; }
+function aCat(c){ return (c === 'el' ? 'an ' : 'a ') + CAT[c]; }
+function nameH(it){ return it.n + (it.h ? ' (' + it.h + ')' : ''); }
+function cmWhy(it){
+  var x = it.x ? ' ' + it.x : '';
+  switch(it.c){
+    case 'el': return '<b>' + it.n + ' is an element.</b> Its formula is ' + F(it.f) + ': every atom in it is ' + it.d + ', and you’ll find it on the periodic table.' + (/\d/.test(it.f) ? ' Its molecules have two atoms, but both are ' + it.d + '.' : '') + x;
+    case 'cp': return '<b>' + it.n + ' is a compound.</b> ' + F(it.f) + ' is ' + it.d + ' chemically combined in a fixed ratio. Only a chemical change can break it down.' + x;
+    case 'ho': return '<b>' + it.n + ' is a homogeneous mixture</b> of ' + it.d + '. ' + it.see + x;
+    default:   return '<b>' + it.n + ' is a heterogeneous mixture</b> of ' + it.d + '. ' + it.see + x;
+  }
+}
+/* why a wrong pick is wrong (specific to the sample) */
+function cmLead(it, p){
+  if(isPure(it.c) && !isPure(p)) return 'It isn’t a mixture. ' + it.n + ' is one pure substance with a fixed formula, ' + F(it.f) + '.';
+  if(!isPure(it.c) && p === 'el') return 'It isn’t an element: you won’t find it on the periodic table. It’s ' + it.d + ', blended together.';
+  if(!isPure(it.c) && p === 'cp') return 'It isn’t a compound. Its parts (' + it.d + ') aren’t chemically bonded, and the amounts can vary. That makes it a mixture.';
+  if(it.c === 'cp') return 'It isn’t an element. ' + F(it.f) + ' contains more than one element: ' + it.d + '.';
+  if(it.c === 'el') return 'It isn’t a compound. ' + F(it.f) + ' contains only one element, ' + it.d + '.' + (/\d/.test(it.f) ? ' Two atoms bonded together don’t make a compound when they’re the same element.' : '');
+  if(it.c === 'ho') return 'Look again: it’s uniform. ' + it.see;
+  return 'Look again: it isn’t uniform. ' + it.see;
+}
+
+/* ---------- property or change? ---------- */
+var PC_LABEL = { pp:'Physical property', cp:'Chemical property', pc:'Physical change', cc:'Chemical change' };
+var PCH = [
+  { t:'Copper conducts electricity.', k:'pp', w:'Testing whether copper conducts doesn’t turn it into anything new. Conductivity is a physical property.' },
+  { t:'Gold can be hammered into very thin sheets.', k:'pp', w:'Hammered gold is still gold. Being malleable is a physical property.' },
+  { t:'Water boils at 100 °C at sea level.', k:'pp', w:'A boiling point describes water without changing it into a new substance. Steam is still H<sub>2</sub>O.' },
+  { t:'Ice melts at 0 °C.', k:'pp', w:'A melting point is a physical property: melted ice is still water.' },
+  { t:'Mercury is a liquid at room temperature.', k:'pp', w:'The state of a substance at a given temperature is a physical property.' },
+  { t:'Sulfur is a yellow solid.', k:'pp', w:'Color and state are observed just by looking. Nothing new forms.' },
+  { t:'Aluminum has a density of 2.70 g/cm³.', k:'pp', w:'You can measure mass and volume without changing the aluminum. Density is a physical property.' },
+  { t:'Sugar is soluble in water.', k:'pp', w:'Solubility is a physical property: dissolved sugar is still sugar, and you get it back by evaporating the water.' },
+  { t:'Iron is attracted to a magnet.', k:'pp', w:'A magnet doesn’t change iron into a new substance. Magnetism is a physical property.' },
+  { t:'Ammonia has a sharp odor.', k:'pp', w:'Smelling ammonia doesn’t change it. Odor is a physical property.' },
+  { t:'Diamond is harder than glass.', k:'pp', w:'Hardness is a physical property. A diamond scratching glass doesn’t make a new substance.' },
+  { t:'Copper can be drawn into thin wires.', k:'pp', w:'Copper wire is still copper. Only the shape changes, so this is a physical property.' },
+  { t:'Gasoline is flammable.', k:'cp', w:'Flammable means it can burn. Burning turns gasoline into new substances (carbon dioxide and water), so flammability is a chemical property.' },
+  { t:'Iron can rust in moist air.', k:'cp', w:'Rusting makes a new substance, so the ability to rust is a chemical property.' },
+  { t:'Silver can tarnish.', k:'cp', w:'Tarnish is a new substance that forms on the silver’s surface. The ability to tarnish is a chemical property.' },
+  { t:'Sodium reacts violently with water.', k:'cp', w:'Reacting with water makes new substances (hydrogen gas and sodium hydroxide). How a substance reacts is a chemical property.' },
+  { t:'Baking soda reacts with vinegar to form a gas.', k:'cp', w:'The gas, carbon dioxide, is a new substance. The ability to react with vinegar is a chemical property.' },
+  { t:'Helium does not burn.', k:'cp', w:'Whether a substance can burn is a chemical property, even when the answer is no.' },
+  { t:'Magnesium burns with a bright white flame.', k:'cp', w:'Burning turns magnesium into a new substance, magnesium oxide. This describes what magnesium can do, so it’s a chemical property.' },
+  { t:'Zinc reacts with hydrochloric acid to produce hydrogen gas.', k:'cp', w:'Reacting with an acid forms new substances. That’s a chemical property.' },
+  { t:'Gold does not react with oxygen in the air.', k:'cp', w:'How a substance reacts, or doesn’t, is a chemical property. That’s why gold doesn’t rust or tarnish.' },
+  { t:'Hydrogen gas is flammable.', k:'cp', w:'Burning hydrogen makes water, a new substance. Flammability is a chemical property.' },
+  { t:'An ice cube melted on the counter.', k:'pc', w:'Melting is a change of state. The puddle is still H<sub>2</sub>O, and you could freeze it again.' },
+  { t:'A puddle of water evaporated.', k:'pc', w:'The water became water vapor: still H<sub>2</sub>O, just a gas.' },
+  { t:'Sugar dissolved in a cup of hot tea.', k:'pc', w:'Dissolving sugar is physical: the water can be evaporated and the sugar is still sugar.' },
+  { t:'A carpenter sawed a board in half.', k:'pc', w:'Cutting changes the size and shape, but both halves are still wood.' },
+  { t:'A glass window shattered.', k:'pc', w:'The pieces are still glass. Breaking changes only size and shape.' },
+  { t:'Butter melted in a warm pan.', k:'pc', w:'Melted butter is still butter. Cool it and it becomes solid again.' },
+  { t:'A paper clip was bent out of shape.', k:'pc', w:'The paper clip has a new shape, but it’s still the same metal.' },
+  { t:'Water droplets condensed on a cold glass.', k:'pc', w:'Water vapor from the air turned back into liquid water. Condensing is a change of state.' },
+  { t:'A rock was crushed into gravel.', k:'pc', w:'Crushing makes smaller pieces of the same rock.' },
+  { t:'Juice froze into a popsicle.', k:'pc', w:'Freezing is a change of state. Let the popsicle melt and you have juice again.' },
+  { t:'Dry ice turned directly into a gas.', k:'pc', w:'Solid carbon dioxide became carbon dioxide gas (sublimation). Same substance, different state.' },
+  { t:'Salt dissolved in a pot of water.', k:'pc', w:'Dissolving is physical. Boil the water away and the salt is left behind, still salt.' },
+  { t:'A nail left out in the rain rusted.', k:'cc', w:'Rust is a new substance, an iron oxide, with different properties from the iron.' },
+  { t:'Wood burned in a fireplace.', k:'cc', w:'Burning turns wood into new substances: ash, smoke, carbon dioxide and water vapor.' },
+  { t:'An egg was fried in a pan.', k:'cc', w:'Heat changes the proteins in the egg into new forms. You can’t un-cook an egg.' },
+  { t:'A cake baked in the oven.', k:'cc', w:'Baking causes reactions in the batter that make new substances, including the carbon dioxide gas that makes the cake rise.' },
+  { t:'A silver spoon tarnished.', k:'cc', w:'The dark tarnish is a new substance, silver sulfide, that formed on the surface.' },
+  { t:'Your body digested a sandwich.', k:'cc', w:'Digestion breaks food down into new, smaller substances your body can use.' },
+  { t:'A carton of milk went sour.', k:'cc', w:'Bacteria turned the sugar in the milk into a new substance, lactic acid. That’s why it smells and tastes sour.' },
+  { t:'Yeast fermented the sugar in bread dough.', k:'cc', w:'Fermenting turns sugar into new substances, including the carbon dioxide gas that makes the dough rise.' },
+  { t:'Gasoline burned in a car engine.', k:'cc', w:'Burning turns gasoline and oxygen into new substances, mainly carbon dioxide and water.' },
+  { t:'Fireworks exploded in the sky.', k:'cc', w:'The light, heat and smoke come from reactions that make new substances.' }
+];
+function pcLead(it, p){
+  var prop = it.k === 'pp' || it.k === 'cp', pProp = p === 'pp' || p === 'cp';
+  var chem = it.k === 'cp' || it.k === 'cc', pChem = p === 'cp' || p === 'cc', out = [];
+  if(prop && !pProp) out.push('This sentence describes what the substance is like or can do, not something that happened to a sample. That makes it a <b>property</b>, not a change.');
+  if(!prop && pProp) out.push('This sentence describes something that actually happened to a sample. That makes it a <b>change</b>, not a property.');
+  if(chem !== pChem) out.push(it.w);
+  return out.join(' ');
+}
+
+/* ---------- particle diagrams ----------
+   Each color is a different element. Bonded atoms overlap slightly so they touch. */
+var ATOM = [
+  { n:'teal',  f:'#2A8C99', s:'#0B4E58', r:10 },
+  { n:'white', f:'#FFFFFF', s:'#4A5856', r:7.5 },
+  { n:'gold',  f:'#E3B34A', s:'#8A611A', r:11 },
+  { n:'red',   f:'#D0533E', s:'#8B2E20', r:9 },
+  { n:'black', f:'#3A4644', s:'#131E1D', r:9.5 }
+];
+var BOND = 0.86, BOX = 200;
+var PD_LABEL = { el:'Element', cp:'Compound', mE:'Mixture of elements', mC:'Mixture of compounds', mEC:'Mixture of an element and a compound' };
+/* species: shape mono | di | AB | lin3 | bent3 | tri4 ; c = central atom color ; d = outer atom color */
+function speciesAtoms(sp){
+  var a = [{ c:sp.c, x:0, y:0 }], rc = ATOM[sp.c].r;
+  function lig(col, ang){ var d = (rc + ATOM[col].r)*BOND; a.push({ c:col, x:Math.cos(ang)*d, y:Math.sin(ang)*d }); }
+  if(sp.shape === 'di') lig(sp.c, 0);
+  else if(sp.shape === 'AB') lig(sp.d, 0);
+  else if(sp.shape === 'lin3'){ lig(sp.d, 0); lig(sp.d, Math.PI); }
+  else if(sp.shape === 'bent3'){ lig(sp.d, Math.PI/2 - 0.91); lig(sp.d, Math.PI/2 + 0.91); }
+  else if(sp.shape === 'tri4'){ lig(sp.d, -Math.PI/2); lig(sp.d, Math.PI/6); lig(sp.d, 5*Math.PI/6); }
+  var mx = 0, my = 0;
+  a.forEach(function(p){ mx += p.x; my += p.y; });
+  mx /= a.length; my /= a.length;
+  a.forEach(function(p){ p.x -= mx; p.y -= my; });
+  return a;
+}
+function spCounts(sp){
+  var o = {};
+  speciesAtoms(sp).forEach(function(a){ o[a.c] = (o[a.c] || 0) + 1; });
+  return o;
+}
+function spSig(sp){ var o = spCounts(sp); return Object.keys(o).sort().map(function(k){ return k + ':' + o[k]; }).join(','); }
+function isElemSp(sp){ return sp.shape === 'mono' || sp.shape === 'di'; }
+var NUMW = ['no', 'one', 'two', 'three', 'four'];
+function spDesc(sp){
+  var nm = ATOM[sp.c].n;
+  if(sp.shape === 'mono') return 'single ' + nm + ' atoms';
+  if(sp.shape === 'di') return 'pairs of bonded ' + nm + ' atoms';
+  var k = speciesAtoms(sp).length - 1;
+  return 'molecules of one ' + nm + ' atom bonded to ' + NUMW[k] + ' ' + ATOM[sp.d].n + ' atom' + (k > 1 ? 's' : '');
+}
+function dist(a, b){ var dx = a.x - b.x, dy = a.y - b.y; return Math.sqrt(dx*dx + dy*dy); }
+function fits(atoms, parts, gap){
+  for(var i = 0; i < parts.length; i++)
+    for(var j = 0; j < parts[i].atoms.length; j++)
+      for(var k = 0; k < atoms.length; k++){
+        var p = parts[i].atoms[j], q = atoms[k];
+        if(dist(p, q) < ATOM[p.c].r + ATOM[q.c].r + gap) return false;
+      }
+  return true;
+}
+/* scatter the particles in the box without letting separate particles touch */
+function placeAll(groups, R, gap){
+  gap = gap == null ? 7 : gap;
+  var parts = [];
+  for(var attempt = 0; attempt < 60; attempt++){
+    var ok = true; parts = [];
+    for(var g = 0; g < groups.length && ok; g++){
+      var base = speciesAtoms(groups[g].sp), rad = 0;
+      base.forEach(function(a){ rad = Math.max(rad, Math.sqrt(a.x*a.x + a.y*a.y) + ATOM[a.c].r); });
+      var y0 = groups[g].y0 || 0, y1 = groups[g].y1 || BOX;
+      for(var k = 0; k < groups[g].n && ok; k++){
+        var placed = false;
+        for(var tries = 0; tries < 400 && !placed; tries++){
+          var cx = rad + 6 + R()*(BOX - 2*rad - 12), cy = y0 + rad + 6 + R()*(y1 - y0 - 2*rad - 12), th = R()*Math.PI*2;
+          var cs = Math.cos(th), sn = Math.sin(th);
+          var atoms = base.map(function(a){ return { c:a.c, x:cx + a.x*cs - a.y*sn, y:cy + a.x*sn + a.y*cs }; });
+          if(fits(atoms, parts, gap)){ parts.push({ g:g, atoms:atoms }); placed = true; }
+        }
+        if(!placed) ok = false;
+      }
+    }
+    if(ok) return parts;
+  }
+  return null;
+}
+function compSp(a, b, shape, R){
+  shape = shape || ['AB', 'lin3', 'bent3', 'tri4'][Math.floor(R()*4)];
+  if(shape !== 'AB' && a === 1){ var t = a; a = b; b = t; }   /* small white atoms go on the outside */
+  return { shape:shape, c:a, d:b };
+}
+function makeDiagram(kind, R){
+  R = R || Math.random;
+  var cols = shuffle([0, 1, 2, 3, 4], R), groups = [];
+  function n(lo, hi){ return lo + Math.floor(R()*(hi - lo + 1)); }
+  function elemSp(c){ return { shape:R() < 0.5 ? 'mono' : 'di', c:c }; }
+  function cnt(sp, lo, hi){ return sp.shape === 'tri4' ? Math.min(hi, lo + 1) : n(lo, hi); }
+  if(kind === 'el'){
+    var s = elemSp(cols[0]);
+    groups.push({ sp:s, n:s.shape === 'mono' ? n(6, 9) : n(5, 7) });
+  } else if(kind === 'cp'){
+    var c1 = compSp(cols[0], cols[1], null, R);
+    groups.push({ sp:c1, n:cnt(c1, 4, 6) });
+  } else if(kind === 'mE'){
+    var e1 = elemSp(cols[0]), e2 = elemSp(cols[1]);
+    groups.push({ sp:e1, n:n(3, 5) }, { sp:e2, n:n(3, 5) });
+  } else if(kind === 'mC'){
+    var m1 = compSp(cols[0], cols[1], null, R), m2, guard = 0;
+    do {
+      var r = R();
+      if(r < 0.4) m2 = R() < 0.5 ? compSp(cols[0], cols[1], null, R) : compSp(cols[1], cols[0], null, R);   /* same two elements, different formula */
+      else if(r < 0.7) m2 = compSp(cols[2], cols[1], null, R);                                                  /* shares one element */
+      else m2 = compSp(cols[2], cols[3], null, R);                                                              /* two new elements */
+      guard++;
+    } while(spSig(m2) === spSig(m1) && guard < 50);
+    groups.push({ sp:m1, n:cnt(m1, 3, 4) }, { sp:m2, n:cnt(m2, 3, 4) });
+  } else {
+    var cs = compSp(cols[0], cols[1], null, R);
+    var es = elemSp(R() < 0.4 ? cols[R() < 0.5 ? 0 : 1] : cols[2]);   /* sometimes the element also appears in the compound */
+    groups.push({ sp:es, n:n(3, 5) }, { sp:cs, n:cnt(cs, 3, 4) });
+  }
+  var parts = placeAll(groups, R);
+  return parts ? { kind:kind, groups:groups, parts:parts } : makeDiagram(kind, R);   /* too crowded: try new particles */
+}
+function diagramLabel(D){
+  return 'Particle diagram: ' + D.groups.map(function(g){ return g.n + ' ' + spDesc(g.sp); }).join(', and ') + '.';
+}
+function pdWhy(D){
+  var g = D.groups;
+  if(g.length === 1){
+    var sp = g[0].sp, nm = ATOM[sp.c].n;
+    if(sp.shape === 'mono') return 'Every particle is a single ' + nm + ' atom. One kind of particle containing one element: an <b>element</b>.';
+    if(sp.shape === 'di') return 'Every particle is a pair of bonded ' + nm + ' atoms. Both atoms in each pair are the same element, so this is an <b>element</b>, like O<sub>2</sub>.';
+    return 'Every particle is the same: ' + spDesc(sp).replace(/^molecules/, 'a molecule') + '. One kind of particle, with two different elements bonded together: a <b>compound</b>.';
+  }
+  var bits = g.map(function(x){ return spDesc(x.sp) + ' (' + (isElemSp(x.sp) ? 'an element' : 'a compound') + ')'; });
+  var s = 'There are two kinds of particles: ' + bits[0] + ' and ' + bits[1] + '. They aren’t bonded to each other, so this is a <b>' + PD_LABEL[D.kind].toLowerCase() + '</b>.';
+  if(D.kind === 'mC' && spSig(g[0].sp).replace(/:\d/g, '') === spSig(g[1].sp).replace(/:\d/g, ''))
+    s += ' Both kinds of molecules contain the same two elements, but in different numbers, so they are two different compounds.';
+  if(D.kind === 'mEC'){
+    var ec = g[0].sp.c, cc = spCounts(g[1].sp);
+    if(cc[ec]) s += ' The ' + ATOM[ec].n + ' atoms in the ' + (g[0].sp.shape === 'mono' ? 'single atoms' : 'pairs') + ' aren’t bonded to a different element, so they are a separate element, not part of the compound.';
+  }
+  return s;
+}
+function pdLead(D, p){
+  var k = D.kind, pure = k === 'el' || k === 'cp', pPure = p === 'el' || p === 'cp';
+  if(pure && !pPure) return 'Every particle in the box is identical, so it’s one pure substance, not a mixture.';
+  if(!pure && pPure){
+    var extra = '';
+    if(p === 'cp' && k === 'mE') extra = 'The different colors are in separate particles that don’t touch, so they aren’t bonded. ';
+    if(k === 'mC' && spSig(D.groups[0].sp).replace(/:\d/g, '') === spSig(D.groups[1].sp).replace(/:\d/g, '')) extra = 'The molecules use the same colors, but count the atoms in each: they aren’t all the same molecule. ';
+    return extra + 'There is more than one kind of particle, and more than one kind makes a mixture.';
+  }
+  if(k === 'el') return D.groups[0].sp.shape === 'di'
+    ? 'Two atoms bonded together isn’t enough for a compound. Both atoms in each pair are ' + ATOM[D.groups[0].sp.c].n + ', the same element.'
+    : 'Each particle is a single atom, and they’re all the same color. Nothing is bonded to a different element.';
+  if(k === 'cp') return 'Each particle has atoms of two different colors bonded together, so it contains more than one element.';
+  return 'Yes, it’s a mixture. Now check each kind of particle on its own: atoms of only one color make an element; different colors bonded together make a compound.';
+}
+/*CORE-END*/
+
+/* =========================================================
+   drawing particle boxes
+   ========================================================= */
+function diagramSVG(D, opt){
+  opt = opt || {};
+  var s = '<svg viewBox="0 0 200 200" role="img" aria-label="' + (opt.label || diagramLabel(D)) + '">';
+  s += '<rect x="1.5" y="1.5" width="197" height="197" rx="8" fill="#fff" stroke="#9FB0AD" stroke-width="3"/>';
+  if(opt.line) s += '<line x1="5" x2="195" y1="' + opt.line + '" y2="' + opt.line + '" stroke="#C9D3D1" stroke-width="2" stroke-dasharray="7 6"/>';
+  D.parts.forEach(function(p){
+    for(var i = p.atoms.length - 1; i >= 0; i--){
+      var a = p.atoms[i], A = ATOM[a.c];
+      s += '<circle class="at" cx="' + a.x.toFixed(1) + '" cy="' + a.y.toFixed(1) + '" r="' + A.r + '" fill="' + A.f + '" stroke="' + A.s + '" stroke-width="1.6"/>';
+      if(a.c !== 1) s += '<circle cx="' + (a.x - A.r*0.33).toFixed(1) + '" cy="' + (a.y - A.r*0.33).toFixed(1) + '" r="' + (A.r*0.27).toFixed(1) + '" fill="#fff" opacity=".35"/>';
+    }
+  });
+  return s + '</svg>';
+}
+function fixedDiagram(groups, seed, gap){
+  var R = seeded(seed);
+  return { kind:'', groups:groups, parts:placeAll(groups, R, gap) || [] };
+}
+function dot(c, x, y){ var A = ATOM[c]; return '<circle cx="' + x + '" cy="' + y + '" r="' + (A.r*0.62).toFixed(1) + '" fill="' + A.f + '" stroke="' + A.s + '" stroke-width="1.2"/>'; }
+
+(function heroAndGallery(){
+  var WATER = { shape:'bent3', c:3, d:1 };
+  el('hero-el').innerHTML = diagramSVG(fixedDiagram([{ sp:{ shape:'di', c:3 }, n:6 }], 11), { label:'Particle box: pairs of bonded red atoms, all alike' });
+  el('hero-cp').innerHTML = diagramSVG(fixedDiagram([{ sp:WATER, n:6 }], 5), { label:'Particle box: identical molecules of one red atom bonded to two white atoms' });
+  el('hero-ho').innerHTML = diagramSVG(fixedDiagram([{ sp:{ shape:'di', c:0 }, n:6 }, { sp:{ shape:'di', c:3 }, n:2 }], 21), { label:'Particle box: teal pairs and red pairs spread evenly' });
+  el('hero-he').innerHTML = diagramSVG(fixedDiagram([{ sp:{ shape:'mono', c:2 }, n:13, y0:112, y1:200 }, { sp:WATER, n:4, y0:0, y1:106 }], 3, 2), { label:'Particle box: gold atoms packed at the bottom, red and white molecules above', line:109 });
+
+  var G = [
+    { t:'Element', c:'Single atoms, all the same color (like helium, He).', g:[{ sp:{ shape:'mono', c:2 }, n:7 }], seed:7 },
+    { t:'Element', c:'Pairs of the same atom (like oxygen, O<sub>2</sub>). Bonded, but only one element.', g:[{ sp:{ shape:'di', c:3 }, n:6 }], seed:12 },
+    { t:'Compound', c:'Every particle is the same, and each has two elements bonded (like water, H<sub>2</sub>O).', g:[{ sp:WATER, n:5 }], seed:8 },
+    { t:'Mixture of two elements', c:'Two kinds of particles. Neither kind has different colors bonded together.', g:[{ sp:{ shape:'mono', c:2 }, n:4 }, { sp:{ shape:'di', c:0 }, n:4 }], seed:4 },
+    { t:'Mixture of two compounds', c:'Two kinds of molecules, each with different elements bonded (like water and ammonia, NH<sub>3</sub>).', g:[{ sp:WATER, n:3 }, { sp:{ shape:'tri4', c:0, d:1 }, n:3 }], seed:9 },
+    { t:'Mixture of an element and a compound', c:'One kind is an element, the other a compound (like O<sub>2</sub> and H<sub>2</sub>O).', g:[{ sp:{ shape:'di', c:3 }, n:3 }, { sp:WATER, n:3 }], seed:14 }
+  ];
+  el('pd-gal').innerHTML = G.map(function(x){
+    return '<figure>' + diagramSVG(fixedDiagram(x.g, x.seed)) + '<figcaption><b>' + x.t + '</b>' + x.c + '</figcaption></figure>';
+  }).join('');
+
+  var sw = '<svg width="88" height="18" viewBox="0 0 88 18" aria-hidden="true">' + [0, 1, 2, 3, 4].map(function(c, i){ return dot(c, 9 + i*17.5, 9); }).join('') + '</svg>';
+  var bonded = '<svg width="30" height="18" viewBox="0 0 30 18" aria-hidden="true">' + dot(0, 19, 9) + dot(3, 10, 9) + '</svg>';
+  var apart = '<svg width="38" height="18" viewBox="0 0 38 18" aria-hidden="true">' + dot(0, 9, 9) + dot(3, 29, 9) + '</svg>';
+  el('pd-legend').innerHTML = '<span>' + sw + ' each color is a different element</span><span>' + bonded + ' touching: bonded, one particle</span><span>' + apart + ' apart: separate particles</span>';
+})();
+
+/* =========================================================
+   tap-to-sort (used three times)
+   ========================================================= */
+function Sorter(o){
+  var host = el(o.host), score = Score(el(o.score)), deck = [], i = 0, right = 0;
+  host.innerHTML = '<div class="srt-cur"><span class="srt-k"></span><span class="srt-item"></span></div>' +
+    '<p class="srt-prompt">' + o.prompt + '</p>' +
+    '<div class="srt-bins ' + (o.cls || '') + '" role="group" aria-label="Bins">' + o.bins.map(function(b){
+      return '<button type="button" class="srt-bin" data-k="' + b.k + '"><span class="bl">' + b.l + '</span><span class="bc"></span></button>';
+    }).join('') + '</div>' +
+    '<div class="fb" aria-live="polite"></div>' +
+    '<div class="btn-row"><button type="button" class="ghost">New round</button></div>';
+  var cur = host.querySelector('.srt-item'), kk = host.querySelector('.srt-k'), fb = host.querySelector('.fb'), bins = host.querySelectorAll('.srt-bin');
+  function label(k){ for(var j = 0; j < o.bins.length; j++) if(o.bins[j].k === k) return o.bins[j].l; return k; }
+  function show(){
+    if(i >= deck.length){
+      kk.textContent = 'Done'; cur.innerHTML = 'Round complete';
+      each(bins, function(b){ b.disabled = true; });
+      return;
+    }
+    kk.textContent = 'Item ' + (i + 1) + ' of ' + deck.length;
+    cur.innerHTML = o.name(deck[i]);
+  }
+  function round(){
+    deck = o.deal(); i = 0; right = 0;
+    each(bins, function(b){ b.querySelector('.bc').innerHTML = ''; b.disabled = false; });
+    hideFb(fb); show();
+  }
+  each(bins, function(b){
+    b.addEventListener('click', function(){
+      if(i >= deck.length) return;
+      var it = deck[i], p = b.dataset.k, a = o.ans(it), ok = p === a;
+      score.add(ok); if(ok) right++;
+      var home = host.querySelector('.srt-bin[data-k="' + a + '"]');
+      home.querySelector('.bc').insertAdjacentHTML('beforeend', '<span class="chip' + (ok ? '' : ' miss') + '"' + (ok ? '' : ' title="You picked ' + label(p) + '"') + '>' + o.chip(it) + '</span>');
+      setFb(fb, ok ? 'good' : 'bad', ok ? o.good(it) : o.bad(it, p));
+      i++; show();
+      if(i >= deck.length) fb.innerHTML += '<br><b>Round complete: ' + right + ' of ' + deck.length + ' right on the first try.</b> Press New round for a fresh set.';
+    });
+  });
+  host.querySelector('.btn-row button').addEventListener('click', round);
+  round();
+}
+
+/* ---------- matter or not ---------- */
+var MNOT = [
+  { n:'The air in a balloon', a:'m', w:'Air is a mixture of gases. Gas particles have mass, and they take up the space inside the balloon.' },
+  { n:'Light from a flashlight', a:'n', w:'Light is a form of energy. It has no mass and doesn’t take up space.' },
+  { n:'A grain of sand', a:'m', w:'A grain of sand has mass and takes up space, even though it’s tiny.' },
+  { n:'Heat from a stove', a:'n', w:'Heat is energy moving from something hot to something cooler. The stove is matter; the heat isn’t.' },
+  { n:'Water vapor in your breath', a:'m', w:'Water vapor is water as a gas. The molecules are too spread out to see, but they still have mass.' },
+  { n:'The sound of a guitar', a:'n', w:'Sound is energy carried by vibrations. The air it travels through is matter; the sound itself isn’t.' },
+  { n:'An idea for a science project', a:'n', w:'An idea has no mass and takes up no space.' },
+  { n:'Helium in a party balloon', a:'m', w:'Helium is a gas. It has mass (less than the same volume of air, which is why the balloon floats), and it fills the balloon.' },
+  { n:'Your shadow', a:'n', w:'A shadow is just a place where light is blocked. There’s nothing there to weigh.' },
+  { n:'Smoke from a candle', a:'m', w:'Smoke is tiny solid particles and gases. It has mass and spreads out to fill space.' },
+  { n:'A raindrop', a:'m', w:'A raindrop is liquid water. It has mass and takes up space.' },
+  { n:'A rainbow', a:'n', w:'A rainbow is sunlight split into colors by raindrops. The raindrops are matter; the colored light isn’t.' }
+];
+Sorter({
+  host:'m-sorter', score:'m-score', prompt:'Tap the bin it belongs in.',
+  bins:[{ k:'m', l:'Matter' }, { k:'n', l:'Not matter' }], cls:'c2',
+  deal:function(){ return shuffle(MNOT); },
+  name:function(it){ return it.n; }, chip:function(it){ return it.n; }, ans:function(it){ return it.a; },
+  good:function(it){ return '<b>' + (it.a === 'm' ? 'Matter.' : 'Not matter.') + '</b> ' + it.w; },
+  bad:function(it){ return '<b>' + (it.a === 'm' ? 'It is matter.' : 'It isn’t matter.') + '</b> ' + it.w; }
+});
+
+/* ---------- element / compound / mixture sort ---------- */
+var CM_BINS = [{ k:'el', l:'Element' }, { k:'cp', l:'Compound' }, { k:'ho', l:'Homogeneous mixture' }, { k:'he', l:'Heterogeneous mixture' }];
+Sorter({
+  host:'g-sorter', score:'g-score', prompt:'Tap the bin it belongs in. Twelve samples per round.',
+  bins:CM_BINS,
+  deal:function(){
+    var d = [];
+    ['el', 'cp', 'ho', 'he'].forEach(function(c){ d = d.concat(shuffle(MATTER.filter(function(m){ return m.c === c; })).slice(0, 3)); });
+    return shuffle(d);
+  },
+  name:function(it){ return it.n + (it.h ? ' <small>' + it.h + '</small>' : ''); },
+  chip:function(it){ return it.n; }, ans:function(it){ return it.c; },
+  good:function(it){ return cmWhy(it); },
+  bad:function(it, p){ return '<b>Not ' + aCat(p) + '.</b> ' + cmLead(it, p) + ' ' + cmWhy(it); }
+});
+
+/* ---------- separation methods ---------- */
+var SEP_BINS = [{ k:'filt', l:'Filtration' }, { k:'evap', l:'Evaporation' }, { k:'dist', l:'Distillation' }, { k:'mag', l:'Magnet' }, { k:'dec', l:'Decanting' }, { k:'chrom', l:'Chromatography' }];
+var SEP = [
+  { n:'Cooked pasta from its cooking water', ch:'pasta', a:'filt', w:'Pour it through a strainer, which is a kind of filter. The water passes through and the pasta is trapped.' },
+  { n:'Coffee grounds from brewed coffee', ch:'coffee grounds', a:'filt', w:'A paper coffee filter lets the liquid through and traps the solid grounds.' },
+  { n:'Salt from seawater, using shallow outdoor ponds and the sun', ch:'sea salt', a:'evap', w:'The sun evaporates the water. Salt doesn’t evaporate, so it’s left behind as crystals.',
+    no:{ filt:'Dissolved salt passes right through a filter.', dist:'Distillation would work, but it boils the water and collects it. Here you only want the salt, and the sun does the work.' } },
+  { n:'Pure, drinkable water from seawater', ch:'drinking water', a:'dist', w:'Boil the seawater and cool the steam in a separate container. The salt stays behind, and the water you collect is pure.',
+    no:{ filt:'Dissolved salt passes right through a filter, so the water would still be salty.', evap:'Evaporation leaves the salt behind, but the water escapes into the air. To keep the water, you have to cool the vapor and collect it.' } },
+  { n:'Iron filings mixed with sand', ch:'iron filings', a:'mag', w:'A magnet pulls out the iron. Sand isn’t attracted to a magnet.' },
+  { n:'Steel paper clips spilled into a bag of rice', ch:'paper clips', a:'mag', w:'Steel is mostly iron, so a magnet picks up the clips and leaves the rice.' },
+  { n:'Water from sand that has already settled to the bottom of a beaker', ch:'water off sand', a:'dec', w:'Carefully pour the water off the top and leave the settled sand behind.',
+    no:{ filt:'Filtering would work too, but the sand has already settled, so you can simply pour the water off. That’s decanting.' } },
+  { n:'Oil floating in a layer on top of water', ch:'oil off water', a:'dec', w:'The oil forms its own layer on top, so you can carefully pour it off.',
+    no:{ filt:'Oil is a liquid, so it would pass through a filter along with the water.' } },
+  { n:'The different colored dyes in black marker ink', ch:'marker dyes', a:'chrom', w:'As water creeps up a paper strip, it carries each dye a different distance, spreading them into bands of color.',
+    no:{ filt:'The dyes are dissolved, so they pass through a filter together.' } }
+];
+function sepLabel(k){ for(var i = 0; i < SEP_BINS.length; i++) if(SEP_BINS[i].k === k) return SEP_BINS[i].l; return k; }
+Sorter({
+  host:'s-sorter', score:'s-score', prompt:'Which method separates this mixture best? Tap a bin.',
+  bins:SEP_BINS, cls:'c3',
+  deal:function(){ return shuffle(SEP); },
+  name:function(it){ return it.n; }, chip:function(it){ return it.ch; }, ans:function(it){ return it.a; },
+  good:function(it){ return '<b>' + sepLabel(it.a) + '.</b> ' + it.w; },
+  bad:function(it, p){ return '<b>' + sepLabel(p) + ' isn’t the best choice.</b> ' + ((it.no && it.no[p]) ? it.no[p] + ' ' : '') + 'The best method is <b>' + sepLabel(it.a).toLowerCase() + '</b>. ' + it.w; }
+});
+
+/* =========================================================
+   states of matter: animated water molecules
+   ========================================================= */
+var ST_INFO = {
+  s:{ name:'Solid', rows:[['Shape', 'keeps its own shape'], ['Volume', 'fixed'], ['Particles', 'packed tightly in a pattern'], ['Motion', 'vibrate in place']] },
+  l:{ name:'Liquid', rows:[['Shape', 'takes the shape of its container'], ['Volume', 'fixed'], ['Particles', 'close together, not in fixed places'], ['Motion', 'slide past each other']] },
+  g:{ name:'Gas', rows:[['Shape', 'fills its container'], ['Volume', 'fills its container; can be squeezed'], ['Particles', 'far apart'], ['Motion', 'move fast in all directions']] }
+};
+var ST_MSG = {
+  sl:'<b>Melting.</b> The molecules break out of their fixed places and slide past each other. Same H<sub>2</sub>O molecules, same amount of space.',
+  lg:'<b>Boiling.</b> The molecules fly apart and fill the whole container. They’re still H<sub>2</sub>O.',
+  gl:'<b>Condensing.</b> The molecules slow down and gather at the bottom as a liquid.',
+  ls:'<b>Freezing.</b> The molecules lock into a fixed pattern.',
+  sg:'<b>Sublimation.</b> Solid straight to gas, skipping the liquid. Dry ice does this.',
+  gs:'<b>Deposition.</b> Gas straight to solid. That’s how frost forms on a cold window.'
+};
+var ST = (function(){
+  var W = 240, H = 170, N = 15, NS = 'http://www.w3.org/2000/svg', LTOP = H - 50, mols = [], state = 's', t = 0, running = false, visible = true;
+  var svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  svg.setAttribute('role', 'img');
+  var R = seeded(31);
+  function home(i){ var c = i % 5, r = Math.floor(i / 5); return { x:72 + c*24, y:H - 16 - r*23 }; }
+  function liqSpot(i){ var c = i % 8, r = Math.floor(i / 8); return { x:22 + c*28 + (r ? 14 : 0), y:H - 13 - r*22 }; }
+  function gasSpot(i){ return { x:20 + ((i*53) % 200), y:18 + ((i*37 + 11) % 134) }; }
+  for(var i = 0; i < N; i++){
+    var h = home(i), g = document.createElementNS(NS, 'g');
+    g.innerHTML = '<circle cx="-6" cy="5.5" r="4.6" fill="#fff" stroke="#4A5856" stroke-width="1.2"/><circle cx="6" cy="5.5" r="4.6" fill="#fff" stroke="#4A5856" stroke-width="1.2"/><circle cx="0" cy="0" r="7.6" fill="#D0533E" stroke="#8B2E20" stroke-width="1.4"/>';
+    svg.appendChild(g);
+    mols.push({ g:g, x:h.x, y:h.y, vx:0, vy:0, a:0, va:(R() - 0.5)*0.06, ph:R()*6.28 });
+  }
+  el('st-fig').appendChild(svg);
+  function draw(){
+    mols.forEach(function(m){
+      var jx = 0, jy = 0;
+      if(state === 's' && !REDUCED){ jx = Math.sin(t*0.3 + m.ph)*1.1; jy = Math.cos(t*0.37 + m.ph*1.3)*1.1; }
+      m.g.setAttribute('transform', 'translate(' + (m.x + jx).toFixed(1) + ' ' + (m.y + jy).toFixed(1) + ') rotate(' + (m.a*57.3).toFixed(0) + ')');
+    });
+  }
+  function step(){
+    t++;
+    mols.forEach(function(m, i){
+      if(state === 's'){
+        var h = home(i);
+        m.x += (h.x - m.x)*0.07; m.y += (h.y - m.y)*0.07; m.a += (0 - m.a)*0.07; m.vx = m.vy = 0;
+        return;
+      }
+      if(state === 'l'){
+        m.vx += (Math.random() - 0.5)*0.3; m.vy += (Math.random() - 0.5)*0.3;
+        if(m.y < LTOP + 10) m.vy += 0.22;
+        m.vx *= 0.9; m.vy *= 0.9;
+      } else {
+        var sp = Math.sqrt(m.vx*m.vx + m.vy*m.vy);
+        if(sp < 0.01){ var th = Math.random()*6.28; m.vx = Math.cos(th); m.vy = Math.sin(th); sp = 1; }
+        if(sp < 2.4){ m.vx *= 1.06; m.vy *= 1.06; }
+        if(sp > 3.2){ m.vx *= 0.96; m.vy *= 0.96; }
+      }
+      m.x += m.vx; m.y += m.vy; m.a += m.va*(state === 'g' ? 3 : 1);
+      if(m.x < 11){ m.x = 11; m.vx = Math.abs(m.vx); }
+      if(m.x > W - 11){ m.x = W - 11; m.vx = -Math.abs(m.vx); }
+      if(m.y < 11){ m.y = 11; m.vy = Math.abs(m.vy); }
+      if(m.y > H - 11){ m.y = H - 11; m.vy = -Math.abs(m.vy); }
+    });
+    if(state !== 's'){
+      for(var a = 0; a < N; a++) for(var b = a + 1; b < N; b++){
+        var A = mols[a], B = mols[b], dx = B.x - A.x, dy = B.y - A.y, d = Math.sqrt(dx*dx + dy*dy) || 0.01, min = state === 'l' ? 24 : 22;
+        if(d < min){
+          var push = (min - d)*0.25, ux = dx/d, uy = dy/d;
+          A.x -= ux*push; A.y -= uy*push; B.x += ux*push; B.y += uy*push;
+          if(state === 'g'){ var tvx = A.vx, tvy = A.vy; A.vx = B.vx; A.vy = B.vy; B.vx = tvx; B.vy = tvy; }
+        }
+      }
+    }
+    draw();
+  }
+  function loop(){ if(!visible || REDUCED){ running = false; return; } step(); requestAnimationFrame(loop); }
+  function start(){ if(!running && visible && !REDUCED){ running = true; requestAnimationFrame(loop); } }
+  function staticPlace(){
+    mols.forEach(function(m, i){ var p = state === 's' ? home(i) : state === 'l' ? liqSpot(i) : gasSpot(i); m.x = p.x; m.y = p.y; m.a = state === 's' ? 0 : m.ph; });
+    draw();
+  }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ visible = es[0].isIntersecting; start(); }).observe(svg);
+  }
+  function set(s){
+    var from = state; state = s;
+    var info = ST_INFO[s];
+    el('st-name').textContent = info.name;
+    el('st-rows').innerHTML = info.rows.map(function(r){ return '<div><span>' + r[0] + '</span><span>' + r[1] + '</span></div>'; }).join('');
+    el('st-msg').innerHTML = from === s ? 'Every particle is an H<sub>2</sub>O molecule: one red oxygen atom bonded to two white hydrogen atoms.' : ST_MSG[from + s];
+    svg.setAttribute('aria-label', info.name + ' water: ' + info.rows[2][1] + ', ' + info.rows[3][1] + '.');
+    if(REDUCED) staticPlace(); else start();
+  }
+  draw();
+  return { set:set };
+})();
+tabs(el('st-tabs'), function(b){ ST.set(b.dataset.s); });
+ST.set('s');
+
+/* =========================================================
+   classification flowchart
+   ========================================================= */
+var FC = (function(){
+  var score = Score(el('f-score')), it = null, node = 'q1', missed = false, last = null;
+  var NODES = ['q1', 'qp', 'qm', 'el', 'cp', 'ho', 'he'], EDGES = ['p', 'm', 'el', 'cp', 'ho', 'he'];
+  function expect(n){ return n === 'q1' ? !isPure(it.c) : n === 'qp' ? it.c === 'cp' : it.c === 'ho'; }
+  function reason(n){
+    if(n === 'q1') return isPure(it.c)
+      ? it.n + ' is one substance, ' + F(it.f) + '. Filtering, boiling or a magnet can’t split it into different substances.'
+      : it.n + ' is ' + it.d + ', mixed together. The parts aren’t bonded, so physical means can separate them.';
+    if(n === 'qp') return it.c === 'cp'
+      ? F(it.f) + ' contains more than one element (' + it.d + '), so a chemical change can break it down into simpler substances.'
+      : F(it.f) + ' is made of only ' + it.d + ' atoms. There’s nothing simpler to break it into.';
+    return it.see;
+  }
+  function cls(id, c){ el(id).classList.add(c); }
+  function reset(){
+    NODES.forEach(function(n){ var e = el('f-' + n); e.classList.remove('on', 'done', 'off', 'hit'); });
+    EDGES.forEach(function(e){ el('f-e-' + e).classList.remove('done'); });
+    ['q1', 'qp', 'qm'].forEach(function(n){ el('f-' + n + '-ans').textContent = ''; });
+  }
+  function next(){
+    do { it = pick(MATTER); } while(it === last);
+    last = it; node = 'q1'; missed = false;
+    reset(); cls('f-q1', 'on');
+    el('f-name').innerHTML = nameH(it);
+    hideFb(el('f-fb'));
+  }
+  function answer(n, yes){
+    if(n !== node) return;
+    var fb = el('f-fb');
+    if(yes !== expect(n)){
+      missed = true;
+      setFb(fb, 'bad', '<b>Not quite.</b> ' + reason(n) + ' Try the other answer.');
+      return;
+    }
+    var e = el('f-' + n); e.classList.remove('on'); e.classList.add('done');
+    el('f-' + n + '-ans').textContent = 'Answer: ' + (yes ? 'Yes' : 'No');
+    if(n === 'q1'){
+      var go = yes ? 'm' : 'p', skip = yes ? ['qp', 'el', 'cp'] : ['qm', 'ho', 'he'];
+      el('f-e-' + go).classList.add('done');
+      skip.forEach(function(s){ cls('f-' + s, 'off'); });
+      node = yes ? 'qm' : 'qp'; cls('f-' + node, 'on');
+      setFb(fb, 'good', '<b>' + (yes ? 'Yes: a mixture.' : 'No: a pure substance.') + '</b> ' + reason(n));
+      return;
+    }
+    var leaf = n === 'qp' ? (yes ? 'cp' : 'el') : (yes ? 'ho' : 'he'), other = n === 'qp' ? (yes ? 'el' : 'cp') : (yes ? 'he' : 'ho');
+    el('f-e-' + leaf).classList.add('done'); cls('f-' + leaf, 'hit'); cls('f-' + other, 'off');
+    node = 'done';
+    score.add(!missed);
+    setFb(fb, 'good', cmWhy(it) + ' Press <b>Next sample</b> to try another.');
+  }
+  each(document.querySelectorAll('.fc-btns button'), function(b){
+    b.addEventListener('click', function(){ answer(b.dataset.n, b.dataset.a === '1'); });
+  });
+  el('f-new').addEventListener('click', next);
+  return { next:next };
+})();
+FC.next();
+
+/* =========================================================
+   particle-diagram classifier
+   ========================================================= */
+var PD_KINDS = ['el', 'cp', 'mE', 'mC', 'mEC'];
+var PD_DEAL = ['el', 'el', 'cp', 'cp', 'mE', 'mC', 'mEC'];
+var DQ = (function(){
+  var score = Score(el('d-score')), D = null, done = false, scored = false;
+  el('d-opts').innerHTML = PD_KINDS.map(function(k){ return '<button type="button" class="tbtn" data-k="' + k + '">' + PD_LABEL[k] + '</button>'; }).join('');
+  var btns = el('d-opts').querySelectorAll('.tbtn');
+  function next(){
+    var k = pick(PD_DEAL);
+    if(D && k === D.kind) k = pick(PD_DEAL);
+    D = makeDiagram(k); done = false; scored = false;
+    el('d-fig').innerHTML = diagramSVG(D);
+    each(btns, function(b){ b.disabled = false; b.className = 'tbtn'; });
+    hideFb(el('d-fb'));
+  }
+  each(btns, function(b){
+    b.addEventListener('click', function(){
+      if(done) return;
+      var p = b.dataset.k, ok = p === D.kind;
+      if(!scored){ scored = true; score.add(ok); }
+      if(ok){
+        done = true;
+        each(btns, function(o){ o.disabled = true; });
+        b.classList.add('yes');
+        setFb(el('d-fb'), 'good', '<b>Yes.</b> ' + pdWhy(D));
+      } else {
+        b.classList.add('no'); b.disabled = true;
+        setFb(el('d-fb'), 'bad', '<b>Not ' + (p === 'el' ? 'an ' : 'a ') + PD_LABEL[p].toLowerCase() + '.</b> ' + pdLead(D, p) + ' Try again.');
+      }
+    });
+  });
+  el('d-new').addEventListener('click', next);
+  return { next:next };
+})();
+DQ.next();
+
+/* =========================================================
+   property tagger
+   ========================================================= */
+var TAGS = {
+  cu:[['Reddish-orange and shiny', 'p', 'Color and shine are observed just by looking.'],
+      ['Conducts electricity very well', 'p', 'Electricity flows through copper wire, and it’s still copper afterward.'],
+      ['Can be drawn into thin wires', 'p', 'Copper wire is still copper. Only the shape changes.'],
+      ['Melts at 1085 °C', 'p', 'Melted copper is still copper, so a melting point is physical.'],
+      ['Has a density of 8.96 g/cm³', 'p', 'Measuring mass and volume doesn’t change the copper.'],
+      ['Slowly forms a green coating in moist air', 'c', 'The green coating is a new substance made from copper, air and water.'],
+      ['Reacts with concentrated nitric acid, giving off a brown gas', 'c', 'The brown gas is a new substance, so this describes a chemical property.']],
+  fe:[['Gray and shiny', 'p', 'Color and shine are observed just by looking.'],
+      ['Attracted to a magnet', 'p', 'A magnet doesn’t turn iron into anything new.'],
+      ['Melts at 1538 °C', 'p', 'Melted iron is still iron, so a melting point is physical.'],
+      ['Has a density of 7.87 g/cm³', 'p', 'Measuring density doesn’t change the iron.'],
+      ['Can rust in moist air', 'c', 'Rust is a new substance, an iron oxide.'],
+      ['Reacts with hydrochloric acid, giving off hydrogen gas', 'c', 'Hydrogen gas is a new substance, so this is a chemical property.']],
+  na:[['Soft enough to cut with a knife', 'p', 'Hardness is physical: the cut pieces are still sodium.'],
+      ['Silvery and shiny when freshly cut', 'p', 'Color and shine are observed just by looking.'],
+      ['Melts at 98 °C', 'p', 'Melted sodium is still sodium, so a melting point is physical.'],
+      ['Less dense than water (0.97 g/cm³)', 'p', 'Density compares mass and volume. Measuring it doesn’t change the sodium.'],
+      ['Reacts violently with water, making hydrogen gas', 'c', 'Hydrogen gas and sodium hydroxide are new substances.'],
+      ['Loses its shine within minutes in air', 'c', 'Sodium reacts with oxygen in the air, forming a dull coating of a new substance.']],
+  bs:[['White powder', 'p', 'Color and form are observed just by looking.'],
+      ['Dissolves in water', 'p', 'Dissolving is physical: the baking soda is still baking soda, just spread out in the water.'],
+      ['Has no odor', 'p', 'Smelling it doesn’t change it.'],
+      ['Fizzes and gives off carbon dioxide when mixed with vinegar', 'c', 'Carbon dioxide is a new substance, so this is a chemical property.'],
+      ['Breaks down when heated, giving off carbon dioxide', 'c', 'Heating turns baking soda into new substances. That gas helps baked goods rise.'],
+      ['Does not burn', 'c', 'Whether something can burn is a chemical property, even when the answer is no. Baking soda can even smother a small kitchen fire.']]
+};
+var TG = (function(){
+  var score = Score(el('t-score')), key = 'cu', rows = [], tally = 0, right = 0;
+  function render(){
+    rows = shuffle(TAGS[key]); tally = 0; right = 0;
+    el('t-list').innerHTML = rows.map(function(r, i){
+      return '<div class="ptag-row" id="t-r' + i + '"><span class="ptxt">' + r[0] + '</span><span class="pbtn"><button type="button" class="ghost" data-i="' + i + '" data-k="p">Physical</button><button type="button" class="ghost" data-i="' + i + '" data-k="c">Chemical</button></span></div>';
+    }).join('');
+    el('t-sum').textContent = 'Tag all ' + rows.length + ' properties.';
+    each(el('t-list').querySelectorAll('button'), function(b){
+      b.addEventListener('click', function(){
+        var i = Number(b.dataset.i), r = rows[i], ok = b.dataset.k === r[1], row = el('t-r' + i);
+        score.add(ok); tally++; if(ok) right++;
+        row.classList.add(ok ? 'ok' : 'no');
+        row.querySelector('.pbtn').innerHTML = '<span class="tagged">' + (ok ? '✓ ' : '✗ ') + (r[1] === 'p' ? 'Physical' : 'Chemical') + '</span>';
+        row.insertAdjacentHTML('beforeend', '<p class="pwhy">' + (ok ? '' : '<b>It’s ' + (r[1] === 'p' ? 'physical' : 'chemical') + '.</b> ') + r[2] + '</p>');
+        el('t-sum').textContent = tally === rows.length
+          ? 'Done: ' + right + ' of ' + rows.length + ' right. Try another substance.'
+          : tally + ' of ' + rows.length + ' tagged.';
+      });
+    });
+  }
+  tabs(el('t-tabs'), function(b){ key = b.dataset.k; render(); });
+  render();
+  return {};
+})();
+
+/* =========================================================
+   physical or chemical change, with evidence
+   ========================================================= */
+var EV = [
+  { k:'gas', l:'Gas or bubbles', hint:'Is anything fizzing or bubbling?' },
+  { k:'color', l:'Color change', hint:'Did anything change color?' },
+  { k:'ppt', l:'A solid forms from two liquids (precipitate)', hint:'Did a solid appear when two liquids were mixed?' },
+  { k:'energy', l:'Temperature change or light', hint:'Did it get hotter or colder, or give off light?' },
+  { k:'odor', l:'New odor', hint:'Is there a new smell?' }
+];
+var CHG = [
+  { t:'A steel nail left out in the rain turns reddish-brown and flaky.', k:'c', ev:['color'], w:'Rust is a new substance, an iron oxide, with different properties from the shiny metal.' },
+  { t:'Baking soda is added to vinegar. The mixture fizzes, and the cup feels colder.', k:'c', ev:['gas', 'energy'], w:'The bubbles are carbon dioxide, a new substance. Neither baking soda nor vinegar is a gas.' },
+  { t:'A silver fork slowly turns dark gray, then black.', k:'c', ev:['color'], w:'The black tarnish is silver sulfide, a new substance that forms on the surface.' },
+  { t:'Two clear, colorless solutions are poured together, and a bright yellow solid forms.', k:'c', ev:['ppt', 'color'], w:'A solid that appears when two liquids mix is a precipitate: a new substance that doesn’t dissolve in water.' },
+  { t:'You bend a glow stick, and it starts to glow.', k:'c', ev:['energy'], w:'Bending the stick breaks a small vial inside, so two chemicals mix and react. The reaction gives off light.' },
+  { t:'A carton of milk left out for a week smells sour.', k:'c', ev:['odor'], w:'Bacteria turned the sugar in the milk into lactic acid, a new substance with a sour smell.' },
+  { t:'Hydrogen peroxide poured on a cut bubbles and foams.', k:'c', ev:['gas'], w:'Hydrogen peroxide breaks down into water and oxygen gas. The oxygen gas is a new substance.' },
+  { t:'A hand-warmer packet is opened and gets hot.', k:'c', ev:['energy'], w:'Iron powder inside reacts with oxygen from the air, forming iron oxide and giving off heat.' },
+  { t:'A slice of apple turns brown after sitting out.', k:'c', ev:['color'], w:'Substances in the apple react with oxygen in the air and form new, brown substances.' },
+  { t:'A match is struck. It bursts into flame and gives off a sharp smell.', k:'c', ev:['energy', 'odor'], w:'Burning makes new substances, which cause the smell, and gives off heat and light.' },
+  { t:'An egg is fried. The clear, runny egg white turns solid and white.', k:'c', ev:['color'], w:'Heat permanently changes the proteins in the egg into new forms. You can’t un-cook an egg.' },
+  { t:'A fizzing tablet is dropped in water and gives off streams of bubbles.', k:'c', ev:['gas'], w:'Once wet, two ingredients in the tablet (an acid and baking soda) react and make carbon dioxide gas.' },
+  { t:'A copper roof slowly turns green over many years.', k:'c', ev:['color'], w:'Copper reacts with air and water to form a new, green substance on its surface.' },
+  { t:'An ice cube melts in your hand.', k:'p', w:'Melting is a change of state. The water is still H<sub>2</sub>O, and you could freeze it again.' },
+  { t:'Water boils in a pot, and bubbles rise to the top.', k:'p', decoy:true, w:'The bubbles are water vapor: H<sub>2</sub>O as a gas. Cool the steam and it condenses back into liquid water. Bubbles are a clue, not proof.' },
+  { t:'Sugar is stirred into hot tea and disappears.', k:'p', w:'Dissolving sugar is physical: evaporate the water and the sugar is still sugar.' },
+  { t:'A few drops of blue food coloring spread through a glass of water, turning it blue.', k:'p', decoy:true, w:'The color changed because two substances mixed, not because a new one formed. The dye is just spread out.' },
+  { t:'An electric stove burner glows red when it’s turned on.', k:'p', decoy:true, w:'The metal coil gets hot enough to glow, but it’s still the same metal. Turn it off and it cools back down, unchanged.' },
+  { t:'A glass bottle falls and shatters.', k:'p', w:'The pieces are still glass. Only the size and shape changed.' },
+  { t:'A chunk of dry ice shrinks as it turns directly into a gas.', k:'p', decoy:true, w:'Solid carbon dioxide becomes carbon dioxide gas (sublimation). Same substance, different state.' },
+  { t:'Butter melts in a warm pan.', k:'p', w:'Melted butter is still butter. Let it cool and it turns solid again.' },
+  { t:'Drops of water form on the outside of a glass of ice water.', k:'p', w:'Water vapor from the air condenses into liquid water on the cold glass. It’s a change of state.' },
+  { t:'A paper clip is bent into a new shape.', k:'p', w:'The paper clip has a new shape, but it’s still the same metal.' }
+];
+var CS = (function(){
+  var score = Score(el('c-score')), deck = [], it = null, stage = 0;
+  var btns = el('c-opts').querySelectorAll('.tbtn');
+  el('c-evs').innerHTML = EV.map(function(e){ return '<label class="chk"><input type="checkbox" value="' + e.k + '"> <span>' + e.l + '</span></label>'; }).join('');
+  function evLabel(k){ for(var i = 0; i < EV.length; i++) if(EV[i].k === k) return EV[i]; }
+  function next(){
+    if(!deck.length) deck = shuffle(CHG);
+    it = deck.pop(); stage = 1;
+    el('c-text').innerHTML = it.t;
+    each(btns, function(b){ b.disabled = false; b.className = 'tbtn'; });
+    each(el('c-evs').querySelectorAll('input'), function(c){ c.checked = false; c.disabled = false; });
+    el('c-ev').hidden = true; el('c-evcheck').disabled = false;
+    hideFb(el('c-fb')); hideFb(el('c-evfb'));
+  }
+  each(btns, function(b){
+    b.addEventListener('click', function(){
+      if(stage !== 1) return;
+      var p = b.dataset.k, ok = p === it.k;
+      score.add(ok);
+      each(btns, function(o){ o.disabled = true; if(o.dataset.k === it.k) o.classList.add(ok ? 'yes' : 'reveal'); });
+      if(!ok) b.classList.add('no');
+      var msg;
+      if(it.k === 'p') msg = ok ? '<b>Yes, physical.</b> ' + it.w : '<b>It’s physical.</b> ' + (it.decoy ? 'That clue is misleading here: no new substance forms. ' : 'No new substance forms. ') + it.w;
+      else msg = (ok ? '<b>Yes, chemical.</b> ' : '<b>It’s chemical:</b> a new substance forms. ') + it.w;
+      setFb(el('c-fb'), ok ? 'good' : 'bad', msg);
+      if(it.k === 'c'){ stage = 2; el('c-ev').hidden = false; }
+      else stage = 3;
+    });
+  });
+  function checkEv(){
+    if(stage !== 2) return;
+    var got = [], fb = el('c-evfb');
+    each(el('c-evs').querySelectorAll('input:checked'), function(c){ got.push(c.value); });
+    if(!got.length){ setFb(fb, 'hint', 'Check at least one box.'); return; }
+    var missing = it.ev.filter(function(k){ return got.indexOf(k) < 0; }), extra = got.filter(function(k){ return it.ev.indexOf(k) < 0; });
+    if(!missing.length && !extra.length){
+      stage = 3; el('c-evcheck').disabled = true;
+      each(el('c-evs').querySelectorAll('input'), function(c){ c.disabled = true; });
+      setFb(fb, 'good', '<b>Right.</b> The evidence: ' + it.ev.map(function(k){ return evLabel(k).l.replace(/ \(precipitate\)/, ', a precipitate').toLowerCase(); }).join(' and ') + '. Press Next change.');
+      return;
+    }
+    var s = [];
+    if(extra.length) s.push('The description doesn’t mention ' + extra.map(function(k){ return '“' + evLabel(k).l.toLowerCase() + '”'; }).join(' or ') + '. Only check what it actually describes.');
+    if(missing.length) s.push((got.length - extra.length ? 'You found part of it. ' : '') + 'Read it again: ' + missing.map(function(k){ return evLabel(k).hint; }).join(' ') );
+    setFb(fb, 'bad', s.join(' '));
+  }
+  el('c-evcheck').addEventListener('click', checkEv);
+  el('c-evs').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); checkEv(); } });
+  el('c-next').addEventListener('click', next);
+  return { next:next };
+})();
+CS.next();
+
+/* =========================================================
+   practice
+   ========================================================= */
+var CM_OPTS = ['el', 'cp', 'ho', 'he'].map(function(k){ return [k, cap(CAT[k])]; });
+var PD_OPTS = PD_KINDS.map(function(k){ return [k, PD_LABEL[k]]; });
+var PC_OPTS = ['pp', 'cp', 'pc', 'cc'].map(function(k){ return [k, PC_LABEL[k]]; });
+var pScore = Score(el('p-score')), pKind = 'cm', P = null, pLast = {};
+var KIND_TYPES = { cm:['cm'], pd:['pd'], pc:['pc'], mix:['cm', 'pd', 'pc'] };
+function pickFresh(list, tag){
+  var x; do { x = pick(list); } while(x === pLast[tag]);
+  pLast[tag] = x; return x;
+}
+var GEN = {
+  cm:function(){
+    var it = pickFresh(MATTER, 'cm');
+    return { prob:'Classify this sample: <b>' + nameH(it) + '</b>.', fig:'', opts:CM_OPTS, ans:it.c, why:cmWhy(it), lead:function(p){ return cmLead(it, p); } };
+  },
+  pd:function(){
+    var D = makeDiagram(pick(PD_DEAL));
+    return { prob:'What does this particle diagram show?', fig:diagramSVG(D) + '<p class="cap">Each color is a different element. Touching atoms are bonded.</p>', opts:PD_OPTS, ans:D.kind, why:pdWhy(D), lead:function(p){ return pdLead(D, p); } };
+  },
+  pc:function(){
+    var it = pickFresh(PCH, 'pc');
+    return { prob:'“' + it.t + '” Is this a physical property, a chemical property, a physical change or a chemical change?', fig:'', opts:PC_OPTS, ans:it.k, why:it.w, lead:function(p){ return pcLead(it, p); } };
+  }
+};
+function pNew(){
+  var type = pick(KIND_TYPES[pKind]);
+  P = GEN[type](); P.type = type; P.scored = false; P.done = false;
+  el('p-prob').innerHTML = P.prob;
+  el('p-fig').hidden = !P.fig; el('p-fig').innerHTML = P.fig;
+  el('p-picks').innerHTML = P.opts.map(function(o){
+    return '<label class="pick"><input type="radio" name="p-ch" value="' + o[0] + '"><span>' + o[1] + '</span></label>';
+  }).join('');
+  each(el('p-picks').querySelectorAll('input'), function(r){
+    r.addEventListener('change', function(){ each(el('p-picks').querySelectorAll('.pick'), function(l){ l.classList.toggle('sel', l.querySelector('input').checked); }); });
+  });
+  hideFb(el('p-fb'));
+}
+function pMark(val, ok){
+  each(el('p-picks').querySelectorAll('.pick'), function(l){
+    var v = l.querySelector('input').value;
+    l.classList.remove('wrong');
+    if(v === val) l.classList.add(ok ? 'right' : 'wrong');
+  });
+}
+function pCheck(){
+  if(!P || P.done) return;
+  var sel = el('p-picks').querySelector('input:checked'), fb = el('p-fb');
+  if(!sel){ setFb(fb, 'hint', 'Pick an answer first.'); return; }
+  var ok = sel.value === P.ans;
+  if(!P.scored){ P.scored = true; pScore.add(ok); }
+  pMark(sel.value, ok);
+  if(ok){ P.done = true; setFb(fb, 'good', '<b>Right.</b> ' + P.why); }
+  else setFb(fb, 'bad', '<b>Not quite.</b> ' + P.lead(sel.value) + ' Try again, or use Show answer.');
+}
+function pShow(){
+  if(!P || P.done) return;
+  if(!P.scored){ P.scored = true; pScore.add(false); }
+  P.done = true;
+  var r = el('p-picks').querySelector('input[value="' + P.ans + '"]');
+  r.checked = true; pMark(P.ans, true);
+  var lab = ''; P.opts.forEach(function(o){ if(o[0] === P.ans) lab = o[1]; });
+  setFb(el('p-fb'), 'hint', '<b>Answer: ' + lab + '.</b> ' + P.why);
+}
+el('p-check').addEventListener('click', pCheck);
+el('p-show').addEventListener('click', pShow);
+el('p-new').addEventListener('click', pNew);
+el('p-picks').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); pCheck(); } });
+tabs(el('p-tabs'), function(b){ pKind = b.dataset.k; pNew(); });
+
+/* =========================================================
+   quiz
+   ========================================================= */
+var QUIZ = [
+  { stem:'Which of these is <i>not</i> matter?',
+    opts:['The air in a room', 'A grain of salt', 'The light from a lamp', 'Water vapor'],
+    ans:2,
+    why:'Light is energy: it has no mass and takes up no space. Air, salt and water vapor all have mass and take up space, even the ones you can’t see.' },
+  { stem:'Water, H<sub>2</sub>O, is classified as',
+    opts:['an element', 'a compound', 'a homogeneous mixture', 'a heterogeneous mixture'],
+    ans:1,
+    why:'Water is hydrogen and oxygen chemically combined in a fixed 2 : 1 ratio. That makes it a compound, not a mixture.' },
+  { stem:'Oxygen gas is made of O<sub>2</sub> molecules: two atoms bonded together. What is oxygen gas?',
+    opts:['An element, because both atoms are oxygen', 'A compound, because the atoms are bonded', 'A mixture, because each molecule has two atoms', 'A compound, because its formula has a subscript'],
+    ans:0,
+    why:'A compound needs two or more <i>different</i> elements. O<sub>2</sub> contains only oxygen, so it’s an element.' },
+  { stem:'Which of these is a homogeneous mixture?',
+    opts:['Granite', 'Chicken noodle soup', 'Brass', 'Sand and water'],
+    ans:2,
+    why:'Brass is copper and zinc blended evenly, so it looks the same all the way through. In the others you can see different parts.' },
+  { stem:'What does this particle diagram show? Each color is a different element. <span class="qfig" id="qfig"></span>',
+    opts:['An element', 'A compound', 'A mixture of two elements', 'A mixture of two compounds'],
+    ans:2,
+    why:'There are two kinds of particles: single atoms of one color and bonded pairs of another color. Neither kind has two different elements bonded together, so both are elements. Two kinds of particles make a mixture.' },
+  { stem:'Which is a <i>chemical</i> property?',
+    opts:['Density', 'Boiling point', 'Flammability', 'Color'],
+    ans:2,
+    why:'Flammability is the ability to burn, and burning turns a substance into new substances. You can observe the others without changing what the substance is.' },
+  { stem:'Which is a <i>chemical</i> change?',
+    opts:['Ice melting', 'Sugar dissolving in water', 'Iron rusting', 'A glass breaking'],
+    ans:2,
+    why:'Rust is a new substance. Melting, dissolving and breaking all leave the same substance behind.' },
+  { stem:'Water bubbles when it boils. Why isn’t boiling a chemical change?',
+    opts:['The bubbles are water vapor, still H<sub>2</sub>O, so no new substance forms', 'Bubbles only count when the water is cold', 'It is a chemical change', 'Heat is never part of a chemical change'],
+    ans:0,
+    why:'Bubbles are evidence, not proof. The gas in the bubbles is H<sub>2</sub>O, the same substance as the liquid, so the change is physical.' },
+  { stem:'Sodium is a soft metal that reacts violently with water. Chlorine is a poisonous gas. Together they form table salt, which is safe to eat. What does this show?',
+    opts:['A compound keeps the properties of its elements', 'A compound can have properties very different from its elements', 'Table salt is a mixture of sodium and chlorine', 'Sodium and chlorine can be separated with a magnet'],
+    ans:1,
+    why:'When elements chemically combine, they form a new substance with new properties. In a mixture, by contrast, each part keeps its own properties.' },
+  { stem:'You need pure water from salt water. Which method works?',
+    opts:['Filtration', 'A magnet', 'Distillation', 'Decanting'],
+    ans:2,
+    why:'Distillation boils off the water and condenses it in a separate container, leaving the salt behind. A filter can’t catch dissolved salt, and dissolved salt doesn’t settle or respond to a magnet.' }
+];
+(function buildQuiz(){
+  var host = el('quiz'), html = '';
+  QUIZ.forEach(function(q, qi){
+    html += '<div class="q"><p class="stem">' + (qi + 1) + '. ' + q.stem + '</p><div class="opts" id="q' + qi + '">';
+    q.opts.forEach(function(o, oi){ html += '<button type="button" class="opt" data-q="' + qi + '" data-o="' + oi + '">' + o + '</button>'; });
+    html += '</div><div class="fb" id="qfb' + qi + '" aria-live="polite"></div></div>';
+  });
+  host.innerHTML = html;
+  el('qfig').innerHTML = diagramSVG(fixedDiagram([{ sp:{ shape:'mono', c:4 }, n:4 }, { sp:{ shape:'di', c:2 }, n:4 }], 17), { label:'Particle diagram: 4 single black atoms and 4 pairs of bonded gold atoms, not touching each other.' });
+  each(host.querySelectorAll('.opt'), function(b){
+    b.addEventListener('click', function(){
+      var qi = Number(b.dataset.q), oi = Number(b.dataset.o), q = QUIZ[qi];
+      each(el('q' + qi).querySelectorAll('.opt'), function(other, i){
+        other.disabled = true;
+        if(i === q.ans) other.classList.add('reveal');
+      });
+      b.classList.add(oi === q.ans ? 'picked-yes' : 'picked-no');
+      setFb(el('qfb' + qi), oi === q.ans ? 'good' : 'bad', '<b>' + (oi === q.ans ? 'Yes.' : 'Not this one.') + '</b> ' + q.why);
+    });
+  });
+})();
+
+/* boot */
+pNew();
+</script>
+</body>
+</html>
