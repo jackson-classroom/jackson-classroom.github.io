@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scientific Notation — Writing Huge and Tiny Numbers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#131E1D; --ink2:#3B4A48; --mute:#5F6D6B;
+  --wash:#E3E9E8; --card:#FBFCFB; --line:#C9D3D1; --line-soft:#E0E7E6;
+  --water:#12727F; --water-dk:#0B4E58; --water-lite:#BFDEE2;
+  --brass:#9A6E22; --brass-lite:#F5E9CF;
+  --ok:#26694A; --ok-bg:#E4F0E8;
+  --no:#A93A2A; --no-bg:#F7E6E2;
+  --lcd:#1E2B29; --lcd-ink:#BFEFD0;
+  --display:"Instrument Serif",Georgia,serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wash);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+sup{line-height:0;font-size:.72em}
+
+.bar{position:sticky;top:0;z-index:50;background:rgba(227,233,232,.93);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:880px;margin:0 auto;padding:10px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.bar-title{font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.bar-sub{font-family:var(--mono);font-size:11.5px;color:var(--mute);letter-spacing:.02em}
+
+header.hero{padding:64px 0 44px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--water-dk)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(42px,7.4vw,74px);line-height:1;margin:16px 0 0;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--water-dk)}
+.lede{font-size:clamp(18px,2.3vw,21px);max-width:47ch;color:var(--ink2);margin:20px 0 0}
+
+/* hero signature: written out vs. scientific notation, and a calculator screen */
+.sig-readout{margin:38px 0 0;padding:24px 26px;background:var(--card);border:1px solid var(--line);border-radius:4px}
+.sig-calc{font-family:var(--mono);font-size:13px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.sig-grid{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:26px;align-items:center}
+.hn-rows{display:grid;gap:12px;margin-top:12px}
+.hn{border-bottom:1px dashed var(--line);padding-bottom:10px;min-width:0}
+.hn-lab{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
+.hn-long{font-family:var(--mono);font-size:13px;color:var(--mute);overflow-wrap:anywhere;word-break:break-all;line-height:1.4;margin-top:3px}
+.hn-sci{font-family:var(--mono);font-size:clamp(19px,3.4vw,24px);font-weight:500;color:var(--water-dk);margin-top:2px}
+.sig-note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin-top:14px}
+.sig-note b{color:var(--water-dk);font-weight:600}
+.sig-fig svg,.fig svg{display:block;width:100%;height:auto}
+
+.jump{display:flex;gap:8px;flex-wrap:wrap;padding:0 0 8px}
+.jump a{font-family:var(--mono);font-size:12px;text-decoration:none;color:var(--ink2);border:1px solid var(--line);background:var(--card);border-radius:3px;padding:5px 10px}
+.jump a:hover{border-color:var(--water);color:var(--water-dk)}
+
+section{padding:44px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.tasktag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--water-dk);background:var(--water-lite);border-radius:2px;padding:3px 7px;white-space:nowrap}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,4.4vw,40px);line-height:1.08;margin:0;letter-spacing:-.01em}
+h3{font-family:var(--body);font-weight:600;font-size:17px;margin:26px 0 8px}
+p{margin:14px 0}
+ul,ol{margin:14px 0;padding-left:22px}
+li{margin:7px 0}
+a{color:var(--water-dk)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--brass);background:var(--brass-lite);padding:14px 18px;border-radius:0 3px 3px 0;margin:22px 0;font-size:16px}
+.note b{font-weight:600}
+.rulebox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin:24px 0}
+.rulebox.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.rulecard{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--water);border-radius:0 4px 4px 0;padding:18px 20px;min-width:0}
+.rulecard .op{font-family:var(--display);font-size:30px;line-height:1.05;color:var(--water-dk)}
+.rulecard h4{font-family:var(--body);font-size:15.5px;font-weight:600;margin:8px 0 6px}
+.rulecard p{margin:0;font-size:15.5px;color:var(--ink2)}
+.rulecard .ex{font-family:var(--mono);font-size:13.5px;color:var(--water-dk);margin-top:8px}
+.rulecard.miss{border-left-color:var(--no)}
+.rulecard.miss h4{margin-top:0}
+.rulecard .wrong{font-family:var(--mono);font-size:14.5px;color:var(--mute);text-decoration:line-through;text-decoration-color:var(--no);text-decoration-thickness:2px;margin:6px 0}
+.rulecard .right{font-family:var(--mono);font-size:14.5px;color:var(--ok);margin:6px 0}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px;margin:24px 0}
+.card-label{font-family:var(--mono);font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--mute);margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.score{font-family:var(--mono);font-size:12px;color:var(--mute);margin-left:auto;text-transform:none;letter-spacing:0}
+.smallprint{font-size:14.5px;color:var(--mute)}
+.setup{font-size:15px;color:var(--ink2);margin:0 0 14px}
+
+button{font-family:var(--mono);font-size:13px;letter-spacing:.03em;cursor:pointer;background:var(--ink);color:#F6F8F7;border:1px solid var(--ink);border-radius:3px;padding:9px 15px}
+button:hover{background:var(--water-dk);border-color:var(--water-dk)}
+button.ghost{background:transparent;color:var(--ink2);border-color:var(--line)}
+button.ghost:hover{background:var(--line-soft);color:var(--ink);border-color:var(--water)}
+button[disabled]{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2.5px solid var(--water);outline-offset:2px}
+button.small{font-size:12px;padding:6px 11px}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+input[type=text]{font-family:var(--mono);font-size:19px;font-variant-numeric:tabular-nums;border:1px solid #93A5A2;border-radius:3px;padding:9px 11px;width:170px;max-width:100%;background:#fff;color:var(--ink);box-shadow:inset 0 1px 3px rgba(19,30,29,.12)}
+input[type=range]{width:100%;accent-color:var(--water);margin:10px 0 2px}
+.field{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:14px 0 0}
+.field label,.field .flab{font-size:15px;color:var(--ink2);min-width:120px}
+.unit-tag{font-family:var(--mono);font-size:15px;color:var(--mute)}
+.x10{display:inline-flex;align-items:flex-start;font-family:var(--mono);font-size:19px;color:var(--ink2);gap:2px}
+.x10 .exp{width:3.6em;font-size:14px;padding:4px 6px;margin-top:-12px}
+.x10[hidden]{display:none}
+
+.fb{margin-top:14px;padding:12px 15px;border-radius:3px;font-size:15.5px;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--ok-bg);border-left:3px solid var(--ok);color:#1B4E36}
+.fb.bad{background:var(--no-bg);border-left:3px solid var(--no);color:#7E2A1D}
+.fb.hint{background:var(--line-soft);border-left:3px solid var(--water);color:var(--ink2)}
+.fb b{font-weight:600}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.tab{font-family:var(--mono);font-size:12.5px;background:transparent;color:var(--ink2);border:1px solid var(--line);border-radius:3px;padding:7px 12px}
+.tab[aria-selected="true"]{background:var(--ink);color:#F6F8F7;border-color:var(--ink)}
+
+table{border-collapse:collapse;width:100%;font-size:15px;margin:18px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line-soft)}
+th{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);font-weight:500}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.tscroll{overflow-x:auto}
+
+.q{border-top:1px solid var(--line-soft);padding:20px 0 4px}
+.q:first-of-type{border-top:none}
+.q .stem{font-weight:500;margin:0 0 12px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:11px 14px;font-family:var(--body);font-size:16px;cursor:pointer;line-height:1.45}
+.opt:hover{border-color:var(--water);background:#fff;color:var(--ink)}
+.opt.picked-yes{background:var(--ok-bg);border-color:var(--ok)}
+.opt.picked-no{background:var(--no-bg);border-color:var(--no)}
+.opt.reveal{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.opt[disabled]{cursor:default;opacity:.94}
+
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:14.5px}
+.next{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;background:var(--ink);color:#EDF2F1;border-radius:4px;padding:22px 24px;margin:34px 0 0}
+.next p{margin:0;font-size:16px;color:#C3D0CE}
+.next .nt{font-family:var(--display);font-size:26px;color:#fff;margin:0 0 4px}
+.next a{font-family:var(--mono);font-size:13px;text-decoration:none;background:#F6F8F7;color:var(--ink);border-radius:3px;padding:10px 16px;white-space:nowrap}
+.next a:hover{background:var(--water-lite)}
+
+.prob{font-size:17.5px;line-height:1.55;margin:4px 0 0}
+.prob b{font-weight:600}
+::placeholder{font-family:var(--body);font-style:italic;font-size:14px;color:#7F8D8B;opacity:1}
+.typing-tip{font-size:14px;color:var(--mute);margin:8px 0 0}
+.typing-tip kbd,.fb kbd{font-family:var(--mono);font-size:13px;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:3px;padding:1px 5px}
+
+/* ---------- proper-form check ---------- */
+.big-num{font-family:var(--mono);font-size:clamp(26px,5vw,34px);font-weight:500;margin:4px 0 0}
+
+/* ---------- decimal hopper and mover ---------- */
+.hp-stage{background:#fff;border:1px solid var(--line-soft);border-radius:3px;padding:16px 14px;margin-top:14px}
+.hp-num{font-family:var(--mono);font-size:clamp(20px,4.6vw,30px);font-weight:500;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;word-break:break-all;line-height:1.5}
+.hp-num .sd{color:var(--water-dk);font-weight:600}
+.hp-num .ph,.hp-num .lz{color:var(--mute)}
+.hp-num .dp{color:var(--no);font-weight:600;font-size:1.25em;line-height:0}
+.hp-num .hop{background:var(--brass-lite);box-shadow:inset 0 -3px 0 var(--brass);border-radius:2px}
+.hp-num .hp-x{color:var(--ink);word-break:normal}
+.hp-count{font-family:var(--mono);font-size:13px;color:var(--ink2);margin-top:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.chips .lab{font-size:14px;color:var(--mute);margin-right:2px}
+.mv-top{font-family:var(--mono);font-size:clamp(26px,5vw,34px);font-weight:500;margin:14px 0 0}
+.mv-num{font-family:var(--mono);font-size:clamp(15px,2.8vw,21px);font-variant-numeric:tabular-nums;background:#fff;border:1px solid var(--line-soft);border-radius:3px;padding:12px 14px;margin-top:10px;overflow-wrap:anywhere;word-break:break-all;line-height:1.5;min-height:3.3em}
+.mv-num .dp{color:var(--no);font-weight:600;font-size:1.25em;line-height:0}
+.mv-num .sd{color:var(--water-dk);font-weight:600}
+.mv-note{font-size:15.5px;color:var(--ink2);margin:10px 0 0}
+
+/* ---------- sig-fig number line and rounding ---------- */
+.sfl-ax{stroke:var(--ink2);stroke-width:1.5}
+.sfl-tk{stroke:#9FB0AD;stroke-width:1}
+.sfl-lbl{font-family:var(--mono);font-size:15px;fill:var(--ink2);text-anchor:middle}
+.sfl-band{fill:var(--water-lite);stroke:var(--water);stroke-width:1.5}
+.sfl-q{fill:none;stroke:var(--water);stroke-width:1.5;stroke-dasharray:5 4}
+.sfl-ql{font-family:var(--mono);font-size:13px;fill:var(--mute)}
+.sfl-mark{stroke:var(--no);stroke-width:2}
+.sfl-read{font-size:16px;margin:12px 0 0}
+.rd-digits{font-family:var(--mono);font-size:clamp(18px,3.6vw,24px);margin-top:16px;overflow-wrap:anywhere}
+.rd-digits .keep{color:var(--water-dk);font-weight:600}
+.rd-digits .nx{background:var(--brass-lite);box-shadow:inset 0 -3px 0 var(--brass)}
+.rd-digits .drop{color:#8C9997}
+.rd-out{font-family:var(--mono);font-size:clamp(24px,4.6vw,32px);font-weight:500;color:var(--water-dk);margin-top:4px;min-height:1.4em}
+
+/* ---------- calculator ---------- */
+.calc{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:22px;align-items:start}
+.calc-screen{background:var(--lcd);color:var(--lcd-ink);font-family:var(--mono);border-radius:6px;padding:14px 16px;min-height:118px;box-shadow:inset 0 2px 8px rgba(0,0,0,.5);display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.cs-in{font-size:15px;overflow-wrap:anywhere;word-break:break-all;min-height:1.4em}
+.cs-out{font-size:clamp(22px,4vw,28px);text-align:right;font-weight:500;overflow-wrap:anywhere}
+.cs-out.err{color:#F3B6A8}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+#cs-box{width:100%;max-width:340px;font-size:17px}
+
+/* ---------- multiply / divide stepper ---------- */
+.mx-line{font-family:var(--mono);font-size:clamp(16px,3.2vw,22px);background:#fff;border:1px solid var(--line-soft);border-radius:3px;padding:14px;margin-top:14px;overflow-wrap:anywhere;min-height:3.2em;line-height:1.6}
+.mx-line .hl{color:var(--water-dk);font-weight:600}
+.mx-line .ans{background:var(--ok-bg);color:var(--ok);padding:2px 9px;border-radius:3px;font-weight:500}
+.wk-text{min-height:4.4em}
+.wk-count{font-family:var(--mono);font-size:12px;color:var(--mute);margin-left:auto}
+
+/* ---------- comparing ---------- */
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px}
+.cmp.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cmp-btn{position:relative;font-family:var(--mono);font-size:clamp(17px,3vw,22px);background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:20px 8px;text-align:center;letter-spacing:0;line-height:1.3}
+.cmp-btn:hover{background:#fff;border-color:var(--water);color:var(--ink)}
+.cmp-btn.picked{border-color:var(--water);box-shadow:inset 0 0 0 1px var(--water)}
+.cmp-btn.yes{background:var(--ok-bg);border-color:var(--ok)}
+.cmp-btn.no{background:var(--no-bg);border-color:var(--no)}
+.cmp-btn[disabled]{opacity:1}
+.cmp-btn .ord{position:absolute;top:5px;left:7px;font-size:11px;background:var(--ink);color:#fff;border-radius:10px;padding:0 7px;line-height:1.6}
+
+@media (max-width:700px){
+  .calc{grid-template-columns:1fr}
+  .cmp.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .card{padding:16px}
+  .sig-readout{padding:20px 18px}
+  .sig-grid{grid-template-columns:1fr}
+  .sig-fig{max-width:200px;margin:0 auto}
+  .field label,.field .flab{min-width:auto;flex:1 1 100%}
+}
+@media (prefers-reduced-motion:no-preference){
+  .fb.show{animation:pop .18s ease-out}
+  @keyframes pop{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+
+<nav class="bar">
+  <div class="bar-in">
+    <span class="bar-title">Scientific Notation</span>
+    <span class="bar-sub">Proper form · sig figs · calculator and math</span>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Unit 1 · Scientific notation</div>
+  <h1>Let the <em>exponent</em> count the zeros.</h1>
+  <p class="lede">Chemistry is full of numbers too big or too small to write out comfortably. Scientific notation writes each one as a short number times a power of ten, so you never have to count a long row of zeros again.</p>
+
+  <div class="sig-readout">
+    <div class="sig-grid">
+      <div>
+        <div class="sig-calc">Written out vs. scientific notation</div>
+        <div class="hn-rows">
+          <div class="hn">
+            <div class="hn-lab">Particles in a mole</div>
+            <div class="hn-long" id="hn-mole">602,000,000,000,000,000,000,000</div>
+            <div class="hn-sci">6.02 × 10<sup>23</sup></div>
+          </div>
+          <div class="hn">
+            <div class="hn-lab">Mass of an electron</div>
+            <div class="hn-long" id="hn-elec">0.000000000000000000000000000000911 kg</div>
+            <div class="hn-sci">9.11 × 10<sup>−31</sup> kg</div>
+          </div>
+          <div class="hn">
+            <div class="hn-lab">Width of an atom, roughly</div>
+            <div class="hn-long" id="hn-atom">0.0000000001 m</div>
+            <div class="hn-sci">1 × 10<sup>−10</sup> m</div>
+          </div>
+        </div>
+        <div class="sig-note">Same numbers, no zeros to count. On a calculator, 6.02 × 10<sup>23</sup> shows up as <b>6.02E23</b>.</div>
+      </div>
+      <div class="sig-fig fig" id="hero-fig"></div>
+    </div>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Jump to a section">
+  <a href="#why">Proper form</a>
+  <a href="#to-sci">Standard → scientific</a>
+  <a href="#to-std">Scientific → standard</a>
+  <a href="#fix">Fixing the form</a>
+  <a href="#sigfigs">Sig figs</a>
+  <a href="#calc">Calculator</a>
+  <a href="#math">Multiply &amp; divide</a>
+  <a href="#compare">Which is bigger?</a>
+  <a href="#watch">Watch-outs</a>
+  <a href="#practice">Practice</a>
+  <a href="#check">Check yourself</a>
+</nav>
+
+<!-- ============ WHY / PROPER FORM ============ -->
+<section id="why">
+  <div class="sec-head"><span class="tasktag">The idea</span><h2>Too many zeros</h2></div>
+  <p>Chemistry works at both ends of the number line. Count the particles in a mole and you get 602 sextillion. Weigh one electron in kilograms and you get a decimal with 30 zeros before the first real digit. Written out, numbers like these are mostly zeros, and zeros are easy to miscount. Drop one and your answer is off by a factor of ten.</p>
+  <p><b>Scientific notation</b> writes any number as a short number times a power of ten. The power of ten does the job the zeros were doing.</p>
+  <div class="rulebox">
+    <div class="rulecard"><div class="op">6.02</div><h4>The coefficient</h4><p>At least 1 and less than 10. It holds the measured digits.</p></div>
+    <div class="rulecard"><div class="op">× 10</div><h4>The base</h4><p>Always × 10. Each power of ten moves the decimal point one place.</p></div>
+    <div class="rulecard"><div class="op">10<sup>23</sup></div><h4>The exponent</h4><p>A whole number: positive, negative or zero. It says how many places the decimal point moves.</p></div>
+  </div>
+  <div class="note"><b>Proper form.</b> A number is in proper scientific notation when it looks like <b>a × 10<sup>n</sup></b>, where the coefficient <b>a is at least 1 and less than 10</b> (1 ≤ a &lt; 10) and the exponent <b>n is a whole number</b>. 4.5 × 10<sup>3</sup> is proper. 45 × 10<sup>2</sup> and 0.45 × 10<sup>4</sup> have the same value, but they aren’t in proper form.</div>
+
+  <h3>What the exponent means</h3>
+  <p>Each step up in the exponent multiplies by 10. Each step down divides by 10. A negative exponent does not make the number negative. It makes it small.</p>
+  <div class="tscroll">
+  <table>
+    <thead><tr><th>Power of ten</th><th>Written out</th><th>In words</th></tr></thead>
+    <tbody>
+      <tr><td class="n">10<sup>3</sup></td><td class="n">1000</td><td>one thousand</td></tr>
+      <tr><td class="n">10<sup>2</sup></td><td class="n">100</td><td>one hundred</td></tr>
+      <tr><td class="n">10<sup>1</sup></td><td class="n">10</td><td>ten</td></tr>
+      <tr><td class="n">10<sup>0</sup></td><td class="n">1</td><td>one</td></tr>
+      <tr><td class="n">10<sup>−1</sup></td><td class="n">0.1</td><td>one tenth</td></tr>
+      <tr><td class="n">10<sup>−2</sup></td><td class="n">0.01</td><td>one hundredth</td></tr>
+      <tr><td class="n">10<sup>−3</sup></td><td class="n">0.001</td><td>one thousandth</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="rulebox">
+    <div class="rulecard"><div class="op">n &gt; 0</div><h4>Positive exponent</h4><p>The number is 10 or more.</p><div class="ex">3.2 × 10<sup>4</sup> = 32,000</div></div>
+    <div class="rulecard"><div class="op">n = 0</div><h4>Zero exponent</h4><p>The number is from 1 up to (not including) 10, because 10<sup>0</sup> = 1.</p><div class="ex">7.5 × 10<sup>0</sup> = 7.5</div></div>
+    <div class="rulecard"><div class="op">n &lt; 0</div><h4>Negative exponent</h4><p>The number is less than 1, but still positive.</p><div class="ex">3.2 × 10<sup>−4</sup> = 0.00032</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-label"><span>Proper form or not?</span><span class="score" id="pf-score">0 of 0</span></div>
+    <div class="big-num" id="pf-num"></div>
+    <div class="btn-row">
+      <button type="button" id="pf-yes">Proper form</button>
+      <button type="button" id="pf-no">Not proper</button>
+      <button type="button" class="ghost" id="pf-next">Next number</button>
+    </div>
+    <div class="fb" id="pf-fb" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ STANDARD -> SCIENTIFIC ============ -->
+<section id="to-sci">
+  <div class="sec-head"><span class="tasktag">The method</span><h2>Standard to scientific notation</h2></div>
+  <p>To write a number in scientific notation, slide the decimal point until exactly one nonzero digit sits in front of it. Then count how many places it moved.</p>
+  <div class="rulebox">
+    <div class="rulecard"><div class="op">1</div><h4>Move the decimal point</h4><p>Stop when the number is between 1 and 10. That’s your coefficient.</p><div class="ex">45,600 → 4.5600 → 4.56</div></div>
+    <div class="rulecard"><div class="op">2</div><h4>Count the places</h4><p>The number of places the point moved is the size of the exponent.</p><div class="ex">4 places</div></div>
+    <div class="rulecard"><div class="op">3</div><h4>Pick the sign</h4><p>Started at 10 or more: positive. Started below 1: negative. Already between 1 and 10: zero.</p><div class="ex">45,600 = 4.56 × 10<sup>4</sup><br>0.00072 = 7.2 × 10<sup>−4</sup></div></div>
+  </div>
+  <p>Where’s the decimal point in 45,600? A whole number’s decimal point hides at the end: 45,600. is the same number. Start counting from there.</p>
+
+  <div class="card">
+    <div class="card-label"><span>Hop the decimal point</span></div>
+    <div class="field">
+      <label for="hp-in">Start with</label>
+      <input type="text" id="hp-in" value="45,600" autocomplete="off" spellcheck="false" placeholder="Type a number" style="width:260px">
+      <button type="button" id="hp-go">Load</button>
+    </div>
+    <div class="chips" id="hp-chips">
+      <span class="lab">Try:</span>
+      <button type="button" class="ghost small" data-v="0.00072">0.00072</button>
+      <button type="button" class="ghost small" data-v="602,000,000,000,000,000,000,000">602,000,…,000</button>
+      <button type="button" class="ghost small" data-v="0.002500">0.002500</button>
+      <button type="button" class="ghost small" data-v="34.5 x 10^3">34.5 × 10³</button>
+      <button type="button" class="ghost small" data-v="0.052 x 10^-2">0.052 × 10⁻²</button>
+    </div>
+    <div class="hp-stage">
+      <div class="hp-num" id="hp-num"></div>
+      <div class="hp-count" id="hp-count"></div>
+    </div>
+    <div class="btn-row">
+      <button type="button" id="hp-left">← Move left</button>
+      <button type="button" id="hp-right">Move right →</button>
+      <button type="button" class="ghost" id="hp-auto">Hop to proper form</button>
+      <button type="button" class="ghost" id="hp-reset">Reset</button>
+    </div>
+    <div class="fb" id="hp-msg" aria-live="polite"></div>
+    <p class="smallprint" style="margin:10px 0 0">Blue digits are significant. Gray zeros only hold places, and they disappear into the exponent.</p>
+  </div>
+</section>
+
+<!-- ============ SCIENTIFIC -> STANDARD ============ -->
+<section id="to-std">
+  <div class="sec-head"><span class="tasktag">The reverse</span><h2>Scientific to standard notation</h2></div>
+  <p>Going back is the same move in reverse. The exponent tells you how many places to move the decimal point: to the right for a positive exponent (the number gets bigger), to the left for a negative one (the number gets smaller). Fill any empty places with zeros.</p>
+  <div class="rulebox two">
+    <div class="rulecard"><div class="op">3.05 × 10<sup>5</sup></div><h4>Positive: move right 5</h4><p>Two moves pass over digits, three need new zeros.</p><div class="ex">3.05 × 10<sup>5</sup> = 305,000</div></div>
+    <div class="rulecard"><div class="op">4.2 × 10<sup>−3</sup></div><h4>Negative: move left 3</h4><p>Zeros fill in between the decimal point and the 4.</p><div class="ex">4.2 × 10<sup>−3</sup> = 0.0042</div></div>
+  </div>
+  <div class="card">
+    <div class="card-label"><span>Move the decimal point</span></div>
+    <div class="tabs" role="tablist" aria-label="Starting number" id="mv-tabs">
+      <button type="button" class="tab" role="tab" data-c="6.02" data-n="23" aria-selected="true">6.02 × 10ⁿ</button>
+      <button type="button" class="tab" role="tab" data-c="9.11" data-n="-31" aria-selected="false">9.11 × 10ⁿ</button>
+      <button type="button" class="tab" role="tab" data-c="1.50" data-n="8" aria-selected="false">1.50 × 10ⁿ</button>
+    </div>
+    <div class="mv-top" id="mv-top"></div>
+    <input type="range" id="mv-range" min="-32" max="32" step="1" value="23" aria-label="Exponent">
+    <div class="mv-num" id="mv-num" aria-live="polite"></div>
+    <p class="mv-note" id="mv-note"></p>
+  </div>
+</section>
+
+<!-- ============ FIX THE FORM ============ -->
+<section id="fix">
+  <div class="sec-head"><span class="tasktag">Tidying up</span><h2>Fixing the form</h2></div>
+  <p>Calculations often leave you with something like 34.5 × 10<sup>3</sup> or 0.052 × 10<sup>−2</sup>. The value is fine, but the coefficient isn’t between 1 and 10. To fix it, move the decimal point in the coefficient, then change the exponent to make up for it.</p>
+  <p>Think of it as a trade. Moving the decimal point one place left makes the coefficient 10 times smaller, so the exponent goes up by 1 to keep the value the same. Moving it right makes the coefficient 10 times bigger, so the exponent goes down by 1.</p>
+  <div class="rulebox two">
+    <div class="rulecard"><div class="op">34.5 × 10<sup>3</sup></div><h4>Coefficient too big</h4><p>Move the decimal point 1 place left to get 3.45. Exponent up by 1: 3 + 1 = 4.</p><div class="ex">34.5 × 10<sup>3</sup> = 3.45 × 10<sup>4</sup></div></div>
+    <div class="rulecard"><div class="op">0.052 × 10<sup>−2</sup></div><h4>Coefficient too small</h4><p>Move the decimal point 2 places right to get 5.2. Exponent down by 2: −2 − 2 = −4.</p><div class="ex">0.052 × 10<sup>−2</sup> = 5.2 × 10<sup>−4</sup></div></div>
+  </div>
+  <div class="note"><b>Memory trick: LARS.</b> <b>L</b>eft, <b>A</b>dd. <b>R</b>ight, <b>S</b>ubtract. Move the decimal point left and you add to the exponent; move it right and you subtract. It works for standard numbers too, where the starting exponent is just 0. Type 34.5 × 10^3 into the decimal hopper above to watch it happen.</div>
+  <div class="card">
+    <div class="card-label"><span>Fix the form</span><span class="score" id="f-score">0 of 0</span></div>
+    <p class="prob" id="f-prob"></p>
+    <div class="field">
+      <label for="f-in">Proper form</label>
+      <input type="text" id="f-in" autocomplete="off" spellcheck="false" placeholder="Coefficient">
+      <span class="x10">× 10<input type="text" id="f-exp" class="exp" autocomplete="off" spellcheck="false" aria-label="Exponent (power of ten)"></span>
+    </div>
+    <div class="btn-row">
+      <button type="button" id="f-check">Check</button>
+      <button type="button" class="ghost" id="f-show">Show answer</button>
+      <button type="button" class="ghost" id="f-new">Next number</button>
+    </div>
+    <div class="fb" id="f-fb" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ SIG FIGS ============ -->
+<section id="sigfigs">
+  <div class="sec-head"><span class="tasktag">Precision</span><h2>Significant figures in scientific notation</h2></div>
+  <p>Here’s the notation promised back in <a href="/chemistry/matter-and-measurement/taking-measurements/">Taking Measurements</a>. In scientific notation, <b>every digit in the coefficient is significant</b>. The power of ten only places the decimal point, so it never counts. Placeholder zeros disappear into the exponent, which means any zero you can see in the coefficient was measured.</p>
+  <div class="rulebox">
+    <div class="rulecard"><div class="op">4.050 × 10<sup>−3</sup></div><h4>4 significant figures</h4><p>The zero in the middle counts, and so does the zero at the end.</p></div>
+    <div class="rulecard"><div class="op">6.02 × 10<sup>23</sup></div><h4>3 significant figures</h4><p>The 23 only places the decimal point. It isn’t a measurement.</p></div>
+    <div class="rulecard"><div class="op">4.2 × 10<sup>−3</sup></div><h4>2 significant figures</h4><p>Same as 0.0042. Leading zeros never count, and here you can see why: they vanish.</p></div>
+  </div>
+  <p>That fixes the trouble with a number like 1200 m. Written out, nobody can tell whether those zeros were measured. In scientific notation, you say exactly what you mean. Pick a version and see how sure each one is.</p>
+  <div class="card">
+    <div class="card-label"><span>What does 1200 m mean?</span></div>
+    <div class="tabs" role="tablist" aria-label="How the length is written" id="sfl-tabs">
+      <button type="button" class="tab" role="tab" data-i="0" aria-selected="true">1200 m</button>
+      <button type="button" class="tab" role="tab" data-i="1" aria-selected="false">1.2 × 10³ m</button>
+      <button type="button" class="tab" role="tab" data-i="2" aria-selected="false">1.20 × 10³ m</button>
+      <button type="button" class="tab" role="tab" data-i="3" aria-selected="false">1.200 × 10³ m</button>
+    </div>
+    <div class="fig" id="sfl-fig" style="margin-top:14px;max-width:540px"></div>
+    <p class="sfl-read" id="sfl-read" aria-live="polite"></p>
+  </div>
+
+  <h3>Writing a measurement to a set number of sig figs</h3>
+  <p>To report a value with, say, three significant figures: write it in scientific notation, keep three digits in the coefficient, and round using the first digit you drop. Keep any zeros the rounding leaves behind. They count.</p>
+  <div class="tscroll">
+  <table>
+    <thead><tr><th>Value</th><th>Sig figs</th><th>Answer</th></tr></thead>
+    <tbody>
+      <tr><td class="n">0.0045063 g</td><td class="n">3</td><td class="n">4.51 × 10<sup>−3</sup> g</td></tr>
+      <tr><td class="n">602,214</td><td class="n">3</td><td class="n">6.02 × 10<sup>5</sup></td></tr>
+      <tr><td class="n">29,960 m</td><td class="n">3</td><td class="n">3.00 × 10<sup>4</sup> m</td></tr>
+      <tr><td class="n">0.0996 L</td><td class="n">2</td><td class="n">1.0 × 10<sup>−1</sup> L</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Look at the last two rows. 2.996 rounds up to 3.00, and those two zeros must stay: they’re how you show three significant figures. And 9.96 rounds up to 10, which isn’t a proper coefficient, so it becomes 1.0 and the exponent goes up by one.</p>
+  <div class="card">
+    <div class="card-label"><span>Round to a number of sig figs</span></div>
+    <div class="field">
+      <label for="rd-in">Value</label>
+      <input type="text" id="rd-in" value="0.0045063" autocomplete="off" spellcheck="false" placeholder="Type a number" style="width:220px">
+    </div>
+    <div class="field">
+      <span class="flab" id="rd-lab">Sig figs</span>
+      <div class="tabs" role="tablist" aria-labelledby="rd-lab" id="rd-tabs">
+        <button type="button" class="tab" role="tab" data-n="1" aria-selected="false">1</button>
+        <button type="button" class="tab" role="tab" data-n="2" aria-selected="false">2</button>
+        <button type="button" class="tab" role="tab" data-n="3" aria-selected="true">3</button>
+        <button type="button" class="tab" role="tab" data-n="4" aria-selected="false">4</button>
+        <button type="button" class="tab" role="tab" data-n="5" aria-selected="false">5</button>
+      </div>
+    </div>
+    <div class="rd-digits" id="rd-digits"></div>
+    <div class="rd-out" id="rd-out"></div>
+    <p class="mv-note" id="rd-msg" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- ============ CALCULATOR ============ -->
+<section id="calc">
+  <div class="sec-head"><span class="tasktag">Calculator</span><h2>Scientific notation on a calculator</h2></div>
+  <p>Your calculator has a key that means “× 10 to the.” Use it every time you type a number in scientific notation.</p>
+  <div class="rulebox">
+    <div class="rulecard"><div class="op">EE</div><h4>TI-84</h4><p>Press <b>2nd</b>, then the <b>comma</b> key. EE is printed above the comma.</p></div>
+    <div class="rulecard"><div class="op">×10<sup>x</sup></div><h4>TI-30</h4><p>It has its own key. Type 6.02, press ×10<sup>x</sup>, then type 23.</p></div>
+    <div class="rulecard"><div class="op">EXP</div><h4>Many others</h4><p>Lots of scientific calculators label the same key EXP.</p></div>
+  </div>
+  <p>The screen shows the result with a capital E: <b>6.02E23</b> means 6.02 × 10<sup>23</sup>. The E isn’t a variable, and it isn’t a power of 6.02. On paper, always write 6.02 × 10<sup>23</sup>, not 6.02E23.</p>
+  <div class="card">
+    <div class="card-label"><span>What the screen shows</span></div>
+    <div class="calc">
+      <div class="calc-screen" aria-live="polite"><div class="cs-in" id="cs-in"></div><div class="cs-out" id="cs-out"></div></div>
+      <div>
+        <p class="setup">Press a key sequence, or type your own.</p>
+        <div class="presets" id="cs-presets"></div>
+        <div class="field">
+          <input type="text" id="cs-box" autocomplete="off" spellcheck="false" placeholder="Type an expression" aria-label="Expression to calculate">
+          <button type="button" id="cs-go">Enter</button>
+        </div>
+        <p class="typing-tip">Type <kbd>E</kbd> for the EE key, <kbd>^</kbd> for powers, <kbd>/</kbd> for ÷ and <kbd>*</kbd> or <kbd>x</kbd> for ×.</p>
+      </div>
+    </div>
+    <div class="fb hint show" id="cs-why" aria-live="polite"></div>
+  </div>
+  <div class="note"><b>The parentheses trap.</b> If you type × 10 ^ 23 instead of using EE, the calculator sees two separate numbers. When you divide by one, put the whole thing in parentheses: 3.01 × 10<sup>23</sup> ÷ (6.02 × 10<sup>23</sup>). Using EE avoids the problem, because 6.02E23 is one single number to the calculator.</div>
+</section>
+
+<!-- ============ MULTIPLY AND DIVIDE ============ -->
+<section id="math">
+  <div class="sec-head"><span class="tasktag">The math</span><h2>Multiplying and dividing</h2></div>
+  <p>Powers of ten follow simple rules. 10<sup>3</sup> × 10<sup>4</sup> is (10 × 10 × 10) × (10 × 10 × 10 × 10): seven tens multiplied together, or 10<sup>7</sup>. So when you multiply, you add the exponents. Dividing undoes multiplying, so you subtract.</p>
+  <div class="rulebox two">
+    <div class="rulecard"><div class="op">×</div><h4>Multiplying</h4><p>Multiply the coefficients. Add the exponents.</p><div class="ex">(2.0 × 10<sup>3</sup>) × (3.0 × 10<sup>4</sup>) = 6.0 × 10<sup>7</sup></div></div>
+    <div class="rulecard"><div class="op">÷</div><h4>Dividing</h4><p>Divide the coefficients. Subtract the exponents, top minus bottom.</p><div class="ex">(8.0 × 10<sup>6</sup>) ÷ (2.0 × 10<sup>2</sup>) = 4.0 × 10<sup>4</sup></div></div>
+  </div>
+  <p>Then finish the job. Fix the form if the coefficient left the 1-to-10 range, and round to the right number of significant figures. For multiplying and dividing, that’s the fewest significant figures of any measurement, the same rule from <a href="/chemistry/matter-and-measurement/calculating-with-measurements/">Calculating With Measurements</a>.</p>
+  <div class="card">
+    <div class="card-label"><span>Step through it</span><span class="wk-count" id="mx-count"></span></div>
+    <div class="tabs" role="tablist" aria-label="Choose an example" id="mx-tabs">
+      <button type="button" class="tab" role="tab" data-i="0" aria-selected="true">Multiply</button>
+      <button type="button" class="tab" role="tab" data-i="1" aria-selected="false">Divide</button>
+      <button type="button" class="tab" role="tab" data-i="2" aria-selected="false">Negative exponents</button>
+    </div>
+    <div class="mx-line" id="mx-line"></div>
+    <div class="fb hint show wk-text" id="mx-text" aria-live="polite"></div>
+    <div class="btn-row">
+      <button type="button" id="mx-next">Next step</button>
+      <button type="button" class="ghost" id="mx-prev">Back</button>
+      <button type="button" class="ghost" id="mx-rand">New numbers</button>
+    </div>
+  </div>
+  <h3>Adding and subtracting, briefly</h3>
+  <p>You can only add coefficients when the exponents match, because 10<sup>4</sup> and 10<sup>3</sup> are different-sized units, like adding dollars to dimes. Rewrite one number so the exponents match, then add:</p>
+  <p class="mono" style="font-size:15.5px;overflow-wrap:anywhere">3.2 × 10<sup>4</sup> + 5.1 × 10<sup>3</sup> = 3.2 × 10<sup>4</sup> + 0.51 × 10<sup>4</sup> = 3.71 × 10<sup>4</sup> → 3.7 × 10<sup>4</sup></p>
+  <p>The rounding follows the adding rule. 3.2 × 10<sup>4</sup> (32,000) is only known to the thousands place, so the sum is too. In practice, type both numbers with EE and let your calculator line them up.</p>
+</section>
+
+<!-- ============ COMPARE ============ -->
+<section id="compare">
+  <div class="sec-head"><span class="tasktag">Comparing</span><h2>Which is bigger?</h2></div>
+  <p>To compare two numbers in proper scientific notation, look at the exponents first. Each step in the exponent is a factor of 10, which beats any difference between coefficients. Only when the exponents match do you compare the coefficients.</p>
+  <div class="rulebox">
+    <div class="rulecard"><div class="op">10<sup>5</sup> &gt; 10<sup>4</sup></div><h4>Bigger exponent wins</h4><p>1.1 × 10<sup>5</sup> beats 9.9 × 10<sup>4</sup>: that’s 110,000 vs. 99,000.</p></div>
+    <div class="rulecard"><div class="op">10<sup>−3</sup> &gt; 10<sup>−8</sup></div><h4>Negative: closer to zero wins</h4><p>−3 is greater than −8, so 2.0 × 10<sup>−3</sup> (0.002) beats 9.0 × 10<sup>−8</sup> (0.00000009).</p></div>
+    <div class="rulecard"><div class="op">Same n</div><h4>Then the coefficients</h4><p>7.2 × 10<sup>6</sup> beats 3.5 × 10<sup>6</sup>, because 7.2 &gt; 3.5.</p></div>
+  </div>
+  <div class="note"><b>Fix the form first.</b> 52 × 10<sup>3</sup> looks smaller than 4.8 × 10<sup>4</sup>, because its exponent is smaller. But in proper form it’s 5.2 × 10<sup>4</sup>, and 5.2 &gt; 4.8. That’s 52,000 vs. 48,000.</div>
+  <div class="card">
+    <div class="card-label"><span>Which is bigger?</span><span class="score" id="c-score">0 of 0</span></div>
+    <div class="tabs" role="tablist" aria-label="Kind of drill" id="c-tabs">
+      <button type="button" class="tab" role="tab" data-m="pair" aria-selected="true">Pick the bigger</button>
+      <button type="button" class="tab" role="tab" data-m="order" aria-selected="false">Put in order</button>
+    </div>
+    <p class="setup" id="c-ask" style="margin-top:14px"></p>
+    <div class="cmp" id="c-items"></div>
+    <div class="btn-row">
+      <button type="button" class="ghost" id="c-redo" hidden>Start over</button>
+      <button type="button" class="ghost" id="c-new">Next pair</button>
+    </div>
+    <div class="fb" id="c-fb" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ WATCH-OUTS ============ -->
+<section id="watch">
+  <div class="sec-head"><span class="tasktag">Common mistakes</span><h2>Watch-outs</h2></div>
+  <div class="rulebox">
+    <div class="rulecard miss">
+      <h4>Exponent sign backwards</h4>
+      <p>Numbers less than 1 get negative exponents. Numbers 10 or more get positive ones.</p>
+      <div class="wrong">0.00045 = 4.5 × 10<sup>4</sup></div>
+      <div class="right">0.00045 = 4.5 × 10<sup>−4</sup></div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Counting zeros, not places</h4>
+      <p>The exponent counts how far the decimal point moves, not how many zeros you see.</p>
+      <div class="wrong">52,000 = 5.2 × 10<sup>3</sup></div>
+      <div class="right">52,000 = 5.2 × 10<sup>4</sup></div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Coefficient outside 1 to 10</h4>
+      <p>45 × 10<sup>3</sup> has the right value, but it isn’t proper form. Neither is 10 × 10<sup>3</sup>.</p>
+      <div class="wrong">45 × 10<sup>3</sup></div>
+      <div class="right">4.5 × 10<sup>4</sup></div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Fixing the coefficient only</h4>
+      <p>If the coefficient gets 10 times smaller, the exponent has to go up by 1.</p>
+      <div class="wrong">34.5 × 10<sup>3</sup> = 3.45 × 10<sup>3</sup></div>
+      <div class="right">34.5 × 10<sup>3</sup> = 3.45 × 10<sup>4</sup></div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Dropping significant zeros</h4>
+      <p>Zeros at the end of the coefficient were measured. Dropping them throws away precision.</p>
+      <div class="wrong">0.002500 g = 2.5 × 10<sup>−3</sup> g</div>
+      <div class="right">0.002500 g = 2.500 × 10<sup>−3</sup> g</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Negative exponent, negative number</h4>
+      <p>A negative exponent makes a number small, not negative.</p>
+      <div class="wrong">2 × 10<sup>−3</sup> = −2000</div>
+      <div class="right">2 × 10<sup>−3</sup> = 0.002</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>The calculator trap</h4>
+      <p>Typing ÷ 6.02 × 10 ^ 23 without parentheses divides by 6.02, then <i>multiplies</i> by 10<sup>23</sup>.</p>
+      <div class="wrong">3.01 × 10<sup>23</sup> ÷ 6.02 × 10^23 = 5 × 10<sup>45</sup></div>
+      <div class="right">3.01 × 10<sup>23</sup> ÷ (6.02 × 10<sup>23</sup>) = 0.500</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Typing × 10 and EE</h4>
+      <p>EE already means × 10. Typing both multiplies by ten twice.</p>
+      <div class="wrong">6.02 × 10 EE 23 → 6.02E24</div>
+      <div class="right">6.02 EE 23 → 6.02E23</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRACTICE ============ -->
+<section id="practice">
+  <div class="sec-head"><span class="tasktag">Practice</span><h2>Scientific notation practice</h2></div>
+  <p>Pick a kind of problem, or mix them up. Answers in scientific notation go in two boxes: the coefficient, then the exponent. Significant figures count here, so keep the zeros that matter.</p>
+  <p class="smallprint">Your score counts a problem as solved when your first check is right. Using “Show answer” counts as a miss.</p>
+  <div class="card">
+    <div class="card-label"><span>Generated problems</span><span class="score" id="p-score">0 of 0</span></div>
+    <div class="tabs" role="tablist" aria-label="Kind of problem" id="p-tabs">
+      <button type="button" class="tab" role="tab" data-k="sci" aria-selected="true">To scientific notation</button>
+      <button type="button" class="tab" role="tab" data-k="std" aria-selected="false">To standard notation</button>
+      <button type="button" class="tab" role="tab" data-k="fix" aria-selected="false">Fix the form</button>
+      <button type="button" class="tab" role="tab" data-k="sf" aria-selected="false">Sig figs in scientific notation</button>
+      <button type="button" class="tab" role="tab" data-k="md" aria-selected="false">Multiply and divide</button>
+      <button type="button" class="tab" role="tab" data-k="mix" aria-selected="false">Mix it up</button>
+    </div>
+    <p class="prob" id="p-prob" style="margin-top:16px"></p>
+    <div class="field">
+      <label for="p-in" id="p-label">Your answer</label>
+      <input type="text" id="p-in" autocomplete="off" spellcheck="false" placeholder="Type a number">
+      <span class="x10" id="p-x10">× 10<input type="text" id="p-exp" class="exp" autocomplete="off" spellcheck="false" aria-label="Exponent (power of ten)"></span>
+      <span class="unit-tag" id="p-unit"></span>
+    </div>
+    <p class="typing-tip" id="p-tip"></p>
+    <div class="btn-row">
+      <button type="button" id="p-check">Check</button>
+      <button type="button" class="ghost" id="p-show">Show answer</button>
+      <button type="button" class="ghost" id="p-new">New problem</button>
+    </div>
+    <div class="fb" id="p-fb" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ CHECK ============ -->
+<section id="check">
+  <div class="sec-head"><h2>Check yourself</h2></div>
+  <p>Ten questions on proper form, converting, significant figures, the calculator and math with powers of ten.</p>
+  <div class="card" id="quiz"></div>
+
+  <div class="next">
+    <div>
+      <div class="nt">That’s the end of Unit 1</div>
+      <p>Go back to any Unit 1 page to review: classifying matter, measurement, significant figures, unit conversions and scientific notation.</p>
+    </div>
+    <a href="/chemistry/matter-and-measurement/">&#8592; Back to Unit 1</a>
+  </div>
+</section>
+
+<footer>
+  <p>Scientific notation: proper form, converting both ways, significant figures, calculator entry, and multiplying, dividing and comparing powers of ten. The practice problems are generated fresh every time.</p>
+  <p><a href="/chemistry/matter-and-measurement/">← Unit 1 — Matter and Measurement</a></p>
+</footer>
+
+</div><!-- /wrap -->
+
+<script>
+/* =========================================================
+   helpers
+   ========================================================= */
+function el(id){ return document.getElementById(id); }
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+function rint(lo, hi){ return lo + Math.floor(Math.random()*(hi - lo + 1)); }
+function setFb(node,kind,html){ node.className = 'fb show ' + kind; node.innerHTML = html; }
+function hideFb(node){ node.className = 'fb'; }
+function Score(node){
+  var r = 0, t = 0;
+  return { add:function(ok){ t++; if(ok) r++; node.textContent = r + ' of ' + t; } };
+}
+function each(list, fn){ Array.prototype.forEach.call(list, fn); }
+function tabs(host, onPick){
+  each(host.querySelectorAll('.tab'), function(b){
+    b.addEventListener('click', function(){
+      each(host.querySelectorAll('.tab'), function(o){ o.setAttribute('aria-selected', String(o === b)); });
+      onPick(b);
+    });
+  });
+}
+function shuffle(a){ for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random()*(i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+function onEnter(input, fn){ input.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); fn(); } }); }
+var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/*CORE-START*/
+/* =========================================================
+   core: numbers as digit strings, parsing, problems, judging (no DOM)
+   ========================================================= */
+var SUPS = { '0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻','+':'⁺' };
+var SUPR = {};
+for(var sk in SUPS) SUPR[SUPS[sk]] = sk;
+function zeros(n){ return n > 0 ? new Array(n + 1).join('0') : ''; }
+function minus(n){ return String(n).replace('-', '−'); }
+function paren(n){ return n < 0 ? '(' + minus(n) + ')' : String(n); }
+function supHTML(n){ return '<sup>' + minus(n) + '</sup>'; }
+function sci(m, e){ return m + ' × 10' + supHTML(e); }
+function commas(s){
+  var parts = String(s).split('.');
+  if(parts[0].length >= 5) parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return parts.join('.');
+}
+function plural(n, w){ return n + ' ' + w + (n === 1 ? '' : 's'); }
+function times(k){ return ['', '10 times', '100 times', '1000 times'][k]; }
+
+/* A positive number as digit strings. sig = digits from the first nonzero one; q = how many of
+   them sit left of the decimal point (can be zero, negative, or more than sig.length).
+   Value = 0.sig × 10^q, so in proper form the coefficient is coefOf(sig) and the exponent q − 1. */
+function placeDot(sig, q){
+  if(q <= 0) return '0.' + zeros(-q) + sig;
+  if(q >= sig.length) return sig + zeros(q - sig.length);
+  return sig.slice(0, q) + '.' + sig.slice(q);
+}
+function coefOf(sig){ return sig.length > 1 ? sig.charAt(0) + '.' + sig.slice(1) : sig; }
+function stripZ(s){ return s.replace(/0+$/, '') || '0'; }
+/* mantissa string + optional exponent -> number record. sf follows the class rules:
+   trailing zeros count only when there is a decimal point. */
+function mk(mant, ex){
+  var hasPoint = mant.indexOf('.') !== -1, digits = mant.replace('.', '');
+  var intLen = hasPoint ? mant.indexOf('.') : mant.length, lz = digits.search(/[1-9]/);
+  var hasExp = ex != null, e = hasExp ? ex : 0;
+  if(lz === -1) return { zero:true, mant:mant, hasExp:hasExp, e:e, hasPoint:hasPoint, sig:'0', q:0, sf:1, c:0 };
+  var sig = digits.slice(lz);
+  return { mant:mant, hasPoint:hasPoint, hasExp:hasExp, e:e, sig:sig, q:intLen - lz + e,
+    sf:hasPoint ? sig.length : stripZ(sig).length, c:parseFloat(mant) };
+}
+function sfOf(m){ return mk(m, 0).sf; }
+function sameVal(a, b){ return !a.zero && !b.zero && a.q === b.q && stripZ(a.sig) === stripZ(b.sig); }
+/* round a record to n significant figures (half up), on the digit strings */
+function roundSP(x, n){
+  var s = x.sig, q = x.q;
+  if(s.length <= n) return { sig:s + zeros(n - s.length), q:q, carry:false };
+  var d = s.slice(0, n).split('').map(Number), carry = false;
+  if(Number(s.charAt(n)) >= 5){
+    var i = n - 1; d[i]++;
+    while(i > 0 && d[i] === 10){ d[i] = 0; i--; d[i]++; }
+    if(d[0] === 10){ d[0] = 1; for(var j = 1; j < n; j++) d[j] = 0; q++; carry = true; }
+  }
+  return { sig:d.join(''), q:q, carry:carry };
+}
+/* '45,600', '0.00072', '4.56e4', '4.56 x 10^4', '4.56×10⁴', '34.5 × 10^3', '2.5 g' -> record or null */
+function readNum(str){
+  var s = String(str == null ? '' : str).trim();
+  if(!s) return null;
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g, function(t){ return '^' + t.split('').map(function(c){ return SUPR[c]; }).join(''); });
+  s = s.replace(/[−–]/g, '-').replace(/[a-zµμ][a-zµμ\/\s]*\.?$/i, '').replace(/,/g, '').replace(/\s+/g, '');
+  s = s.replace(/[×xX*·]/g, 'x').replace(/\^\(([+-]?\d+)\)/, '^$1');
+  var m = /^\+?(\d+\.?\d*|\.\d+)(?:[eE]([+-]?\d+)|x10\^?([+-]?\d+))?$/.exec(s);
+  if(!m) return null;
+  var ex = m[2] != null ? Number(m[2]) : m[3] != null ? Number(m[3]) : null;
+  return mk(m[1], ex);
+}
+/* the two-box answer: a number, plus an optional exponent box */
+function readSci(main, expo){
+  var e = String(expo == null ? '' : expo).replace(/[−–]/g, '-').replace(/\s+/g, '');
+  e = e.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]/g, function(c){ return SUPR[c]; });
+  var a = readNum(main);
+  if(!a) return null;
+  if(e === '') return a;
+  if(!/^[+-]?\d+$/.test(e) || a.hasExp) return null;
+  return mk(a.mant, Number(e));
+}
+function randSig(n, lastNz){  /* n digits, first nonzero; last nonzero if asked */
+  var s = String(rint(1, 9));
+  for(var i = 1; i < n; i++) s += String(i === n - 1 && lastNz ? rint(1, 9) : rint(0, 9));
+  return s;
+}
+function digitStr(n, lastNz){
+  var s = '';
+  for(var i = 0; i < n; i++) s += String(i === n - 1 && lastNz ? rint(1, 9) : rint(0, 9));
+  return s;
+}
+function exactMul(a, b){
+  function di(s){ var i = s.indexOf('.'); return { n:Number(s.replace('.', '')), d:i === -1 ? 0 : s.length - i - 1 }; }
+  var A = di(a), B = di(b), p = String(A.n * B.n), d = A.d + B.d;
+  while(p.length <= d) p = '0' + p;
+  var s = d ? p.slice(0, p.length - d) + '.' + p.slice(p.length - d) : p;
+  if(s.indexOf('.') !== -1) s = s.replace(/0+$/, '').replace(/\.$/, '');
+  return s;
+}
+/* multiply or divide two numbers in scientific notation, the way a student does it */
+function mdCompute(op, a, ma, b, mb){
+  var rawStr = op === '×' ? exactMul(a, b) : String(Number((Number(a) / Number(b)).toPrecision(12)));
+  var R = mk(rawStr, null), k = op === '×' ? ma + mb : ma - mb, N = Math.min(sfOf(a), sfOf(b));
+  var full = stripZ(R.sig), rr = roundSP({ sig:full, q:R.q }, N), long = full.length > N + 3;
+  var dig = long ? full.slice(0, N + 3) : full;
+  return { op:op, a:a, ma:ma, b:b, mb:mb, N:N, k:k, shift:R.q - 1, m:coefOf(rr.sig), e:k + rr.q - 1,
+    carry:rr.q !== R.q, padded:full.length < N, half:full.length === N + 1 && full.charAt(N) === '5',
+    rawDisp:placeDot(dig, R.q) + (long ? '…' : ''), fixedDisp:placeDot(dig, 1) + (long ? '…' : '') };
+}
+function expArith(c){ return c.op === '×' ? minus(c.ma) + ' + ' + paren(c.mb) : minus(c.ma) + ' − ' + paren(c.mb); }
+
+/* ---------- problem generators ---------- */
+var UNITS = ['g','m','L','s','kg','mL','cm','km'];
+var SCI_CTX = [
+  { t:'Light travels about <b>300,000,000 m/s</b>. Write this speed in scientific notation.', std:'300000000', unit:'m/s' },
+  { t:'Earth is about <b>150,000,000 km</b> from the Sun. Write this distance in scientific notation.', std:'150000000', unit:'km' },
+  { t:'A red blood cell is about <b>0.0000075 m</b> across. Write this in scientific notation.', std:'0.0000075', unit:'m' },
+  { t:'A grain of table salt has a mass of about <b>0.00006 g</b>. Write this in scientific notation.', std:'0.00006', unit:'g' },
+  { t:'A water molecule is about <b>0.00000000028 m</b> across. Write this in scientific notation.', std:'0.00000000028', unit:'m' },
+  { t:'An Olympic swimming pool holds about <b>2,500,000 L</b> of water. Write this in scientific notation.', std:'2500000', unit:'L' },
+  { t:'A human hair is about <b>0.00008 m</b> wide. Write this in scientific notation.', std:'0.00008', unit:'m' }
+];
+function genSci(){
+  var std, unit, html;
+  if(Math.random() < 0.3){ var c = pick(SCI_CTX); std = c.std; unit = c.unit; html = c.t; }
+  else {
+    var n = pick([1,2,2,3,3,3,4]), e = Math.random() < 0.08 ? 0 : pick([-7,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7,8,9]);
+    std = placeDot(randSig(n, e >= n - 1), e + 1); unit = pick(UNITS);
+    html = 'Write <b>' + commas(std) + ' ' + unit + '</b> in scientific notation.';
+  }
+  var g = mk(std, null), keep = g.hasPoint ? g.sig : g.sig.slice(0, g.sf);
+  return { kind:'sci', ans:'sci', std:std, unit:unit, html:html, ph:g.sig.length - keep.length, T:mk(coefOf(keep), g.q - 1) };
+}
+function genStd(){
+  var n = pick([1,2,2,3,3,4]), e = Math.random() < 0.08 ? 0 : pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7]);
+  var sig = randSig(n, e >= n - 1), m = coefOf(sig), std = placeDot(sig, e + 1), unit = pick(UNITS);
+  return { kind:'std', ans:'std', unit:unit, m:m, e:e, std:std, T:mk(std, null),
+    html:'Write <b>' + sci(m, e) + ' ' + unit + '</b> in standard notation.' };
+}
+function genFix(){
+  var n = pick([2,2,3,3,4]), sig = randSig(n, true), s = Math.random() < 0.5 ? rint(1, Math.min(3, n - 1)) : -rint(1, 3);
+  var g = rint(-9, 9), coef = placeDot(sig, 1 + s), m = coefOf(sig);
+  return { kind:'fix', ans:'sci', unit:'', coef:coef, g:g, shift:s, pre:g, wrongDir:g - s, T:mk(m, g + s),
+    html:'Rewrite <b>' + sci(coef, g) + '</b> in proper scientific notation.' };
+}
+function genCount(){
+  var n = rint(1, 5), d = [rint(1, 9)], unit = pick(UNITS);
+  for(var i = 1; i < n; i++) d.push(Math.random() < 0.3 ? 0 : rint(1, 9));
+  if(n >= 2 && Math.random() < 0.45) d[n - 1] = 0;
+  var sig = d.join(''), m = coefOf(sig), e = pick([-15,-12,-11,-10,-8,-7,-5,-4,-3,-2,2,3,4,5,6,8,10,11,12,14,23]);
+  return { kind:'sf', sub:'count', ans:'count', N:n, m:m, e:e, unit:unit,
+    tz:sig.length - stripZ(sig).length, mz:(stripZ(sig).match(/0/g) || []).length, ed:String(Math.abs(e)).length,
+    html:'How many significant figures are in <b>' + sci(m, e) + ' ' + unit + '</b>?' };
+}
+function genRound(){
+  var L = rint(4, 6), N = rint(1, Math.min(4, L - 2)), e = rint(-8, 9), unit = pick(UNITS), sig;
+  if(Math.random() < 0.2) sig = new Array(N + 1).join('9') + rint(5, 9) + digitStr(L - N - 1, true);
+  else sig = randSig(L, true);
+  var r = roundSP({ sig:sig, q:e + 1 }, N);
+  var given = (e >= -6 && e <= 6) ? commas(placeDot(sig, e + 1)) : sci(coefOf(sig), e);
+  return { kind:'sf', sub:'round', ans:'sci', unit:unit, full:sci(coefOf(sig), e), next:Number(sig.charAt(N)),
+    carry:r.carry, pre:r.carry ? e : null, chop:{ sig:sig.slice(0, N), q:e + 1 }, T:mk(coefOf(r.sig), r.q - 1),
+    html:'Write <b>' + given + ' ' + unit + '</b> in scientific notation with <b>' + plural(N, 'significant figure') + '</b>.' };
+}
+function genTrail(){
+  var d1 = rint(1, 9), d2 = rint(1, 9), k = rint(1, 3), N = rint(3, 2 + k), unit = pick(UNITS);
+  var num = String(d1) + d2 + zeros(k);
+  return { kind:'sf', sub:'trail', ans:'sci', unit:unit, num:num, T:mk(d1 + '.' + d2 + zeros(N - 2), k + 1),
+    html:'A measurement of <b>' + commas(num) + ' ' + unit + '</b> has <b>' + N + ' significant figures</b>. Write it in scientific notation so a reader can tell which zeros were measured.' };
+}
+function genSf(){ var r = Math.random(); return r < 0.4 ? genCount() : r < 0.8 ? genRound() : genTrail(); }
+function genMd(){
+  for(;;){
+    var op = pick(['×','÷']), a = coefOf(randSig(pick([2,2,3,3,4]), false)), b = coefOf(randSig(pick([2,3,3]), false));
+    var c = mdCompute(op, a, rint(-9, 9), b, rint(-9, 9));
+    if(c.half || Math.abs(c.e) > 19) continue;
+    var alt = op === '×' ? String(Number((Number(a) / Number(b)).toPrecision(12))) : exactMul(a, b);
+    return { kind:'md', ans:'sci', unit:'', op:op, b:b, c:c, T:mk(c.m, c.e),
+      pre:c.e !== c.k ? c.k : null, wrongOp:(op === '×' ? c.ma - c.mb : c.ma + c.mb) + (c.e - c.k),
+      altSig:stripZ(roundSP(mk(alt, null), c.N).sig),
+      html:'Calculate <b>(' + sci(a, c.ma) + ') ' + op + ' (' + sci(b, c.mb) + ')</b>. Give the answer in proper scientific notation with the right number of significant figures.' };
+  }
+}
+var GEN = { sci:genSci, std:genStd, fix:genFix, sf:genSf, md:genMd };
+
+/* ---------- judging ---------- */
+function diagSci(p, got){
+  var T = p.T, proper = got.c >= 1 && got.c < 10;
+  if(sameVal(got, T)){
+    if(!got.hasExp && !proper) return { code:'notSci' };
+    if(!proper) return { code:'notProper' };
+    if(got.sf < T.sf) return { code:'dropZeros' };
+    if(got.sf > T.sf) return { code:'extraSf' };
+    return { ok:true, note:got.hasExp ? '' : 'In scientific notation, write it with × 10<sup>0</sup>. ' };
+  }
+  if(got.sf > T.sf && sameVal(roundSP(got, T.sf), T)) return { code:proper ? 'roundMore' : 'notProperWrong' };
+  if(got.sf < T.sf && sameVal(got, roundSP(T, got.sf))) return { code:proper ? 'tooFew' : 'notProperWrong' };
+  if(p.chop && sameVal(got, p.chop)) return { code:'chopped' };
+  var gd = stripZ(got.sig), td = stripZ(T.sig);
+  var dm = gd === td || (got.sf > T.sf && stripZ(roundSP(got, T.sf).sig) === td) || (got.sf < T.sf && gd === stripZ(roundSP(T, got.sf).sig));
+  if(dm){
+    if(!proper) return { code:'notProperWrong' };
+    var ge = got.q - 1, te = T.q - 1;
+    if(p.pre != null && ge === p.pre && p.pre !== te) return { code:'noAdjust' };
+    if(p.wrongDir != null && ge === p.wrongDir) return { code:'wrongDir' };
+    if(p.wrongOp != null && ge === p.wrongOp && p.wrongOp !== te) return { code:'wrongOp' };
+    if(te !== 0 && ge === -te) return { code:'sign' };
+    if(Math.abs(ge - te) === 1) return { code:'off1' };
+    return { code:'exp' };
+  }
+  if(!proper) return { code:'notProperWrong' };
+  if(p.altSig && gd === p.altSig) return { code:'coefOp' };
+  return { code:'generic' };
+}
+function diagStd(p, g){
+  var T = p.T;
+  if(sameVal(g, T)){
+    if(g.hasExp) return { code:'notStd' };
+    if(g.sf < T.sf) return { code:'dropZeros' };
+    if(g.sf > T.sf) return { code:'extraSf' };
+    return { ok:true };
+  }
+  if(g.hasExp) return { code:'notStd' };
+  if(stripZ(g.sig) === stripZ(T.sig)){
+    if(p.e !== 0 && g.q === 1 - p.e) return { code:'stdSign' };
+    if(Math.abs(g.q - T.q) === 1) return { code:'stdOff1' };
+    return { code:'places' };
+  }
+  return { code:'generic' };
+}
+function judge(p, raw, ex){
+  if(p.ans === 'count'){
+    var s = String(raw).replace(/[a-z\s]+$/i, '').trim();
+    if(!/^\d+$/.test(s)) return { code:'unreadable' };
+    var n = Number(s);
+    if(n === p.N) return { ok:true };
+    if(n < p.N && (p.tz || p.mz)) return { code:'fewer' };
+    if(n === p.N + p.ed) return { code:'cexp' };
+    if(n === p.N + 2) return { code:'cten' };
+    return { code:'generic' };
+  }
+  if(p.ans === 'std'){
+    var g = readNum(raw);
+    if(!g) return { code:'unreadable' };
+    if(g.zero) return { code:'generic' };
+    return diagStd(p, g);
+  }
+  var got = readSci(raw, ex);
+  if(!got) return { code:'unreadable' };
+  if(got.zero) return { code:'generic' };
+  var r = diagSci(p, got); r.got = got;
+  return r;
+}
+function answerText(p){
+  var u = p.unit ? ' ' + p.unit : '';
+  if(p.ans === 'sci') return sci(p.T.mant, p.T.e) + u;
+  if(p.ans === 'std') return commas(p.std) + u;
+  return plural(p.N, 'significant figure');
+}
+function genericBody(p){
+  switch(p.kind){
+    case 'sci': return 'Move the decimal point until one nonzero digit is in front of it. The number of places is the exponent: positive for numbers 10 or more, negative for numbers less than 1.';
+    case 'std': return (p.e > 0 ? 'Move the decimal point ' + plural(p.e, 'place') + ' to the right' : p.e < 0 ? 'Move the decimal point ' + plural(-p.e, 'place') + ' to the left' : 'An exponent of 0 means the decimal point doesn’t move') + ', and fill any empty places with zeros.';
+    case 'fix': return 'Move the decimal point to make the coefficient between 1 and 10, then change the exponent by the same number of places: left, add; right, subtract.';
+    case 'md': return (p.op === '×' ? 'Multiply the coefficients and add the exponents.' : 'Divide the coefficients and subtract the exponents.') + ' Then fix the form and round to ' + plural(p.T.sf, 'significant figure') + '.';
+  }
+  return p.sub === 'count' ? 'Count every digit in the coefficient, zeros included. The power of ten doesn’t count.'
+    : 'Write the number in scientific notation first, then keep ' + plural(p.T.sf, 'digit') + ' in the coefficient, rounding the last one.';
+}
+function sfReason(p){
+  var N = p.T.sf;
+  switch(p.kind){
+    case 'sci': return 'The number you started with has ' + plural(N, 'significant figure') + ', so the coefficient needs ' + plural(N, 'digit') + '.';
+    case 'fix': return 'The coefficient you started with has ' + plural(N, 'significant figure') + ', and moving the decimal point doesn’t change that.';
+    case 'md': return 'The answer gets ' + plural(N, 'significant figure') + ', the fewest of the two numbers you started with.';
+    case 'std': return sci(p.m, p.e) + ' has ' + plural(N, 'significant figure') + ', so the written-out number needs ' + N + ' too.';
+  }
+  return 'The problem asks for ' + plural(N, 'significant figure') + ', so the coefficient needs ' + plural(N, 'digit') + '.';
+}
+function fixAdvice(got){
+  return got && got.c >= 10 ? 'Yours is 10 or more: move its decimal point left, and add 1 to the exponent for each place.'
+    : 'Yours is less than 1: move its decimal point right, and subtract 1 from the exponent for each place.';
+}
+function hintFor(p, code, got){
+  var te = p.T ? p.T.q - 1 : 0;
+  switch(code){
+    case 'unreadable': return p.ans === 'count' ? 'Type a whole number, like <kbd>3</kbd>.'
+      : p.ans === 'std' ? 'Type the number written out, like <kbd>0.0045</kbd> or <kbd>45,000</kbd>.'
+      : 'Type the coefficient in the first box and a whole-number exponent in the small box. Or type it all in the first box, like <kbd>4.5e-3</kbd>.';
+    case 'notSci': return '<b>That’s the right value, but it isn’t in scientific notation.</b> Move the decimal point so one nonzero digit is in front of it, and put the number of places in the exponent box.';
+    case 'notProper': return '<b>Right value, but not proper form.</b> The coefficient has to be at least 1 and less than 10. ' + fixAdvice(got);
+    case 'notProperWrong': return '<b>The coefficient isn’t between 1 and 10.</b> In proper form, exactly one nonzero digit sits in front of the decimal point. ' + fixAdvice(got);
+    case 'dropZeros': return '<b>Right value, but a significant zero went missing.</b> ' + sfReason(p) + ' Zeros at the end ' + (p.ans === 'std' ? 'after the decimal point' : 'of the coefficient') + ' were measured, so keep them.';
+    case 'extraSf': return '<b>Right value, but too many significant figures.</b> ' + sfReason(p) + (p.kind === 'sci' && p.ph ? ' The zeros at the end of ' + commas(p.std) + ' are placeholders, so they don’t go in the coefficient.' : ' Don’t add zeros that weren’t measured.');
+    case 'roundMore': return '<b>Round your answer.</b> The digits are right, but you kept ' + plural(got.sf, 'significant figure') + '. ' + sfReason(p);
+    case 'tooFew': return '<b>Too few significant figures.</b> You kept ' + got.sf + '. ' + sfReason(p);
+    case 'chopped': return '<b>Round, don’t chop.</b> The first digit you drop is ' + p.next + ', so the last digit you keep goes up by one.';
+    case 'noAdjust': return '<b>You fixed the coefficient but not the exponent.</b> ' + (te > p.pre ? 'Moving the decimal point left makes the coefficient smaller, so the exponent has to go <i>up</i> by one for each place.' : 'Moving the decimal point right makes the coefficient bigger, so the exponent has to go <i>down</i> by one for each place.');
+    case 'wrongDir': return '<b>The exponent moved the wrong way.</b> ' + (p.shift > 0 ? 'Moving the decimal point left made the coefficient ' + times(p.shift) + ' smaller, so the exponent goes <i>up</i> to keep the value the same. Left, add.' : 'Moving the decimal point right made the coefficient ' + times(-p.shift) + ' bigger, so the exponent goes <i>down</i> to keep the value the same. Right, subtract.');
+    case 'wrongOp': return p.op === '×' ? '<b>When you multiply, add the exponents.</b> It looks like you subtracted them.'
+      : '<b>When you divide, subtract the exponents</b>, top minus bottom. It looks like you added them.' + (p.c.mb < 0 ? ' Careful: subtracting a negative exponent is the same as adding its size.' : '') + ' (A calculator does this too if you type ÷ ' + p.b + ' × 10 ^ ' + minus(p.c.mb) + ' without parentheses.)';
+    case 'coefOp': return p.op === '×' ? '<b>Multiply the coefficients</b>, don’t divide them.' : '<b>Divide the coefficients</b>, don’t multiply them.';
+    case 'sign': return '<b>The exponent’s sign is backwards.</b> ' + (te > 0 ? 'This number is 10 or more, so its exponent is positive.' : 'This number is less than 1, so its exponent is negative.');
+    case 'off1': return '<b>Close, but the exponent is off by one.</b> ' + (p.kind === 'md' ? 'Recheck the exponent math and the step where you fixed the form. Each place the decimal point moves changes the exponent by exactly 1.' : 'Count the places the decimal point moves, not the digits or the zeros.');
+    case 'exp': return '<b>The digits are right, but the exponent isn’t.</b> ' + genericBody(p);
+    case 'notStd': return '<b>Write it out in standard notation</b>, with no power of ten. ' + genericBody(p);
+    case 'stdSign': return '<b>Wrong direction.</b> ' + (p.e > 0 ? 'A positive exponent means a big number: move the decimal point to the right.' : 'A negative exponent means a small number: move the decimal point to the left.');
+    case 'stdOff1': return '<b>The decimal point is one place off.</b> The exponent tells you how many places to move it, not how many zeros to write.';
+    case 'places': return '<b>Right digits, but the decimal point is in the wrong place.</b> ' + genericBody(p);
+    case 'cexp': return '<b>Don’t count the exponent.</b> The power of ten only places the decimal point. Count the digits in the coefficient.';
+    case 'cten': return '<b>The 10 doesn’t count.</b> Every number in scientific notation has it. Count only the digits in the coefficient.';
+    case 'fewer': return '<b>Count the zeros too.</b> In the coefficient, zeros between digits and zeros at the end are both significant.';
+  }
+  return '<b>Not quite.</b> ' + genericBody(p);
+}
+function zeroNote(mant){
+  if(mant.indexOf('.') === -1 || !/0$/.test(mant)) return '';
+  var z = mant.length - mant.replace(/0+$/, '').length;
+  return ' Keep the ' + (z > 1 ? 'zeros' : 'zero') + ' at the end of ' + mant + ': ' + (z > 1 ? 'they’re' : 'it’s') + ' significant.';
+}
+function solution(p){
+  var T = p.T;
+  if(p.kind === 'sci'){
+    var e = T.e, s;
+    if(e === 0) s = 'The number is already between 1 and 10, so the decimal point stays put and the exponent is 0: ' + sci(T.mant, 0) + '.';
+    else s = 'Move the decimal point ' + plural(Math.abs(e), 'place') + ' to the ' + (e > 0 ? 'left' : 'right') + ' to get ' + T.mant + '. ' + (e > 0 ? 'The number is 10 or more, so the exponent is positive: ' : 'The number is less than 1, so the exponent is negative: ') + sci(T.mant, e) + '.';
+    return s + (p.ph ? ' The zeros at the end of ' + commas(p.std) + ' are placeholders, so they aren’t in the coefficient.' : zeroNote(T.mant));
+  }
+  if(p.kind === 'std'){
+    var s2 = p.e === 0 ? 'An exponent of 0 means × 10<sup>0</sup> = × 1, so the number doesn’t change: ' + commas(p.std) + '.'
+      : 'The exponent is ' + minus(p.e) + ', so move the decimal point ' + plural(Math.abs(p.e), 'place') + ' to the ' + (p.e > 0 ? 'right' : 'left') + ': ' + sci(p.m, p.e) + ' = ' + commas(p.std) + '.';
+    if(p.std.indexOf('.') !== -1 && /0$/.test(p.std)) s2 += ' Keep the zero at the end: it’s significant.';
+    return s2;
+  }
+  if(p.kind === 'fix'){
+    var sh = p.shift, a = Math.abs(sh);
+    return 'The coefficient ' + p.coef + ' is ' + (sh > 0 ? '10 or more' : 'less than 1') + '. Move its decimal point ' + plural(a, 'place') + ' to the ' + (sh > 0 ? 'left' : 'right') + ' to get ' + T.mant + '. That makes it ' + times(a) + ' ' + (sh > 0 ? 'smaller' : 'bigger') + ', so the exponent goes ' + (sh > 0 ? 'up' : 'down') + ' by ' + a + ': ' + minus(p.g) + ' ' + (sh > 0 ? '+' : '−') + ' ' + a + ' = ' + minus(T.e) + '.';
+  }
+  if(p.kind === 'md'){
+    var c = p.c;
+    return '<b>Coefficients:</b> ' + c.a + ' ' + c.op + ' ' + c.b + ' = ' + c.rawDisp + '. <b>Exponents:</b> ' + expArith(c) + ' = ' + minus(c.k) + '. ' +
+      (c.shift ? '<b>Fix the form:</b> ' + c.rawDisp + ' × 10' + supHTML(c.k) + ' = ' + c.fixedDisp + ' × 10' + supHTML(c.k + c.shift) + '. ' : '') +
+      '<b>Round</b> to ' + plural(c.N, 'significant figure') + ', the fewest in the problem: ' + sci(c.m, c.e) + '.' +
+      (c.carry ? ' Rounding up made the coefficient 10, so it became ' + c.m + ' and the exponent went up by one.' : '');
+  }
+  if(p.sub === 'count') return 'Every digit in the coefficient ' + p.m + ' is significant, zeros included: ' + plural(p.N, 'significant figure') + '. The × 10' + supHTML(p.e) + ' only places the decimal point.';
+  if(p.sub === 'round') return 'In scientific notation the number is ' + p.full + '. Keep ' + plural(T.sf, 'digit') + '. The first digit you drop is ' + p.next + ', so ' + (p.next >= 5 ? 'round up' : 'the last digit you keep stays the same') + ': ' + sci(T.mant, T.e) + '.' +
+    (p.carry ? ' Rounding up turned the coefficient into 10, so it becomes ' + T.mant + ' and the exponent goes up by one.' : zeroNote(T.mant));
+  var z = T.sf - 2;
+  return 'With ' + T.sf + ' significant figures, the coefficient needs ' + T.sf + ' digits: ' + T.mant + '. ' + (z === 1 ? 'The zero after the ' + p.num.charAt(1) + ' was measured, so it stays.' : 'The ' + z + ' zeros after the ' + p.num.charAt(1) + ' were measured, so they stay.') + ' Written as ' + commas(p.num) + ', nobody could tell.';
+}
+
+/* ---------- calculator: tokens, order of operations, display ---------- */
+function calcTokens(src){
+  var s = String(src).replace(/\s+/g, '').replace(/[×xX·]/g, '*').replace(/÷/g, '/').replace(/[−–]/g, '-').replace(/EE/gi, 'E');
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, function(t){ return '^' + t.split('').map(function(c){ return SUPR[c]; }).join(''); });
+  var t = [], i = 0, m;
+  while(i < s.length){
+    var rest = s.slice(i);
+    if((m = /^(\d+\.?\d*|\.\d+)(?:[eE]([+-]?\d+))?/.exec(rest))){
+      if(m[2] == null && /^[eE]/.test(rest.slice(m[0].length))) return null;
+      t.push({ k:'n', v:Number(m[0]), s:m[0].replace('e', 'E'), hasE:m[2] != null });
+      i += m[0].length; continue;
+    }
+    if('+-*/^()'.indexOf(rest.charAt(0)) !== -1){ t.push({ k:rest.charAt(0) }); i++; continue; }
+    return null;
+  }
+  return t.length ? t : null;
+}
+function calcEval(t){
+  var i = 0;
+  function expr(){ var v = term(); while(i < t.length && (t[i].k === '+' || t[i].k === '-')){ var o = t[i++].k, r = term(); v = o === '+' ? v + r : v - r; } return v; }
+  function term(){ var v = unary(); while(i < t.length && (t[i].k === '*' || t[i].k === '/')){ var o = t[i++].k, r = unary(); if(o === '/'){ if(r === 0) throw 'DIVIDE BY 0'; v = v / r; } else v = v * r; } return v; }
+  function unary(){ if(i < t.length && t[i].k === '-'){ i++; return -unary(); } return power(); }
+  function power(){ var b = prim(); if(i < t.length && t[i].k === '^'){ i++; return Math.pow(b, unary()); } return b; }
+  function prim(){
+    var x = t[i];
+    if(!x) throw 'SYNTAX';
+    if(x.k === 'n'){ i++; return x.v; }
+    if(x.k === '('){ i++; var v = expr(); if(i < t.length){ if(t[i].k !== ')') throw 'SYNTAX'; i++; } return v; }
+    throw 'SYNTAX';
+  }
+  var v = expr();
+  if(i < t.length) throw 'SYNTAX';
+  return v;
+}
+/* like a TI-84 in Normal mode: up to 10 digits, E notation at 1E10 and up or below 0.001 */
+function calcFmt(x){
+  if(!isFinite(x) || Math.abs(x) >= 1e100) return { err:'OVERFLOW' };
+  if(x === 0) return { s:'0' };
+  var r = Number(x.toPrecision(10)), a = Math.abs(r);
+  if(a >= 1e10 || a < 1e-3){
+    var p = r.toExponential(9).split('e'), m = p[0].replace(/\.?0+$/, ''), e = Number(p[1]);
+    return { s:m + 'E' + e, m:m, e:e };
+  }
+  return { s:String(r) };
+}
+function calcShow(t){ return t.map(function(x){ return x.k === 'n' ? x.s : x.k; }).join(''); }
+function calcTrap(t){
+  for(var i = 0; i + 4 < t.length; i++){
+    if(t[i].k === '/' && t[i + 1].k === 'n' && t[i + 2].k === '*' && t[i + 3].k === 'n' && t[i + 3].v === 10 && !t[i + 3].hasE && t[i + 4].k === '^')
+      return { kind:'paren', d:t[i + 1].s, x:t[i + 5] ? (t[i + 5].k === '-' && t[i + 6] ? '-' + t[i + 6].s : t[i + 5].s || '') : '' };
+  }
+  for(i = 1; i < t.length; i++) if(t[i].k === 'n' && t[i].hasE && /^10(\.0*)?E/.test(t[i].s) && t[i - 1].k === '*') return { kind:'ten' };
+  return null;
+}
+function calcRun(src){
+  var t = calcTokens(src);
+  if(!t) return { show:String(src), err:'SYNTAX' };
+  try{
+    var v = calcEval(t), f = calcFmt(v);
+    if(f.err) return { show:calcShow(t), err:f.err };
+    return { show:calcShow(t), s:f.s, m:f.m, e:f.e, v:v, trap:calcTrap(t) };
+  } catch(err){ return { show:calcShow(t), err:String(err) }; }
+}
+/*CORE-END*/
+
+/* =========================================================
+   hero: a calculator showing 6.02E23
+   ========================================================= */
+(function hero(){
+  var K = [['2nd','x²',',','(',')'],['^','7','8','9','÷'],['log','4','5','6','×'],['ln','1','2','3','−'],['on','0','.','(−)','+']];
+  var s = '<svg viewBox="0 0 220 300" role="img" aria-label="A calculator whose screen reads 6.02E23. On a TI-84, EE is the second function of the comma key.">' +
+    '<rect x="6" y="4" width="208" height="292" rx="22" fill="#2B3735" stroke="#131E1D" stroke-width="2"/>' +
+    '<rect x="22" y="20" width="176" height="80" rx="6" fill="#1E2B29"/>' +
+    '<text x="32" y="46" font-family="IBM Plex Mono,monospace" font-size="15" fill="#BFEFD0">6.02E23</text>' +
+    '<text x="188" y="86" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="21" font-weight="500" fill="#BFEFD0">6.02E23</text>';
+  K.forEach(function(row, r){
+    row.forEach(function(k, c){
+      var x = 22 + c * 36, y = 124 + r * 34, num = /^[0-9.]$/.test(k);
+      s += '<rect x="' + x + '" y="' + y + '" width="30" height="22" rx="4" fill="' + (k === '2nd' ? '#12727F' : num ? '#56645F' : '#3D4B48') + '"' + (k === ',' ? ' stroke="#E0B65A" stroke-width="2.5"' : '') + '/>' +
+        '<text x="' + (x + 15) + '" y="' + (y + 15) + '" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#EEF3F2">' + k + '</text>';
+    });
+  });
+  s += '<text x="109" y="119" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" font-weight="600" fill="#7FD0DA">EE</text></svg>';
+  el('hero-fig').innerHTML = s;
+})();
+
+/* =========================================================
+   1. proper form or not?
+   ========================================================= */
+var PF = null, pfScore = Score(el('pf-score'));
+function pfNew(){
+  var t = pick(['ok','ok','ok','big','big','small','small','ten','zero']), sig = randSig(rint(1, 3) + (t === 'big' ? 1 : 0), true), e = rint(-12, 12), coef;
+  if(t === 'ok') coef = coefOf(sig);
+  else if(t === 'zero'){ coef = coefOf(sig); e = 0; }
+  else if(t === 'big') coef = placeDot(sig, rint(2, sig.length));
+  else if(t === 'small') coef = placeDot(sig, -rint(0, 1));
+  else coef = pick(['10', '10.0']);
+  var a = mk(coef, e);
+  PF = { coef:coef, e:e, a:a, t:t, proper:a.c >= 1 && a.c < 10, done:false };
+  el('pf-num').innerHTML = sci(coef, e);
+  hideFb(el('pf-fb'));
+}
+function pfAnswer(said){
+  if(!PF || PF.done) return;
+  PF.done = true;
+  var right = said === PF.proper, a = PF.a, fixed = sci(coefOf(a.sig.slice(0, a.sf)), a.q - 1), why;
+  pfScore.add(right);
+  if(PF.proper) why = PF.e === 0 ? 'The coefficient ' + PF.coef + ' is between 1 and 10, and an exponent of 0 is fine: 10<sup>0</sup> = 1.' : 'The coefficient ' + PF.coef + ' is at least 1 and less than 10, and the exponent is a whole number.';
+  else if(a.c >= 10) why = (PF.t === 'ten' ? 'The coefficient must be <i>less than</i> 10, and ' + PF.coef + ' isn’t.' : 'The coefficient ' + PF.coef + ' is 10 or more.') + ' In proper form it’s ' + fixed + '.';
+  else why = 'The coefficient ' + PF.coef + ' is less than 1. In proper form it’s ' + fixed + '.';
+  setFb(el('pf-fb'), right ? 'good' : 'bad', '<b>' + (right ? 'Right.' : 'Not quite.') + '</b> ' + (PF.proper ? 'It’s proper. ' : 'It’s not proper. ') + why);
+}
+el('pf-yes').addEventListener('click', function(){ pfAnswer(true); });
+el('pf-no').addEventListener('click', function(){ pfAnswer(false); });
+el('pf-next').addEventListener('click', pfNew);
+
+/* =========================================================
+   2. decimal hopper
+   ========================================================= */
+var HP = { sig:'456', p:5, q:5, q0:5, ph:2, hop:null, timer:null, src:'45,600' };
+function hpStop(){ if(HP.timer){ clearInterval(HP.timer); HP.timer = null; } }
+function hpLoad(){
+  hpStop();
+  var str = el('hp-in').value, a = readNum(str), msg = el('hp-msg');
+  if(!a){ setFb(msg, 'hint', 'Type a number, like <kbd>45600</kbd> or <kbd>0.00072</kbd>. Something like <kbd>34.5e3</kbd> works too.'); return; }
+  if(a.zero){ setFb(msg, 'hint', 'Zero is just 0. It doesn’t need scientific notation. Try another number.'); return; }
+  var sig = a.hasPoint ? a.sig : a.sig.slice(0, a.sf);
+  if(sig.length > 15 || Math.abs(a.q) > 40){ setFb(msg, 'hint', 'Try a number with fewer digits, or a smaller exponent.'); return; }
+  HP.sig = sig; HP.p = a.q; HP.q0 = a.q - a.e; HP.q = HP.q0; HP.ph = a.sig.length - sig.length; HP.hop = null; HP.src = str.trim();
+  hpRender();
+}
+function hpRender(){
+  var sig = HP.sig, q = HP.q, L = sig.length, out = '', i, dot = '<span class="dp">.</span>';
+  function d(ch, cls, pos){ return '<span class="' + cls + (pos != null && pos === HP.hop ? ' hop' : '') + '">' + ch + '</span>'; }
+  if(q <= 0){
+    out = d('0', 'lz') + dot;
+    for(i = q; i < 0; i++) out += d('0', 'lz', i);
+    for(i = 0; i < L; i++) out += d(sig.charAt(i), 'sd', i);
+  } else {
+    for(i = 0; i < Math.max(q, L); i++){
+      if(i === q) out += dot;
+      out += i < L ? d(sig.charAt(i), 'sd', i) : d('0', 'ph', i);
+    }
+    if(q >= L) out += dot;
+  }
+  var ex = HP.p - q, e0 = HP.p - HP.q0, moved = HP.q0 - q, msg;
+  el('hp-num').innerHTML = out + '<span class="hp-x"> × 10' + supHTML(ex) + '</span>';
+  el('hp-count').innerHTML = 'Exponent: 10' + supHTML(e0) + (moved ? ' → 10' + supHTML(ex) + ' · moved ' + plural(Math.abs(moved), 'place') + ' ' + (moved > 0 ? 'left' : 'right') : '');
+  if(q === 1){
+    msg = '<b>Proper form: ' + sci(coefOf(sig), ex) + '.</b> One nonzero digit sits in front of the decimal point. ';
+    if(moved > 0) msg += 'The point moved ' + plural(moved, 'place') + ' left, so the exponent went up by ' + moved + '.';
+    else if(moved < 0) msg += 'The point moved ' + plural(-moved, 'place') + ' right, so the exponent went down by ' + (-moved) + '.';
+    else msg += 'It was already in proper form.';
+    if(HP.ph) msg += ' The ' + (HP.ph === 1 ? 'zero' : HP.ph + ' zeros') + ' at the end of ' + esc(HP.src) + (HP.ph === 1 ? ' was a placeholder, so it isn’t' : ' were placeholders, so they aren’t') + ' in the coefficient.';
+  } else if(q > 1) msg = 'The coefficient is 10 or more. Move the decimal point <b>left</b>. Each hop left makes the coefficient 10 times smaller, so the exponent goes up by 1.';
+  else msg = 'The coefficient is less than 1. Move the decimal point <b>right</b>. Each hop right makes the coefficient 10 times bigger, so the exponent goes down by 1.';
+  setFb(el('hp-msg'), q === 1 ? 'good' : 'hint', msg);
+  el('hp-left').disabled = q <= Math.min(HP.q0, 1) - 3;
+  el('hp-right').disabled = q >= Math.max(HP.q0, 1) + 3;
+}
+function hpMove(dq){ var nq = HP.q + dq; HP.hop = Math.min(HP.q, nq); HP.q = nq; hpRender(); }
+el('hp-left').addEventListener('click', function(){ hpStop(); hpMove(-1); });
+el('hp-right').addEventListener('click', function(){ hpStop(); hpMove(1); });
+el('hp-auto').addEventListener('click', function(){
+  hpStop();
+  if(HP.q === 1) return;
+  if(REDUCED){ HP.q = 1; HP.hop = null; hpRender(); return; }
+  HP.timer = setInterval(function(){ hpMove(HP.q > 1 ? -1 : 1); if(HP.q === 1) hpStop(); }, 450);
+});
+el('hp-reset').addEventListener('click', function(){ hpStop(); HP.q = HP.q0; HP.hop = null; hpRender(); });
+el('hp-go').addEventListener('click', hpLoad);
+onEnter(el('hp-in'), hpLoad);
+each(document.querySelectorAll('#hp-chips button'), function(b){ b.addEventListener('click', function(){ el('hp-in').value = b.dataset.v; hpLoad(); }); });
+
+/* =========================================================
+   3. decimal mover (scientific -> standard)
+   ========================================================= */
+var MV = { c:'6.02', n:23 };
+function mvRender(){
+  var digits = MV.c.replace('.', ''), pos = 1 + MV.n, html;
+  var sig = function(s){ return '<span class="sd">' + s + '</span>'; };
+  if(pos >= digits.length){
+    var withCommas = commas(digits + zeros(pos - digits.length)), count = 0, out = '';
+    for(var i = 0; i < withCommas.length; i++){
+      var ch = withCommas.charAt(i);
+      if(ch !== ',' && count < digits.length){ out += sig(ch); count++; } else out += ch;
+    }
+    html = out + '<span class="dp">.</span>';
+  } else if(pos <= 0) html = '0<span class="dp">.</span>' + zeros(-pos) + sig(digits);
+  else html = sig(digits.slice(0, pos)) + '<span class="dp">.</span>' + sig(digits.slice(pos));
+  el('mv-num').innerHTML = html;
+  el('mv-top').innerHTML = sci(MV.c, MV.n);
+  var note;
+  if(MV.n === 0) note = 'An exponent of 0 means don’t move the decimal point at all: 10<sup>0</sup> = 1.';
+  else if(MV.n > 0) note = 'The exponent is ' + MV.n + ', so the decimal point moves <b>' + plural(MV.n, 'place') + ' to the right</b>. Big number.';
+  else note = 'The exponent is −' + (-MV.n) + ', so the decimal point moves <b>' + plural(-MV.n, 'place') + ' to the left</b>. Small number.';
+  var key = MV.c + '|' + MV.n;
+  if(key === '6.02|23') note += ' This is the number of particles in a mole.';
+  if(key === '9.11|-31') note += ' This is the mass of one electron, in kilograms.';
+  if(key === '1.50|8') note += ' This is the distance from Earth to the Sun, in kilometers. Written out, nobody can tell that the first zero was measured. In scientific notation, everyone can.';
+  el('mv-note').innerHTML = note + ' Blue digits are significant.';
+}
+el('mv-range').addEventListener('input', function(){ MV.n = Number(this.value); mvRender(); });
+tabs(el('mv-tabs'), function(b){ MV.c = b.dataset.c; MV.n = Number(b.dataset.n); el('mv-range').value = MV.n; mvRender(); });
+
+/* =========================================================
+   shared check / show for typed problems
+   ========================================================= */
+var TIPS = {
+  sci:'Coefficient in the first box, exponent in the small box: <kbd>4.56</kbd> and <kbd>-3</kbd> for 4.56 × 10⁻³. Typing <kbd>4.56e-3</kbd> in the first box works too.',
+  std:'Type the number written out. Commas are fine.',
+  count:'Type a whole number.'
+};
+function runCheck(p, raw, ex, fb, score){
+  if(!p || p.done) return;
+  if(!String(raw).trim()){ setFb(fb, 'hint', 'Type your answer first.'); return; }
+  var r = judge(p, raw, ex);
+  if(r.code === 'unreadable'){ setFb(fb, 'hint', hintFor(p, 'unreadable')); return; }
+  if(!p.scored){ p.scored = true; score.add(!!r.ok); }
+  if(r.ok){ p.done = true; setFb(fb, 'good', '<b>Correct: ' + answerText(p) + '.</b> ' + (r.note || '') + solution(p)); return; }
+  setFb(fb, 'bad', hintFor(p, r.code, r.got));
+}
+function runShow(p, inp, expInp, fb, score){
+  if(!p) return;
+  if(!p.scored){ p.scored = true; score.add(false); }
+  p.done = true;
+  if(p.ans === 'sci'){ inp.value = p.T.mant; expInp.value = p.T.e; }
+  else inp.value = p.ans === 'std' ? commas(p.std) : p.N;
+  setFb(fb, 'hint', '<b>Answer: ' + answerText(p) + '.</b> ' + solution(p));
+}
+
+/* =========================================================
+   4. fix-the-form drill
+   ========================================================= */
+var FX = null, fScore = Score(el('f-score'));
+function fNew(){ FX = genFix(); FX.scored = false; FX.done = false; el('f-prob').innerHTML = FX.html; el('f-in').value = ''; el('f-exp').value = ''; hideFb(el('f-fb')); }
+function fCheck(){ runCheck(FX, el('f-in').value, el('f-exp').value, el('f-fb'), fScore); }
+el('f-check').addEventListener('click', fCheck);
+el('f-show').addEventListener('click', function(){ runShow(FX, el('f-in'), el('f-exp'), el('f-fb'), fScore); });
+el('f-new').addEventListener('click', fNew);
+onEnter(el('f-in'), fCheck); onEnter(el('f-exp'), fCheck);
+
+/* =========================================================
+   5. what 1200 m means, and rounding
+   ========================================================= */
+var SFL = [
+  { t:'<b>1200 m</b> could have 2, 3 or 4 significant figures, and the writing doesn’t say which. The rule from Taking Measurements says read it as 2, but the person who measured it may have been more careful than that. The dashed boxes show all three possibilities.' },
+  { m:'1.2', sf:2, step:100, lo:1150, hi:1250 },
+  { m:'1.20', sf:3, step:10, lo:1195, hi:1205 },
+  { m:'1.200', sf:4, step:1, lo:1199.5, hi:1200.5 }
+];
+function sflX(v){ return 20 + (v - 1100) * 380 / 200; }
+function sflRender(i){
+  var s = SFL[i], v, svg = '<svg viewBox="0 0 420 124" role="img" aria-label="Number line from 1100 m to 1300 m showing the range of possible true lengths">';
+  for(v = 1100; v <= 1300; v += 10){
+    var x = sflX(v).toFixed(1), big = v % 50 === 0;
+    svg += '<line class="sfl-tk" x1="' + x + '" y1="92" x2="' + x + '" y2="' + (big ? 101 : 97) + '"/>';
+    if(big) svg += '<text class="sfl-lbl" x="' + x + '" y="117">' + v + '</text>';
+  }
+  svg += '<line class="sfl-ax" x1="20" y1="92" x2="400" y2="92"/>';
+  if(!s.m){
+    [[2, 1150, 1250, 14], [3, 1195, 1205, 40], [4, 1199.5, 1200.5, 66]].forEach(function(r){
+      var x1 = sflX(r[1]), w = Math.max(3, sflX(r[2]) - x1);
+      svg += '<rect class="sfl-q" x="' + x1.toFixed(1) + '" y="' + r[3] + '" width="' + w.toFixed(1) + '" height="18"/>' +
+        '<text class="sfl-ql" x="' + (r[0] === 2 ? 24 : (x1 + w + 8).toFixed(1)) + '" y="' + (r[3] + 13) + '">' + r[0] + ' sig figs?</text>';
+    });
+    el('sfl-read').innerHTML = s.t;
+  } else {
+    var x1 = sflX(s.lo), w = Math.max(3, sflX(s.hi) - x1);
+    svg += '<rect class="sfl-band" x="' + x1.toFixed(1) + '" y="34" width="' + w.toFixed(1) + '" height="40"/>';
+    el('sfl-read').innerHTML = '<b>' + sci(s.m, 3) + ' m</b> has ' + s.sf + ' significant figures. It was measured to the nearest ' + s.step + ' m, so the true length is somewhere from ' + s.lo + ' m to ' + s.hi + ' m.' + (s.sf === 4 ? ' That band is only 1 m wide.' : '');
+  }
+  svg += '<line class="sfl-mark" x1="' + sflX(1200) + '" y1="26" x2="' + sflX(1200) + '" y2="92"/></svg>';
+  el('sfl-fig').innerHTML = svg;
+}
+tabs(el('sfl-tabs'), function(b){ sflRender(Number(b.dataset.i)); });
+
+var RD = { n:3 };
+function rdRender(){
+  var a = readNum(el('rd-in').value), msg = el('rd-msg');
+  el('rd-digits').innerHTML = ''; el('rd-out').innerHTML = '';
+  if(!a || a.zero){ msg.innerHTML = 'Type a number, like <span class="mono">0.0045063</span> or <span class="mono">29960</span>.'; return; }
+  var sig = a.hasPoint ? a.sig : a.sig.slice(0, a.sf), n = RD.n, have = sig.length, dig = '';
+  if(have > 15 || Math.abs(a.q) > 99){ msg.innerHTML = 'Try a number with fewer digits.'; return; }
+  for(var i = 0; i < have; i++){
+    dig += (i === 1 ? '.' : '') + '<span class="' + (i < n ? 'keep' : i === n ? 'nx' : 'drop') + '">' + sig.charAt(i) + '</span>';
+  }
+  el('rd-digits').innerHTML = dig + ' × 10' + supHTML(a.q - 1);
+  if(have < n){ msg.innerHTML = 'This value has only ' + plural(have, 'significant figure') + ', so you can’t report it with ' + n + '. Extra zeros would claim precision nobody measured.'; return; }
+  var r = roundSP({ sig:sig, q:a.q }, n), std = placeDot(r.sig, r.q), t;
+  el('rd-out').innerHTML = '= ' + sci(coefOf(r.sig), r.q - 1);
+  if(have === n) t = 'It already has exactly ' + plural(n, 'significant figure') + '. Nothing to round.';
+  else {
+    var d = Number(sig.charAt(n));
+    t = 'Keep ' + plural(n, 'digit') + '. The first digit you drop is ' + d + ', so ' + (d >= 5 ? 'the last digit you keep goes up by one.' : 'the last digit you keep stays the same.');
+    if(r.carry) t += ' Rounding up turned the coefficient into 10, so it becomes ' + coefOf(r.sig) + ' and the exponent goes up by one.';
+  }
+  if(r.q >= n && /0$/.test(r.sig)) t += ' Written out, that’s ' + commas(std) + ', and nobody could tell which zeros were measured. Scientific notation shows them.';
+  else t += ' In standard notation: ' + commas(std) + '.';
+  msg.innerHTML = t;
+}
+el('rd-in').addEventListener('input', rdRender);
+tabs(el('rd-tabs'), function(b){ RD.n = Number(b.dataset.n); rdRender(); });
+
+/* =========================================================
+   6. calculator screen
+   ========================================================= */
+var CS_PRE = [
+  { b:'6.02 EE 23', x:'6.02E23', why:'Type 6.02, press <b>EE</b>, then type 23. The screen shows <b>6.02E23</b>. The E stands for “× 10 to the,” so this is 6.02 × 10<sup>23</sup>.' },
+  { b:'9.11 EE (−) 31', x:'9.11E-31', why:'For a negative exponent, press the negative key, <b>(−)</b>, after EE, not the subtraction key. The screen shows <b>9.11E-31</b>: 9.11 × 10<sup>−31</sup>, the mass of an electron in kilograms.' },
+  { b:'3.01 EE 23 ÷ 6.02 EE 23', x:'3.01E23/6.02E23', why:'Each number typed with EE is one single number to the calculator, so this divides correctly: <b>0.5</b>. Written to 3 significant figures, that’s 0.500.' },
+  { b:'3.01 EE 23 ÷ 6.02 × 10 ^ 23', x:'3.01E23/6.02*10^23', why:'<b>The parentheses trap.</b> The calculator works left to right. It divides by 6.02 only (3.01E23 ÷ 6.02 = 5E22), then <i>multiplies</i> by 10^23. The screen reads <b>5E45</b>, which is wildly wrong.' },
+  { b:'3.01 EE 23 ÷ (6.02 × 10 ^ 23)', x:'3.01E23/(6.02*10^23)', why:'Parentheses fix it. The calculator finishes 6.02 × 10^23 first, then divides: <b>0.5</b>, the same as using EE.' },
+  { b:'6.02 × 10 EE 23', x:'6.02*10E23', why:'<b>The double ten.</b> EE already means “× 10 to the.” Typing × 10 before it multiplies by ten one extra time: <b>6.02E24</b>, ten times too big.' }
+];
+function csRun(src, why){
+  var r = calcRun(src), out = el('cs-out'), msg;
+  el('cs-in').textContent = r.show;
+  out.textContent = r.err ? 'ERR:' + r.err : r.s;
+  out.className = 'cs-out' + (r.err ? ' err' : '');
+  if(why) msg = why;
+  else if(r.err === 'SYNTAX') msg = 'The calculator couldn’t read that. Check for a missing number or an extra symbol. Use <kbd>E</kbd> for the EE key, <kbd>^</kbd> for powers, and parentheses where you need them.';
+  else if(r.err) msg = r.err === 'OVERFLOW' ? 'That’s more than 10<sup>100</sup>, too big for the calculator.' : 'You can’t divide by zero.';
+  else {
+    msg = r.m != null ? 'The screen shows <b>' + r.s + '</b>. The E means “× 10 to the,” so on paper you’d write ' + sci(r.m, r.e) + '.' : 'The screen shows <b>' + r.s + '</b>. It’s between 0.001 and 10 billion, so the calculator writes it out without an E.';
+    if(r.trap && r.trap.kind === 'paren') msg = '<b>Parentheses trap.</b> The calculator divided by ' + r.trap.d + ' only, then multiplied the result by 10^' + r.trap.x + '. To divide by the whole number, use EE (' + r.trap.d + 'E' + r.trap.x + ') or parentheses. ' + msg;
+    if(r.trap && r.trap.kind === 'ten') msg = '<b>Extra × 10.</b> EE already means “× 10 to the,” so typing × 10 in front of it makes the answer ten times too big. ' + msg;
+  }
+  el('cs-why').innerHTML = msg;
+}
+(function buildPresets(){
+  el('cs-presets').innerHTML = CS_PRE.map(function(p, i){ return '<button type="button" class="ghost small" data-i="' + i + '">' + p.b + '</button>'; }).join('');
+  each(el('cs-presets').querySelectorAll('button'), function(b){
+    b.addEventListener('click', function(){ var p = CS_PRE[Number(b.dataset.i)]; el('cs-box').value = p.x; csRun(p.x, p.why); });
+  });
+})();
+function csTyped(){ var v = el('cs-box').value; if(v.trim()) csRun(v); }
+el('cs-go').addEventListener('click', csTyped);
+onEnter(el('cs-box'), csTyped);
+
+/* =========================================================
+   7. multiply / divide stepper
+   ========================================================= */
+var MX_PRE = [['×','4.2',3,'3.5',5], ['÷','6.4',-3,'8.0',4], ['÷','3.6',-4,'1.2',-7]];
+var MX = { i:0, step:0, steps:[] };
+function mxSteps(c){
+  var tenOp = '10' + supHTML(c.ma) + ' ' + c.op + ' 10' + supHTML(c.mb), fin = sci(c.m, c.e), note = '';
+  if(c.carry) note += ' Rounding up made the coefficient 10, so it becomes ' + c.m + ' and the exponent goes up by one.';
+  if(c.padded) note += ' The ending zero is significant: it shows the answer is good to ' + plural(c.N, 'figure') + '.';
+  return [
+    { line:'(' + sci(c.a, c.ma) + ') ' + c.op + ' (' + sci(c.b, c.mb) + ')', t:'Two numbers in scientific notation. Work on the coefficients and the powers of ten separately.' },
+    { line:'(' + c.a + ' ' + c.op + ' ' + c.b + ') × (' + tenOp + ')', t:'Regroup: coefficients together, powers of ten together.' },
+    { line:'<span class="hl">' + c.rawDisp + '</span> × (' + tenOp + ')', t:(c.op === '×' ? 'Multiply' : 'Divide') + ' the coefficients: ' + c.a + ' ' + c.op + ' ' + c.b + ' = ' + c.rawDisp + '.' },
+    { line:c.rawDisp + ' × 10<sup class="hl">' + minus(c.k) + '</sup>', t:(c.op === '×' ? 'Add the exponents: ' : 'Subtract the exponents, top minus bottom: ') + expArith(c) + ' = ' + minus(c.k) + '.' + (c.op === '÷' && c.mb < 0 ? ' Subtracting a negative is the same as adding.' : '') },
+    { line:c.shift ? '<span class="hl">' + c.fixedDisp + '</span> × 10' + supHTML(c.k + c.shift) : c.rawDisp + ' × 10' + supHTML(c.k),
+      t:c.shift > 0 ? 'Fix the form. ' + c.rawDisp + ' is 10 or more, so move the decimal point 1 place left and add 1 to the exponent.' : c.shift < 0 ? 'Fix the form. ' + c.rawDisp + ' is less than 1, so move the decimal point 1 place right and subtract 1 from the exponent.' : 'Check the form. ' + c.rawDisp + ' is already between 1 and 10, so nothing changes.' },
+    { line:'<span class="ans">' + fin + '</span>', t:'Round. ' + c.a + ' has ' + plural(sfOf(c.a), 'significant figure') + ' and ' + c.b + ' has ' + sfOf(c.b) + ', so the answer gets the fewer, ' + c.N + ': <b>' + fin + '</b>.' + note }
+  ];
+}
+function mxSet(c){ MX.steps = mxSteps(c); MX.step = 0; mxRender(); }
+function mxRender(){
+  var s = MX.steps[MX.step];
+  el('mx-line').innerHTML = s.line; el('mx-text').innerHTML = s.t;
+  el('mx-count').textContent = 'Step ' + (MX.step + 1) + ' of ' + MX.steps.length;
+  el('mx-next').disabled = MX.step === MX.steps.length - 1;
+  el('mx-prev').disabled = MX.step === 0;
+}
+tabs(el('mx-tabs'), function(b){ MX.i = Number(b.dataset.i); mxSet(mdCompute.apply(null, MX_PRE[MX.i])); });
+el('mx-next').addEventListener('click', function(){ if(MX.step < MX.steps.length - 1){ MX.step++; mxRender(); } });
+el('mx-prev').addEventListener('click', function(){ if(MX.step > 0){ MX.step--; mxRender(); } });
+el('mx-rand').addEventListener('click', function(){
+  var op = MX_PRE[MX.i][0], neg = MX.i === 2, c;
+  do {
+    c = mdCompute(op, coefOf(randSig(pick([2,3]), false)), neg ? rint(-9, -1) : rint(-6, 9), coefOf(randSig(pick([2,3]), false)), neg ? rint(-9, -1) : rint(-6, 9));
+  } while(c.half);
+  mxSet(c);
+});
+
+/* =========================================================
+   8. which is bigger?
+   ========================================================= */
+function rc(lo, hi){ return (rint(Math.round(lo * 10), Math.round(hi * 10)) / 10).toFixed(1); }
+function cn(m, e, form){
+  var sig = m.replace('.', ''), html;
+  if(form === 'big') html = sci(placeDot(sig, 2), e - 1);
+  else if(form === 'small') html = sci(placeDot(sig, 0), e + 1);
+  else if(form === 'std') html = commas(placeDot(sig, e + 1));
+  else html = sci(m, e);
+  return { m:m, e:e, form:form, html:html, v:Number(m) * Math.pow(10, e) };
+}
+function twoCoefs(){ var a = rc(1, 9.9), b; do { b = rc(1, 9.9); } while(Math.abs(Number(a) - Number(b)) < 0.3); return Number(a) < Number(b) ? [a, b] : [b, a]; }
+function genPair(){
+  var t = pick(['same','same','pos','pos','neg','neg','neg','improper','std','mixed']), c = twoCoefs(), A, B, e, hi, lo;
+  if(t === 'same'){ e = rint(-9, 9); A = cn(c[0], e, 'sci'); B = cn(c[1], e, 'sci'); }
+  else if(t === 'pos' || t === 'neg'){
+    if(t === 'pos'){ lo = rint(1, 9); hi = lo + rint(1, 2); } else { hi = rint(-8, -1); lo = hi - rint(1, 4); }
+    A = cn(c[0], hi, 'sci'); B = cn(c[1], lo, 'sci');
+  } else if(t === 'mixed'){ A = cn(c[0], rint(0, 3), 'sci'); B = cn(c[1], -rint(1, 3), 'sci'); }
+  else if(t === 'improper'){
+    e = rint(-6, 8);
+    if(Math.random() < 0.5){ A = cn(c[1], e, 'big'); B = cn(c[0], e, 'sci'); }
+    else { A = cn(c[0], e, 'small'); B = cn(c[1], e, 'sci'); }
+  } else {
+    e = rint(-4, 4);
+    A = cn(c[0], e, 'std'); B = cn(c[1], e + pick([-1, 0, 0]), 'sci');
+    if(A.v === B.v) B = cn(c[1], e, 'sci');
+  }
+  return shuffle([A, B]);
+}
+function genOrder(){
+  for(;;){
+    var base = rint(-8, 2), pool = [];
+    for(var e = base - 4; e <= base + 6; e++) pool.push(e);
+    var d = shuffle(pool).slice(0, 3);
+    if(d.filter(function(x){ return x < 0; }).length < 2) continue;
+    var es = d.concat([pick(d)]), items = es.map(function(x){ return cn(rc(1, 9.9), x, 'sci'); }), clash = false;
+    for(var i = 0; i < 4; i++) for(var j = i + 1; j < 4; j++) if(items[i].e === items[j].e && Math.abs(Number(items[i].m) - Number(items[j].m)) < 0.3) clash = true;
+    if(!clash) return shuffle(items);
+  }
+}
+/* the student thought `thought` was bigger, but `real` is */
+function cMistake(thought, real){
+  if(/big|small/.test(thought.form + real.form)) return 'Fix the form before you compare. ';
+  if(thought.form === 'std' || real.form === 'std') return 'Write both numbers the same way before you compare. ';
+  if(thought.e !== real.e && Number(thought.m) > Number(real.m)) return 'It looks like you went by the coefficients, but the exponents come first. ';
+  if(thought.e !== real.e && thought.e < 0) return 'Careful with negative exponents: ' + minus(real.e) + ' is greater than ' + minus(thought.e) + ', because it’s closer to zero. ';
+  return '';
+}
+function cWhy(big, small){
+  var s = '';
+  [big, small].forEach(function(x){ if(x.form !== 'sci') s += x.html + ' is ' + sci(x.m, x.e) + (x.form === 'std' ? ' in scientific notation. ' : ' in proper form. '); });
+  if(big.e !== small.e) s += 'Compare the exponents: ' + minus(big.e) + ' is greater than ' + minus(small.e) + (big.e < 0 ? ', because it’s closer to zero' : '') + '. So ' + sci(big.m, big.e) + ' is bigger, whatever the coefficients are.';
+  else s += 'The exponents match, so compare the coefficients: ' + big.m + ' is more than ' + small.m + '.';
+  return s;
+}
+var C = { mode:'pair', items:[], picks:[], done:false }, cScore = Score(el('c-score'));
+function cNew(){
+  C.picks = []; C.done = false; hideFb(el('c-fb'));
+  C.items = C.mode === 'pair' ? genPair() : genOrder();
+  el('c-ask').textContent = C.mode === 'pair' ? 'Click the bigger number.' : 'Click the numbers in order, from smallest to largest.';
+  el('c-redo').hidden = C.mode !== 'order';
+  el('c-new').textContent = C.mode === 'pair' ? 'Next pair' : 'New set';
+  cDraw();
+}
+function cDraw(){
+  var host = el('c-items');
+  host.className = 'cmp' + (C.mode === 'order' ? ' four' : '');
+  host.innerHTML = C.items.map(function(x, i){ return '<button type="button" class="cmp-btn" data-i="' + i + '">' + x.html + '</button>'; }).join('');
+  each(host.querySelectorAll('.cmp-btn'), function(b){ b.addEventListener('click', function(){ cPick(Number(b.dataset.i)); }); });
+}
+function cPick(i){
+  if(C.done) return;
+  var btns = el('c-items').querySelectorAll('.cmp-btn'), fb = el('c-fb');
+  if(C.mode === 'pair'){
+    var x = C.items[i], y = C.items[1 - i], ok = x.v > y.v;
+    C.done = true; cScore.add(ok);
+    btns[i].classList.add(ok ? 'yes' : 'no');
+    if(!ok) btns[1 - i].classList.add('yes');
+    each(btns, function(b){ b.disabled = true; });
+    setFb(fb, ok ? 'good' : 'bad', '<b>' + (ok ? 'Right.' : 'Not this one.') + '</b> ' + (ok ? cWhy(x, y) : cMistake(x, y) + cWhy(y, x)));
+    return;
+  }
+  if(C.picks.indexOf(i) !== -1) return;
+  C.picks.push(i);
+  btns[i].insertAdjacentHTML('afterbegin', '<span class="ord">' + C.picks.length + '</span>');
+  btns[i].classList.add('picked');
+  if(C.picks.length < C.items.length) return;
+  C.done = true;
+  var sorted = C.items.slice().sort(function(a, b){ return a.v - b.v; }), bad = -1;
+  for(var k = 0; k < sorted.length; k++) if(C.items[C.picks[k]] !== sorted[k]){ bad = k; break; }
+  cScore.add(bad === -1);
+  var line = sorted.map(function(s){ return '<span style="white-space:nowrap">' + s.html + '</span>'; }).join(' &lt; ');
+  if(bad === -1){ each(btns, function(b){ b.classList.add('yes'); }); setFb(fb, 'good', '<b>Right.</b> Smallest to largest: ' + line + '.'); }
+  else {
+    var X = C.items[C.picks[bad]], Y = sorted[bad];
+    btns[C.picks[bad]].classList.add('no');
+    setFb(fb, 'bad', '<b>Not quite.</b> You put ' + X.html + ' ahead of ' + Y.html + ', but ' + Y.html + ' is smaller. ' + cMistake(Y, X) + cWhy(X, Y) + '<br>Smallest to largest: ' + line + '.');
+  }
+}
+el('c-new').addEventListener('click', cNew);
+el('c-redo').addEventListener('click', function(){ if(!C.done){ C.picks = []; cDraw(); } });
+tabs(el('c-tabs'), function(b){ C.mode = b.dataset.m; cNew(); });
+
+/* =========================================================
+   9. practice
+   ========================================================= */
+var pScore = Score(el('p-score')), pKind = 'sci', P = null;
+function pNew(){
+  var k = pKind === 'mix' ? pick(['sci','std','fix','sf','md']) : pKind;
+  P = GEN[k](); P.scored = false; P.done = false;
+  el('p-prob').innerHTML = P.html;
+  el('p-in').value = ''; el('p-exp').value = '';
+  el('p-x10').hidden = P.ans !== 'sci';
+  el('p-unit').textContent = P.ans === 'count' ? '' : P.unit;
+  el('p-label').textContent = { sci:'Scientific notation', std:'Standard notation', count:'Sig figs' }[P.ans];
+  el('p-tip').innerHTML = TIPS[P.ans];
+  hideFb(el('p-fb'));
+}
+function pCheck(){ runCheck(P, el('p-in').value, el('p-x10').hidden ? '' : el('p-exp').value, el('p-fb'), pScore); }
+el('p-check').addEventListener('click', pCheck);
+el('p-show').addEventListener('click', function(){ runShow(P, el('p-in'), el('p-exp'), el('p-fb'), pScore); });
+el('p-new').addEventListener('click', pNew);
+onEnter(el('p-in'), pCheck); onEnter(el('p-exp'), pCheck);
+tabs(el('p-tabs'), function(b){ pKind = b.dataset.k; pNew(); });
+
+/* =========================================================
+   10. quiz
+   ========================================================= */
+var QUIZ = [
+  { stem:'All four of these have the same value. Which one is written in proper scientific notation?',
+    opts:['45 × 10<sup>−5</sup>','0.45 × 10<sup>−3</sup>','4.5 × 10<sup>−4</sup>','450 × 10<sup>−6</sup>'], ans:2,
+    why:'Proper form needs a coefficient of at least 1 and less than 10. Only 4.5 qualifies. 45 and 450 are too big, and 0.45 is too small.' },
+  { stem:'What is 0.00072 in scientific notation?',
+    opts:['7.2 × 10<sup>4</sup>','7.2 × 10<sup>−4</sup>','7.2 × 10<sup>−3</sup>','72 × 10<sup>−5</sup>'], ans:1,
+    why:'The decimal point moves 4 places right to get 7.2, and a number less than 1 gets a negative exponent: 7.2 × 10<sup>−4</sup>. 7.2 × 10<sup>4</sup> has the sign backwards. 7.2 × 10<sup>−3</sup> counts the three zeros instead of the places moved. 72 × 10<sup>−5</sup> has the right value but isn’t proper form.' },
+  { stem:'What is 3.05 × 10<sup>5</sup> in standard notation?',
+    opts:['30,500','305,000','3,050,000','0.0000305'], ans:1,
+    why:'Move the decimal point 5 places right: 3.05 → 305,000. Two moves pass over digits and three need new zeros. 30,500 and 3,050,000 are one place off, and 0.0000305 moved the wrong way.' },
+  { stem:'Rewrite 34.5 × 10<sup>3</sup> in proper scientific notation.',
+    opts:['3.45 × 10<sup>2</sup>','3.45 × 10<sup>3</sup>','3.45 × 10<sup>4</sup>','345 × 10<sup>2</sup>'], ans:2,
+    why:'Moving the decimal point one place left turns 34.5 into 3.45, which is 10 times smaller. To keep the value the same, the exponent goes up by one: 3.45 × 10<sup>4</sup>. Left, add.' },
+  { stem:'How many significant figures are in 6.020 × 10<sup>23</sup>?',
+    opts:['3','4','6','24'], ans:1,
+    why:'Every digit in the coefficient counts, including the zero at the end: 6, 0, 2, 0. The exponent only places the decimal point, so the 23 doesn’t count.' },
+  { stem:'A path is measured as 1200 m, to the nearest meter. Which way of writing it shows that precision?',
+    opts:['1.2 × 10<sup>3</sup> m','1.20 × 10<sup>3</sup> m','1.200 × 10<sup>3</sup> m','1200 m'], ans:2,
+    why:'To the nearest meter means the ones digit was measured, so all four digits are significant: 1.200 × 10<sup>3</sup> m. 1.2 × 10<sup>3</sup> m says “to the nearest 100 m,” 1.20 × 10<sup>3</sup> m says “to the nearest 10 m,” and plain 1200 m doesn’t say.' },
+  { stem:'What is (2.0 × 10<sup>4</sup>) × (4.0 × 10<sup>−7</sup>)?',
+    opts:['8.0 × 10<sup>−28</sup>','8.0 × 10<sup>−3</sup>','8.0 × 10<sup>11</sup>','6.0 × 10<sup>−3</sup>'], ans:1,
+    why:'Multiply the coefficients (2.0 × 4.0 = 8.0) and add the exponents (4 + (−7) = −3): 8.0 × 10<sup>−3</sup>. 10<sup>−28</sup> multiplies the exponents, 10<sup>11</sup> subtracts them, and 6.0 adds the coefficients.' },
+  { stem:'What is (2.4 × 10<sup>−3</sup>) ÷ (8.0 × 10<sup>4</sup>), in proper scientific notation?',
+    opts:['3.0 × 10<sup>−8</sup>','0.30 × 10<sup>−7</sup>','3.0 × 10<sup>−7</sup>','3.0 × 10<sup>−6</sup>'], ans:0,
+    why:'2.4 ÷ 8.0 = 0.30, and −3 − 4 = −7, which gives 0.30 × 10<sup>−7</sup>. That isn’t proper form, so move the decimal point one place right (3.0) and subtract 1 from the exponent: 3.0 × 10<sup>−8</sup>. 3.0 × 10<sup>−7</sup> forgot to change the exponent, and 3.0 × 10<sup>−6</sup> changed it the wrong way.' },
+  { stem:'To find (8.4 × 10<sup>7</sup>) ÷ (2.1 × 10<sup>3</sup>), a student types 8.4 EE 7 ÷ 2.1 × 10 ^ 3, and the screen reads 4E10. What happened?',
+    opts:['Nothing. 4 × 10<sup>10</sup> is the right answer','The calculator divided by 2.1, then multiplied by 10<sup>3</sup>. The right answer is 4.0 × 10<sup>4</sup>','The EE key only works with negative exponents','The calculator rounded 2.1 down to 2'], ans:1,
+    why:'Without parentheses the calculator works left to right: 8.4 × 10<sup>7</sup> ÷ 2.1 = 4 × 10<sup>7</sup>, then × 10<sup>3</sup> gives 4 × 10<sup>10</sup>. Type 2.1 EE 3, or put (2.1 × 10^3) in parentheses, and you get 4.0 × 10<sup>4</sup>.' },
+  { stem:'Which number is the largest?',
+    opts:['9.9 × 10<sup>−4</sup>','1.1 × 10<sup>−3</sup>','5.0 × 10<sup>−5</sup>','8.7 × 10<sup>−4</sup>'], ans:1,
+    why:'Compare the exponents first. −3 is the greatest of −3, −4 and −5, because it’s closest to zero, so 1.1 × 10<sup>−3</sup> (0.0011) wins even though its coefficient is the smallest. 9.9 × 10<sup>−4</sup> is only 0.00099.' }
+];
+(function buildQuiz(){
+  var host = el('quiz'), html = '';
+  QUIZ.forEach(function(q, qi){
+    html += '<div class="q"><p class="stem">' + (qi + 1) + '. ' + q.stem + '</p><div class="opts" id="q' + qi + '">';
+    q.opts.forEach(function(o, oi){ html += '<button type="button" class="opt" data-q="' + qi + '" data-o="' + oi + '">' + o + '</button>'; });
+    html += '</div><div class="fb" id="qfb' + qi + '" aria-live="polite"></div></div>';
+  });
+  host.innerHTML = html;
+  each(host.querySelectorAll('.opt'), function(b){
+    b.addEventListener('click', function(){
+      var qi = Number(b.dataset.q), oi = Number(b.dataset.o), q = QUIZ[qi];
+      each(el('q' + qi).querySelectorAll('.opt'), function(other, i){
+        other.disabled = true;
+        if(i === q.ans) other.classList.add('reveal');
+      });
+      b.classList.add(oi === q.ans ? 'picked-yes' : 'picked-no');
+      setFb(el('qfb' + qi), oi === q.ans ? 'good' : 'bad', '<b>' + (oi === q.ans ? 'Yes.' : 'Not this one.') + '</b> ' + q.why);
+    });
+  });
+})();
+
+/* boot */
+pfNew();
+hpLoad();
+mvRender();
+fNew();
+sflRender(0);
+rdRender();
+csRun(CS_PRE[0].x, CS_PRE[0].why);
+mxSet(mdCompute.apply(null, MX_PRE[0]));
+cNew();
+pNew();
+</script>
+</body>
+</html>
