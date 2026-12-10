@@ -287,7 +287,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
 <nav class="bar">
   <div class="bar-in">
     <span class="bar-title">Average Atomic Mass</span>
-    <span class="bar-sub">Isotopes and the amu · weighted averages · working backward</span>
+    <span class="bar-sub">Isotopes and the amu · weighted averages · missing mass</span>
   </div>
 </nav>
 
@@ -324,7 +324,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
   <a href="#weighted">Weighted averages</a>
   <a href="#method">The method</a>
   <a href="#sense">Sense check</a>
-  <a href="#backward">Working backward</a>
+  <a href="#missing">Missing mass</a>
   <a href="#watch">Watch-outs</a>
   <a href="#practice">Practice</a>
   <a href="#check">Check yourself</a>
@@ -494,12 +494,12 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
   <p>When two isotopes are both common, the average lands between them, and rounding can point to a mass number that doesn’t exist in nature. There’s no natural copper-64, gallium-70, bromine-80 or silver-108. Use the trick as a quick sense check, not as a rule.</p>
 </section>
 
-<!-- ============ BACKWARD ============ -->
-<section id="backward">
-  <div class="sec-head"><span class="tasktag">Honors</span><h2>Working backward</h2></div>
-  <p>The same equation works in reverse. If you know the average atomic mass, you can find a missing piece: the abundances, or the mass of one isotope.</p>
+<!-- ============ MISSING MASS ============ -->
+<section id="missing">
+  <div class="sec-head"><span class="tasktag">Honors</span><h2>Finding a missing isotope mass</h2></div>
+  <p>The same equation works in reverse. If you know the average atomic mass and every abundance, you can find the mass of one isotope.</p>
   <div class="rulebox two">
-    <div class="rulecard"><div class="op">x and 1 − x</div><h4>Missing abundances (two isotopes)</h4><p>Call one fraction x. The other is 1 − x, because the fractions add up to 1. Then solve average = mass<sub>1</sub>(x) + mass<sub>2</sub>(1 − x).</p></div>
+    <div class="rulecard"><div class="op">the rest</div><h4>Every abundance first</h4><p>If one abundance is “the rest,” subtract the others from 100%. You need every isotope’s abundance before you can solve for the missing mass.</p></div>
     <div class="rulecard"><div class="op">solve for m</div><h4>A missing mass</h4><p>Write the equation with m for the unknown mass. Multiply out the parts you know, subtract them from the average, and divide by the missing isotope’s decimal.</p></div>
   </div>
 
@@ -515,8 +515,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
       <button type="button" class="ghost" id="bw-restart">Start over</button>
     </div>
   </div>
-  <div class="note"><b>A shortcut for two isotopes.</b> On the balance above, the average sat the same fraction of the way from the lighter mass to the heavier mass as the heavier isotope’s abundance. So the fraction of the heavier isotope = (average − lighter mass) ÷ (heavier mass − lighter mass). For Element X: (63.75 − 62.95) ÷ (64.95 − 62.95) = 0.80 ÷ 2.00 = 0.400. Same answer: 40.0% X-65.</div>
-  <p class="smallprint">Your answers can only be as precise as the average you start from. With an average rounded to two decimal places, give abundances to one decimal place and masses to two. They may differ a little from the values in data tables, and that’s fine.</p>
+  <p class="smallprint">Your answers can only be as precise as the average you start from. With an average rounded to two decimal places, give masses to two decimal places. They may differ a little from the values in data tables, and that’s fine.</p>
 </section>
 
 <!-- ============ WATCH ============ -->
@@ -577,15 +576,14 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
 <!-- ============ PRACTICE ============ -->
 <section id="practice">
   <div class="sec-head"><span class="tasktag">Practice</span><h2>Average atomic mass practice</h2></div>
-  <p>Pick a kind of problem, or mix them up. “Which element?” needs a periodic table: use your Chem Ref sheet or press <b>Periodic table</b>. Under averaging problems you can <b>build the table</b>. Under the Honors problems (abundance and missing mass) you can <b>show the setup</b>.</p>
-  <p class="smallprint">Your score counts a problem as solved when your first check is right. Using “Show answer” counts as a miss. Averages within 0.02 amu, masses within 0.03 amu and abundances within 0.3% are accepted, so small differences in rounding are fine.</p>
+  <p>Pick a kind of problem, or mix them up. “Which element?” needs a periodic table: use your Chem Ref sheet or press <b>Periodic table</b>. Under averaging problems you can <b>build the table</b>. Under the Honors missing-mass problems you can <b>show the setup</b>.</p>
+  <p class="smallprint">Your score counts a problem as solved when your first check is right. Using “Show answer” counts as a miss. Averages within 0.02 amu and masses within 0.03 amu are accepted, so small differences in rounding are fine.</p>
 
   <div class="card">
     <div class="card-label"><span>Generated problems</span><span class="score" id="p-score">0 of 0</span></div>
     <div class="tabs" role="tablist" aria-label="Kind of problem" id="p-tabs">
       <button type="button" class="tab" role="tab" data-k="avg" aria-selected="true">Find the average</button>
       <button type="button" class="tab" role="tab" data-k="which" aria-selected="false">Which element?</button>
-      <button type="button" class="tab" role="tab" data-k="abund" aria-selected="false">Find the abundance</button>
       <button type="button" class="tab" role="tab" data-k="miss" aria-selected="false">Find the missing mass</button>
       <button type="button" class="tab" role="tab" data-k="mix" aria-selected="false">Mix it up</button>
     </div>
@@ -633,7 +631,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
 <!-- ============ CHECK ============ -->
 <section id="check">
   <div class="sec-head"><h2>Check yourself</h2></div>
-  <p>Ten questions on isotopes, the amu, average atomic mass and working backward.</p>
+  <p>Ten questions on isotopes, the amu, average atomic mass and finding a missing isotope mass.</p>
   <div class="card" id="quiz"></div>
 
   <div class="next">
@@ -646,7 +644,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
 </section>
 
 <footer>
-  <p>Isotopes, the atomic mass unit, and average atomic mass as a weighted average, including working backward to find abundances and isotope masses. Isotope masses and abundances are standard values, rounded; averages match the periodic table to two decimal places. The practice problems are generated fresh every time.</p>
+  <p>Isotopes, the atomic mass unit, and average atomic mass as a weighted average, including working backward to find a missing isotope mass. Isotope masses and abundances are standard values, rounded; averages match the periodic table to two decimal places. The practice problems are generated fresh every time.</p>
   <p><a href="/chemistry/atomic-structure-and-nomenclature/">← Unit 2 — Atomic Structure and Nomenclature</a></p>
 </footer>
 
@@ -719,7 +717,6 @@ function sumOf(a){ return a.reduce(function(s, x){ return s + x; }, 0); }
 /* round half away from zero, safe against binary noise like 17.725 -> 17.7249999 */
 function rnd(v, d){ var f = Math.pow(10, d), s = v < 0 ? -1 : 1; return s * Math.round(Math.abs(v) * f * (1 + 1e-12)) / f; }
 function fx(v, d){ var r = rnd(v, d); if(r === 0) r = 0; return r.toFixed(d); }
-function minus(s){ return String(s).replace(/-/g, '−'); }
 function dpOf(s){ s = String(s); var i = s.indexOf('.'); return i === -1 ? 0 : s.length - i - 1; }
 /* '75.78' -> '0.7578' ; '19.9' -> '0.199' ; '24' -> '0.24' */
 function pctDec(ps){ return fx(parseFloat(ps) / 100, dpOf(ps) + 2); }
@@ -743,7 +740,6 @@ function elName(p){ return p.real ? EL[p.sym].name.toLowerCase() : 'Element ' + 
 /* Br is left out of averaging problems: it is so close to 50/50 that a plain average lands within 0.02 amu of the answer */
 var AVG_POOL = ['Li', 'B', 'C', 'Ne', 'Mg', 'Si', 'Cl', 'K', 'Cu', 'Ga', 'Rb', 'Ag', 'Sb'];
 var WHICH_POOL = AVG_POOL;
-var ABUND_POOL = ['Li', 'B', 'Cl', 'Cu', 'Ga', 'Br', 'Rb', 'Ag', 'Sb'];
 /* [element, index of the isotope whose mass is missing] ; the missing isotope is always at least 20% abundant */
 var MISS_LIST = [['Li', 1], ['B', 1], ['C', 0], ['Ne', 0], ['Mg', 0], ['Si', 0], ['Cl', 0], ['Cl', 1], ['K', 0], ['Cu', 0], ['Cu', 1],
                  ['Ga', 0], ['Ga', 1], ['Br', 0], ['Br', 1], ['Rb', 0], ['Rb', 1], ['Ag', 0], ['Ag', 1], ['Sb', 0], ['Sb', 1]];
@@ -798,28 +794,6 @@ function makeAvg(kind){
   if(kind === 'which') p.answerEl = p.sym;
   return p;
 }
-function makeAbund(){
-  var p = { kind:'abund' };
-  if(Math.random() < 0.5){
-    p.real = true; p.sym = pick(ABUND_POOL); p.isos = isosOf(p.sym);
-    p.avgs = EL[p.sym].ms;
-  } else {
-    p.real = false; p.label = pick(FICT);
-    var A = randInt(20, 140), d = pick([1, 2, 2, 2]);
-    var m1h = Math.round(A * 100) - randInt(1, 9), m2h = m1h + 100 * d;   /* hundredths of an amu */
-    var x = d === 1 ? randInt(10, 90) * 100 : randInt(20, 180) * 50;    /* hundredths of a percent */
-    if(x === 5000) x = 4000;
-    var avgh = m2h - d * x / 100;                                       /* exact, so the abundance comes out clean */
-    p.isos = [isoRec(A, (m1h / 100).toFixed(2), (x / 100).toFixed(2)), isoRec(A + d, (m2h / 100).toFixed(2), ((10000 - x) / 100).toFixed(2))];
-    p.avgs = (avgh / 100).toFixed(2);
-  }
-  p.avg = parseFloat(p.avgs);
-  p.ask = Math.random() < 0.5 ? 0 : 1;
-  var a = p.isos[0], b = p.isos[1];
-  p.f0 = (b.m - p.avg) / (b.m - a.m);
-  p.answer = 100 * (p.ask === 0 ? p.f0 : 1 - p.f0);
-  return p;
-}
 function makeMiss(){
   var p = { kind:'miss' };
   if(Math.random() < 0.5){
@@ -842,11 +816,11 @@ function makeMiss(){
   p.answer = (p.avg - known) / (p.isos[p.unk].p / 100);
   return p;
 }
-function problemKey(p){ return p.kind + ':' + (p.real ? p.sym : p.label + p.isos[0].ms) + ':' + (p.ask != null ? p.ask : '') + (p.unk != null ? p.unk : ''); }
+function problemKey(p){ return p.kind + ':' + (p.real ? p.sym : p.label + p.isos[0].ms) + ':' + (p.unk != null ? p.unk : ''); }
 function makeProblem(kind, avoid){
   var p;
   for(var t = 0; t < 40; t++){
-    p = kind === 'abund' ? makeAbund() : kind === 'miss' ? makeMiss() : makeAvg(kind);
+    p = kind === 'miss' ? makeMiss() : makeAvg(kind);
     if(problemKey(p) !== avoid) break;
   }
   p.key = problemKey(p);
@@ -854,7 +828,7 @@ function makeProblem(kind, avoid){
 }
 
 /* ---------- reading answers ---------- */
-var TOL_AVG = 0.02, TOL_PCT = 0.3, TOL_MASS = 0.03;
+var TOL_AVG = 0.02, TOL_MASS = 0.03;
 /* '35.45', '35.45 amu', '75.9%', ' 75.9 % ' -> { v, dp } or null */
 function parseNum(str){
   var s = String(str == null ? '' : str).trim();
@@ -906,18 +880,6 @@ function judgeAvg(p, g){
   if(dp < 2 && Math.abs(v - key) < Math.pow(10, -dp)) return { ok:false, code:'round' };
   return { ok:false, code:'other' };
 }
-function judgeAbund(p, g){
-  var key = p.answer, v = g.v, other = 100 - key;
-  if(near(v, key, TOL_PCT)) return { ok:true, code:'ok' };
-  if(v > 0 && v <= 1 && near(v * 100, key, TOL_PCT)) return { ok:false, code:'decimal', noScore:true };
-  if(near(v, other, TOL_PCT) || (v > 0 && v <= 1 && near(v * 100, other, TOL_PCT))) return { ok:false, code:'other' };
-  var a = p.isos[0], b = p.isos[1], fA = (b.A - p.avg) / (b.A - a.A);
-  if(near(v, 100 * (p.ask === 0 ? fA : 1 - fA), TOL_PCT)) return { ok:false, code:'massnum' };
-  if(v < 0 || v > 100) return { ok:false, code:'range' };
-  if(Math.abs(key - 50) > 2 && near(v, 50, 0.5)) return { ok:false, code:'half' };
-  if((key - 50) * (v - 50) < 0) return { ok:false, code:'side' };
-  return { ok:false, code:'other2' };
-}
 function judgeMiss(p, g){
   var key = p.answer, v = g.v, dp = g.dp, U = p.isos[p.unk];
   /* a bare mass number is a guess, not a calculation, even when it happens to land within the tolerance */
@@ -939,7 +901,7 @@ function judgeMiss(p, g){
 function judge(p, raw, rawEl){
   var g = parseNum(raw);
   if(!g) return { ok:false, code:'unreadable', noScore:true };
-  var r = p.kind === 'abund' ? judgeAbund(p, g) : p.kind === 'miss' ? judgeMiss(p, g) : judgeAvg(p, g);
+  var r = p.kind === 'miss' ? judgeMiss(p, g) : judgeAvg(p, g);
   r.got = g;
   if(p.kind === 'which'){
     var t = String(rawEl || '').trim(), s = t ? elFromText(t) : null;
@@ -970,11 +932,10 @@ function prodDigits(I){
 }
 function prodsOf(I, d){ return I.map(function(i){ return rnd(i.m * i.p / 100, d || 4); }); }
 function answerText(p){
-  if(p.kind === 'abund') return fx(p.answer, 1) + '% ' + nm(p, p.ask, true);
   if(p.kind === 'which') return fx(p.answer, 2) + ' amu, so the element is ' + EL[p.answerEl].name.toLowerCase() + ' (' + p.answerEl + ')';
   return fx(p.answer, 2) + ' amu';
 }
-function answerPlain(p){ return p.kind === 'abund' ? fx(p.answer, 1) : fx(p.answer, 2); }
+function answerPlain(p){ return fx(p.answer, 2); }
 function solAvgLines(p){
   var I = p.isos, d = prodDigits(I), pr = prodsOf(I, d), L = [], r = restLine(p);
   if(r) L.push(r);
@@ -982,18 +943,6 @@ function solAvgLines(p){
   L.push('= ' + pr.map(function(x){ return fx(x, d); }).join(' + '));
   L.push('= ' + fx(sumOf(pr), d) + ' amu → ' + ans(fx(p.answer, 2) + ' amu'));
   if(p.kind === 'which') L.push(lbl('On the periodic table, ' + fx(p.answer, 2) + ' amu is') + ' ' + ans(EL[p.answerEl].name.toLowerCase() + ', ' + p.answerEl));
-  return L;
-}
-function solAbundLines(p, setupOnly){
-  var a = p.isos[0], b = p.isos[1], d = Math.max(dpOf(a.ms), dpOf(p.avgs)), n0 = nm(p, 0, true), n1 = nm(p, 1, true);
-  var L = [lbl('Let x = fraction of ' + n0 + ', so 1 − x = fraction of ' + n1), p.avgs + ' = ' + a.ms + 'x + ' + b.ms + '(1 − x)'];
-  if(setupOnly) return L;
-  L.push(p.avgs + ' = ' + a.ms + 'x + ' + b.ms + ' − ' + b.ms + 'x');
-  L.push(p.avgs + ' − ' + b.ms + ' = ' + a.ms + 'x − ' + b.ms + 'x');
-  L.push(minus(fx(p.avg - b.m, d)) + ' = ' + minus(fx(a.m - b.m, d)) + 'x');
-  var l0 = n0 + ': ' + fx(100 * p.f0, 1) + '%', l1 = n1 + ': ' + fx(100 * (1 - p.f0), 1) + '%';
-  L.push('x = ' + fx(p.f0, 4) + ' → ' + (p.ask === 0 ? ans(l0) : l0));
-  L.push('1 − x = ' + fx(1 - p.f0, 4) + ' → ' + (p.ask === 1 ? ans(l1) : l1));
   return L;
 }
 function solMissLines(p, setupOnly){
@@ -1016,15 +965,11 @@ function solMissLines(p, setupOnly){
   L.push('m = ' + fx(p.avg - ks, d) + ' ÷ ' + U.ds + ' = ' + ans(fx(p.answer, 2) + ' amu'));
   return L;
 }
-function solLines(p){ return p.kind === 'abund' ? solAbundLines(p) : p.kind === 'miss' ? solMissLines(p) : solAvgLines(p); }
-function setupLines(p){ return p.kind === 'abund' ? solAbundLines(p, true) : solMissLines(p, true); }
+function solLines(p){ return p.kind === 'miss' ? solMissLines(p) : solAvgLines(p); }
+function setupLines(p){ return solMissLines(p, true); }
 function mostIdx(I){ var m = 0; I.forEach(function(i, k){ if(i.p > I[m].p) m = k; }); return m; }
 function senseLine(p){
   var I = p.isos, n = I.length;
-  if(p.kind === 'abund'){
-    var c = Math.abs(I[0].m - p.avg) < Math.abs(I[1].m - p.avg) ? 0 : 1, pc = c === 0 ? 100 * p.f0 : 100 * (1 - p.f0);
-    return 'Sense check: the average, ' + p.avgs + ', is closer to ' + nm(p, c) + '’s mass, so ' + nm(p, c) + ' should be the more common isotope. It is: ' + fx(pc, 1) + '%. ✓';
-  }
   if(p.kind === 'miss'){
     var U = I[p.unk];
     if(n === 2){
@@ -1038,10 +983,6 @@ function senseLine(p){
 }
 function tableNote(p){
   if(!p.real) return '';
-  if(p.kind === 'abund'){
-    var t = p.isos[p.ask];
-    if(Math.abs(p.answer - t.p) >= 0.05) return ' Data tables list ' + t.ps + '% for ' + nm(p, p.ask) + '. Your answer differs a little because the average, ' + p.avgs + ', is rounded.';
-  }
   if(p.kind === 'miss'){
     var U = p.isos[p.unk];
     if(Math.abs(p.answer - U.m) >= 0.005) return ' Data tables list ' + U.ms + ' amu for ' + nm(p, p.unk) + '. The small difference comes from rounding the average to ' + p.avgs + ' amu.';
@@ -1052,17 +993,11 @@ function rightText(p, r){
   var h = '<b>Correct: ' + answerText(p) + '.</b>' + eqsHTML(solLines(p)) + senseLine(p), dp = r.got ? r.got.dp : 2;
   if((p.kind === 'avg' || p.kind === 'which') && dp !== 2)
     h += '<br>' + (dp > 2 ? 'Your value is right. Round it to two decimal places, like the periodic table: ' : 'Your value is close enough, but write two decimal places, like the periodic table: ') + '<b>' + fx(p.answer, 2) + ' amu</b>.';
-  if(p.kind === 'abund' && dp !== 1)
-    h += '<br>' + (dp > 1 ? 'One decimal place is enough: <b>' + fx(p.answer, 1) + '%</b>. The average was rounded to two decimal places, so more digits aren’t meaningful.' : 'Write one decimal place: <b>' + fx(p.answer, 1) + '%</b>.');
   if(p.kind === 'miss' && dp !== 2)
     h += '<br>Give the mass to two decimal places: <b>' + fx(p.answer, 2) + ' amu</b>.';
   return h + tableNote(p);
 }
 function pctShown(p, k){ return k === p.rest ? 'the rest' : p.isos[k].ps + '%'; }
-function avgEq(p){
-  var a = p.isos[0], b = p.isos[1];
-  return '<span class="mono">' + p.avgs + ' = ' + a.ms + 'x + ' + b.ms + '(1 − x)</span>';
-}
 function missEq(p){
   return '<span class="mono">' + p.avgs + ' = ' + p.isos.map(function(i, k){ return k === p.unk ? 'm(' + i.ds + ')' : i.ms + '(' + i.ds + ')'; }).join(' + ') + '</span>';
 }
@@ -1072,7 +1007,6 @@ function wrongText(p, r){
     case 'unreadable': return 'Type a number, like <kbd>12.34</kbd>. You can leave off the unit.';
     case 'noEl': return '<b>Your average looks right.</b> Now find the element with that average atomic mass on the periodic table, and type its symbol or name.';
     case 'badEl': return 'That doesn’t look like an element. Type a symbol, like <kbd>Cu</kbd>, or a name, like <kbd>copper</kbd>.';
-    case 'decimal': return '<b>That’s the fraction, not the percent.</b> Multiply by 100 to turn it into a percent.';
     case 'wrongEl': return '<b>Your average is right: ' + fx(p.answer, 2) + ' amu.</b> But ' + EL[r.el].name.toLowerCase() + ' (' + r.el + ') has an average atomic mass of ' + EL[r.el].ms + '. Find the element whose atomic mass is closest to ' + fx(p.answer, 2) + '.';
   }
   if(p.kind === 'avg' || p.kind === 'which'){
@@ -1098,17 +1032,6 @@ function wrongText(p, r){
     }
     if(p.kind === 'which' && r.el === p.answerEl) h += ' <i>Your element is right, but the average has to be right too.</i>';
     return h;
-  }
-  if(p.kind === 'abund'){
-    var n0 = nm(p, 0), n1 = nm(p, 1), c = Math.abs(I[0].m - p.avg) < Math.abs(I[1].m - p.avg) ? 0 : 1;
-    switch(r.code){
-      case 'other': return '<b>That’s the other isotope’s abundance.</b> If x is the fraction of ' + n0 + ', then ' + n1 + ' is 1 − x. The question asks for <b>' + nm(p, p.ask) + '</b>.';
-      case 'massnum': return '<b>Use the isotope masses, not the mass numbers.</b> Put ' + I[0].ms + ' and ' + I[1].ms + ' into the equation, not ' + I[0].A + ' and ' + I[1].A + '.';
-      case 'range': return '<b>A percent abundance has to be between 0 and 100.</b> Set up ' + avgEq(p) + ' and solve for x.';
-      case 'half': return '<b>50% would put the average exactly halfway</b> between ' + I[0].ms + ' and ' + I[1].ms + '. The average, ' + p.avgs + ', isn’t halfway, so the split isn’t 50/50. Solve ' + avgEq(p) + ' for x.';
-      case 'side': return '<b>Sense check:</b> the average, ' + p.avgs + ', is closer to ' + nm(p, c) + '’s mass, so ' + nm(p, c) + ' must be more than 50%' + (c === p.ask ? '.' : ', and ' + nm(p, p.ask) + ' less than 50%.') + ' Solve ' + avgEq(p) + ' for x.';
-      default: return '<b>Not quite.</b> Let x be the fraction of ' + n0 + ' and 1 − x the fraction of ' + n1 + '. Solve ' + avgEq(p) + ' for x, then turn it into a percent. Press <b>Show the setup</b> below if you’re stuck.';
-    }
   }
   var U = I[p.unk];
   switch(r.code){
@@ -1396,32 +1319,24 @@ el('b-nat').addEventListener('click', function(){ BAL.nat = true; BAL.p = isosOf
 el('b-half').addEventListener('click', function(){ BAL.nat = false; BAL.p = 50; bRender(); });
 
 /* =========================================================
-   5. worked examples: working backward
+   5. worked examples: a missing isotope mass
    ========================================================= */
 var BW = [
-  { t:'Abundances: Element X', q:'Element X (a made-up element) has two isotopes: X-63 at 62.95 amu and X-65 at 64.95 amu. Its average atomic mass is 63.75 amu. What is the percent abundance of each isotope?', steps:[
-    { l:[lbl('Let x = fraction of X-63'), lbl('Then 1 − x = fraction of X-65')], t:'<b>Name the unknowns.</b> You don’t know either abundance, but as decimals they must add up to 1. So if X-63 is x, X-65 is whatever is left: 1 − x.' },
-    { l:['63.75 = 62.95x + 64.95(1 − x)'], t:'<b>Write the average atomic mass equation</b> with everything you know: average = mass × fraction + mass × fraction.' },
-    { l:['63.75 = 62.95x + 64.95 − 64.95x'], t:'<b>Distribute</b> 64.95 across the parentheses: 64.95 × 1 = 64.95, and 64.95 × (−x) = −64.95x.' },
-    { l:['63.75 − 64.95 = 62.95x − 64.95x', '−1.20 = −2.00x'], t:'<b>Collect like terms.</b> Get the plain numbers on one side and the x terms on the other, then combine each side.' },
-    { l:['x = −1.20 ÷ −2.00 = 0.600', ans('X-63: 60.0%') + ' and ' + ans('X-65: 1 − 0.600 = 0.400, or 40.0%')], t:'<b>Solve, then turn the decimals into percents.</b> x = 0.600, so X-63 is 60.0%. X-65 is the rest: 40.0%.' },
-    { l:[lbl('Check:') + ' 62.95(0.600) + 64.95(0.400) = 37.77 + 25.98 = 63.75 ✓'], t:'<b>Check</b> by plugging your answer back in. It passes the sense check too: the average, 63.75, is closer to 62.95, and X-63 is the more common isotope.' }
-  ]},
-  { t:'Abundances: lithium', q:'Lithium’s average atomic mass is 6.94 amu. Its isotopes are lithium-6 (6.015 amu) and lithium-7 (7.016 amu). What is the percent abundance of each?', steps:[
-    { l:[lbl('Let x = fraction of Li-6'), lbl('Then 1 − x = fraction of Li-7')], t:'<b>Name the unknowns.</b> Same start every time: x for one isotope, 1 − x for the other.' },
-    { l:['6.94 = 6.015x + 7.016(1 − x)'], t:'<b>Write the equation.</b> The average comes straight from the periodic table.' },
-    { l:['6.94 = 6.015x + 7.016 − 7.016x'], t:'<b>Distribute</b> 7.016 across the parentheses.' },
-    { l:['6.94 − 7.016 = 6.015x − 7.016x', '−0.076 = −1.001x'], t:'<b>Collect like terms.</b> Watch the signs. Both sides come out negative, and the negatives cancel when you divide.' },
-    { l:['x = −0.076 ÷ −1.001 = 0.0759', ans('Li-6: 7.6%') + ' and ' + ans('Li-7: 1 − 0.0759 = 0.9241, or 92.4%')], t:'<b>Solve, then turn the decimals into percents.</b> Lithium is mostly lithium-7. Data tables list 7.59% and 92.41%, so this matches.' },
-    { l:[lbl('Check:') + ' 6.015(0.0759) + 7.016(0.9241) = 0.4565 + 6.4835 = 6.9400 ✓'], t:'<b>Check</b> by plugging back in. Sense check: the average, 6.94, sits very close to 7.016, so lithium-7 should be most of the sample, and it is.' }
-  ]},
-  { t:'Missing mass: gallium', q:'Gallium’s average atomic mass is 69.72 amu. Gallium-69 has a mass of 68.926 amu and an abundance of 60.11%. Gallium-71 makes up the rest. What is the mass of a gallium-71 atom?', steps:[
+  { t:'Two isotopes: gallium', q:'Gallium’s average atomic mass is 69.72 amu. Gallium-69 has a mass of 68.926 amu and an abundance of 60.11%. Gallium-71 makes up the rest. What is the mass of a gallium-71 atom?', steps:[
     { l:[lbl('Ga-71 is the rest:') + ' 100% − 60.11% = 39.89%', lbl('Let m = mass of Ga-71')], t:'<b>Find every abundance first.</b> “The rest” means 100% minus the others. Then call the unknown mass m.' },
     { l:['69.72 = 68.926(0.6011) + m(0.3989)'], t:'<b>Write the equation</b> with every percent as a decimal.' },
     { l:['69.72 = 41.4314 + 0.3989m'], t:'<b>Multiply out the part you know:</b> 68.926 × 0.6011 = 41.4314. Keep the extra digits for now.' },
     { l:['69.72 − 41.4314 = 0.3989m', '28.2886 = 0.3989m'], t:'<b>Subtract</b> the known part from both sides. What’s left, 28.2886, is gallium-71’s share of the average.' },
     { l:['m = 28.2886 ÷ 0.3989 = ' + ans('70.92 amu')], t:'<b>Divide</b> by gallium-71’s decimal abundance, then round to two decimal places: <b>70.92 amu</b>.' },
     { l:[lbl('Sense check:') + ' 68.926 < 69.72 < 70.92 ✓'], t:'<b>Sense check.</b> Gallium-71 should be heavier than the average and a little under 71 amu. It is. Data tables list 70.925 amu. The small difference comes from rounding the average to 69.72.' }
+  ]},
+  { t:'Three isotopes: Element Q', q:'Element Q (a made-up element) has three isotopes. Q-40 has a mass of 39.96 amu and an abundance of 70.00%. Q-42 has a mass of 41.96 amu and an abundance of 20.00%. Q-43 makes up the rest. Q’s average atomic mass is 40.66 amu. What is the mass of a Q-43 atom?', steps:[
+    { l:[lbl('Q-43 is the rest:') + ' 100% − 70.00% − 20.00% = 10.00%', lbl('Let m = mass of Q-43')], t:'<b>Find every abundance first.</b> Subtract both known percents from 100%. Then call the unknown mass m.' },
+    { l:['40.66 = 39.96(0.7000) + 41.96(0.2000) + m(0.1000)'], t:'<b>Write the equation</b> with all three isotopes. Every percent becomes a decimal.' },
+    { l:['40.66 = 27.972 + 8.392 + 0.1000m', '40.66 = 36.364 + 0.1000m'], t:'<b>Multiply out the parts you know,</b> then add them: 27.972 + 8.392 = 36.364.' },
+    { l:['40.66 − 36.364 = 0.1000m', '4.296 = 0.1000m'], t:'<b>Subtract</b> the known part from both sides. What’s left, 4.296, is Q-43’s share of the average.' },
+    { l:['m = 4.296 ÷ 0.1000 = ' + ans('42.96 amu')], t:'<b>Divide</b> by Q-43’s decimal abundance: <b>42.96 amu</b>.' },
+    { l:[lbl('Sense check:') + ' 42.96 is a little under 43 ✓'], t:'<b>Sense check.</b> An isotope with mass number 43 should have a mass a little under 43 amu, and it does. It’s heavier than the average, which makes sense: the common, light Q-40 pulls the average down.' }
   ]}
 ];
 var BWS = { i:0, step:0 };
@@ -1491,7 +1406,7 @@ function buildPT(host){
    ========================================================= */
 var pScore = Score(el('p-score'));
 var pKind = 'avg', P = null;
-var KIND_LIST = { avg:['avg'], which:['which'], abund:['abund'], miss:['miss'], mix:['avg', 'avg', 'which', 'abund', 'miss'] };
+var KIND_LIST = { avg:['avg'], which:['which'], miss:['miss'], mix:['avg', 'avg', 'which', 'miss'] };
 function probText(p){
   var n = p.isos.length, E = elName(p);
   switch(p.kind){
@@ -1499,17 +1414,16 @@ function probText(p){
       ? cap(E) + ' has ' + numWord(n) + ' natural isotopes, listed below. What is ' + E + '’s average atomic mass?'
       : E + ' (a made-up element) has ' + numWord(n) + ' isotopes, listed below. What is its average atomic mass?';
     case 'which': return 'A mystery element has ' + numWord(n) + ' natural isotopes, listed below. Find its average atomic mass, then use the periodic table to name the element.';
-    case 'abund': return (p.real ? cap(E) + '’s' : E + ' (a made-up element) has two isotopes. Its') + ' average atomic mass is <b>' + p.avgs + ' amu</b>. What is the percent abundance of <b>' + nm(p, p.ask) + '</b>?';
     case 'miss': return (p.real ? cap(E) + '’s' : E + ' (a made-up element) has ' + numWord(n) + ' isotopes. Its') + ' average atomic mass is <b>' + p.avgs + ' amu</b>. Use the data below to find the mass of one <b>' + nm(p, p.unk) + '</b> atom.';
   }
 }
 function dataTable(p){
   var h = '<thead><tr><th>Isotope</th><th>Mass (amu)</th><th>Abundance</th></tr></thead><tbody>';
   p.isos.forEach(function(i, k){
-    var hideM = p.kind === 'miss' && k === p.unk, hideP = p.kind === 'abund', rest = k === p.rest;
-    h += '<tr data-m="' + (hideM ? '' : i.ms) + '" data-p="' + (hideP ? '' : rest ? 'rest' : i.ps) + '"><td>' + cap(nm(p, k)) + '</td>' +
+    var hideM = p.kind === 'miss' && k === p.unk, rest = k === p.rest;
+    h += '<tr data-m="' + (hideM ? '' : i.ms) + '" data-p="' + (rest ? 'rest' : i.ps) + '"><td>' + cap(nm(p, k)) + '</td>' +
       (hideM ? '<td class="q">?</td>' : '<td class="n">' + i.ms + '</td>') +
-      (hideP ? '<td class="q">?</td>' : rest ? '<td>the rest</td>' : '<td class="n">' + i.ps + '%</td>') + '</tr>';
+      (rest ? '<td>the rest</td>' : '<td class="n">' + i.ps + '%</td>') + '</tr>';
   });
   return h + '</tbody>';
 }
@@ -1522,17 +1436,15 @@ function pNew(){
   el('p-data').innerHTML = dataTable(P);
   el('p-in').value = ''; el('p-el').value = '';
   el('p-el-row').hidden = kind !== 'which';
-  el('p-label').textContent = kind === 'abund' ? 'Abundance of ' + nm(P, P.ask, true) : kind === 'miss' ? 'Mass of ' + nm(P, P.unk, true) : 'Average atomic mass';
-  el('p-unit').textContent = kind === 'abund' ? '%' : 'amu';
+  el('p-label').textContent = kind === 'miss' ? 'Mass of ' + nm(P, P.unk, true) : 'Average atomic mass';
   el('p-tip').innerHTML = {
     avg:'Type just the number. The unit is already there.',
     which:'Type the average in the first box and the element in the second. A symbol (<kbd>Cu</kbd>) or a name (<kbd>copper</kbd>) both work.',
-    abund:'Type the percent. The % sign is optional.',
     miss:'Type the mass in amu, to two decimal places.'
   }[kind];
   hideFb(el('p-fb'));
   el('t-wrap').hidden = !(kind === 'avg' || kind === 'which');
-  el('e-wrap').hidden = !(kind === 'abund' || kind === 'miss');
+  el('e-wrap').hidden = kind !== 'miss';
   tRender();
   eReset();
 }
@@ -1678,10 +1590,10 @@ var QUIZ = [
     opts:['They should have used percents, not decimals','They left out magnesium-26','They should have divided by 3','Nothing: 21.44 amu is right'],
     ans:1,
     why:'Every isotope must be included. The abundances used add up to only 88.99%. Adding 25.983(0.1101) = 2.86 gives 24.31 amu. A sense check catches it too: 21.44 amu is lighter than the lightest isotope.' },
-  { stem:'Copper’s isotopes are copper-63 (62.930 amu) and copper-65 (64.928 amu), and its average atomic mass is 63.55 amu. If x is the fraction of copper-63, which equation finds x?',
-    opts:['63.55 = 62.930x + 64.928x','63.55 = 62.930x + 64.928(1 − x)','63.55 = (62.930 + 64.928) ÷ 2','x = 63.55 ÷ 62.930'],
+  { stem:'Copper’s average atomic mass is 63.55 amu. Copper-63 (62.930 amu) is 69.15% of copper atoms, and copper-65 makes up the rest. If m is the mass of copper-65, which equation finds m?',
+    opts:['63.55 = 62.930(0.6915) + m(0.6915)','63.55 = 62.930(0.6915) + m(0.3085)','63.55 = 62.930(69.15) + m(30.85)','63.55 = (62.930 + m) ÷ 2'],
     ans:1,
-    why:'The two fractions must add up to 1, so if copper-63 is x, copper-65 is 1 − x. Solving gives x = 0.690, or about 69.0% copper-63.' },
+    why:'Copper-65 is the rest: 100% − 69.15% = 30.85%, or 0.3085. Each mass gets its own isotope’s decimal abundance. Solving gives m = (63.55 − 43.5161) ÷ 0.3085 = 64.94 amu, close to the data-table value of 64.928 amu. The plain average ignores abundance, and percents must become decimals first.' },
   { stem:'Element Z (a made-up element) has two isotopes. Z-20 has a mass of 19.99 amu and an abundance of 75.00%. The other isotope makes up the rest. Z’s average atomic mass is 20.49 amu. What is the mass of the other isotope?',
     opts:['5.50 amu','7.33 amu','20.99 amu','21.99 amu'],
     ans:3,

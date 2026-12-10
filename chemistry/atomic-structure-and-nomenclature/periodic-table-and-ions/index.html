@@ -434,7 +434,7 @@ sup.ma{margin-right:.06em}
 
   <div class="card">
     <div class="card-label"><span>Bohr diagrams, arranged like the table</span></div>
-    <p class="setup">Here are elements 1–20 from the last page, placed where they sit on the periodic table. Click a group number to compare a column, or a period number to compare a row. Outer electrons are teal.</p>
+    <p class="setup">Here are elements 1–20 from the Bohr model page, placed where they sit on the periodic table. Click a group number to compare a column, or a period number to compare a row. Outer electrons are teal.</p>
     <div class="bt-scroll"><div class="bt" id="bt"></div></div>
     <p class="bt-msg" id="bt-msg" aria-live="polite"></p>
     <p class="smallprint" style="margin-bottom:0">Groups 3–12, the transition metals, are left out here. They don’t start until period 4, after calcium.</p>
@@ -537,7 +537,7 @@ sup.ma{margin-right:.06em}
     <div class="fb show hint" id="im-fb" aria-live="polite"></div>
     <div class="key"><span><i class="inn"></i>inner electrons</span><span><i class="val"></i>outer electrons</span><span><i class="gain"></i>gained</span><span><i class="lost"></i>removed</span></div>
   </div>
-  <div class="note"><b>An ion matches a noble gas’s electrons, not the noble gas itself.</b> Na<sup>+</sup> has 10 electrons arranged 2, 8, just like neon. But it still has 11 protons, so it’s still sodium. The number of protons decides the element, and forming an ion never changes it.</div>
+  <div class="note"><b>An ion matches a noble gas’s electrons, not the noble gas itself.</b> Na<sup>+</sup> has 10 electrons, 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup>, just like neon. But it still has 11 protons, so it’s still sodium. The number of protons decides the element, and forming an ion never changes it.</div>
 </section>
 
 <!-- ============ CHARGES ============ -->
@@ -763,7 +763,7 @@ sup.ma{margin-right:.06em}
       <div class="nt">Next: Ionic Compounds</div>
       <p>Put cations and anions together so their charges cancel, then write and name the compounds they form.</p>
     </div>
-    <a href="/chemistry/atomic-structure-and-nomenclature/ionic-compounds/">Go to page 5 &#8594;</a>
+    <a href="/chemistry/atomic-structure-and-nomenclature/ionic-compounds/">Go to page 6 &#8594;</a>
   </div>
 </section>
 
@@ -1188,7 +1188,7 @@ function bohrBody(z, delta, o){
 }
 function bohrLabel(z, delta){
   var e = ELEMENTS[z - 1], sh = shellsOf(z + delta);
-  return 'Bohr diagram of ' + ionText(e.sym, -delta) + ': ' + z + ' protons, ' + (z + delta) + ' electrons' + (sh.length ? ' arranged ' + sh.join(', ') : '');
+  return 'Bohr diagram of ' + ionText(e.sym, -delta) + ': ' + z + ' protons, ' + (z + delta) + ' electrons' + (sh.length ? ': ' + sh.map(function(k, i){ return k + ' in level ' + (i + 1); }).join(', ') : '');
 }
 function bohrSVG(z, delta, o){
   o = o || {};
@@ -1202,16 +1202,16 @@ function bohrSVG(z, delta, o){
    ========================================================= */
 (function hero(){
   var T = 'font-family="IBM Plex Mono,monospace" text-anchor="middle"';
-  var h = '<svg viewBox="0 0 300 196" role="img" aria-label="A sodium atom, electrons 2, 8, 1, loses its one outer electron and becomes a sodium ion, Na plus, with electrons 2, 8">';
+  var h = '<svg viewBox="0 0 300 196" role="img" aria-label="A sodium atom, with 11 electrons, loses its one outer electron and becomes a sodium ion, Na plus, with 10 electrons like neon">';
   h += '<g transform="translate(66 92)">' + bohrBody(11, 0) + '</g>';
   h += '<g transform="translate(234 92)">' + bohrBody(11, -1) + '</g>';
   h += '<path d="M66 37 C 92 8, 128 6, 146 16" fill="none" stroke="#A93A2A" stroke-width="1.3" stroke-dasharray="3 3"/>';
   h += '<circle cx="150" cy="18" r="4" fill="#12727F"/><text x="162" y="22" ' + T.replace('middle', 'start') + ' font-size="12" fill="#3B4A48">e⁻</text>';
   h += '<path d="M134 92 H166" stroke="#5F6D6B" stroke-width="1.6"/><path d="M160 86 L167 92 L160 98" fill="none" stroke="#5F6D6B" stroke-width="1.6"/>';
   h += '<text x="66" y="170" ' + T + ' font-size="15" font-weight="600" fill="#131E1D">Na</text>';
-  h += '<text x="66" y="188" ' + T + ' font-size="11.5" fill="#5F6D6B">2, 8, 1</text>';
+  h += '<text x="66" y="188" ' + T + ' font-size="11.5" fill="#5F6D6B">11 electrons</text>';
   h += '<text x="234" y="170" ' + T + ' font-size="15" font-weight="600" fill="#0B4E58">Na⁺</text>';
-  h += '<text x="234" y="188" ' + T + ' font-size="11.5" fill="#5F6D6B">2, 8 like neon</text>';
+  h += '<text x="234" y="188" ' + T + ' font-size="11.5" fill="#5F6D6B">10, like neon</text>';
   h += '</svg>';
   el('hero-fig').innerHTML = h;
 })();
@@ -1424,9 +1424,9 @@ buildPT(el('pt-main'), { start:'Cl' });
    ========================================================= */
 var FORM = {
   Na:{ z:11, d:-1, eq:'Na → Na<sup>+</sup> + e<sup>−</sup>',
-       text:'Sodium has 1 valence electron. When it loses that electron, the full second level underneath becomes its outer level. The ion has 11 protons and 10 electrons, so its charge is 11 − 10 = <b>1+</b>. Na<sup>+</sup> has the same electron arrangement as neon, but it’s still sodium: it still has 11 protons.' },
+       text:'Sodium has 1 valence electron. When it loses that electron, the full second level underneath becomes its outer level. The ion has 11 protons and 10 electrons, so its charge is 11 − 10 = <b>1+</b>. Sodium is 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>1</sup>, and Na<sup>+</sup> is 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup>: the same electron configuration as neon. But it’s still sodium: it still has 11 protons.' },
   Cl:{ z:17, d:1, eq:'Cl + e<sup>−</sup> → Cl<sup>−</sup>',
-       text:'Chlorine has 7 valence electrons. Gaining 1 more fills its third level with 8. The ion has 17 protons and 18 electrons, so its charge is 17 − 18 = <b>1−</b>. Cl<sup>−</sup> has the same electron arrangement as argon.' },
+       text:'Chlorine has 7 valence electrons. Gaining 1 more fills its third level with 8. The ion has 17 protons and 18 electrons, so its charge is 17 − 18 = <b>1−</b>. Cl<sup>−</sup> is 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>6</sup>, the same electron configuration as argon.' },
   Mg:{ z:12, d:-2, eq:'Mg → Mg<sup>2+</sup> + 2e<sup>−</sup>',
        text:'Magnesium has 2 valence electrons and loses both. The ion has 12 protons and 10 electrons: 12 − 10 = <b>2+</b>. Like Na<sup>+</sup>, Mg<sup>2+</sup> matches neon.' },
   O:{ z:8, d:2, eq:'O + 2e<sup>−</sup> → O<sup>2−</sup>',
@@ -1491,7 +1491,7 @@ function imRender(){
     msg = '<b>Full, but it took 4 electrons.</b> ' + cap(nm) + ' would have to ' + (d < 0 ? 'lose' : 'gain') + ' 4 either way. That’s too many, so ' + nm + ' usually shares electrons instead of forming an ion.';
   } else if(real){
     kind = 'good';
-    msg = '<b>Full outer level.</b> ' + ionHTML(e.sym, q) + ' has ' + n + ' electrons arranged ' + sh.join(', ') + ', the same as ' + lname(match) + '. This is the ion ' + nm + ' really forms: the <b>' + ionName(e.sym, q) + '</b>.' +
+    msg = '<b>Full outer level.</b> ' + ionHTML(e.sym, q) + ' has ' + n + ' electrons, the same as ' + lname(match) + '. This is the ion ' + nm + ' really forms: the <b>' + ionName(e.sym, q) + '</b>.' +
       (e.sym === 'B' ? ' (In real compounds boron usually shares electrons instead, but the count works the same.)' : '');
   } else {
     kind = 'bad';
@@ -1897,7 +1897,7 @@ var QUIZ = [
   { stem:'Why does sodium form Na<sup>+</sup> and not Na<sup>7−</sup>?',
     opts:['Sodium can’t hold more than 11 electrons','Losing 1 electron is far easier than gaining 7, and both give a full outer level','Na<sup>+</sup> has the same number of protons as neon','Gaining electrons would turn sodium into argon'],
     ans:1,
-    why:'Both paths end with a full outer level (2, 8 or 2, 8, 8), but moving 1 electron is much easier than moving 7. Atoms take the shorter path. And no ion ever changes its protons, so sodium stays sodium either way.' },
+    why:'Both paths end with a full outer level, like neon or argon, but moving 1 electron is much easier than moving 7. Atoms take the shorter path. And no ion ever changes its protons, so sodium stays sodium either way.' },
   { stem:'How many protons, neutrons and electrons are in <sup class="ma">40</sup>Ca<sup>2+</sup>?',
     opts:['20 protons, 20 neutrons, 18 electrons','20 protons, 20 neutrons, 22 electrons','18 protons, 22 neutrons, 18 electrons','20 protons, 40 neutrons, 18 electrons'],
     ans:0,
@@ -1910,10 +1910,10 @@ var QUIZ = [
     opts:['Iron is a noble gas','Iron is a transition metal with more than one charge, so its ion names need a Roman numeral','Iron gains electrons to form ions','Iron’s charge comes from its group number, 8'],
     ans:1,
     why:'Many transition metals can form more than one ion. “Iron ion” wouldn’t say which, so the names are iron(II) and iron(III). You’ll use these on the next page.' },
-  { stem:'Which pair of ions both have the same electron arrangement as neon?',
+  { stem:'Which pair of ions both have the same electron configuration as neon, 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup>?',
     opts:['K<sup>+</sup> and Cl<sup>−</sup>','Na<sup>+</sup> and O<sup>2−</sup>','Li<sup>+</sup> and F<sup>−</sup>','Ca<sup>2+</sup> and S<sup>2−</sup>'],
     ans:1,
-    why:'Na<sup>+</sup> has 11 − 1 = 10 electrons and O<sup>2−</sup> has 8 + 2 = 10, arranged 2, 8 like neon. K<sup>+</sup>, Cl<sup>−</sup>, Ca<sup>2+</sup> and S<sup>2−</sup> all have 18 electrons, like argon. Li<sup>+</sup> has 2, like helium.' }
+    why:'Na<sup>+</sup> has 11 − 1 = 10 electrons and O<sup>2−</sup> has 8 + 2 = 10, so both are 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup>, like neon. K<sup>+</sup>, Cl<sup>−</sup>, Ca<sup>2+</sup> and S<sup>2−</sup> all have 18 electrons, like argon. Li<sup>+</sup> has 2, like helium.' }
 ];
 (function buildQuiz(){
   var host = el('quiz'), html = '';

@@ -344,7 +344,7 @@ function sigCount(mant, sci){
   if(!hasDot && !sci) d = d.replace(/0+$/, '');
   return d.length;
 }
-/* '9.0', '13.6 km/L', '1.7e21', '1.7 x 10^21' -> { v, mant, hasExp, sf, dp } or null */
+/* '9.0', '16.7 lb', '1.7e21', '1.7 x 10^21' -> { v, mant, hasExp, sf, dp } or null */
 var NUM_RE = /^([-+]?(?:\d+\.?\d*|\.\d+))\s*(?:[eE]\s*([-+]?\d+)|[x×*·]\s*10\s*(?:\^|\*\*)\s*\(?\s*([-+]?\d+)\s*\)?)?(.*)$/;
 function readNum(str){
   var s = String(str == null ? '' : str).replace(/,/g, '').replace(/[−–]/g, '-').trim();
@@ -790,20 +790,21 @@ var EXAM = [
     ans:0,
     why:'Mass to volume, so use the density upside down, with grams on the bottom: 125 g × (1 mL / 13.6 g) = 9.19 mL. 1.70 × 10<sup>3</sup> mL multiplies by the density, which leaves g²/mL instead of mL. 0.109 mL divides the density by the mass, the inverse of the right answer. 9.191 mL has four significant figures, but 13.6 and 125 each have three. Sense check: mercury is much denser than water, so 125 g takes up much less than 125 mL.' },
   { topic:'conv', type:'num',
-    stem:'A car’s gas mileage is 32.0 miles per gallon. What is it in kilometers per liter? (1 mi = 1.609 km, 1 gal = 3.785 L)',
-    label:'Gas mileage', unit:'km/L', ans:32.0*1.609/3.785, sf:3,
-    sfWhy:'32.0 has 3 significant figures and both given equalities have 4, so the answer gets 3: 13.6 km/L.',
-    answer:'13.6 km/L',
-    work:[ chain(fr('32.0 mi','1 gal'), [fr('1.609 km','1 mi'), fr('1 gal','3.785 L')], '13.6 km/L'),
-           'Miles cancel on top and gallons cancel on the bottom: 32.0 × 1.609 ÷ 3.785 = 13.603…',
-           '32.0 has 3 significant figures and both equalities have 4, so the answer gets 3: 13.6 km/L.' ],
-    why:'A rate has two units to change. Convert the top (miles to kilometers) and the bottom (gallons to liters) one factor at a time. To change the bottom unit, the factor needs gallons on <i>top</i> so they cancel.',
+    stem:'A jug holds 2.00 gal of water. The density of water is 1.00 g/mL. What is the mass of the water in pounds? (1 gal = 3.785 L, 1 lb = 453.6 g)',
+    label:'Mass of the water', unit:'lb', ans:2.00*3.785*1000*1.00/453.6, sf:3,
+    sfWhy:'2.00 gal and the density, 1.00 g/mL, each have 3 significant figures, both given equalities have 4, and 1000 mL = 1 L is exact, so the answer gets 3: 16.7 lb.',
+    answer:'16.7 lb',
+    work:[ chain('2.00 gal', [fr('3.785 L','1 gal'), fr('1000 mL','1 L'), fr('1.00 g','1 mL'), fr('1 lb','453.6 g')], '16.7 lb'),
+           'Plan the route first: gal → L → mL → g → lb. Each factor cancels the unit before it, and only pounds are left: 2.00 × 3.785 × 1000 × 1.00 ÷ 453.6 = 16.688…',
+           '2.00 and 1.00 have 3 significant figures, 3.785 and 453.6 have 4, and 1000 is exact, so the answer gets 3: 16.7 lb.' ],
+    why:'This is a long chain: gal → L → mL → g → lb. The density only connects milliliters and grams, so you have to get to milliliters before you can use it. Write one factor for each arrow, with the unit you have on the bottom, and check that every unit cancels except pounds before you calculate.',
     traps:[
-      { v:32.0*1.609*3.785, m:'You multiplied by 3.785. To cancel gallons on the bottom of the rate, the factor needs gallons on top: (1 gal / 3.785 L).' },
-      { v:32.0*1.609,       m:'That’s kilometers per <i>gallon</i>. You converted the top but not the bottom. Divide by 3.785 to change gallons to liters.' },
-      { v:32.0/3.785,       m:'That’s <i>miles</i> per liter. You converted the bottom but not the top. Multiply by 1.609 to change miles to kilometers.' },
-      { v:32.0/1.609/3.785, m:'You divided by 1.609. To change miles to kilometers, use (1.609 km / 1 mi), with miles on the bottom.' },
-      { v:32.0*3.785/1.609, m:'Both factors are upside down. Miles are on top of the rate, so the first factor needs miles on the bottom. Gallons are on the bottom, so the second factor needs gallons on top.' }
+      { v:2.00*3.785*1.00/453.6,       m:'You skipped the L → mL step. The density is in grams per <i>milliliter</i>, so liters have to become milliliters first: multiply by (1000 mL / 1 L).' },
+      { v:2.00*3.785*1000*1.00,        m:'That’s the mass in grams. You stopped one step early. Multiply by (1 lb / 453.6 g) to get pounds.' },
+      { v:2.00*3.785*1000*1.00*453.6,  m:'The pound factor is upside down. You have grams, so grams go on the bottom: (1 lb / 453.6 g).' },
+      { v:2.00/3.785*1000*1.00/453.6,  m:'You divided by 3.785. To cancel gallons, use (3.785 L / 1 gal), with gallons on the bottom.' },
+      { v:2.00*1000*1.00/453.6,        m:'You left out the gallon factor. Gallons have to become liters first: multiply by (3.785 L / 1 gal).' },
+      { v:2.00*3.785,                  m:'That’s the volume in liters. Keep going: liters → milliliters → grams → pounds.' }
     ] },
 
   /* ---------------- scientific notation ---------------- */
