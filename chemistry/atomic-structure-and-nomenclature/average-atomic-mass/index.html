@@ -896,7 +896,11 @@ function judgeAvg(p, g){
     var share = I[k].m * I[k].p / 100;
     if(share > 0.05 && M(key - share) && (best < 0 || Math.abs(v - key + share) < Math.abs(v - key + I[best].m * I[best].p / 100))) best = k;
   }
-  if(best >= 0) return { ok:false, code:'forgot', k:best };
+  if(best >= 0){
+    /* two isotopes with nearly equal shares: can’t tell which one was left out */
+    for(var j = 0; j < n; j++) if(j !== best && Math.abs(I[j].m * I[j].p - I[best].m * I[best].p) / 100 < 0.015) best = -1;
+    return { ok:false, code:'forgot', k:best };
+  }
   if(M(key / n)) return { ok:false, code:'divn' };
   if(v < I[0].m || v > I[n - 1].m) return { ok:false, code:'outside' };
   if(dp < 2 && Math.abs(v - key) < Math.pow(10, -dp)) return { ok:false, code:'round' };
@@ -1082,7 +1086,9 @@ function wrongText(p, r){
       case 'massnum': h = '<b>Use the isotope masses, not the mass numbers.</b> Mass numbers (' + I.map(function(i){ return i.A; }).join(', ') + ') are counts of protons and neutrons. The masses in amu (' + I.map(function(i){ return i.ms; }).join(', ') + ') give the exact answer.'; break;
       case 'forgot':
         k = r.k;
-        h = k === p.rest
+        h = k < 0
+          ? '<b>It looks like one isotope is missing.</b> Your total is short by about one isotope’s share. Include every isotope so the abundances add up to 100%.'
+          : k === p.rest
           ? '<b>You left out ' + nm(p, k) + '.</b> Its abundance isn’t printed, but it’s the rest: 100% minus the others. Every isotope counts.'
           : '<b>You left out ' + nm(p, k) + '.</b> The abundances you used add up to only ' + fx(100 - I[k].p, 2) + '%. Include every isotope so they add up to 100%.';
         break;
