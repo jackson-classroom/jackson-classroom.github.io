@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit Conversions — The Factor-Label Method</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#131E1D; --ink2:#3B4A48; --mute:#5F6D6B;
+  --wash:#E3E9E8; --card:#FBFCFB; --line:#C9D3D1; --line-soft:#E0E7E6;
+  --water:#12727F; --water-dk:#0B4E58; --water-lite:#BFDEE2;
+  --brass:#9A6E22; --brass-lite:#F5E9CF;
+  --ok:#26694A; --ok-bg:#E4F0E8;
+  --no:#A93A2A; --no-bg:#F7E6E2;
+  --lcd:#1E2B29; --lcd-ink:#BFEFD0;
+  --display:"Instrument Serif",Georgia,serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wash);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+sup{line-height:0;font-size:.72em}
+
+.bar{position:sticky;top:0;z-index:50;background:rgba(227,233,232,.93);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:880px;margin:0 auto;padding:10px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.bar-title{font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.bar-sub{font-family:var(--mono);font-size:11.5px;color:var(--mute);letter-spacing:.02em}
+
+header.hero{padding:64px 0 44px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--water-dk)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(42px,7.4vw,74px);line-height:1;margin:16px 0 0;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--water-dk)}
+.lede{font-size:clamp(18px,2.3vw,21px);max-width:47ch;color:var(--ink2);margin:20px 0 0}
+
+/* hero signature: one speed written four ways */
+.sig-readout{margin:38px 0 0;padding:24px 26px;background:var(--card);border:1px solid var(--line);border-radius:4px}
+.sig-calc{font-family:var(--mono);font-size:13px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.sig-grid{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:28px;align-items:center}
+.sig-rows{margin-top:12px;display:grid;gap:4px}
+.sig-r{display:grid;grid-template-columns:4.4em minmax(0,1fr);align-items:baseline;gap:12px;font-family:var(--mono);font-size:clamp(19px,3.6vw,24px);font-weight:500;font-variant-numeric:tabular-nums;border-bottom:1px dashed var(--line);padding-bottom:3px}
+.sig-r>span:first-child{text-align:right}
+.sig-r .tg{font-size:12px;font-weight:400;letter-spacing:.04em;color:var(--mute);margin-left:10px}
+.sig-r.head{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);font-weight:400;border-bottom:none}
+.sig-r.hl{color:var(--water-dk)}
+.sig-note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin-top:14px}
+.sig-note b{color:var(--water-dk);font-weight:600}
+.sig-fig svg{display:block;width:100%;height:auto}
+
+.jump{display:flex;gap:8px;flex-wrap:wrap;padding:0 0 8px}
+.jump a{font-family:var(--mono);font-size:12px;text-decoration:none;color:var(--ink2);border:1px solid var(--line);background:var(--card);border-radius:3px;padding:5px 10px}
+.jump a:hover{border-color:var(--water);color:var(--water-dk)}
+
+section{padding:44px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.tasktag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--water-dk);background:var(--water-lite);border-radius:2px;padding:3px 7px;white-space:nowrap}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,4.4vw,40px);line-height:1.08;margin:0;letter-spacing:-.01em}
+h3{font-family:var(--body);font-weight:600;font-size:17px;margin:26px 0 8px}
+p{margin:14px 0}
+ul,ol{margin:14px 0;padding-left:22px}
+li{margin:7px 0}
+a{color:var(--water-dk)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--brass);background:var(--brass-lite);padding:14px 18px;border-radius:0 3px 3px 0;margin:22px 0;font-size:16px}
+.note b{font-weight:600}
+.rulebox{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:24px 0}
+.rulebox.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.rulebox.units{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.rulecard{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--water);border-radius:0 4px 4px 0;padding:18px 20px;min-width:0}
+.rulecard .op{font-family:var(--display);font-size:30px;line-height:1.05;color:var(--water-dk)}
+.rulecard h4{font-family:var(--body);font-size:15.5px;font-weight:600;margin:8px 0 6px}
+.rulecard p{margin:0;font-size:15.5px;color:var(--ink2)}
+.rulecard .ex{font-family:var(--mono);font-size:13.5px;color:var(--water-dk);margin-top:8px}
+.rulecard.miss{border-left-color:var(--no)}
+.rulecard.miss h4{margin-top:0}
+.rulecard .wrong{font-family:var(--mono);font-size:14.5px;color:var(--mute);text-decoration:line-through;text-decoration-color:var(--no);text-decoration-thickness:2px;margin:6px 0}
+.rulecard .right{font-family:var(--mono);font-size:14.5px;color:var(--ok);margin:6px 0}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px;margin:24px 0}
+.card-label{font-family:var(--mono);font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--mute);margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.score{font-family:var(--mono);font-size:12px;color:var(--mute);margin-left:auto;text-transform:none;letter-spacing:0}
+.smallprint{font-size:14.5px;color:var(--mute)}
+.setup{font-size:15px;color:var(--ink2);margin:0 0 14px}
+
+button{font-family:var(--mono);font-size:13px;letter-spacing:.03em;cursor:pointer;background:var(--ink);color:#F6F8F7;border:1px solid var(--ink);border-radius:3px;padding:9px 15px}
+button:hover{background:var(--water-dk);border-color:var(--water-dk)}
+button.ghost{background:transparent;color:var(--ink2);border-color:var(--line)}
+button.ghost:hover{background:var(--line-soft);color:var(--ink);border-color:var(--water)}
+button[disabled]{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2.5px solid var(--water);outline-offset:2px}
+button.small{font-size:12px;padding:6px 11px}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+input[type=text]{font-family:var(--mono);font-size:19px;font-variant-numeric:tabular-nums;border:1px solid #93A5A2;border-radius:3px;padding:9px 11px;width:170px;background:#fff;color:var(--ink);box-shadow:inset 0 1px 3px rgba(19,30,29,.12)}
+select{font-family:var(--body);font-size:16px;padding:8px 10px;border:1px solid #93A5A2;border-radius:3px;background:#fff;color:var(--ink);max-width:100%}
+.field{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:14px 0 0}
+.field label{font-size:15px;color:var(--ink2);min-width:120px}
+.unit-tag{font-family:var(--mono);font-size:15px;color:var(--mute)}
+
+.fb{margin-top:14px;padding:12px 15px;border-radius:3px;font-size:15.5px;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--ok-bg);border-left:3px solid var(--ok);color:#1B4E36}
+.fb.bad{background:var(--no-bg);border-left:3px solid var(--no);color:#7E2A1D}
+.fb.hint{background:var(--line-soft);border-left:3px solid var(--water);color:var(--ink2)}
+.fb b{font-weight:600}
+.fb .mono{font-size:15px}
+.fb .sfnote{display:block;margin-top:8px}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.tab{font-family:var(--mono);font-size:12.5px;background:transparent;color:var(--ink2);border:1px solid var(--line);border-radius:3px;padding:7px 12px}
+.tab[aria-selected="true"]{background:var(--ink);color:#F6F8F7;border-color:var(--ink)}
+
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0}
+.tscroll table{margin:0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:18px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line-soft)}
+th{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);font-weight:500}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.key td{background:#fff;font-weight:600}
+tr.key td:first-child{box-shadow:inset 3px 0 0 var(--water)}
+tr.base td{background:var(--water-lite);color:var(--water-dk)}
+table.pre td:nth-child(2){font-family:var(--mono);font-size:16px}
+
+.q{border-top:1px solid var(--line-soft);padding:20px 0 4px}
+.q:first-of-type{border-top:none}
+.q .stem{font-weight:500;margin:0 0 12px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:11px 14px;font-family:var(--body);font-size:16px;cursor:pointer;line-height:1.45}
+.opt:hover{border-color:var(--water);background:#fff;color:var(--ink)}
+.opt.picked-yes{background:var(--ok-bg);border-color:var(--ok)}
+.opt.picked-no{background:var(--no-bg);border-color:var(--no)}
+.opt.reveal{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.opt[disabled]{cursor:default;opacity:.94}
+
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:14.5px}
+.next{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;background:var(--ink);color:#EDF2F1;border-radius:4px;padding:22px 24px;margin:34px 0 0}
+.next p{margin:0;font-size:16px;color:#C3D0CE}
+.next .nt{font-family:var(--display);font-size:26px;color:#fff;margin:0 0 4px}
+.next a{font-family:var(--mono);font-size:13px;text-decoration:none;background:#F6F8F7;color:var(--ink);border-radius:3px;padding:10px 16px;white-space:nowrap}
+.next a:hover{background:var(--water-lite)}
+
+.prob{font-size:17.5px;line-height:1.55;margin:4px 0 0}
+.prob b{font-weight:600}
+.prob .given-eq{display:block;font-family:var(--mono);font-size:14.5px;color:var(--water-dk);margin-top:4px}
+.scaf{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
+.scaf-lab{font-family:var(--mono);font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--water-dk)}
+::placeholder{font-family:var(--body);font-style:italic;font-size:14px;color:#7F8D8B;opacity:1}
+.typing-tip{font-size:14px;color:var(--mute);margin:8px 0 0}
+.typing-tip kbd,.fb kbd{font-family:var(--mono);font-size:13px;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:3px;padding:1px 5px}
+
+/* ---------- factor-label setups ---------- */
+.fl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 10px;font-family:var(--mono);font-size:16.5px;font-variant-numeric:tabular-nums;padding:14px 16px;background:#fff;border:1px solid var(--line-soft);border-radius:3px;min-height:88px;margin-top:12px}
+.fl .qty{white-space:nowrap}
+.fl .frac{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;border-radius:3px}
+.fl .frac>span{padding:3px 8px;white-space:nowrap}
+.fl .frac>span:first-child{border-bottom:2px solid var(--ink)}
+.fl .frac.new{background:var(--brass-lite)}
+.fl .pw{display:inline-flex;align-items:center;white-space:nowrap}
+.fl .pw .par{font-family:var(--display);font-size:2.6em;line-height:1;color:var(--mute);font-weight:400}
+.fl .pw sup{align-self:flex-start;font-size:.95em;line-height:1;margin-top:2px;color:var(--ink)}
+.fl .u{color:var(--water-dk)}
+.fl .u.x{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--no);text-decoration-thickness:2.5px}
+.fl .op{color:var(--mute)}
+.fl .ans{background:var(--ok-bg);border-radius:3px;padding:4px 9px;color:var(--ok);font-weight:500;white-space:nowrap}
+.fl .ans .u{color:var(--ok)}
+.fl .ph{color:#A8B4B2;font-family:var(--body);font-style:italic;font-size:14.5px}
+.fb .fl{font-size:15px;min-height:0;padding:10px 12px;margin:10px 0 2px}
+.fl.inline{min-height:0;display:inline-flex;margin:6px 0}
+.wk-q{font-size:17px;margin:4px 0 0}
+.wk-text{min-height:4.4em}
+.wk-count{font-family:var(--mono);font-size:12px;color:var(--mute);margin-left:auto}
+.factor-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.fopt{background:#fff;color:var(--ink);border:1px solid var(--line);padding:6px 6px;font-size:14px}
+.fopt:hover{background:#F2F8F8;color:var(--ink);border-color:var(--water)}
+.fopt .frac{display:inline-flex;flex-direction:column;text-align:center}
+.fopt .frac>span{padding:2px 8px;white-space:nowrap}
+.fopt .frac>span:first-child{border-bottom:1.5px solid var(--ink)}
+
+/* ---------- size sense and exact-or-not rows ---------- */
+.pick-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:11px 0;border-top:1px solid var(--line-soft)}
+.pick-row:first-of-type{border-top:none}
+.pick-row .what{font-size:16px}
+.pick-row .what .mono{font-size:15.5px}
+.pick-opts{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:14px;background:#fff;color:var(--ink);border:1px solid var(--line);padding:6px 12px}
+.chip:hover{background:#F2F8F8;color:var(--ink);border-color:var(--water)}
+.chip.yes,.chip.yes:hover{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.chip.no,.chip.no:hover{background:var(--no-bg);border-color:var(--no);color:var(--no)}
+.chip.reveal{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.chip[disabled]{cursor:default;opacity:1}
+.pick-why{grid-column:1 / -1;font-size:14.5px;color:var(--ink2);margin:0;display:none}
+.pick-why.show{display:block}
+.pick-why b{font-weight:600}
+
+/* ---------- metric staircase ---------- */
+.stair{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:26px;align-items:start;margin-top:8px}
+.stair-fig svg{display:block;width:100%;height:auto}
+.st-t{fill:#fff;stroke:var(--line);stroke-width:1}
+.st-t.gap{fill:#EEF2F1;stroke:#D5DDDB}
+.st-t.base{fill:var(--water-lite);stroke:var(--water)}
+.st-t.from{fill:var(--brass-lite);stroke:var(--brass);stroke-width:1.5}
+.st-t.to{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 3}
+.st-t.cur{fill:var(--water);stroke:var(--water-dk)}
+.st-name{font-family:var(--mono);font-size:12px;fill:var(--ink2)}
+.st-sym{font-family:var(--mono);font-size:13px;font-weight:600;fill:var(--ink)}
+.st-pow{font-family:var(--mono);font-size:11px;fill:var(--mute);text-anchor:end}
+.st-gp{font-family:var(--mono);font-size:9px;fill:#94A3A0;text-anchor:end}
+.st-key .st-name{fill:var(--ink);font-weight:600}
+.st-on .st-name,.st-on .st-sym,.st-on .st-pow,.st-on .st-gp{fill:#fff}
+.st-dir{font-family:var(--mono);font-size:11px;fill:var(--mute)}
+.st-ctl .field label{min-width:60px}
+.st-ctl select{min-width:0}
+.st-sel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
+.st-sel label{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.st-sel select{width:100%}
+.mv-num{font-family:var(--mono);font-size:clamp(20px,3.6vw,27px);font-variant-numeric:tabular-nums;background:#fff;border:1px solid var(--line-soft);border-radius:3px;padding:12px 14px;margin-top:14px;overflow-wrap:anywhere;line-height:1.5;min-height:2.6em}
+.mv-num .dp{color:var(--no);font-weight:600;font-size:1.3em;line-height:0}
+.mv-num .pz{color:var(--brass);background:var(--brass-lite);border-radius:2px}
+.mv-num .mu{font-size:.7em;color:var(--mute);margin-left:.4em}
+.mv-note{font-size:15.5px;color:var(--ink2);margin:10px 0 0;min-height:3.2em}
+.st-legend{font-size:14px;color:var(--mute);margin:8px 0 0}
+
+/* ---------- squares and cubes ---------- */
+.cube-wrap{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:24px;align-items:center;margin-top:12px}
+.cube-fig svg{display:block;width:100%;height:auto}
+.cube-big{font-family:var(--mono);font-size:clamp(20px,3.4vw,26px);font-weight:500;color:var(--water-dk);margin:0}
+.cube-read p{font-size:15.5px;color:var(--ink2);margin:10px 0 0}
+.cube-lbl{font-family:var(--mono);font-size:12px;fill:var(--ink2)}
+
+@media (max-width:720px){
+  .stair{grid-template-columns:1fr}
+  .stair-fig{max-width:360px}
+  .cube-wrap{grid-template-columns:1fr}
+  .cube-fig{max-width:340px}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .card{padding:16px}
+  .sig-readout{padding:20px 18px}
+  .sig-grid{grid-template-columns:1fr}
+  .sig-fig{max-width:170px;margin:0 auto}
+  .field label{min-width:auto;flex:1 1 100%}
+  .fl{font-size:15px;padding:12px}
+  .pick-row{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){
+  .fb.show{animation:pop .18s ease-out}
+  @keyframes pop{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+
+<nav class="bar">
+  <div class="bar-in">
+    <span class="bar-title">Unit Conversions</span>
+    <span class="bar-sub">Metric prefixes · factor-label method · rates, areas and volumes</span>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Unit 1 · Unit conversions</div>
+  <h1>Change the units, not the <em>amount</em>.</h1>
+  <p class="lede">A car going 60.0 miles per hour is also going 26.8 meters per second. Same speed, different units. Every conversion on this page works the same way: multiply by a fraction that equals 1, and let the units cancel.</p>
+
+  <div class="sig-readout">
+    <div class="sig-grid">
+      <div>
+        <div class="sig-calc">One speed, four ways to write it</div>
+        <div class="sig-rows">
+          <div class="sig-r head"><span>Number</span><span>Unit</span></div>
+          <div class="sig-r"><span>60.0</span><span>mi/h<span class="tg">speedometer</span></span></div>
+          <div class="sig-r"><span>1.00</span><span>mi/min<span class="tg">a mile a minute</span></span></div>
+          <div class="sig-r"><span>96.5</span><span>km/h<span class="tg">road signs in Canada</span></span></div>
+          <div class="sig-r hl"><span>26.8</span><span>m/s<span class="tg">science class</span></span></div>
+        </div>
+        <div class="sig-note">Every row is the same speed. Changing the unit changes the <b>number</b>, never how fast the car goes.</div>
+      </div>
+      <div class="sig-fig" id="hero-fig"></div>
+    </div>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Jump to a section">
+  <a href="#units">Metric units</a>
+  <a href="#prefixes">Prefixes</a>
+  <a href="#factor">Factor-label method</a>
+  <a href="#english">English units</a>
+  <a href="#rates">Rates</a>
+  <a href="#powers">Squared and cubed</a>
+  <a href="#density">Density</a>
+  <a href="#sigfigs">Sig figs</a>
+  <a href="#watch">Watch-outs</a>
+  <a href="#practice">Practice</a>
+  <a href="#check">Check yourself</a>
+</nav>
+
+<!-- ============ UNITS ============ -->
+<section id="units">
+  <div class="sec-head"><span class="tasktag">The system</span><h2>Metric units</h2></div>
+  <p>Scientists everywhere use the metric system (officially, the SI). Each kind of measurement has one base unit. Bigger and smaller units are made by adding a prefix, and every prefix is a power of ten. That’s what makes metric conversions easy: you never multiply by 12 or 5280. You move a decimal point.</p>
+
+  <div class="rulebox units">
+    <div class="rulecard">
+      <div class="op">m</div>
+      <h4>Length: meter</h4>
+      <p>A little longer than a yard. A doorway is about 2 m tall.</p>
+      <div class="ex">1 km = 1000 m</div>
+    </div>
+    <div class="rulecard">
+      <div class="op">g</div>
+      <h4>Mass: gram</h4>
+      <p>About the mass of a paper clip. The official SI base unit of mass is the kilogram, 1000 g.</p>
+      <div class="ex">1 kg = 1000 g</div>
+    </div>
+    <div class="rulecard">
+      <div class="op">L</div>
+      <h4>Volume: liter</h4>
+      <p>A little more than a quart. A milliliter is exactly one cubic centimeter: a cube 1 cm on each side.</p>
+      <div class="ex">1 mL = 1 cm³</div>
+    </div>
+    <div class="rulecard">
+      <div class="op">s</div>
+      <h4>Time: second</h4>
+      <p>Minutes, hours and days aren’t metric, but scientists use them too. Their equalities are exact definitions.</p>
+      <div class="ex">1 min = 60 s</div>
+    </div>
+    <div class="rulecard">
+      <div class="op">K</div>
+      <h4>Temperature: kelvin</h4>
+      <p>Kelvin starts at absolute zero, so it has no negative values. A kelvin is the same size as a Celsius degree. The formula is on your Chem Ref sheet. Write “298 K,” with no degree sign.</p>
+      <div class="ex">K = °C + 273.15</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label"><span>Size sense</span><span class="score" id="ss-score">0 of 0</span></div>
+    <p class="setup">Pick the unit that makes each measurement sensible. A feel for how big each unit is lets you catch answers that can’t be right.</p>
+    <div id="ss-list"></div>
+  </div>
+</section>
+
+<!-- ============ PREFIXES ============ -->
+<section id="prefixes">
+  <div class="sec-head"><span class="tasktag">Powers of ten</span><h2>Metric prefixes</h2></div>
+  <p>A prefix in front of a base unit multiplies it by a power of ten. Kilo means 1000, so a kilometer is 1000 meters. Milli means one thousandth, so a milligram is 0.001 g. The same prefixes work on every base unit: kilogram, kiloliter, kilometer.</p>
+
+  <div class="tscroll">
+    <table class="pre">
+      <thead><tr><th>Prefix</th><th>Symbol</th><th>Means</th><th>Equality</th></tr></thead>
+      <tbody>
+        <tr><td>giga</td><td>G</td><td class="n">10<sup>9</sup> = 1,000,000,000</td><td class="n">1 Gm = 1,000,000,000 m</td></tr>
+        <tr><td>mega</td><td>M</td><td class="n">10<sup>6</sup> = 1,000,000</td><td class="n">1 Mg = 1,000,000 g</td></tr>
+        <tr class="key"><td>kilo</td><td>k</td><td class="n">10<sup>3</sup> = 1000</td><td class="n">1 km = 1000 m</td></tr>
+        <tr><td>hecto</td><td>h</td><td class="n">10<sup>2</sup> = 100</td><td class="n">1 hL = 100 L</td></tr>
+        <tr><td>deka</td><td>da</td><td class="n">10<sup>1</sup> = 10</td><td class="n">1 dam = 10 m</td></tr>
+        <tr class="base"><td>(base unit)</td><td>m, g, L, s</td><td class="n">1</td><td class="n">meter, gram, liter, second</td></tr>
+        <tr><td>deci</td><td>d</td><td class="n">10<sup>−1</sup> = 0.1</td><td class="n">1 L = 10 dL</td></tr>
+        <tr class="key"><td>centi</td><td>c</td><td class="n">10<sup>−2</sup> = 0.01</td><td class="n">1 m = 100 cm</td></tr>
+        <tr class="key"><td>milli</td><td>m</td><td class="n">10<sup>−3</sup> = 0.001</td><td class="n">1 g = 1000 mg</td></tr>
+        <tr class="key"><td>micro</td><td>μ</td><td class="n">10<sup>−6</sup> = 0.000001</td><td class="n">1 m = 1,000,000 μm</td></tr>
+        <tr class="key"><td>nano</td><td>n</td><td class="n">10<sup>−9</sup> = 0.000000001</td><td class="n">1 s = 1,000,000,000 ns</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="smallprint">The five you’ll use most are in bold: kilo, centi, milli, micro and nano. Micro’s symbol is the Greek letter μ (“mew”). Capital M is mega and lowercase m is milli, so case matters.</p>
+
+  <div class="note"><b>Give the bigger unit the 1.</b> Write 1 km = 1000 m, 1 m = 100 cm and 1 g = 1,000,000 μg. Then every number in your equalities is a whole number. (1 μg = 0.000001 g says the same thing, just less conveniently.)</div>
+
+  <h3>The metric staircase</h3>
+  <p>Line the prefixes up from biggest to smallest and you get a staircase. Each step is one power of ten, which is one decimal place. Stepping <b>down</b> to a smaller unit makes the number bigger, so the decimal point moves <b>right</b>. Stepping <b>up</b> moves it left. Watch the gaps: above kilo and below milli, the named prefixes are three steps apart, so milli to micro is three places, not one.</p>
+  <p class="smallprint">A memory trick for kilo down to milli: <i>King Henry Died By Drinking Chocolate Milk</i> (kilo, hecto, deka, base, deci, centi, milli).</p>
+
+  <div class="card">
+    <div class="card-label"><span>Metric staircase</span></div>
+    <div class="tabs" role="tablist" aria-label="Base unit" id="st-base">
+      <button type="button" class="tab" role="tab" data-b="m" aria-selected="true">meters</button>
+      <button type="button" class="tab" role="tab" data-b="g" aria-selected="false">grams</button>
+      <button type="button" class="tab" role="tab" data-b="L" aria-selected="false">liters</button>
+    </div>
+    <div class="stair">
+      <div class="stair-fig" id="st-fig"></div>
+      <div class="st-ctl">
+        <div class="field">
+          <label for="st-val">Value</label>
+          <input type="text" id="st-val" autocomplete="off" spellcheck="false" inputmode="decimal" placeholder="Type a number">
+        </div>
+        <div class="st-sel">
+          <div><label for="st-from">From</label><select id="st-from"></select></div>
+          <div><label for="st-to">To</label><select id="st-to"></select></div>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="st-go">Move the decimal</button>
+          <button type="button" class="ghost" id="st-rand">Random example</button>
+        </div>
+        <div class="mv-num" id="st-num"></div>
+        <p class="mv-note" id="st-note" aria-live="polite"></p>
+        <div id="st-fl"></div>
+      </div>
+    </div>
+    <p class="st-legend">↓ Down the stairs: smaller unit, bigger number, decimal point moves right. ↑ Up the stairs: bigger unit, smaller number, decimal point moves left. Gray steps have no prefix, but you still count them.</p>
+  </div>
+</section>
+
+<!-- ============ FACTOR LABEL ============ -->
+<section id="factor">
+  <div class="sec-head"><span class="tasktag">The method</span><h2>The factor-label method</h2></div>
+  <p>The staircase only works for metric prefixes. For everything else (inches to centimeters, hours to seconds, grams to milliliters) you need a method that always works. Chemists use the <b>factor-label method</b>, also called dimensional analysis. You’ll use it all year.</p>
+
+  <h3>A conversion factor equals 1</h3>
+  <p>Start with an equality, like 1 m = 100 cm. Both sides are the same length. Write it as a fraction and the top equals the bottom, so the fraction equals 1. You can write it either way up:</p>
+  <div id="cf-m"></div>
+  <p>Multiplying by 1 never changes an amount. It only changes the units the amount is written in. It’s like trading four quarters for a dollar bill: same money, different form.</p>
+
+  <h3>The steps</h3>
+  <ol>
+    <li><b>Write what you’re given</b>, number and unit: 17.5 cm, not just 17.5.</li>
+    <li><b>Multiply by a conversion factor with the unit you have on the bottom.</b> That puts the unit you want on top.</li>
+    <li><b>Cancel units</b> that appear on the top and the bottom. If the unit left over isn’t the one you want, add another factor.</li>
+    <li><b>Do the math:</b> multiply by every number on top, divide by every number on the bottom. Round once, at the very end.</li>
+    <li><b>Sense check.</b> Smaller unit, bigger number. Bigger unit, smaller number.</li>
+  </ol>
+
+  <div class="card" data-worked="wk-factor"></div>
+
+  <div class="note"><b>Chains are fine.</b> If no single equality gets you there, use two or three factors in a row. For metric units with two different prefixes, go through the base unit: μm → m → cm.</div>
+</section>
+
+<!-- ============ ENGLISH ============ -->
+<section id="english">
+  <div class="sec-head"><span class="tasktag">Given equalities</span><h2>English units and time</h2></div>
+  <p>In the United States you’ll often start with inches, pounds, miles or gallons. You don’t need to memorize how they connect to metric units. Problems and tests give you the equality, and you use it in a factor-label setup exactly like a metric one. Time equalities you already know.</p>
+
+  <div class="tscroll">
+    <table>
+      <thead><tr><th>Measures</th><th>Equality</th><th>Sig figs</th></tr></thead>
+      <tbody>
+        <tr><td>Length</td><td class="n">1 in = 2.54 cm</td><td>Exact (the inch is defined this way)</td></tr>
+        <tr><td>Length</td><td class="n">1 mi = 1.609 km</td><td>4 (rounded)</td></tr>
+        <tr><td>Mass</td><td class="n">1 lb = 453.6 g</td><td>4 (rounded)</td></tr>
+        <tr><td>Volume</td><td class="n">1 gal = 3.785 L</td><td>4 (rounded)</td></tr>
+        <tr><td>Volume</td><td class="n">1 qt = 0.946 L</td><td>3 (rounded)</td></tr>
+        <tr><td>Time</td><td class="n">1 min = 60 s · 1 h = 60 min</td><td>Exact</td></tr>
+        <tr><td>Time</td><td class="n">1 day = 24 h · 1 yr = 365 days</td><td>Exact</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="smallprint">The sig figs column matters when you round your answer. There’s more on that <a href="#sigfigs">below</a>.</p>
+
+  <div class="card" data-worked="wk-english"></div>
+</section>
+
+<!-- ============ RATES ============ -->
+<section id="rates">
+  <div class="sec-head"><span class="tasktag">Two units at once</span><h2>Rates</h2></div>
+  <p>A rate has a unit on top and a unit on the bottom: meters per second (m/s), miles per hour (mi/h), milliliters per minute (mL/min). Write the rate as a fraction, then convert the top and the bottom one at a time.</p>
+  <ul>
+    <li>To change the <b>top</b> unit, the factor needs that unit on its <b>bottom</b>, as usual.</li>
+    <li>To change the <b>bottom</b> unit, the factor needs that unit on its <b>top</b>, so the two cancel.</li>
+  </ul>
+  <p>The order of the factors doesn’t matter. Multiplication gives the same answer either way.</p>
+
+  <div class="card" data-worked="wk-rate"></div>
+
+  <div class="note"><b>Check both units.</b> The most common slip is converting the top and forgetting the bottom. If your answer is still “per hour,” you’re not done.</div>
+</section>
+
+<!-- ============ POWERS ============ -->
+<section id="powers">
+  <div class="sec-head"><span class="tasktag">Area and volume</span><h2>Squared and cubed units</h2></div>
+  <p>Area units are squared (cm², m²) and volume units are cubed (cm³, m³). A square meter is a square 1 m on each side. In centimeters, that’s 100 cm by 100 cm, so it holds 100 × 100 = 10,000 little squares that are each 1 cm². So the conversion factor gets squared too.</p>
+
+  <div class="card">
+    <div class="card-label"><span>Count the little units</span></div>
+    <div class="tabs" role="tablist" aria-label="Length, area or volume" id="cube-tabs">
+      <button type="button" class="tab" role="tab" data-d="1" aria-selected="false">Length</button>
+      <button type="button" class="tab" role="tab" data-d="2" aria-selected="false">Area</button>
+      <button type="button" class="tab" role="tab" data-d="3" aria-selected="true">Volume</button>
+    </div>
+    <div class="cube-wrap">
+      <div class="cube-fig" id="cube-fig"></div>
+      <div class="cube-read" aria-live="polite">
+        <p class="cube-big" id="cube-big"></p>
+        <p id="cube-text"></p>
+        <p id="cube-m"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="rulebox two">
+    <div class="rulecard">
+      <div class="op">²</div>
+      <h4>Square the factor for areas</h4>
+      <p>Put the length factor in parentheses and square all of it, numbers and units.</p>
+      <div class="ex">1 m² = (100 cm)² = 10,000 cm²</div>
+    </div>
+    <div class="rulecard">
+      <div class="op">³</div>
+      <h4>Cube the factor for volumes</h4>
+      <p>Same idea, three times. A cubic meter is also 1000 liters.</p>
+      <div class="ex">1 m³ = (100 cm)³ = 1,000,000 cm³ = 1000 L</div>
+    </div>
+  </div>
+
+  <div class="card" data-worked="wk-powers"></div>
+</section>
+
+<!-- ============ DENSITY ============ -->
+<section id="density">
+  <div class="sec-head"><span class="tasktag">A measured factor</span><h2>Density as a conversion factor</h2></div>
+  <p>Density tells you the mass of one milliliter (or one cubic centimeter) of a substance. Ethanol’s density is 0.789 g/mL, which means 1 mL of ethanol has a mass of 0.789 g. That’s an equality, so it makes two conversion factors:</p>
+  <div id="cf-d"></div>
+  <ul>
+    <li><b>Volume → mass:</b> multiply by the density, (0.789 g / 1 mL).</li>
+    <li><b>Mass → volume:</b> use it upside down, (1 mL / 0.789 g). That’s the same as dividing by the density.</li>
+  </ul>
+  <p>Density is different from the other factors in two ways. It’s only true for one substance: 0.789 g/mL is ethanol, not water. And it’s a measured number, so its significant figures count.</p>
+
+  <div class="card" data-worked="wk-density"></div>
+</section>
+
+<!-- ============ SIG FIGS ============ -->
+<section id="sigfigs">
+  <div class="sec-head"><span class="tasktag">Rounding</span><h2>Significant figures in conversions</h2></div>
+  <p>The rule for multiplying and dividing still holds: your answer gets as many significant figures as the number with the fewest. The question is which numbers count.</p>
+
+  <div class="rulebox two">
+    <div class="rulecard">
+      <h4>Exact numbers never limit you</h4>
+      <p>Defined metric equalities (1 km = 1000 m), counted or defined numbers (60 s = 1 min, 24 h = 1 day), 1 mL = 1 cm³, and 1 in = 2.54 cm, which is exact by definition. They have unlimited significant figures.</p>
+      <div class="ex">4.62 m × (100 cm / 1 m) = 462 cm</div>
+    </div>
+    <div class="rulecard">
+      <h4>Rounded and measured numbers count</h4>
+      <p>1 lb = 453.6 g, 1 mi = 1.609 km, 1 gal = 3.785 L and 1 qt = 0.946 L are rounded off, so they carry a limited number of sig figs, just like a measurement. So does a density.</p>
+      <div class="ex">5.000 qt × (0.946 L / 1 qt) = 4.73 L</div>
+    </div>
+  </div>
+  <p>In the second example, 5.000 qt has 4 sig figs but 0.946 has only 3, so the answer gets 3.</p>
+
+  <div class="note"><b>Round once, at the end.</b> In a chain of factors, keep every digit in your calculator and round only the final answer. Rounding after each step can change the last digit.</div>
+
+  <div class="card">
+    <div class="card-label"><span>Exact or not?</span><span class="score" id="ex-score">0 of 0</span></div>
+    <p class="setup">For each conversion factor, decide: is it exact, or does it count when you round your answer?</p>
+    <div id="ex-list"></div>
+  </div>
+</section>
+
+<!-- ============ WATCH ============ -->
+<section id="watch">
+  <div class="sec-head"><span class="tasktag">Common mistakes</span><h2>Watch-outs</h2></div>
+  <div class="rulebox">
+    <div class="rulecard miss">
+      <h4>The factor is upside down</h4>
+      <p>If the unit you have is on top of the factor, nothing cancels, and the answer is off by the factor twice.</p>
+      <div class="wrong">352 cm × (100 cm / 1 m) = 35,200 cm²/m</div>
+      <div class="right">352 cm × (1 m / 100 cm) = 3.52 m</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>The wrong power of ten</h4>
+      <p>Centi is a hundredth, milli is a thousandth. Mixing them up puts the decimal point one place off.</p>
+      <div class="wrong">1 m = 1000 cm</div>
+      <div class="right">1 m = 100 cm, and 1 m = 1000 mm</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Micro right after milli</h4>
+      <p>Below milli, the named prefixes are three steps apart on the staircase.</p>
+      <div class="wrong">1 mg = 10 μg</div>
+      <div class="right">1 mg = 1000 μg</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Not cubing the factor</h4>
+      <p>A cubic meter is 100 cm long, 100 cm wide and 100 cm tall.</p>
+      <div class="wrong">1 m³ = 100 cm³</div>
+      <div class="right">1 m³ = (100 cm)³ = 1,000,000 cm³</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Converting half a rate</h4>
+      <p>km/h to m/s needs two changes: km to m on top, and h to s on the bottom.</p>
+      <div class="wrong">90.0 km/h × (1000 m / 1 km) = 90,000 m/s</div>
+      <div class="right">90.0 km/h × (1000 m / 1 km) × (1 h / 3600 s) = 25.0 m/s</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Rounding in the middle</h4>
+      <p>Keep every digit until the end. Rounding partway through can change your last digit.</p>
+      <div class="wrong">65.0 mi/h → 105 km/h → 29.2 m/s</div>
+      <div class="right">65.0 mi/h → 104.585 km/h → 29.1 m/s</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Letting an exact number cut sig figs</h4>
+      <p>The 1 and the 100 in 1 m = 100 cm are exact. They don’t limit your answer.</p>
+      <div class="wrong">4.62 m × (100 cm / 1 m) = 500 cm</div>
+      <div class="right">4.62 m × (100 cm / 1 m) = 462 cm</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Skipping the sense check</h4>
+      <p>A kilometer is bigger than a meter, so a distance has <i>more</i> meters than kilometers.</p>
+      <div class="wrong">2.54 km = 0.00254 m</div>
+      <div class="right">2.54 km = 2540 m</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRACTICE ============ -->
+<section id="practice">
+  <div class="sec-head"><span class="tasktag">Practice</span><h2>Conversion practice</h2></div>
+  <p>Pick a kind of problem, or mix them up. Metric and time equalities are up to you; English equalities and densities are given in the problem. Below each problem you can <b>build the setup</b>: click conversion factors and watch the units cancel before you do any math.</p>
+  <p class="smallprint">Your score counts a problem as solved when your first check is right. Using “Show answer” counts as a miss. Answers within about 1% are accepted, so small differences in rounding are fine.</p>
+
+  <div class="card">
+    <div class="card-label"><span>Generated problems</span><span class="score" id="p-score">0 of 0</span></div>
+    <div class="tabs" role="tablist" aria-label="Kind of problem" id="p-tabs">
+      <button type="button" class="tab" role="tab" data-k="prefix" aria-selected="true">Metric prefixes</button>
+      <button type="button" class="tab" role="tab" data-k="multi" aria-selected="false">Multi-step metric</button>
+      <button type="button" class="tab" role="tab" data-k="english" aria-selected="false">English ↔ metric</button>
+      <button type="button" class="tab" role="tab" data-k="rates" aria-selected="false">Rates</button>
+      <button type="button" class="tab" role="tab" data-k="powers" aria-selected="false">Squared and cubed</button>
+      <button type="button" class="tab" role="tab" data-k="density" aria-selected="false">Density as a factor</button>
+      <button type="button" class="tab" role="tab" data-k="mix" aria-selected="false">Mix it up</button>
+    </div>
+    <p class="prob" id="p-prob" style="margin-top:16px"></p>
+    <div class="field">
+      <label for="p-in">Your answer</label>
+      <input type="text" id="p-in" autocomplete="off" spellcheck="false" placeholder="Type a number">
+      <span class="unit-tag" id="p-unit"></span>
+    </div>
+    <p class="typing-tip">Type just the number; the unit is already there. For a very large or very small answer you can type e-notation: <kbd>4.75e-6</kbd> means 4.75 × 10<sup>−6</sup>.</p>
+    <div class="btn-row">
+      <button type="button" id="p-check">Check</button>
+      <button type="button" class="ghost" id="p-show">Show answer</button>
+      <button type="button" class="ghost" id="p-new">New problem</button>
+    </div>
+    <div class="fb" id="p-fb" aria-live="polite"></div>
+
+    <div class="scaf" id="s-wrap">
+      <div class="scaf-lab">Build the setup</div>
+      <p class="setup" style="margin-top:6px">Click a conversion factor to multiply by it. Units that cancel get crossed out. The setup doesn’t do the math for you.</p>
+      <div id="s-chain"></div>
+      <div class="factor-opts" id="s-opts"></div>
+      <div class="btn-row" style="margin-top:10px">
+        <button type="button" class="ghost small" id="s-undo">Undo</button>
+        <button type="button" class="ghost small" id="s-clear">Clear</button>
+      </div>
+      <div class="fb hint show" id="s-msg" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHECK ============ -->
+<section id="check">
+  <div class="sec-head"><h2>Check yourself</h2></div>
+  <p>Ten questions on metric prefixes, the factor-label method, rates, cubed units, density and significant figures.</p>
+  <div class="card" id="quiz"></div>
+
+  <div class="next">
+    <div>
+      <div class="nt">Next: Scientific Notation</div>
+      <p>Write very large and very small numbers as a number times a power of ten, and enter them on your calculator.</p>
+    </div>
+    <a href="/chemistry/matter-and-measurement/scientific-notation/">Go to page 5 &#8594;</a>
+  </div>
+</section>
+
+<footer>
+  <p>Metric prefixes, the factor-label method, and conversions with English units, rates, squared and cubed units, and density. The practice problems are generated fresh every time.</p>
+  <p><a href="/chemistry/matter-and-measurement/">← Unit 1 — Matter and Measurement</a></p>
+</footer>
+
+</div><!-- /wrap -->
+
+<script>
+/* =========================================================
+   helpers
+   ========================================================= */
+function el(id){ return document.getElementById(id); }
+function setFb(node,kind,html){ node.className = 'fb show ' + kind; node.innerHTML = html; }
+function hideFb(node){ node.className = 'fb'; }
+function Score(node){
+  var r = 0, t = 0;
+  return { add:function(ok){ t++; if(ok) r++; node.textContent = r + ' of ' + t; } };
+}
+function each(list, fn){ Array.prototype.forEach.call(list, fn); }
+function tabs(host, onPick){
+  each(host.querySelectorAll('.tab'), function(b){
+    b.addEventListener('click', function(){
+      each(host.querySelectorAll('.tab'), function(o){ o.setAttribute('aria-selected', String(o === b)); });
+      onPick(b);
+    });
+  });
+}
+var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/*CORE-START*/
+/* =========================================================
+   core: numbers, units, problems, judging (no DOM)
+   ========================================================= */
+function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
+function shuffle(a){
+  a = a.slice();
+  for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function repeat(c, n){ var s = ''; for(var i = 0; i < n; i++) s += c; return s; }
+var SUPS = { '0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻' };
+function supText(n){ return String(n).split('').map(function(c){ return SUPS[c] || c; }).join(''); }
+function supHTML(n){ return '<sup>' + String(n).replace('-', '−') + '</sup>'; }
+/* commas in a whole-number string, only from 5 digits up: 4500, 45,000 */
+function group(s){ return s.length >= 5 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : s; }
+
+/* round to sf significant figures -> { m:'2.50', e:3 } */
+function sigParts(x, sf){
+  if(x === 0) return { m:(0).toFixed(sf - 1), e:0 };
+  var e = Math.floor(Math.log10(Math.abs(x)));
+  var f = Math.pow(10, sf - 1);
+  var m = Math.round(Math.abs(x) / Math.pow(10, e) * f * (1 + 1e-12)) / f;
+  if(m >= 10){ m = m / 10; e++; }
+  return { m:(x < 0 ? '-' : '') + m.toFixed(sf - 1), e:e };
+}
+/* write x with sf significant figures, the way students would:
+   plain decimals when the zeros aren't ambiguous ("3450", "0.00750", "250." with a point),
+   × 10ⁿ for very big or very small values, or when trailing zeros would hide sig figs (amb) */
+function fmtNum(x, sf){
+  var p = sigParts(x, sf), e = p.e, m = p.m;
+  var sci = { html:m + ' × 10' + supHTML(e), text:m + 'e' + e, sci:true, amb:false };
+  if(e > 8 || e < -4) return sci;
+  if(e >= sf - 1){
+    var digits = m.replace('.', ''), z = e - (sf - 1), lastZero = /0$/.test(digits);
+    if(lastZero && z > 0){ sci.amb = true; return sci; }
+    var s = digits + repeat('0', z);
+    return { html:group(s) + (lastZero ? '.' : ''), text:s + (lastZero ? '.' : ''), sci:false, amb:false };
+  }
+  var s2 = (Number(m) * Math.pow(10, e)).toFixed(sf - 1 - e), parts = s2.split('.');
+  return { html:group(parts[0]) + '.' + parts[1], text:s2, sci:false, amb:false };
+}
+/* a number inside a conversion factor: 1000, 10,000, 1,000,000, 2.54 */
+function fmtFactor(n){ return n === Math.round(n) ? group(String(n)) : String(n); }
+
+/* significant figures in a typed mantissa ; trailing zeros without a decimal point don't count unless it's × 10ⁿ */
+function sigCount(mant, sci){
+  var s = mant.replace(/^[+-]/, ''), hasDot = s.indexOf('.') !== -1;
+  var d = s.replace('.', ''), i = d.search(/[1-9]/);
+  if(i === -1) return 1;
+  d = d.slice(i);
+  if(!hasDot && !sci) d = d.replace(/0+$/, '');
+  return d.length;
+}
+var UNIT_RE = /\s*(mm|cm|km|dm|μm|µm|um|nm|m|mg|μg|µg|ug|ng|kg|g|ml|dl|μl|µl|l|ms|μs|µs|ns|s|min|hr|h|days?|in|lbs?|mi|gal|qt)[²³23]?(\s*\/\s*(s|min|hr|h|day))?\.?\s*$/i;
+/* '0.00750', '3,450', '4.75e-6', '4.75 x 10^-6', '4.75×10⁻⁶', '29.1 m/s' -> { v, sf } or null */
+function parseNum(str){
+  var s = String(str || '').trim();
+  if(!s) return null;
+  s = s.replace(UNIT_RE, '');
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, function(t){
+    return '^' + t.split('').map(function(c){ for(var k in SUPS) if(SUPS[k] === c) return k; return c; }).join('');
+  });
+  s = s.replace(/[−–]/g, '-').replace(/,/g, '');
+  s = s.replace(/\s+/g, '').replace(/[×xX*·]/g, 'x');
+  var m = /^([+-]?(\d+\.?\d*|\.\d+))(?:[eE]([+-]?\d+)|x10\^?([+-]?\d+))?$/.exec(s);
+  if(!m) return null;
+  var mant = m[1], ex = m[3] != null ? m[3] : m[4];
+  var v = parseFloat(mant) * (ex != null ? Math.pow(10, Number(ex)) : 1);
+  if(!isFinite(v)) return null;
+  return { v:v, sf:sigCount(mant, ex != null) };
+}
+function near(x, y, tol){ return y !== 0 && Math.abs(x - y) <= Math.abs(y) * (tol || 0.01); }
+function roundSF(x, sf){ return Number(x.toPrecision(sf)); }
+
+/* ---------- prefixes and equalities ---------- */
+var PRE = { G:9, M:6, k:3, h:2, da:1, d:-1, c:-2, m:-3, 'μ':-6, n:-9 };
+/* every equality reads: 1 big = n small (the bigger unit gets the 1) */
+function metricEq(pre, base){
+  var p = PRE[pre];
+  return p > 0 ? { big:pre + base, n:Math.pow(10, p), small:base, metric:true }
+               : { big:base, n:Math.pow(10, -p), small:pre + base, metric:true };
+}
+var EQT = {};
+['m','g','L','s'].forEach(function(b){ for(var p in PRE) EQT[p + b] = metricEq(p, b); });
+EQT.min  = { big:'min', n:60, small:'s', time:true };
+EQT.h    = { big:'h', n:60, small:'min', time:true };
+EQT.day  = { big:'day', n:24, small:'h', time:true };
+EQT['in']= { big:'in', n:2.54, small:'cm', eng:true };
+EQT.lb   = { big:'lb', n:453.6, small:'g', sf:4, eng:true };
+EQT.mi   = { big:'mi', n:1.609, small:'km', sf:4, eng:true };
+EQT.gal  = { big:'gal', n:3.785, small:'L', sf:4, eng:true };
+EQT.qt   = { big:'qt', n:0.946, small:'L', sf:3, eng:true };
+EQT.cmmm = { big:'cm', n:10, small:'mm', metric:true };
+EQT.cc   = { big:'cm³', n:1, small:'mL', metric:true };
+EQT.m2   = { big:'m²', n:10000, small:'cm²', lin:100, pw:2, linEq:'cm' };
+EQT.m3   = { big:'m³', n:1000000, small:'cm³', lin:100, pw:3, linEq:'cm' };
+EQT.cm2  = { big:'cm²', n:100, small:'mm²', lin:10, pw:2, linEq:'cmmm' };
+EQT.cm3  = { big:'cm³', n:1000, small:'mm³', lin:10, pw:3, linEq:'cmmm' };
+EQT.km2  = { big:'km²', n:1000000, small:'m²', lin:1000, pw:2, linEq:'km' };
+EQT.in2  = { big:'in²', n:6.4516, small:'cm²', lin:2.54, pw:2, linEq:'in' };
+function eqVal(e){ return e.disp || fmtFactor(e.n); }
+function eqText(e){ return '1 ' + e.big + ' = ' + eqVal(e) + ' ' + e.small; }
+
+/* a factor from an equality: 'down' puts the big unit on the bottom, 'up' puts it on top */
+function mkFactor(e, dir){
+  var f = { eq:e, dir:dir };
+  if(dir === 'down'){ f.t = [e.n, e.small]; f.b = [1, e.big]; f.tvs = eqVal(e); f.bvs = '1'; }
+  else { f.t = [1, e.big]; f.b = [e.n, e.small]; f.tvs = '1'; f.bvs = eqVal(e); }
+  f.tv = f.t[0]; f.bv = f.b[0];
+  return f;
+}
+function parseUnit(s){ var a = s.split('/'); return { num:[a[0]], den:a[1] ? [a[1]] : [] }; }
+function unitStr(num, den){ return num.join('·') + (den.length ? '/' + den.join('·') : ''); }
+/* turn a list of equality ids into factors, each one cancelling a unit you have */
+function buildChain(start, ids, extra){
+  var num = start.num.slice(), den = start.den.slice(), out = [], after = [];
+  ids.forEach(function(id){
+    var e = (extra && extra[id]) || EQT[id], f, i;
+    if(!e) throw new Error('no equality ' + id);
+    if((i = num.indexOf(e.big)) >= 0){ f = mkFactor(e, 'down'); num[i] = e.small; f.side = 'top'; }
+    else if((i = num.indexOf(e.small)) >= 0){ f = mkFactor(e, 'up'); num[i] = e.big; f.side = 'top'; }
+    else if((i = den.indexOf(e.big)) >= 0){ f = mkFactor(e, 'up'); den[i] = e.small; f.side = 'bot'; }
+    else if((i = den.indexOf(e.small)) >= 0){ f = mkFactor(e, 'down'); den[i] = e.big; f.side = 'bot'; }
+    else throw new Error('equality ' + id + ' does not fit ' + unitStr(num, den));
+    f.id = id;
+    out.push(f); after.push(unitStr(num, den));
+  });
+  return { chain:out, after:after, end:{ num:num, den:den } };
+}
+/* cross out units through a chain, left to right */
+function cancelChain(start, chain){
+  var num = start.num.map(function(u){ return { u:u, x:false }; });
+  var den = start.den.map(function(u){ return { u:u, x:false }; });
+  var tops = [], bots = [];
+  chain.forEach(function(f){
+    var t = { u:f.t[1], x:false }, b = { u:f.b[1], x:false }, pool = num.concat(tops), dpool = den.concat(bots), i;
+    for(i = 0; i < pool.length; i++){ if(!pool[i].x && pool[i].u === b.u){ pool[i].x = true; b.x = true; break; } }
+    for(i = 0; i < dpool.length; i++){ if(!dpool[i].x && dpool[i].u === t.u){ dpool[i].x = true; t.x = true; break; } }
+    tops.push(t); bots.push(b);
+  });
+  var left = function(a){ return a.filter(function(o){ return !o.x; }).map(function(o){ return o.u; }); };
+  return { num:num, den:den, tops:tops, bots:bots, leftN:left(num.concat(tops)), leftD:left(den.concat(bots)) };
+}
+function sameUnits(a, b){ return a.length === b.length && a.slice().sort().join('|') === b.slice().sort().join('|'); }
+
+/* ---------- unit names ---------- */
+var UNAME = { m:'meters', km:'kilometers', cm:'centimeters', mm:'millimeters', 'μm':'micrometers', nm:'nanometers', dm:'decimeters',
+  g:'grams', kg:'kilograms', mg:'milligrams', 'μg':'micrograms', ng:'nanograms',
+  L:'liters', mL:'milliliters', dL:'deciliters', 'μL':'microliters',
+  s:'seconds', ms:'milliseconds', 'μs':'microseconds', ns:'nanoseconds', min:'minutes', h:'hours', day:'days',
+  'in':'inches', lb:'pounds', mi:'miles', gal:'gallons', qt:'quarts',
+  'm²':'square meters', 'cm²':'square centimeters', 'mm²':'square millimeters', 'km²':'square kilometers', 'in²':'square inches',
+  'm³':'cubic meters', 'cm³':'cubic centimeters', 'mm³':'cubic millimeters' };
+var USING = { s:'second', min:'minute', h:'hour', day:'day' };
+function unitName(u){ return u.den.length ? UNAME[u.num[0]] + ' per ' + USING[u.den[0]] : UNAME[u.num[0]]; }
+function uDisp(tok, val){ return tok === 'day' && String(val) !== '1' ? 'days' : tok; }
+
+/* ---------- problem templates ----------
+   f/t: from/to units ; eqs: equality ids in order ; lo/hi: range of the given ; ctx: wording ({G} = given) ; dist: extra equalities for the setup builder */
+var PREFIX_SETS = { m:['k','d','c','m','μ','n'], g:['k','m','μ','n'], L:['d','m','μ'], s:['m','μ','n'] };
+var T_PREFIX_CTX = [
+  { f:'cm', t:'m', eqs:['cm'], lo:12, hi:19, ctx:'A new pencil is {G} long. How long is it in meters?', dist:['mm'] },
+  { f:'mg', t:'g', eqs:['mg'], lo:100, hi:800, ctx:'A pain-relief tablet contains {G} of medicine. How many grams is that?', dist:['kg'] },
+  { f:'mL', t:'L', eqs:['mL'], lo:250, hi:950, ctx:'A water bottle holds {G}. How many liters is that?', dist:['dL'] },
+  { f:'km', t:'m', eqs:['km'], lo:1.2, hi:25, ctx:'A hiking trail is {G} long. How many meters is that?', dist:['cm'] },
+  { f:'nm', t:'m', eqs:['nm'], lo:20, hi:300, ctx:'A virus particle is {G} across. What is that in meters?', dist:['μm'] },
+  { f:'kg', t:'g', eqs:['kg'], lo:0.5, hi:5, ctx:'A bag of rice has a mass of {G}. What is its mass in grams?', dist:['mg'] },
+  { f:'g', t:'kg', eqs:['kg'], lo:450, hi:990, ctx:'A textbook has a mass of {G}. What is its mass in kilograms?', dist:['mg'] },
+  { f:'ms', t:'s', eqs:['ms'], lo:1, hi:9, ctx:'A camera flash lasts {G}. How many seconds is that?', dist:['μs'] },
+  { f:'m', t:'mm', eqs:['mm'], lo:0.2, hi:2, ctx:'A shelf is {G} long. How many millimeters is that?', dist:['cm'] },
+  { f:'μg', t:'g', eqs:['μg'], lo:10, hi:50, ctx:'A vitamin pill contains {G} of vitamin D. How many grams is that?', dist:['mg'] },
+  { f:'L', t:'mL', eqs:['mL'], lo:1, hi:3, ctx:'A large bottle of soda holds {G}. How many milliliters is that?', dist:['dL'] }
+];
+var T_MULTI = [
+  { f:'mm', t:'km', eqs:['mm','km'], lo:1, hi:999 },
+  { f:'km', t:'mm', eqs:['km','mm'], lo:0.1, hi:9.9 },
+  { f:'cm', t:'km', eqs:['cm','km'], lo:1, hi:999 },
+  { f:'km', t:'cm', eqs:['km','cm'], lo:0.1, hi:9 },
+  { f:'μm', t:'cm', eqs:['μm','cm'], lo:50, hi:150, ctx:'A human hair is {G} wide. How many centimeters is that?' },
+  { f:'cm', t:'μm', eqs:['cm','μm'], lo:0.01, hi:5 },
+  { f:'nm', t:'μm', eqs:['nm','μm'], lo:10, hi:999 },
+  { f:'μm', t:'nm', eqs:['μm','nm'], lo:0.1, hi:9.9 },
+  { f:'mm', t:'μm', eqs:['mm','μm'], lo:0.1, hi:9.9 },
+  { f:'nm', t:'mm', eqs:['nm','mm'], lo:10, hi:999 },
+  { f:'mg', t:'kg', eqs:['mg','kg'], lo:1, hi:9, ctx:'An ant has a mass of {G}. What is its mass in kilograms?' },
+  { f:'kg', t:'mg', eqs:['kg','mg'], lo:0.01, hi:5 },
+  { f:'μg', t:'kg', eqs:['μg','kg'], lo:1, hi:999 },
+  { f:'μg', t:'mg', eqs:['μg','mg'], lo:10, hi:999 },
+  { f:'mg', t:'μg', eqs:['mg','μg'], lo:0.1, hi:9.9 },
+  { f:'ng', t:'μg', eqs:['ng','μg'], lo:10, hi:999 },
+  { f:'mL', t:'μL', eqs:['mL','μL'], lo:0.1, hi:5 },
+  { f:'dL', t:'mL', eqs:['dL','mL'], lo:1, hi:9.9 },
+  { f:'mL', t:'dL', eqs:['mL','dL'], lo:10, hi:500 },
+  { f:'h', t:'s', eqs:['h','min'], lo:1.5, hi:3.5, ctx:'A movie runs {G}. How many seconds is that?', dist:['day'] },
+  { f:'s', t:'h', eqs:['min','h'], lo:100, hi:999, dist:['day'] },
+  { f:'day', t:'min', eqs:['day','h'], lo:1, hi:9, dist:['min'] },
+  { f:'day', t:'s', eqs:['day','h','min'], lo:1, hi:9, ctx:'A camping trip lasts {G}. How many seconds is that?' }
+];
+var T_ENG = [
+  { f:'in', t:'cm', eqs:['in'], lo:5, hi:9.5, ctx:'A paperback book is {G} tall. What is its height in centimeters?', dist:['cm'] },
+  { f:'cm', t:'in', eqs:['in'], lo:10, hi:99, dist:['cm'] },
+  { f:'in', t:'m', eqs:['in','cm'], lo:30, hi:75, ctx:'A TV screen is {G} wide. How many meters is that?' },
+  { f:'lb', t:'g', eqs:['lb'], lo:1, hi:3, ctx:'A box of pasta weighs {G}. What is its mass in grams?', dist:['kg'] },
+  { f:'g', t:'lb', eqs:['lb'], lo:100, hi:999, dist:['kg'] },
+  { f:'lb', t:'kg', eqs:['lb','kg'], lo:6, hi:16, ctx:'A bowling ball weighs {G}. What is its mass in kilograms?' },
+  { f:'kg', t:'lb', eqs:['kg','lb'], lo:10, hi:30, ctx:'A suitcase has a mass of {G}. What does it weigh in pounds?' },
+  { f:'mi', t:'km', eqs:['mi'], lo:50, hi:500, ctx:'A road trip covers {G}. How many kilometers is that?', dist:['km'] },
+  { f:'km', t:'mi', eqs:['mi'], lo:5, hi:42, ctx:'A race course is {G} long. How long is it in miles?', dist:['km'] },
+  { f:'mi', t:'m', eqs:['mi','km'], lo:1, hi:26 },
+  { f:'gal', t:'L', eqs:['gal'], lo:5, hi:75, ctx:'A fish tank holds {G} of water. How many liters is that?', dist:['qt'] },
+  { f:'L', t:'gal', eqs:['gal'], lo:20, hi:80, ctx:'A car’s gas tank holds {G}. How many gallons is that?', dist:['qt'] },
+  { f:'gal', t:'mL', eqs:['gal','mL'], lo:0.5, hi:5 },
+  { f:'qt', t:'L', eqs:['qt'], lo:1, hi:8, dist:['gal'] },
+  { f:'L', t:'qt', eqs:['qt'], lo:2, hi:8, ctx:'A soup pot holds {G}. How many quarts is that?', dist:['gal'] },
+  { f:'qt', t:'mL', eqs:['qt','mL'], lo:0.5, hi:4, ctx:'A carton holds {G} of milk. How many milliliters is that?' },
+  { f:'mL', t:'qt', eqs:['mL','qt'], lo:100, hi:999 }
+];
+var T_RATE = [
+  { f:'km/h', t:'m/s', eqs:['km','h','min'], lo:30, hi:130, ctx:'A car travels at {G}. What is its speed in meters per second (m/s)?' },
+  { f:'m/s', t:'km/h', eqs:['km','min','h'], lo:5, hi:12, ctx:'A sprinter runs at {G}. What is that speed in kilometers per hour (km/h)?' },
+  { f:'mi/h', t:'m/s', eqs:['mi','km','h','min'], lo:60, hi:99, ctx:'A pitched baseball travels at {G}. What is its speed in meters per second (m/s)?' },
+  { f:'m/s', t:'mi/h', eqs:['km','mi','min','h'], lo:25, hi:30, ctx:'A cheetah can sprint at {G}. What is that in miles per hour (mi/h)?' },
+  { f:'mi/h', t:'km/h', eqs:['mi'], lo:25, hi:75, ctx:'A car’s speedometer reads {G}. What is that in kilometers per hour (km/h)?', dist:['km'] },
+  { f:'km/h', t:'mi/h', eqs:['mi'], lo:40, hi:120, dist:['km'] },
+  { f:'mL/min', t:'L/h', eqs:['mL','h'], lo:1, hi:5, ctx:'An IV drip delivers {G}. What is that in liters per hour (L/h)?' },
+  { f:'L/min', t:'mL/s', eqs:['mL','min'], lo:4, hi:12, ctx:'A kitchen faucet runs at {G}. What is that in milliliters per second (mL/s)?' },
+  { f:'gal/min', t:'L/h', eqs:['gal','h'], lo:3, hi:9, ctx:'A garden hose delivers {G}. How many liters per hour (L/h) is that?' },
+  { f:'mm/s', t:'m/h', eqs:['mm','min','h'], lo:0.5, hi:2, ctx:'A garden snail crawls at {G}. How many meters per hour (m/h) is that?' }
+];
+var T_POW = [
+  { f:'m²', t:'cm²', eqs:['m2'], lo:0.2, hi:2, ctx:'A poster has an area of {G}. What is its area in square centimeters?', dist:['cm'] },
+  { f:'cm²', t:'m²', eqs:['m2'], lo:400, hi:650, ctx:'A sheet of paper has an area of {G}. What is its area in square meters?', dist:['cm'] },
+  { f:'cm²', t:'mm²', eqs:['cm2'], lo:3, hi:9, ctx:'A postage stamp has an area of {G}. How many square millimeters is that?', dist:['cmmm'] },
+  { f:'mm²', t:'cm²', eqs:['cm2'], lo:10, hi:999, dist:['cmmm'] },
+  { f:'km²', t:'m²', eqs:['km2'], lo:0.5, hi:5, ctx:'A city park covers {G}. How many square meters is that?', dist:['km'] },
+  { f:'in²', t:'cm²', eqs:['in2'], lo:10, hi:20, ctx:'A phone screen has an area of {G}. What is its area in square centimeters?', dist:['in'] },
+  { f:'m³', t:'cm³', eqs:['m3'], lo:0.1, hi:2, ctx:'A shipping crate has a volume of {G}. What is its volume in cubic centimeters?', dist:['cm'] },
+  { f:'cm³', t:'m³', eqs:['m3'], lo:100, hi:999, ctx:'A block of wood has a volume of {G}. What is its volume in cubic meters?', dist:['cm'] },
+  { f:'m³', t:'L', eqs:['m3','cc','mL'], lo:0.8, hi:2.5, ctx:'A hot tub holds {G} of water. How many liters is that?', dist:['cm'] },
+  { f:'L', t:'m³', eqs:['mL','cc','m3'], lo:150, hi:400, ctx:'A bathtub holds {G} of water. What is that volume in cubic meters?', dist:['cm'] },
+  { f:'mm³', t:'mL', eqs:['cm3','cc'], lo:5, hi:50, ctx:'A raindrop has a volume of {G}. How many milliliters is that?', dist:['cmmm'] },
+  { f:'cm³', t:'mm³', eqs:['cm3'], lo:0.1, hi:9, dist:['cmmm'] }
+];
+/* densities: liquids in g/mL, solids in g/cm³ */
+var MATERIALS = [
+  { name:'water', d:'1.00', v:'mL' }, { name:'ethanol', d:'0.789', v:'mL' },
+  { name:'isopropyl alcohol', d:'0.786', v:'mL' }, { name:'glycerin', d:'1.26', v:'mL' },
+  { name:'aluminum', d:'2.70', v:'cm³' }, { name:'iron', d:'7.87', v:'cm³' }, { name:'copper', d:'8.96', v:'cm³' },
+  { name:'zinc', d:'7.14', v:'cm³' }, { name:'silver', d:'10.49', v:'cm³' }, { name:'lead', d:'11.34', v:'cm³' },
+  { name:'gold', d:'19.3', v:'cm³' }
+];
+var T_DENS = [
+  { f:'g', t:'V', eqs:['D'], lo:10, hi:500, ctx:'What volume does {G} of {M} take up? The density of {M} is {D}.', dist:['kg'] },
+  { f:'V', t:'g', eqs:['D'], lo:5, hi:500, ctx:'What is the mass of {G} of {M}? The density of {M} is {D}.', dist:['kg'] },
+  { f:'kg', t:'L', eqs:['kg','D','mL'], liq:true, lo:0.5, hi:5, ctx:'How many liters do {G} of {M} fill? The density of {M} is {D}.' },
+  { f:'L', t:'kg', eqs:['mL','D','kg'], liq:true, lo:0.5, hi:5, ctx:'What is the mass, in kilograms, of {G} of {M}? The density of {M} is {D}.' },
+  { f:'V', t:'kg', eqs:['D','kg'], sol:true, lo:100, hi:999, ctx:'A block of {M} has a volume of {G}. What is its mass in kilograms? The density of {M} is {D}.' },
+  { f:'kg', t:'V', eqs:['kg','D'], sol:true, lo:0.5, hi:9, ctx:'A piece of {M} has a mass of {G}. What is its volume in cubic centimeters? The density of {M} is {D}.' }
+];
+var KINDS = ['prefix','multi','english','rates','powers','density'];
+
+function tplPrefix(){
+  if(Math.random() < 0.4) return pick(T_PREFIX_CTX);
+  var base = pick(['m','m','g','g','L','s']), pre = pick(PREFIX_SETS[base]), up = Math.random() < 0.5;
+  var pu = pre + base, fromSmall = up ? PRE[pre] < 0 : PRE[pre] > 0;
+  var others = PREFIX_SETS[base].filter(function(p){ return p !== pre; });
+  return { f:up ? pu : base, t:up ? base : pu, eqs:[pu], lo:fromSmall ? 1 : 0.1, hi:fromSmall ? 999 : 99, dist:[pick(others) + base] };
+}
+/* a random given with 2 to 4 sig figs, written without ambiguous trailing zeros */
+function randGiven(lo, hi){
+  for(var t = 0; t < 300; t++){
+    var s = t > 150 ? 3 : pick([2,3,3,3,3,4]);
+    var v = Math.exp(Math.log(lo) + Math.random() * (Math.log(hi) - Math.log(lo)));
+    var str = v.toPrecision(s);
+    if(/e/.test(str)) continue;
+    if(str.indexOf('.') === -1 && /0$/.test(str)) continue;
+    var n = Number(str);
+    if(n < lo * 0.999 || n > hi * 1.001) continue;
+    return { v:n, str:str, sf:s };
+  }
+  return { v:Number(lo.toPrecision(3)), str:lo.toPrecision(3), sf:3 };
+}
+function tplFor(kind){
+  return kind === 'prefix' ? tplPrefix() : pick({ multi:T_MULTI, english:T_ENG, rates:T_RATE, powers:T_POW, density:T_DENS }[kind]);
+}
+/* metric distractor for the builder when a template has none */
+function autoDist(tpl){
+  var e = EQT[tpl.eqs[0]];
+  if(!e || !e.metric) return [];
+  var base = e.big.length === 1 || e.big === 'L' ? e.big : e.small;
+  if(!PREFIX_SETS[base]) return [];
+  var opts = PREFIX_SETS[base].map(function(p){ return p + base; }).filter(function(id){ return tpl.eqs.indexOf(id) === -1; });
+  return opts.length ? [pick(opts)] : [];
+}
+function makeProblem(kind, prev){
+  for(var tries = 0; tries < 60; tries++){
+    var tpl = tplFor(kind), mat = null, extra = {};
+    if(kind === 'density'){
+      var pool = MATERIALS.filter(function(m){ return tpl.liq ? m.v === 'mL' : tpl.sol ? m.v === 'cm³' : true; });
+      mat = pick(pool);
+      extra.D = { big:mat.v, n:Number(mat.d), small:'g', sf:sigCount(mat.d), disp:mat.d, dens:true, name:mat.name };
+    }
+    var fromS = tpl.f.replace('V', mat ? mat.v : 'V'), toS = tpl.t.replace('V', mat ? mat.v : 'V');
+    if(prev && prev.fromS === fromS && prev.toS === toS && tries < 20) continue;
+    var start = parseUnit(fromS), target = parseUnit(toS);
+    var b = buildChain(start, tpl.eqs, extra);
+    var g = randGiven(tpl.lo, tpl.hi);
+    var A = g.v;
+    b.chain.forEach(function(f){ A = A * f.tv / f.bv; });
+    var limits = b.chain.filter(function(f){ return f.eq.sf; });
+    var sf = g.sf;
+    limits.forEach(function(f){ sf = Math.min(sf, f.eq.sf); });
+    var fm = fmtNum(A, sf);
+    if(fm.amb && tries < 50) continue;
+    var p = { kind:kind, tpl:tpl, mat:mat, given:g.v, gstr:g.str, gsf:g.sf, fromS:fromS, toS:toS, start:start, target:target,
+              chain:b.chain, after:b.after, end:b.end, answer:A, sf:sf, fm:fm, limits:limits };
+    p.text = problemText(p);
+    /* builder options: the equalities in the chain plus a distractor, each both ways up */
+    var ids = tpl.eqs.concat(tpl.dist || autoDist(tpl)).filter(function(id, i, a){ return a.indexOf(id) === i; });
+    p.opts = [];
+    shuffle(ids).forEach(function(id){
+      var e = extra[id] || EQT[id];
+      var pair = [mkFactor(e, 'down'), mkFactor(e, 'up')];
+      if(Math.random() < 0.5) pair.reverse();
+      p.opts.push(pair[0], pair[1]);
+    });
+    return p;
+  }
+}
+function problemText(p){
+  var G = '<b>' + p.gstr + ' ' + uDisp(p.fromS, p.gstr) + '</b>', tpl = p.tpl, t;
+  var name = unitName(p.target) + ' (' + p.toS + ')';
+  if(tpl.ctx){
+    t = tpl.ctx.replace('{G}', G).replace(/\{M\}/g, p.mat ? p.mat.name : '').replace('{D}', p.mat ? '<b>' + p.mat.d + ' g/' + p.mat.v + '</b>' : '');
+    t = t.charAt(0).toUpperCase() + t.slice(1);
+  } else if(p.start.den.length) t = 'Convert ' + G + ' to ' + name + '.';
+  else t = pick(['Convert ' + G + ' to ' + name + '.', 'How many ' + name + ' are in ' + G + '?', 'Express ' + G + ' in ' + name + '.']);
+  var given = [];
+  p.chain.forEach(function(f){
+    if(f.eq.eng && given.indexOf(eqText(f.eq)) === -1) given.push(eqText(f.eq));
+    if(f.eq.pw && EQT[f.eq.linEq].eng) given.push(eqText(EQT[f.eq.linEq]));
+  });
+  if(given.length) t += '<span class="given-eq">Use ' + given.join(' and ') + '.</span>';
+  return t;
+}
+
+/* if you rounded partway (after one step, or after every step) to r sig figs, what would you get? */
+function midRoundHit(p, v){
+  var ch = p.chain, n = ch.length;
+  if(n < 2) return false;
+  for(var r = 1; r <= 3; r++){
+    for(var at = -1; at < n - 1; at++){
+      var x = p.given;
+      for(var i = 0; i < n; i++){ x = x * ch[i].tv / ch[i].bv; if(i < n - 1 && (at === -1 || at === i)) x = roundSF(x, r); }
+      if(near(v, x, 0.003) && !near(x, p.answer, 0.01)) return true;
+    }
+  }
+  return false;
+}
+/* close enough: within 1%, or within half a unit in the last place the answer's sig figs allow */
+function closeTo(v, y, sf){
+  if(y === 0) return false;
+  var half = 0.5 * Math.pow(10, Math.floor(Math.log10(Math.abs(y))) - sf + 1);
+  return Math.abs(v - y) <= Math.max(Math.abs(y) * 0.01, half) * (1 + 1e-9);
+}
+/* judge a typed value -> { ok, code, ... } */
+function judge(p, got){
+  if(!got) return { ok:false, code:'unreadable' };
+  var v = got.v, A = p.answer, G = p.given, ch = p.chain, n = ch.length, i, q;
+  var N = function(y){ return closeTo(v, y, p.sf); };
+  if(N(A)){
+    var r = { ok:true, code:'ok', sfOff:got.sf !== p.sf, digitOff:false };
+    if(got.sf >= p.sf){ var a1 = sigParts(v, p.sf), a2 = sigParts(A, p.sf); r.digitOff = a1.m !== a2.m || a1.e !== a2.e; }
+    return r;
+  }
+  if(N(G)) return { ok:false, code:'same' };
+  if(p.start.den.length && n > 1){
+    /* a rate with only its top (or only its bottom) converted */
+    var sideMask = function(sd){ var m = 0; for(var j = 0; j < n; j++) if(ch[j].side === sd) m |= 1 << j; return m; };
+    var tryMask = function(m){ var pr = 1; for(var j = 0; j < n; j++) if(m & (1 << j)) pr *= ch[j].tv / ch[j].bv; return m && m !== (1 << n) - 1 && N(A / pr); };
+    if(tryMask(sideMask('bot'))) return { ok:false, code:'omit', mask:sideMask('bot') };
+    if(tryMask(sideMask('top'))) return { ok:false, code:'omit', mask:sideMask('top') };
+  }
+  for(i = 0; i < n; i++){
+    q = ch[i].tv / ch[i].bv;
+    if(Math.abs(q - 1) > 1e-9 && N(A / (q * q))) return { ok:false, code:'flip', i:i };
+  }
+  for(i = 0; i < n; i++){
+    var e = ch[i].eq;
+    if(!e.pw) continue;
+    q = ch[i].tv / ch[i].bv;
+    for(var k = 1; k < e.pw; k++){ if(N(A * Math.pow(q, k / e.pw) / q)) return { ok:false, code:'notPow', i:i }; }
+  }
+  if(n > 1){
+    /* left out some factors: suffixes first (stopped early), then any other subset */
+    var masks = [], mask, j;
+    for(j = n - 1; j >= 1; j--){ mask = 0; for(i = j; i < n; i++) mask |= 1 << i; masks.push(mask); }
+    for(mask = 1; mask < (1 << n) - 1; mask++){ if(masks.indexOf(mask) === -1) masks.push(mask); }
+    for(var mi = 0; mi < masks.length; mi++){
+      var prod = 1;
+      for(i = 0; i < n; i++) if(masks[mi] & (1 << i)) prod *= ch[i].tv / ch[i].bv;
+      if(Math.abs(prod - 1) < 1e-9) continue;
+      if(N(A / prod)) return { ok:false, code:'omit', mask:masks[mi] };
+    }
+    if(N(G * G / A)) return { ok:false, code:'flipAll' };
+  }
+  var k10 = Math.round(Math.log10(Math.abs(v / A)));
+  if(k10 !== 0 && Math.abs(k10) <= 12 && N(A * Math.pow(10, k10))) return { ok:false, code:'pow10', k:k10 };
+  if(midRoundHit(p, v)) return { ok:false, code:'midRound' };
+  return { ok:false, code:'other' };
+}
+
+/* ---------- staircase: moving a decimal point exactly, as digits ---------- */
+/* '2.5' -> { S:'25', pos:1 } (S = significant digits, pos = digits before the point) */
+function decParse(str){
+  var s = String(str || '').replace(/[,\s]/g, '');
+  if(!/^(\d+\.?\d*|\.\d+)$/.test(s)) return null;
+  var dot = s.indexOf('.'), ip = dot === -1 ? s : s.slice(0, dot), fp = dot === -1 ? '' : s.slice(dot + 1);
+  var digits = ip + fp, pos = ip.length, lead = digits.search(/[1-9]/);
+  if(lead === -1) return null;
+  digits = digits.slice(lead); pos -= lead;
+  if(dot === -1) digits = digits.replace(/0+$/, '');
+  if(digits.length > 8) return null;
+  return { S:digits, pos:pos };
+}
+/* tokens to draw: k = d digit, z = placeholder zero, p = decimal point */
+function decTokens(S, pos){
+  var t = [], i;
+  if(pos <= 0){
+    t.push({ c:'0', k:'z' }, { c:'.', k:'p' });
+    for(i = 0; i < -pos; i++) t.push({ c:'0', k:'z' });
+    for(i = 0; i < S.length; i++) t.push({ c:S.charAt(i), k:'d' });
+  } else if(pos < S.length){
+    for(i = 0; i < S.length; i++){ if(i === pos) t.push({ c:'.', k:'p' }); t.push({ c:S.charAt(i), k:'d' }); }
+  } else {
+    for(i = 0; i < S.length; i++) t.push({ c:S.charAt(i), k:'d' });
+    for(i = S.length; i < pos; i++) t.push({ c:'0', k:'z' });
+    t.push({ c:'.', k:'p' });
+  }
+  return t;
+}
+function decString(S, pos){ return decTokens(S, pos).map(function(o){ return o.c; }).join('').replace(/\.$/, ''); }
+/*CORE-END*/
+
+/* =========================================================
+   factor-label pieces
+   ========================================================= */
+function U(u, x){ return '<span class="u' + (x ? ' x' : '') + '">' + u + '</span>'; }
+function Q(v, u, x){ return '<span class="qty">' + v + ' ' + U(u, x) + '</span>'; }
+function F(tv, tu, bv, bu, o){ o = o || {}; return '<span class="frac' + (o.nw ? ' new' : '') + '"><span>' + tv + ' ' + U(tu, o.xt) + '</span><span>' + bv + ' ' + U(bu, o.xb) + '</span></span>'; }
+function Fp(tv, tu, bv, bu, n, o){ return '<span class="pw"><span class="par">(</span>' + F(tv, tu, bv, bu, o) + '<span class="par">)</span><sup>' + n + '</sup></span>'; }
+var TIMES = '<span class="op">×</span>', OPEQ = '<span class="op">=</span>', OR = '<span class="op">or</span>';
+function A(v, u){ return '<span class="ans">' + v + ' ' + U(u) + '</span>'; }
+function FL(parts){ return '<div class="fl">' + parts.join('') + '</div>'; }
+function fracText(f){ return '(' + f.tvs + ' ' + uDisp(f.t[1], f.tvs) + ' / ' + f.bvs + ' ' + uDisp(f.b[1], f.bvs) + ')'; }
+function flipText(f){ return '(' + f.bvs + ' ' + uDisp(f.b[1], f.bvs) + ' / ' + f.tvs + ' ' + uDisp(f.t[1], f.tvs) + ')'; }
+function factorHTML(f, o){ return F(f.tvs, uDisp(f.t[1], f.tvs), f.bvs, uDisp(f.b[1], f.bvs), o); }
+
+el('cf-m').outerHTML = FL([F('100','cm','1','m'), OR, F('1','m','100','cm')]);
+el('cf-d').outerHTML = FL([F('0.789','g','1','mL'), OR, F('1','mL','0.789','g')]);
+
+/* =========================================================
+   hero: speed limit sign
+   ========================================================= */
+el('hero-fig').innerHTML =
+  '<svg viewBox="0 0 190 236" role="img" aria-label="A speed limit sign reading 60">' +
+  '<rect x="4" y="4" width="182" height="228" rx="14" fill="#fff" stroke="#131E1D" stroke-width="5"/>' +
+  '<rect x="14" y="14" width="162" height="208" rx="7" fill="none" stroke="#131E1D" stroke-width="2.5"/>' +
+  '<text x="95" y="64" text-anchor="middle" font-family="IBM Plex Sans,Arial,sans-serif" font-weight="600" font-size="33" letter-spacing="3" fill="#131E1D">SPEED</text>' +
+  '<text x="95" y="104" text-anchor="middle" font-family="IBM Plex Sans,Arial,sans-serif" font-weight="600" font-size="33" letter-spacing="3" fill="#131E1D">LIMIT</text>' +
+  '<text x="95" y="200" text-anchor="middle" font-family="IBM Plex Sans,Arial,sans-serif" font-weight="600" font-size="94" fill="#131E1D">60</text>' +
+  '</svg>';
+
+/* =========================================================
+   pick-one rows (size sense, exact or not)
+   ========================================================= */
+function pickRows(host, items, labelsFor, scoreNode){
+  var sc = Score(scoreNode);
+  host.innerHTML = items.map(function(it, i){
+    return '<div class="pick-row"><div class="what">' + it.what + '</div><div class="pick-opts" role="group" aria-label="Choices for item ' + (i + 1) + '">' +
+      labelsFor(it).map(function(l, j){ return '<button type="button" class="chip" data-i="' + i + '" data-j="' + j + '">' + l + '</button>'; }).join('') +
+      '</div><p class="pick-why" aria-live="polite"></p></div>';
+  }).join('');
+  each(host.querySelectorAll('.chip'), function(b){
+    b.addEventListener('click', function(){
+      var it = items[Number(b.dataset.i)], j = Number(b.dataset.j), row = b.parentNode.parentNode, ok = j === it.ans;
+      each(row.querySelectorAll('.chip'), function(o, k){ o.disabled = true; if(k === it.ans && !ok) o.classList.add('reveal'); });
+      b.classList.add(ok ? 'yes' : 'no');
+      var why = row.querySelector('.pick-why');
+      why.innerHTML = '<b>' + (ok ? 'Yes.' : 'Not quite.') + '</b> ' + it.why;
+      why.classList.add('show');
+      sc.add(ok);
+    });
+  });
+}
+var SIZE = [
+  { what:'The mass of a paper clip: about 1 ___', opts:['mg','g','kg'], ans:1, why:'A paper clip is about 1 g. A kilogram is the mass of a liter of water, and a milligram is a tiny speck.' },
+  { what:'The length of a soccer field: about 100 ___', opts:['cm','m','km'], ans:1, why:'A soccer field is about 100 m long. 100 cm is only 1 m, and 100 km is an hour’s drive on the highway.' },
+  { what:'A can of soda: 355 ___', opts:['μL','mL','L'], ans:1, why:'A can holds 355 mL, about a third of a liter. 355 L would more than fill a bathtub.' },
+  { what:'The width of a human hair: about 75 ___', opts:['nm','μm','mm'], ans:1, why:'A hair is about 75 μm wide, less than a tenth of a millimeter. 75 mm is about the width of your palm.' },
+  { what:'A pain-relief tablet: 500 ___ of medicine', opts:['μg','mg','g'], ans:1, why:'500 mg is half a gram, a typical dose. 500 g is more than a pound.' },
+  { what:'The mass of a pickup truck: about 2500 ___', opts:['mg','g','kg'], ans:2, why:'A pickup truck is about 2500 kg. 2500 g is only about 5.5 lb, like a bag of flour.' },
+  { what:'The size of a flu virus: about 100 ___', opts:['nm','μm','mm'], ans:0, why:'A flu virus is about 100 nm across, too small to see with an ordinary microscope. 100 μm is about the width of a hair.' },
+  { what:'The length of a marathon: about 42 ___', opts:['m','km','mm'], ans:1, why:'A marathon is 42.195 km, about 26.2 miles. 42 m is less than half a soccer field.' }
+];
+pickRows(el('ss-list'), SIZE, function(it){ return it.opts; }, el('ss-score'));
+
+var EXACT = [
+  { what:'<span class="mono">1 km = 1000 m</span>', ans:0, why:'It’s what “kilo” means. Defined metric equalities are exact.' },
+  { what:'<span class="mono">1 lb = 453.6 g</span>', ans:1, why:'It’s rounded to 4 sig figs. (The full value is 453.59237 g.)' },
+  { what:'<span class="mono">1 min = 60 s</span>', ans:0, why:'A definition. Exact.' },
+  { what:'<span class="mono">1 in = 2.54 cm</span>', ans:0, why:'The inch is defined as exactly 2.54 cm, so this one is exact even though it has decimals.' },
+  { what:'<span class="mono">1 qt = 0.946 L</span>', ans:1, why:'It’s rounded to 3 sig figs, so it often limits your answer. (The full value is 0.946352946 L.)' },
+  { what:'<span class="mono">Aluminum: 2.70 g/cm³</span>', ans:1, why:'A density is measured. 2.70 has 3 sig figs.' },
+  { what:'<span class="mono">1 mL = 1 cm³</span>', ans:0, why:'A definition. Exact.' },
+  { what:'<span class="mono">1 mi = 1.609 km</span>', ans:1, why:'It’s rounded to 4 sig figs. (The full value is 1.609344 km.)' },
+  { what:'<span class="mono">1 day = 24 h</span>', ans:0, why:'A definition. Exact.' },
+  { what:'<span class="mono">1 gal = 3.785 L</span>', ans:1, why:'It’s rounded to 4 sig figs. (The full value is 3.785411784 L.)' }
+];
+pickRows(el('ex-list'), EXACT, function(){ return ['Exact','Counts']; }, el('ex-score'));
+
+/* =========================================================
+   metric staircase
+   ========================================================= */
+var ST_NAMED = { '9':['giga','G'], '6':['mega','M'], '3':['kilo','k'], '2':['hecto','h'], '1':['deka','da'], '0':['base',''],
+                 '-1':['deci','d'], '-2':['centi','c'], '-3':['milli','m'], '-6':['micro','μ'], '-9':['nano','n'] };
+var ST_KEY = { '3':1, '-2':1, '-3':1, '-6':1, '-9':1 };
+var ST_BASE = { m:'meters', g:'grams', L:'liters' };
+var ST = { base:'m', from:3, to:0, cur:3, S:'25', pos:1, timer:0 };
+var ST_ROWS = (function(){
+  var rows = [], y = 6;
+  for(var p = 9; p >= -9; p--){
+    var named = ST_NAMED[String(p)], h = named ? 27 : 13;
+    rows.push({ p:p, named:named, x:4 + (9 - p) * 10, y:y, h:h });
+    y += h;
+  }
+  rows.H = y + 6;
+  return rows;
+})();
+function stSym(p){ return ST_NAMED[String(p)][1] + ST.base; }
+function stName(p){ var n = ST_NAMED[String(p)][0]; return p === 0 ? ST_BASE[ST.base] : n + ST_BASE[ST.base]; }
+function stDraw(){
+  var W = 140, s = '<svg viewBox="0 0 330 ' + ST_ROWS.H + '" role="img" aria-label="Metric staircase from giga at the top to nano at the bottom">';
+  s += '<text class="st-dir" x="196" y="20">↑ bigger units</text><text class="st-dir" x="196" y="34">decimal moves left</text>';
+  s += '<text class="st-dir" x="6" y="' + (ST_ROWS.H - 26) + '">↓ smaller units</text><text class="st-dir" x="6" y="' + (ST_ROWS.H - 12) + '">decimal moves right</text>';
+  ST_ROWS.forEach(function(r){
+    var cls = 'st-t' + (r.named ? '' : ' gap') + (r.p === 0 ? ' base' : '') + (r.p === ST.from ? ' from' : '') + (r.p === ST.to ? ' to' : '') + (r.p === ST.cur ? ' cur' : '');
+    var g = '<g class="' + (ST_KEY[String(r.p)] ? 'st-key' : '') + (r.p === ST.cur ? ' st-on' : '') + '">';
+    g += '<rect class="' + cls + '" x="' + r.x + '" y="' + r.y + '" width="' + W + '" height="' + (r.h - 3) + '" rx="2"/>';
+    if(r.named){
+      var ty = r.y + r.h / 2 + 2.5;
+      g += '<text class="st-name" x="' + (r.x + 8) + '" y="' + ty + '">' + r.named[0] + '</text>';
+      g += '<text class="st-sym" x="' + (r.x + 60) + '" y="' + ty + '">' + r.named[1] + ST.base + '</text>';
+      g += '<text class="st-pow" x="' + (r.x + W - 8) + '" y="' + ty + '">' + (r.p === 0 ? '1' : '10' + supText(r.p)) + '</text>';
+    } else {
+      g += '<text class="st-gp" x="' + (r.x + W - 8) + '" y="' + (r.y + 8.5) + '">10' + supText(r.p) + '</text>';
+    }
+    s += g + '</g>';
+  });
+  el('st-fig').innerHTML = s + '</svg>';
+  var tok = decTokens(ST.S, ST.pos).map(function(o){
+    return o.k === 'p' ? '<span class="dp">.</span>' : o.k === 'z' ? '<span class="pz">0</span>' : o.c;
+  }).join('');
+  el('st-num').innerHTML = tok + '<span class="mu">' + stSym(ST.cur) + '</span>';
+}
+function stFill(){
+  ['st-from','st-to'].forEach(function(id){
+    var sel = el(id), cur = id === 'st-from' ? ST.from : ST.to, html = '';
+    for(var p = 9; p >= -9; p--){
+      if(!ST_NAMED[String(p)]) continue;
+      html += '<option value="' + p + '"' + (p === cur ? ' selected' : '') + '>' + stName(p) + ' (' + stSym(p) + ')</option>';
+    }
+    sel.innerHTML = html;
+  });
+}
+function stStop(){ if(ST.timer){ clearInterval(ST.timer); ST.timer = 0; } el('st-go').disabled = false; }
+function stPlan(){
+  var k = ST.from - ST.to, n = Math.abs(k), gaps = 0, lo = Math.min(ST.from, ST.to), hi = Math.max(ST.from, ST.to);
+  for(var p = lo + 1; p < hi; p++) if(!ST_NAMED[String(p)]) gaps++;
+  if(k === 0) return 'Pick two different units.';
+  var a = stSym(ST.from), b = stSym(ST.to);
+  var s = '<b>' + a + ' → ' + b + ': ' + n + ' step' + (n > 1 ? 's' : '') + (k > 0 ? ' down' : ' up') + '.</b> ' +
+    (k > 0 ? stName(ST.to).charAt(0).toUpperCase() + stName(ST.to).slice(1) + ' are smaller, so it takes more of them: the decimal point moves ' + n + ' place' + (n > 1 ? 's' : '') + ' to the <b>right</b>.'
+           : stName(ST.to).charAt(0).toUpperCase() + stName(ST.to).slice(1) + ' are bigger, so you need fewer of them: the decimal point moves ' + n + ' place' + (n > 1 ? 's' : '') + ' to the <b>left</b>.');
+  if(gaps) s += ' Count the gray steps too.';
+  return s;
+}
+function stFactorFL(val){
+  var lo = ST.from, hi = ST.to, ids = [];
+  if(lo !== 0) ids.push(ST_NAMED[String(lo)][1] + ST.base);
+  if(hi !== 0) ids.push(ST_NAMED[String(hi)][1] + ST.base);
+  var start = { num:[stSym(ST.from)], den:[] }, chain = buildChain(start, ids).chain, cu = cancelChain(start, chain);
+  var parts = [Q(val, stSym(ST.from), cu.num[0].x)];
+  chain.forEach(function(f, i){ parts.push(TIMES, factorHTML(f, { xt:cu.tops[i].x, xb:cu.bots[i].x })); });
+  var res = decString(ST.S, ST.pos), ip = res.split('.');
+  parts.push(OPEQ, A(group(ip[0]) + (ip.length > 1 ? '.' + ip[1] : ''), stSym(ST.to)));
+  return FL(parts);
+}
+function stReset(){
+  stStop();
+  var d = decParse(el('st-val').value);
+  ST.cur = ST.from;
+  if(d){ ST.S = d.S; ST.pos = d.pos; }
+  stDraw();
+  el('st-note').innerHTML = d ? stPlan() : 'Type a positive number using digits and a decimal point.';
+  el('st-fl').innerHTML = '';
+}
+function stFinish(val){
+  var res = decString(ST.S, ST.pos), ip = res.split('.');
+  el('st-note').innerHTML = '<b>' + val + ' ' + stSym(ST.from) + ' = ' + group(ip[0]) + (ip.length > 1 ? '.' + ip[1] : '') + ' ' + stSym(ST.to) + '</b>. The same conversion as a factor-label setup:';
+  el('st-fl').innerHTML = stFactorFL(val);
+}
+function stGo(){
+  stStop();
+  var raw = el('st-val').value.trim(), d = decParse(raw);
+  if(!d){ el('st-note').innerHTML = 'Type a positive number using digits and a decimal point.'; return; }
+  var k = ST.from - ST.to, n = Math.abs(k), dir = k > 0 ? 1 : -1, step = 0;
+  ST.S = d.S; ST.pos = d.pos; ST.cur = ST.from;
+  if(k === 0){ stDraw(); el('st-note').innerHTML = 'Same unit, so nothing moves. Pick a different “To” unit.'; return; }
+  var pos0 = d.pos;
+  if(REDUCED){ ST.cur = ST.to; ST.pos = pos0 + k; stDraw(); stFinish(raw); return; }
+  el('st-go').disabled = true;
+  el('st-fl').innerHTML = '';
+  el('st-note').innerHTML = stPlan();
+  stDraw();
+  ST.timer = setInterval(function(){
+    step++;
+    ST.cur = ST.from - dir * step; ST.pos = pos0 + dir * step;
+    stDraw();
+    if(step >= n){ stStop(); stFinish(raw); }
+  }, n > 8 ? 220 : 340);
+}
+tabs(el('st-base'), function(b){ ST.base = b.dataset.b; stFill(); stReset(); });
+el('st-from').addEventListener('change', function(){ ST.from = Number(this.value); stReset(); });
+el('st-to').addEventListener('change', function(){ ST.to = Number(this.value); stReset(); });
+el('st-val').addEventListener('input', stReset);
+el('st-val').addEventListener('keydown', function(e){ if(e.key === 'Enter') stGo(); });
+el('st-go').addEventListener('click', stGo);
+el('st-rand').addEventListener('click', function(){
+  var levels = [3, 3, 0, 0, -2, -3, -3, -6, -6, -9, 6, 9, -1, 2, 1];
+  var a, b;
+  do { a = pick(levels); b = pick(levels); } while(a === b);
+  ST.from = a; ST.to = b;
+  el('st-val').value = pick(['2.5','0.75','36','4.08','125','0.042','7.3','0.6','18.5','350']);
+  stFill(); stReset(); stGo();
+});
+
+/* =========================================================
+   squares and cubes picture
+   ========================================================= */
+function cubeSVG(d){
+  var s, i, ln = function(x1, y1, x2, y2, c, w){ return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + (c || '#9FB0AD') + '" stroke-width="' + (w || 0.8) + '"/>'; };
+  var tx = function(x, y, t, a){ return '<text class="cube-lbl" x="' + x + '" y="' + y + '" text-anchor="' + (a || 'middle') + '">' + t + '</text>'; };
+  if(d === 1){
+    s = '<svg viewBox="0 0 330 130" role="img" aria-label="A 10 centimeter bar divided into ten 1 centimeter pieces">';
+    for(i = 0; i < 10; i++) s += '<rect x="' + (15 + i * 30) + '" y="50" width="30" height="34" fill="' + (i === 0 ? '#F5E9CF' : '#fff') + '" stroke="#3B4A48" stroke-width="1"/>';
+    s += ln(15, 36, 315, 36, '#3B4A48', 1) + ln(15, 31, 15, 41, '#3B4A48', 1) + ln(315, 31, 315, 41, '#3B4A48', 1);
+    s += tx(165, 26, '10 cm = 1 dm') + tx(30, 104, '1 cm');
+    return s + '</svg>';
+  }
+  if(d === 2){
+    var x0 = 70, y0 = 34, c = 22;
+    s = '<svg viewBox="0 0 330 290" role="img" aria-label="A 10 by 10 grid of square centimeters">';
+    s += '<rect x="' + x0 + '" y="' + y0 + '" width="220" height="220" fill="#fff"/>';
+    s += '<rect x="' + x0 + '" y="' + y0 + '" width="' + c + '" height="' + c + '" fill="#F5E9CF"/>';
+    for(i = 0; i <= 10; i++){ s += ln(x0 + i * c, y0, x0 + i * c, y0 + 220) + ln(x0, y0 + i * c, x0 + 220, y0 + i * c); }
+    s += '<rect x="' + x0 + '" y="' + y0 + '" width="220" height="220" fill="none" stroke="#131E1D" stroke-width="1.5"/>';
+    s += tx(x0 + 110, y0 - 10, '10 cm') + tx(x0 - 8, y0 + 114, '10 cm', 'end') + tx(x0 + 110, y0 + 244, 'each little square is 1 cm²');
+    return s + '</svg>';
+  }
+  var X = 50, Y = 70, S = 180, DX = 70, DY = -50, u = S / 10, pts = function(a){ return a.join(' '); };
+  s = '<svg viewBox="0 0 330 285" role="img" aria-label="A cube 10 centimeters on each side, made of 1000 cubic centimeters">';
+  s += '<polygon points="' + pts([X, Y, X + S, Y, X + S + DX, Y + DY, X + DX, Y + DY]) + '" fill="#F1F5F4"/>';
+  s += '<polygon points="' + pts([X + S, Y, X + S + DX, Y + DY, X + S + DX, Y + S + DY, X + S, Y + S]) + '" fill="#E3EAE9"/>';
+  s += '<rect x="' + X + '" y="' + Y + '" width="' + S + '" height="' + S + '" fill="#fff"/>';
+  /* one little cube in the top front right corner */
+  s += '<rect x="' + (X + S - u) + '" y="' + Y + '" width="' + u + '" height="' + u + '" fill="#F5E9CF"/>';
+  s += '<polygon points="' + pts([X + S - u, Y, X + S, Y, X + S + DX / 10, Y + DY / 10, X + S - u + DX / 10, Y + DY / 10]) + '" fill="#EBD9B0"/>';
+  s += '<polygon points="' + pts([X + S, Y, X + S + DX / 10, Y + DY / 10, X + S + DX / 10, Y + u + DY / 10, X + S, Y + u]) + '" fill="#E0C994"/>';
+  for(i = 0; i <= 10; i++){
+    var a = i * u, dx = i * DX / 10, dy = i * DY / 10;
+    s += ln(X + a, Y, X + a, Y + S) + ln(X, Y + a, X + S, Y + a);                         /* front */
+    s += ln(X + a, Y, X + a + DX, Y + DY) + ln(X + dx, Y + dy, X + S + dx, Y + dy);       /* top */
+    s += ln(X + S, Y + a, X + S + DX, Y + a + DY) + ln(X + S + dx, Y + dy, X + S + dx, Y + S + dy); /* side */
+  }
+  s += '<polygon points="' + pts([X, Y, X + DX, Y + DY, X + S + DX, Y + DY, X + S + DX, Y + S + DY, X + S, Y + S, X, Y + S]) + '" fill="none" stroke="#131E1D" stroke-width="1.5"/>';
+  s += ln(X, Y, X + S, Y, '#131E1D', 1.2) + ln(X + S, Y, X + S, Y + S, '#131E1D', 1.2) + ln(X + S, Y, X + S + DX, Y + DY, '#131E1D', 1.2);
+  s += tx(X + S / 2, Y + S + 22, '10 cm') + tx(X - 8, Y + S / 2 + 4, '10 cm', 'end') + tx(X + S + DX / 2 + 8, Y + DY / 2 + 6, '10 cm', 'start');
+  return s + '</svg>';
+}
+var CUBE_TEXT = {
+  1:['1 dm = 10 cm', 'A decimeter is 10 cm long. Ten 1-cm pieces fit along it.', 'In meters: 1 m = 100 cm.'],
+  2:['1 dm² = 10 × 10 = 100 cm²', 'A square 10 cm on each side holds 10 rows of 10 little squares. The length factor, 10, gets squared.', 'In meters: 1 m² = 100 × 100 = 10,000 cm².'],
+  3:['1 dm³ = 10 × 10 × 10 = 1000 cm³', 'A cube 10 cm on each side holds 1000 little cubes. Each one is 1 cm³, which is 1 mL, so the big cube holds 1000 mL: exactly 1 L.', 'In meters: 1 m³ = 100 × 100 × 100 = 1,000,000 cm³ = 1000 L.']
+};
+function cubeRender(d){
+  el('cube-fig').innerHTML = cubeSVG(d);
+  el('cube-big').textContent = CUBE_TEXT[d][0];
+  el('cube-text').textContent = CUBE_TEXT[d][1];
+  el('cube-m').textContent = CUBE_TEXT[d][2];
+}
+tabs(el('cube-tabs'), function(b){ cubeRender(Number(b.dataset.d)); });
+
+/* =========================================================
+   worked examples
+   ========================================================= */
+var WORKED = {
+  'wk-factor':[
+    { title:'One step', q:'A new pencil is 17.5 cm long. How long is it in meters?', steps:[
+      { fl:[Q('17.5','cm')], t:'<b>Start with what you’re given</b>, number and unit: 17.5 cm. You want meters. The equality that links them is 1 m = 100 cm.' },
+      { fl:[Q('17.5','cm'), TIMES, F('1','m','100','cm',{nw:1})], t:'<b>Put the unit you have on the bottom.</b> You have cm, so the factor is (1 m / 100 cm). It equals 1, so the length doesn’t change.' },
+      { fl:[Q('17.5','cm',1), TIMES, F('1','m','100','cm',{xb:1})], t:'<b>Cancel units.</b> cm on the top and cm on the bottom cancel. The unit left is m, the one you want.' },
+      { fl:[Q('17.5','cm',1), TIMES, F('1','m','100','cm',{xb:1}), OPEQ, A('0.175','m')], t:'<b>Do the math.</b> 17.5 ÷ 100 = <b>0.175 m</b>. The factor is exact, so the answer keeps the 3 sig figs of 17.5 cm. Sense check: a meter is bigger than a centimeter, so the number got smaller. ✓' }
+    ]},
+    { title:'Two steps', q:'A strand of hair is 75.0 μm wide. What is that in centimeters?', steps:[
+      { fl:[Q('75.0','μm')], t:'<b>Start with 75.0 μm.</b> You want cm. The prefixes μ and c are both defined from the base unit, so go through meters: μm → m → cm.' },
+      { fl:[Q('75.0','μm'), TIMES, F('1','m','1,000,000','μm',{nw:1})], t:'<b>Step 1: μm to m.</b> 1 m = 1,000,000 μm, written with μm on the bottom.' },
+      { fl:[Q('75.0','μm',1), TIMES, F('1','m','1,000,000','μm',{xb:1})], t:'<b>μm cancels.</b> You’re at meters, halfway there.' },
+      { fl:[Q('75.0','μm',1), TIMES, F('1','m','1,000,000','μm',{xb:1}), TIMES, F('100','cm','1','m',{nw:1})], t:'<b>Step 2: m to cm.</b> 1 m = 100 cm. Now m goes on the bottom.' },
+      { fl:[Q('75.0','μm',1), TIMES, F('1','m','1,000,000','μm',{xt:1,xb:1}), TIMES, F('100','cm','1','m',{xb:1})], t:'<b>m cancels.</b> Only cm is left.' },
+      { fl:[Q('75.0','μm',1), TIMES, F('1','m','1,000,000','μm',{xt:1,xb:1}), TIMES, F('100','cm','1','m',{xb:1}), OPEQ, A('0.00750','cm')], t:'<b>Do the math.</b> 75.0 × 100 ÷ 1,000,000 = <b>0.00750 cm</b>, 3 sig figs like 75.0. Staircase check: micro to centi is 4 steps up, so the decimal point moves 4 places left. ✓' }
+    ]}
+  ],
+  'wk-english':[
+    { title:'Pounds → kilograms', q:'A backpack weighs 12.5 lb. What is its mass in kilograms? (1 lb = 453.6 g)', steps:[
+      { fl:[Q('12.5','lb')], t:'<b>Start with 12.5 lb.</b> The given equality goes from pounds to grams, so plan two steps: lb → g → kg.' },
+      { fl:[Q('12.5','lb'), TIMES, F('453.6','g','1','lb',{nw:1})], t:'<b>Step 1: lb to g.</b> 1 lb = 453.6 g, with lb on the bottom.' },
+      { fl:[Q('12.5','lb',1), TIMES, F('453.6','g','1','lb',{xb:1}), TIMES, F('1','kg','1000','g',{nw:1})], t:'<b>lb cancels. Step 2: g to kg.</b> 1 kg = 1000 g, with g on the bottom.' },
+      { fl:[Q('12.5','lb',1), TIMES, F('453.6','g','1','lb',{xt:1,xb:1}), TIMES, F('1','kg','1000','g',{xb:1})], t:'<b>g cancels.</b> kg is left.' },
+      { fl:[Q('12.5','lb',1), TIMES, F('453.6','g','1','lb',{xt:1,xb:1}), TIMES, F('1','kg','1000','g',{xb:1}), OPEQ, A('5.67','kg')], t:'<b>Do the math.</b> 12.5 × 453.6 ÷ 1000 = 5.670. 12.5 lb has 3 sig figs and 453.6 has 4, so round to 3: <b>5.67 kg</b>. The 1000 is exact and doesn’t count.' }
+    ]},
+    { title:'Kilometers → miles', q:'A race is 10.0 km long. How long is it in miles? (1 mi = 1.609 km)', steps:[
+      { fl:[Q('10.0','km')], t:'<b>Start with 10.0 km.</b> You want miles, and 1 mi = 1.609 km links them.' },
+      { fl:[Q('10.0','km'), TIMES, F('1','mi','1.609','km',{nw:1})], t:'<b>km goes on the bottom.</b> This time 1.609 is on the bottom and 1 mi is on top.' },
+      { fl:[Q('10.0','km',1), TIMES, F('1','mi','1.609','km',{xb:1})], t:'<b>km cancels</b>, leaving mi.' },
+      { fl:[Q('10.0','km',1), TIMES, F('1','mi','1.609','km',{xb:1}), OPEQ, A('6.22','mi')], t:'<b>Do the math.</b> 10.0 ÷ 1.609 = 6.2150…, or <b>6.22 mi</b> to 3 sig figs. Sense check: a mile is longer than a kilometer, so there are fewer miles than kilometers. ✓' }
+    ]}
+  ],
+  'wk-rate':[
+    { title:'mi/h → m/s', q:'A car is traveling at 65.0 mi/h. What is its speed in meters per second? (1 mi = 1.609 km)', steps:[
+      { fl:[F('65.0','mi','1','h')], t:'<b>Write the rate as a fraction:</b> 65.0 mi on top, 1 h on the bottom. Both units change: mi → km → m on top, and h → min → s on the bottom.' },
+      { fl:[F('65.0','mi','1','h'), TIMES, F('1.609','km','1','mi',{nw:1})], t:'<b>Top first: mi to km.</b> mi is on top of the rate, so it goes on the bottom of the factor.' },
+      { fl:[F('65.0','mi','1','h',{xt:1}), TIMES, F('1.609','km','1','mi',{xb:1}), TIMES, F('1000','m','1','km',{nw:1})], t:'<b>mi cancels. Then km to m:</b> 1 km = 1000 m, with km on the bottom.' },
+      { fl:[F('65.0','mi','1','h',{xt:1}), TIMES, F('1.609','km','1','mi',{xt:1,xb:1}), TIMES, F('1000','m','1','km',{xb:1}), TIMES, F('1','h','60','min',{nw:1})], t:'<b>km cancels. Now the bottom: h to min.</b> h is on the <i>bottom</i> of the rate, so it goes on <i>top</i> of the factor: (1 h / 60 min).' },
+      { fl:[F('65.0','mi','1','h',{xt:1,xb:1}), TIMES, F('1.609','km','1','mi',{xt:1,xb:1}), TIMES, F('1000','m','1','km',{xb:1}), TIMES, F('1','h','60','min',{xt:1}), TIMES, F('1','min','60','s',{nw:1})], t:'<b>h cancels. Then min to s:</b> (1 min / 60 s), with min on top.' },
+      { fl:[F('65.0','mi','1','h',{xt:1,xb:1}), TIMES, F('1.609','km','1','mi',{xt:1,xb:1}), TIMES, F('1000','m','1','km',{xb:1}), TIMES, F('1','h','60','min',{xt:1,xb:1}), TIMES, F('1','min','60','s',{xt:1})], t:'<b>min cancels.</b> What’s left is m on top and s on the bottom: m/s, the unit you want.' },
+      { fl:[F('65.0','mi','1','h',{xt:1,xb:1}), TIMES, F('1.609','km','1','mi',{xt:1,xb:1}), TIMES, F('1000','m','1','km',{xb:1}), TIMES, F('1','h','60','min',{xt:1,xb:1}), TIMES, F('1','min','60','s',{xt:1}), OPEQ, A('29.1','m/s')], t:'<b>Do the math.</b> 65.0 × 1.609 × 1000 ÷ 60 ÷ 60 = 29.05…, or <b>29.1 m/s</b>. Keep every digit until the end: rounding 104.585 km/h to 105 partway through would give 29.2.' }
+    ]}
+  ],
+  'wk-powers':[
+    { title:'Cubic meters → liters', q:'A small aquarium holds 0.0850 m³ of water. How many liters is that?', steps:[
+      { fl:[Q('0.0850','m³')], t:'<b>Start with 0.0850 m³.</b> Plan: m³ → cm³ → mL → L. The first step is the tricky one.' },
+      { fl:[Q('0.0850','m³'), TIMES, Fp('100','cm','1','m',3,{nw:1})], t:'<b>Cube the factor.</b> 1 m = 100 cm, so 1 m³ = (100 cm)³. Put the length factor in parentheses and cube all of it, numbers and units.' },
+      { fl:[Q('0.0850','m³'), TIMES, F('1,000,000','cm³','1','m³',{nw:1})], t:'<b>Work out the cube:</b> 100 × 100 × 100 = 1,000,000. So the factor is (1,000,000 cm³ / 1 m³). Using just 100 would make the answer 10,000 times too small.' },
+      { fl:[Q('0.0850','m³',1), TIMES, F('1,000,000','cm³','1','m³',{xb:1}), TIMES, F('1','mL','1','cm³',{nw:1})], t:'<b>m³ cancels. Then cm³ to mL.</b> 1 mL = 1 cm³ exactly, so this factor just changes the name.' },
+      { fl:[Q('0.0850','m³',1), TIMES, F('1,000,000','cm³','1','m³',{xt:1,xb:1}), TIMES, F('1','mL','1','cm³',{xb:1}), TIMES, F('1','L','1000','mL',{nw:1})], t:'<b>cm³ cancels. Then mL to L:</b> (1 L / 1000 mL).' },
+      { fl:[Q('0.0850','m³',1), TIMES, F('1,000,000','cm³','1','m³',{xt:1,xb:1}), TIMES, F('1','mL','1','cm³',{xt:1,xb:1}), TIMES, F('1','L','1000','mL',{xb:1}), OPEQ, A('85.0','L')], t:'<b>Do the math.</b> 0.0850 × 1,000,000 ÷ 1000 = <b>85.0 L</b>. Sense check: 1 m³ = 1000 L, and 0.0850 of that is 85.0 L. ✓' }
+    ]},
+    { title:'Square centimeters → square meters', q:'A sheet of paper has an area of 603 cm². What is its area in square meters?', steps:[
+      { fl:[Q('603','cm²')], t:'<b>Start with 603 cm².</b> You want m². A squared unit needs a squared factor.' },
+      { fl:[Q('603','cm²'), TIMES, Fp('1','m','100','cm',2,{nw:1})], t:'<b>Square the length factor.</b> cm goes on the bottom: (1 m / 100 cm)².' },
+      { fl:[Q('603','cm²'), TIMES, F('1','m²','10,000','cm²',{nw:1})], t:'<b>Work out the square:</b> 100 × 100 = 10,000, so 1 m² = 10,000 cm².' },
+      { fl:[Q('603','cm²',1), TIMES, F('1','m²','10,000','cm²',{xb:1})], t:'<b>cm² cancels</b>, leaving m².' },
+      { fl:[Q('603','cm²',1), TIMES, F('1','m²','10,000','cm²',{xb:1}), OPEQ, A('0.0603','m²')], t:'<b>Do the math.</b> 603 ÷ 10,000 = <b>0.0603 m²</b>. A sheet of paper is only about 6% of a square meter. A square meter is bigger than it sounds.' }
+    ]}
+  ],
+  'wk-density':[
+    { title:'Mass → volume', q:'Ethanol has a density of 0.789 g/mL. How many liters do 2.50 kg of ethanol fill?', steps:[
+      { fl:[Q('2.50','kg')], t:'<b>Start with 2.50 kg.</b> Density connects grams and milliliters, so plan: kg → g → mL → L.' },
+      { fl:[Q('2.50','kg'), TIMES, F('1000','g','1','kg',{nw:1})], t:'<b>kg to g first</b>, so your units match the density.' },
+      { fl:[Q('2.50','kg',1), TIMES, F('1000','g','1','kg',{xb:1}), TIMES, F('1','mL','0.789','g',{nw:1})], t:'<b>kg cancels. Now use the density upside down.</b> 1 mL = 0.789 g. You have grams, so grams go on the bottom: (1 mL / 0.789 g).' },
+      { fl:[Q('2.50','kg',1), TIMES, F('1000','g','1','kg',{xt:1,xb:1}), TIMES, F('1','mL','0.789','g',{xb:1}), TIMES, F('1','L','1000','mL',{nw:1})], t:'<b>g cancels. Then mL to L:</b> (1 L / 1000 mL).' },
+      { fl:[Q('2.50','kg',1), TIMES, F('1000','g','1','kg',{xt:1,xb:1}), TIMES, F('1','mL','0.789','g',{xt:1,xb:1}), TIMES, F('1','L','1000','mL',{xb:1}), OPEQ, A('3.17','L')], t:'<b>Do the math.</b> 2.50 × 1000 ÷ 0.789 ÷ 1000 = 3.1685…, or <b>3.17 L</b>. 2.50 and 0.789 both have 3 sig figs. Sense check: ethanol is less dense than water, so 2.50 kg of it takes up more than 2.50 L. ✓' }
+    ]},
+    { title:'Volume → mass', q:'A gold ring has a volume of 0.550 cm³. The density of gold is 19.3 g/cm³. What is the ring’s mass?', steps:[
+      { fl:[Q('0.550','cm³')], t:'<b>Start with 0.550 cm³.</b> You want grams. The density says 1 cm³ of gold = 19.3 g.' },
+      { fl:[Q('0.550','cm³'), TIMES, F('19.3','g','1','cm³',{nw:1})], t:'<b>cm³ goes on the bottom</b>, so this time the density is right side up.' },
+      { fl:[Q('0.550','cm³',1), TIMES, F('19.3','g','1','cm³',{xb:1})], t:'<b>cm³ cancels</b>, leaving g.' },
+      { fl:[Q('0.550','cm³',1), TIMES, F('19.3','g','1','cm³',{xb:1}), OPEQ, A('10.6','g')], t:'<b>Do the math.</b> 0.550 × 19.3 = 10.615, or <b>10.6 g</b>. Volume to mass means multiplying by the density.' }
+    ]}
+  ]
+};
+function buildWorked(card){
+  var list = WORKED[card.dataset.worked], idx = 0, step = 0;
+  card.innerHTML = '<div class="card-label"><span>Worked example</span><span class="wk-count"></span></div>' +
+    (list.length > 1 ? '<div class="tabs" role="tablist" aria-label="Choose a worked example">' + list.map(function(w, i){
+      return '<button type="button" class="tab" role="tab" data-i="' + i + '" aria-selected="' + (i === 0) + '">' + w.title + '</button>';
+    }).join('') + '</div>' : '') +
+    '<p class="wk-q"></p><div class="wk-fl"></div><div class="fb hint show wk-text" aria-live="polite"></div>' +
+    '<div class="btn-row"><button type="button" class="wk-next">Next step</button><button type="button" class="ghost wk-prev">Back</button><button type="button" class="ghost wk-restart">Start over</button></div>';
+  var $ = function(sel){ return card.querySelector(sel); };
+  function render(){
+    var w = list[idx], s = w.steps[step];
+    $('.wk-q').textContent = w.q;
+    $('.wk-fl').innerHTML = FL(s.fl);
+    $('.wk-text').innerHTML = s.t;
+    $('.wk-count').textContent = 'Step ' + (step + 1) + ' of ' + w.steps.length;
+    $('.wk-next').disabled = step === w.steps.length - 1;
+    $('.wk-prev').disabled = step === 0;
+  }
+  if(list.length > 1) tabs($('.tabs'), function(b){ idx = Number(b.dataset.i); step = 0; render(); });
+  $('.wk-next').addEventListener('click', function(){ if(step < list[idx].steps.length - 1){ step++; render(); } });
+  $('.wk-prev').addEventListener('click', function(){ if(step > 0){ step--; render(); } });
+  $('.wk-restart').addEventListener('click', function(){ step = 0; render(); });
+  render();
+}
+each(document.querySelectorAll('[data-worked]'), buildWorked);
+
+/* =========================================================
+   practice
+   ========================================================= */
+var pScore = Score(el('p-score'));
+var pKind = 'prefix', P = null, MAXF = 6;
+
+function pNew(){
+  var kind = pKind === 'mix' ? pick(KINDS) : pKind;
+  P = makeProblem(kind, P);
+  P.scored = false; P.done = false; P.bchain = [];
+  el('p-prob').innerHTML = P.text;
+  el('p-in').value = '';
+  el('p-unit').textContent = P.toS;
+  hideFb(el('p-fb'));
+  sRender();
+}
+function givenPart(p, cu){
+  if(p.start.den.length) return F(p.gstr, p.start.num[0], '1', p.start.den[0], { xt:cu.num[0].x, xb:cu.den[0].x });
+  return Q(p.gstr, uDisp(p.start.num[0], p.gstr), cu.num[0].x);
+}
+function solutionFL(p){
+  var cu = cancelChain(p.start, p.chain), parts = [givenPart(p, cu)];
+  p.chain.forEach(function(f, i){ parts.push(TIMES, factorHTML(f, { xt:cu.tops[i].x, xb:cu.bots[i].x })); });
+  parts.push(OPEQ, A(p.fm.html, p.toS));
+  return FL(parts);
+}
+function chainText(fs){ return fs.map(fracText).join(' × '); }
+function sfReason(p){
+  var s = 'The given value, ' + p.gstr + ' ' + uDisp(p.fromS, p.gstr) + ', has ' + p.gsf + ' sig figs';
+  p.limits.forEach(function(f){
+    s += f.eq.dens ? '; the density, ' + f.eq.disp + ' g/' + f.eq.big + ', has ' + f.eq.sf : '; ' + eqText(f.eq) + ' has ' + f.eq.sf;
+  });
+  s += '.';
+  if(p.chain.length > p.limits.length) s += ' The other factor' + (p.chain.length - p.limits.length > 1 ? 's are' : ' is') + ' exact, so ' + (p.chain.length - p.limits.length > 1 ? 'they don’t' : 'it doesn’t') + ' count.';
+  s += ' Round to ' + p.sf + ': <b>' + p.fm.html + ' ' + p.toS + '</b>.';
+  if(/\.$/.test(p.fm.text)) s += ' The decimal point at the end shows that the last zero counts.';
+  return s;
+}
+function hint(p, res){
+  var ch = p.chain, f, O, i;
+  switch(res.code){
+    case 'unreadable': return 'Type a number, like <kbd>0.0250</kbd> or <kbd>3450</kbd>. For a very large or small number you can type <kbd>4.75e-6</kbd>.';
+    case 'same': return '<b>The number hasn’t changed.</b> When the unit changes, the number has to change too. Multiply by a conversion factor' + (ch.length === 1 ? ': ' + fracText(ch[0]) + '.' : '.');
+    case 'flip':
+      f = ch[res.i];
+      if(f.eq.dens) return '<b>The density is upside down.</b> You have ' + f.b[1] + ', so ' + f.b[1] + ' goes on the bottom: use ' + fracText(f) + ', not ' + flipText(f) + '. ' +
+        (f.t[1] === 'g' ? 'Volume to mass means multiplying by the density.' : 'Mass to volume means dividing by the density.');
+      return '<b>A factor is upside down.</b> Use ' + fracText(f) + ', not ' + flipText(f) + '. ' +
+        (f.side === 'bot' ? 'This factor changes the bottom of the rate, so the unit you have there (' + f.t[1] + ') goes on <i>top</i> to cancel.' : 'The unit you have (' + uDisp(f.b[1], 2) + ') goes on the bottom so it cancels.') +
+        ' An upside-down factor makes the answer wrong by that factor twice, which is why yours is so far off.';
+    case 'notPow':
+      f = ch[res.i];
+      var e = f.eq, lin = EQT[e.linEq], times = [];
+      for(i = 0; i < e.pw; i++) times.push(fmtFactor(e.lin));
+      return '<b>' + (e.pw === 2 ? 'Square' : 'Cube') + ' the factor.</b> ' + eqText(lin) + ', but 1 ' + e.big + ' = ' + times.join(' × ') + ' = ' + eqVal(e) + ' ' + e.small + '. Use ' + fracText(f) + '.';
+    case 'omit':
+      O = []; for(i = 0; i < ch.length; i++) if(res.mask & (1 << i)) O.push(i);
+      var sides = function(s){ return ch.filter(function(c){ return c.side === s; }).length; };
+      var allOf = function(s){ return O.every(function(j){ return ch[j].side === s; }) && O.length === sides(s); };
+      var ofs = O.map(function(j){ return ch[j]; });
+      if(p.start.den.length && allOf('bot')) return '<b>You converted the top but not the bottom.</b> Your answer is still per ' + USING[p.start.den[0]] + '. Multiply by ' + chainText(ofs) + ' so ' + p.start.den[0] + ' cancels too.';
+      if(p.start.den.length && allOf('top')) return '<b>You converted the time but not the top unit.</b> Multiply by ' + chainText(ofs) + ' too.';
+      if(O[O.length - 1] === ch.length - 1 && O.length === ch.length - O[0]) return '<b>That’s the answer in ' + p.after[O[0] - 1] + ', partway there.</b> Keep going: multiply by ' + chainText(ofs) + ' to get to ' + p.toS + '.';
+      return '<b>A step is missing.</b> It looks like you left out ' + chainText(ofs) + '.';
+    case 'flipAll': return '<b>Every factor is upside down.</b> Put the unit you have on the bottom of each factor so it cancels. Try building the setup below.';
+    case 'pow10':
+      var k = Math.abs(res.k), big = k <= 9 ? group(String(Math.pow(10, k))) : '10' + supHTML(k);
+      var eqs = ch.filter(function(c){ return !c.eq.dens && !c.eq.eng && !c.eq.time && c.eq.n !== 1; }).map(function(c){ return eqText(c.eq); });
+      return '<b>Check your powers of ten.</b> The digits look right, but your answer is ' + big + ' times too ' + (res.k > 0 ? 'big' : 'small') + '.' +
+        (eqs.length ? ' Check ' + (eqs.length > 1 ? 'each equality' : 'the equality') + ': ' + eqs.join(' and ') + '.' : '') +
+        (p.start.den.length || p.kind === 'density' ? '' : ' Sense check: ' + (p.answer > p.given ? 'the new unit is smaller, so the number should get bigger.' : 'the new unit is bigger, so the number should get smaller.'));
+    case 'midRound': return '<b>Close, but it looks like you rounded partway through.</b> Keep every digit in your calculator until the last step, then round once.';
+  }
+  switch(p.kind){
+    case 'prefix': return '<b>Not quite.</b> Count the steps between the two units on the staircase, or multiply by ' + fracText(ch[0]) + '.';
+    case 'multi': return '<b>Not quite.</b> Go one step at a time' + (ch[0].eq.metric ? ', through the base unit' : '') + '. Try building the setup below.';
+    case 'english': return '<b>Not quite.</b> Use the given equality, set up so ' + uDisp(p.fromS, 2) + ' cancels. Try building the setup below.';
+    case 'rates': return '<b>Not quite.</b> Convert the top unit and the bottom unit one at a time. Try building the setup below.';
+    case 'powers': return '<b>Not quite.</b> Squared units need a squared factor and cubed units need a cubed one. Try building the setup below.';
+    default: return '<b>Not quite.</b> Use the density as a conversion factor, with the unit you have on the bottom. Try building the setup below.';
+  }
+}
+function pCheck(){
+  if(!P || P.done) return;
+  var raw = el('p-in').value, fb = el('p-fb');
+  if(!raw.trim()){ setFb(fb, 'hint', 'Type your answer first.'); return; }
+  var got = parseNum(raw), res = judge(P, got);
+  if(res.code === 'unreadable'){ setFb(fb, 'hint', hint(P, res)); return; }
+  if(!P.scored){ P.scored = true; pScore.add(res.ok); }
+  if(res.ok){
+    P.done = true;
+    var note = '';
+    if(res.sfOff) note = '<span class="sfnote">Your value is right; now check the sig figs. ' + sfReason(P) + '</span>';
+    else if(res.digitOff) note = '<span class="sfnote">Close enough to count, but the correctly rounded answer is <b>' + P.fm.html + ' ' + P.toS + '</b>. If you rounded partway through, keep every digit until the last step.</span>';
+    setFb(fb, 'good', '<b>Correct: ' + P.fm.html + ' ' + P.toS + '.</b>' + solutionFL(P) + note);
+    return;
+  }
+  setFb(fb, 'bad', hint(P, res));
+}
+function pShow(){
+  if(!P) return;
+  if(!P.scored){ P.scored = true; pScore.add(false); }
+  P.done = true;
+  el('p-in').value = P.fm.text;
+  setFb(el('p-fb'), 'hint', '<b>Answer: ' + P.fm.html + ' ' + P.toS + '.</b>' + solutionFL(P) + '<span class="sfnote">' + sfReason(P) + '</span>');
+}
+el('p-check').addEventListener('click', pCheck);
+el('p-show').addEventListener('click', pShow);
+el('p-new').addEventListener('click', pNew);
+el('p-in').addEventListener('keydown', function(e){ if(e.key === 'Enter') pCheck(); });
+tabs(el('p-tabs'), function(b){ pKind = b.dataset.k; P = null; pNew(); });
+
+/* ---- build the setup ---- */
+function stripPow(u){ return u.replace(/[²³]/g, ''); }
+function sRender(){
+  if(!P) return;
+  var chain = P.bchain.map(function(i){ return P.opts[i]; });
+  var cu = cancelChain(P.start, chain), parts = [givenPart(P, cu)];
+  chain.forEach(function(f, i){ parts.push(TIMES, factorHTML(f, { xt:cu.tops[i].x, xb:cu.bots[i].x })); });
+  var msg, kind = 'hint', mis = null;
+  cu.leftN.forEach(function(a){ cu.leftD.forEach(function(b){ if(!mis && a !== b && stripPow(a) === stripPow(b)) mis = [a, b]; }); });
+  var here = unitStr(cu.leftN, cu.leftD);
+  if(!chain.length){
+    msg = 'You have <b>' + P.fromS + '</b> and want <b>' + P.toS + '</b>. ' + (P.start.den.length
+      ? 'Pick a factor with <b>' + P.start.num[0] + '</b> on the bottom, or one with <b>' + P.start.den[0] + '</b> on top.'
+      : 'Pick a factor with <b>' + uDisp(P.fromS, 2) + '</b> on the bottom.');
+  } else if(sameUnits(cu.leftN, P.target.num) && sameUnits(cu.leftD, P.target.den)){
+    parts.push(OPEQ, '<span class="ph">? ' + U(P.toS) + '</span>');
+    msg = '<b>The units work.</b> Everything cancels except <b>' + P.toS + '</b>, the unit you want. Now multiply by the numbers on top and divide by the numbers on the bottom.';
+    kind = 'good';
+  } else if(mis){
+    msg = '<b>' + mis[0] + ' and ' + mis[1] + ' are different units, so they can’t cancel.</b> A ' + (/³/.test(mis[0] + mis[1]) ? 'cubed unit needs a cubed' : 'squared unit needs a squared') + ' factor. Undo and pick a different one.';
+    kind = 'bad';
+  } else if(cu.leftN.length === P.target.num.length && cu.leftD.length === P.target.den.length){
+    msg = 'You’re at <b>' + here + '</b>. ' + (chain.length >= MAXF ? 'That’s a lot of factors. Undo and try a shorter route.' : 'Add another factor to get to <b>' + P.toS + '</b>.');
+  } else {
+    msg = '<b>These units don’t cancel.</b> You’d end up with ' + cu.leftN.join(' · ') + (cu.leftD.length ? ' / ' + cu.leftD.join(' · ') : '') + ', which isn’t the unit you want. Undo and flip that factor.';
+    kind = 'bad';
+  }
+  el('s-chain').innerHTML = FL(parts);
+  el('s-opts').innerHTML = P.opts.map(function(f, i){
+    return '<button type="button" class="fopt" data-i="' + i + '" aria-label="Multiply by ' + f.tvs + ' ' + f.t[1] + ' per ' + f.bvs + ' ' + f.b[1] + '"' + (chain.length >= MAXF ? ' disabled' : '') +
+      '><span class="frac"><span>' + f.tvs + ' ' + uDisp(f.t[1], f.tvs) + '</span><span>' + f.bvs + ' ' + uDisp(f.b[1], f.bvs) + '</span></span></button>';
+  }).join('');
+  each(el('s-opts').querySelectorAll('.fopt'), function(b){
+    b.addEventListener('click', function(){ if(P.bchain.length < MAXF){ P.bchain.push(Number(b.dataset.i)); sRender(); } });
+  });
+  setFb(el('s-msg'), kind, msg);
+  el('s-undo').disabled = !chain.length;
+  el('s-clear').disabled = !chain.length;
+}
+el('s-undo').addEventListener('click', function(){ P.bchain.pop(); sRender(); });
+el('s-clear').addEventListener('click', function(){ P.bchain = []; sRender(); });
+
+/* =========================================================
+   quiz
+   ========================================================= */
+var QUIZ = [
+  { stem:'Which equality is correct?',
+    opts:['1 m = 1000 cm','1 m = 100 cm','1 cm = 100 m','1 m = 10 cm'],
+    ans:1,
+    why:'Centi means one hundredth, so 100 cm make 1 m. It’s <i>milli</i>meters that come 1000 to a meter.' },
+  { stem:'How many micrograms are in 1 gram?',
+    opts:['1000','1,000,000','1,000,000,000','0.000001'],
+    ans:1,
+    why:'Micro means one millionth (10<sup>−6</sup>), so 1 g = 1,000,000 μg. 1000 would be milligrams, and 1,000,000,000 would be nanograms.' },
+  { stem:'You want to convert 4.25 km to meters. Which conversion factor do you multiply by?',
+    opts:['(1 km / 1000 m)','(1000 m / 1 km)','(100 m / 1 km)','(1 m / 1000 km)'],
+    ans:1,
+    why:'The unit you have, km, goes on the bottom so it cancels: 4.25 km × (1000 m / 1 km) = 4250 m. (100 m / 1 km) is a false equality, and (1 m / 1000 km) is backwards.' },
+  { stem:'What is 25.0 mm in meters?',
+    opts:['25,000 m','2.50 m','0.250 m','0.0250 m'],
+    ans:3,
+    why:'1 m = 1000 mm, so 25.0 mm × (1 m / 1000 mm) = 0.0250 m. A meter is bigger, so the number gets smaller: the decimal point moves 3 places left.' },
+  { stem:'To change milligrams to micrograms on the metric staircase, you move the decimal point…',
+    opts:['1 place to the left','1 place to the right','3 places to the right','6 places to the right'],
+    ans:2,
+    why:'Micro is below milli, so micrograms are smaller: move right. From milli (10<sup>−3</sup>) to micro (10<sup>−6</sup>) is 3 steps, counting the two gray ones, so 1 mg = 1000 μg.' },
+  { stem:'How many cubic centimeters are in 1 m³?',
+    opts:['100 cm³','1000 cm³','10,000 cm³','1,000,000 cm³'],
+    ans:3,
+    why:'1 m³ is a cube 100 cm on each side: 100 × 100 × 100 = 1,000,000 cm³. 10,000 is the number of square centimeters in a square meter.' },
+  { stem:'A car travels at 90.0 km/h. What is its speed in meters per second?',
+    opts:['25.0 m/s','1.50 m/s','324 m/s','90,000 m/s'],
+    ans:0,
+    why:'90.0 km/h × (1000 m / 1 km) × (1 h / 60 min) × (1 min / 60 s) = 25.0 m/s. 90,000 converts only the top. 1.50 only changes hours to minutes. 324 has the factors upside down.' },
+  { stem:'Which conversion factor limits the number of significant figures in your answer?',
+    opts:['1 km = 1000 m','1 min = 60 s','1 in = 2.54 cm','1 qt = 0.946 L'],
+    ans:3,
+    why:'0.946 is rounded to 3 sig figs, so it counts like a measurement. The other three are exact by definition, so they never limit your answer.' },
+  { stem:'A bag of flour weighs 5.00 lb. What is its mass in kilograms? (1 lb = 453.6 g)',
+    opts:['11.0 kg','2268 kg','2.268 kg','2.27 kg'],
+    ans:3,
+    why:'5.00 lb × (453.6 g / 1 lb) × (1 kg / 1000 g) = 2.268 kg, which rounds to 2.27 kg because 5.00 has 3 sig figs. 2268 skips the g → kg step, and 11.0 uses the factor upside down.' },
+  { stem:'Ethanol has a density of 0.789 g/mL. What volume do 50.0 g of ethanol take up?',
+    opts:['39.5 mL','63.4 mL','0.0158 mL','634 mL'],
+    ans:1,
+    why:'Mass to volume, so grams go on the bottom: 50.0 g × (1 mL / 0.789 g) = 63.4 mL. 39.5 multiplies by the density instead. Sense check: ethanol is less dense than water, so 50.0 g takes up more than 50.0 mL.' }
+];
+(function buildQuiz(){
+  var host = el('quiz'), html = '';
+  QUIZ.forEach(function(q, qi){
+    html += '<div class="q"><p class="stem">' + (qi + 1) + '. ' + q.stem + '</p><div class="opts" id="q' + qi + '">';
+    q.opts.forEach(function(o, oi){ html += '<button type="button" class="opt" data-q="' + qi + '" data-o="' + oi + '">' + o + '</button>'; });
+    html += '</div><div class="fb" id="qfb' + qi + '" aria-live="polite"></div></div>';
+  });
+  host.innerHTML = html;
+  each(host.querySelectorAll('.opt'), function(b){
+    b.addEventListener('click', function(){
+      var qi = Number(b.dataset.q), oi = Number(b.dataset.o), q = QUIZ[qi];
+      each(el('q' + qi).querySelectorAll('.opt'), function(other, i){
+        other.disabled = true;
+        if(i === q.ans) other.classList.add('reveal');
+      });
+      b.classList.add(oi === q.ans ? 'picked-yes' : 'picked-no');
+      setFb(el('qfb' + qi), oi === q.ans ? 'good' : 'bad', '<b>' + (oi === q.ans ? 'Yes.' : 'Not this one.') + '</b> ' + q.why);
+    });
+  });
+})();
+
+/* boot */
+el('st-val').value = '2.5';
+stFill();
+stReset();
+cubeRender(3);
+pNew();
+</script>
+</body>
+</html>
