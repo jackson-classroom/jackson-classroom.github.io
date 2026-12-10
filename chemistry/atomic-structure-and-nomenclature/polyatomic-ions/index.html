@@ -184,7 +184,7 @@ table.ions td.nm{font-weight:500}
 .lad{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:start;margin-top:14px}
 .rungs{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .rungs li{margin:0}
-.rung{width:100%;display:flex;justify-content:space-between;gap:10px;align-items:baseline;background:#fff;color:var(--ink);border:1px solid var(--line);font-family:var(--body);font-size:15.5px;text-align:left;padding:9px 12px;letter-spacing:0}
+.rung{width:100%;min-width:0;flex-wrap:wrap;display:flex;justify-content:space-between;gap:10px;align-items:baseline;background:#fff;color:var(--ink);border:1px solid var(--line);font-family:var(--body);font-size:15.5px;text-align:left;padding:9px 12px;letter-spacing:0}
 .rung:hover{background:#F2F8F8;color:var(--ink);border-color:var(--water)}
 .rung .f{font-size:14px;color:var(--ink2)}
 .rung[aria-current="true"],.rung[aria-current="true"]:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -250,7 +250,7 @@ table.ac tr.tot td{font-weight:600;border-top:2px solid var(--line);border-botto
 
 @media (max-width:700px){
   .lad{grid-template-columns:1fr}
-  .rungs{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .rungs{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:600px){
   body{font-size:16px}
@@ -2055,46 +2055,46 @@ el('p-listbtn').addEventListener('click', function(){
    9. quiz
    ========================================================= */
 var QUIZ = [
-  { stem:'What makes an ion polyatomic?',
-    opts:['Its charge is bigger than 1+ or 1−','It’s a group of atoms bonded together that carries one overall charge','It contains more than one element','It’s made of a metal and a nonmetal'],
+  { stem:"What makes an ion polyatomic?",
+    opts:["Its charge is bigger than 1+ or 1−","It’s a group of atoms bonded together that carries one overall charge","It contains more than one element","It’s made of a metal and a nonmetal"],
     ans:1,
-    why:'A polyatomic ion is a group of bonded atoms with one charge for the whole group. A big charge alone doesn’t count: N<sup>3−</sup> is one atom. And peroxide, O<sub>2</sub><sup>2−</sup>, is polyatomic even though it has only one element.' },
-  { stem:'Which is the correct formula for calcium hydroxide?',
-    opts:['CaOH<sub>2</sub>','Ca(OH)<sub>2</sub>','CaOH','Ca<sub>2</sub>OH'],
-    ans:1,
-    why:'Ca<sup>2+</sup> needs two OH<sup>−</sup> ions. Two of a polyatomic ion means parentheses: Ca(OH)<sub>2</sub>. CaOH<sub>2</sub> would mean 1 O and 2 H. CaOH leaves the charges unbalanced, 2+ against 1−.' },
-  { stem:'What is the name of NaNO<sub>2</sub>?',
-    opts:['sodium nitrate','sodium nitrite','sodium nitride','sodium nitrogen dioxide'],
-    ans:1,
-    why:'NO<sub>2</sub><sup>−</sup> is nitrite, the -ite ion with one fewer oxygen than nitrate, NO<sub>3</sub><sup>−</sup>. Nitride is N<sup>3−</sup>, a single nitrogen atom. Ionic names never use prefixes like di-.' },
-  { stem:'Chlorate is ClO<sub>3</sub><sup>−</sup>. What is perchlorate?',
-    opts:['ClO<sub>2</sub><sup>−</sup>','ClO<sub>4</sub><sup>−</sup>','ClO<sub>4</sub><sup>2−</sup>','ClO<sup>−</sup>'],
-    ans:1,
-    why:'per- means one more oxygen than the -ate ion, and the charge doesn’t change: ClO<sub>4</sub><sup>−</sup>. ClO<sub>2</sub><sup>−</sup> is chlorite and ClO<sup>−</sup> is hypochlorite.' },
-  { stem:'What is the name of Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>?',
-    opts:['iron(II) sulfate','iron(III) sulfate','iron sulfate','iron(III) sulfide'],
-    ans:1,
-    why:'Three sulfates carry 3 × (2−) = 6−. Two iron ions share 6+, so each is Fe<sup>3+</sup>: iron(III). The 2 in Fe<sub>2</sub> is a count, not the charge. Iron needs a numeral, and sulfide would be S<sup>2−</sup>.' },
-  { stem:'How many oxygen atoms are in Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>?',
-    opts:['4','7','12','17'],
+    why:"A polyatomic ion is a group of bonded atoms with one charge for the whole group. A big charge alone doesn’t count: N<sup>3−</sup> is one atom. And peroxide, O<sub>2</sub><sup>2−</sup>, is polyatomic even though it has only one element." },
+  { stem:"Which is the correct formula for calcium hydroxide?",
+    opts:["CaOH<sub>2</sub>","CaOH","Ca(OH)<sub>2</sub>","Ca<sub>2</sub>OH"],
     ans:2,
-    why:'The 3 after the parentheses multiplies everything inside: 4 × 3 = 12 O. 4 forgets the 3, 7 adds instead of multiplying, and 17 is every atom: 2 Al + 3 S + 12 O.' },
-  { stem:'Which compound’s formula has no parentheses?',
-    opts:['magnesium nitrate','ammonium chloride','ammonium sulfate','aluminum hydroxide'],
+    why:"Ca<sup>2+</sup> needs two OH<sup>−</sup> ions. Two of a polyatomic ion means parentheses: Ca(OH)<sub>2</sub>. CaOH<sub>2</sub> would mean 1 O and 2 H. CaOH leaves the charges unbalanced, 2+ against 1−." },
+  { stem:"What is the name of NaNO<sub>2</sub>?",
+    opts:["sodium nitrite","sodium nitrate","sodium nitride","sodium nitrogen dioxide"],
+    ans:0,
+    why:"NO<sub>2</sub><sup>−</sup> is nitrite, the -ite ion with one fewer oxygen than nitrate, NO<sub>3</sub><sup>−</sup>. Nitride is N<sup>3−</sup>, a single nitrogen atom. Ionic names never use prefixes like di-." },
+  { stem:"Chlorate is ClO<sub>3</sub><sup>−</sup>. What is perchlorate?",
+    opts:["ClO<sub>2</sub><sup>−</sup>","ClO<sub>4</sub><sup>2−</sup>","ClO<sup>−</sup>","ClO<sub>4</sub><sup>−</sup>"],
+    ans:3,
+    why:"per- means one more oxygen than the -ate ion, and the charge doesn’t change: ClO<sub>4</sub><sup>−</sup>. ClO<sub>2</sub><sup>−</sup> is chlorite and ClO<sup>−</sup> is hypochlorite." },
+  { stem:"What is the name of Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>?",
+    opts:["iron(II) sulfate","iron(III) sulfate","iron sulfate","iron(III) sulfide"],
     ans:1,
-    why:'NH<sub>4</sub><sup>+</sup> and Cl<sup>−</sup> cancel one to one, so there’s only one ammonium: NH<sub>4</sub>Cl. The others need two or more of a polyatomic ion: Mg(NO<sub>3</sub>)<sub>2</sub>, (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>, Al(OH)<sub>3</sub>.' },
-  { stem:'Carbonate is CO<sub>3</sub><sup>2−</sup>. What is bicarbonate?',
-    opts:['HCO<sub>3</sub><sup>2−</sup>','HCO<sub>3</sub><sup>−</sup>','H<sub>2</sub>CO<sub>3</sub>','CO<sub>3</sub><sup>−</sup>'],
-    ans:1,
-    why:'bi- means one H<sup>+</sup> was added. Its 1+ raises the charge by one, so 2− becomes 1−: HCO<sub>3</sub><sup>−</sup>.' },
-  { stem:'What is the formula for ammonium phosphate?',
-    opts:['NH<sub>4</sub>PO<sub>4</sub>','(NH<sub>4</sub>)<sub>3</sub>PO<sub>4</sub>','NH<sub>43</sub>PO<sub>4</sub>','(NH<sub>4</sub>)<sub>3</sub>(PO<sub>4</sub>)'],
-    ans:1,
-    why:'PO<sub>4</sub><sup>3−</sup> needs three NH<sub>4</sub><sup>+</sup> ions, so ammonium goes in parentheses: (NH<sub>4</sub>)<sub>3</sub>PO<sub>4</sub>. There’s only one phosphate, so it gets no parentheses.' },
-  { stem:'Calcium ions, Ca<sup>2+</sup>, combine with sulfate ions, SO<sub>4</sub><sup>2−</sup>. What is the formula?',
-    opts:['Ca<sub>2</sub>(SO<sub>4</sub>)<sub>2</sub>','CaSO<sub>4</sub>','Ca(SO<sub>4</sub>)<sub>2</sub>','CaS'],
-    ans:1,
-    why:'2+ and 2− already cancel one to one. Criss-crossing gives Ca<sub>2</sub>(SO<sub>4</sub>)<sub>2</sub>, which reduces to CaSO<sub>4</sub>. Ca(SO<sub>4</sub>)<sub>2</sub> has too much negative charge, and CaS is calcium sulfide.' }
+    why:"Three sulfates carry 3 × (2−) = 6−. Two iron ions share 6+, so each is Fe<sup>3+</sup>: iron(III). The 2 in Fe<sub>2</sub> is a count, not the charge. Iron needs a numeral, and sulfide would be S<sup>2−</sup>." },
+  { stem:"How many oxygen atoms are in Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>?",
+    opts:["4","7","12","17"],
+    ans:2,
+    why:"The 3 after the parentheses multiplies everything inside: 4 × 3 = 12 O. 4 forgets the 3, 7 adds instead of multiplying, and 17 is every atom: 2 Al + 3 S + 12 O." },
+  { stem:"Which compound’s formula has no parentheses?",
+    opts:["magnesium nitrate","ammonium sulfate","aluminum hydroxide","ammonium chloride"],
+    ans:3,
+    why:"NH<sub>4</sub><sup>+</sup> and Cl<sup>−</sup> cancel one to one, so there’s only one ammonium: NH<sub>4</sub>Cl. The others need two or more of a polyatomic ion: Mg(NO<sub>3</sub>)<sub>2</sub>, (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>, Al(OH)<sub>3</sub>." },
+  { stem:"Carbonate is CO<sub>3</sub><sup>2−</sup>. What is bicarbonate?",
+    opts:["HCO<sub>3</sub><sup>−</sup>","HCO<sub>3</sub><sup>2−</sup>","H<sub>2</sub>CO<sub>3</sub>","CO<sub>3</sub><sup>−</sup>"],
+    ans:0,
+    why:"bi- means one H<sup>+</sup> was added. Its 1+ raises the charge by one, so 2− becomes 1−: HCO<sub>3</sub><sup>−</sup>." },
+  { stem:"What is the formula for ammonium phosphate?",
+    opts:["NH<sub>4</sub>PO<sub>4</sub>","NH<sub>43</sub>PO<sub>4</sub>","(NH<sub>4</sub>)<sub>3</sub>PO<sub>4</sub>","(NH<sub>4</sub>)<sub>3</sub>(PO<sub>4</sub>)"],
+    ans:2,
+    why:"PO<sub>4</sub><sup>3−</sup> needs three NH<sub>4</sub><sup>+</sup> ions, so ammonium goes in parentheses: (NH<sub>4</sub>)<sub>3</sub>PO<sub>4</sub>. There’s only one phosphate, so it gets no parentheses." },
+  { stem:"Calcium ions, Ca<sup>2+</sup>, combine with sulfate ions, SO<sub>4</sub><sup>2−</sup>. What is the formula?",
+    opts:["Ca<sub>2</sub>(SO<sub>4</sub>)<sub>2</sub>","Ca(SO<sub>4</sub>)<sub>2</sub>","CaS","CaSO<sub>4</sub>"],
+    ans:3,
+    why:"2+ and 2− already cancel one to one. Criss-crossing gives Ca<sub>2</sub>(SO<sub>4</sub>)<sub>2</sub>, which reduces to CaSO<sub>4</sub>. Ca(SO<sub>4</sub>)<sub>2</sub> has too much negative charge, and CaS is calcium sulfide." }
 ];
 (function buildQuiz(){
   var host = el('quiz'), html = '';

@@ -160,7 +160,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
 .chart .bl{font-size:12px;fill:#131E1D;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
 .chart .bv{font-size:11.5px;fill:#3B4A48;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
 .chart .avl{font-size:12px;fill:#131E1D;font-weight:500;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
-.chart .sm{font-size:10px;fill:#5F6D6B}
+.chart .sm{font-size:11px;fill:#5F6D6B}
 .panel{background:#fff;border:1px solid var(--line-soft);border-radius:3px;margin-top:12px;padding:6px 4px}
 .panel svg{max-width:500px;margin:0 auto}
 .readrows{display:grid;gap:2px;margin:10px 0 0}
@@ -222,6 +222,9 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
 .tt tfoot td{border-bottom:none;border-top:2px solid var(--ink)}
 .tt input[type=text]{font-size:16px;padding:5px 7px;width:5.2em}
 .tt input.wide{width:6.2em}
+.tt td.md{line-height:1.35}
+.tt td.md span{color:var(--mute)}
+.tt th{white-space:normal}
 .tt input.ok-in{border-color:var(--ok);background:var(--ok-bg)}
 .tt input.no-in{border-color:var(--no);background:var(--no-bg)}
 
@@ -265,8 +268,11 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
   .mmt{font-size:13.5px}
   .mmt th{font-size:10.5px;letter-spacing:.05em}
   .tt td,.tt th{padding:6px 4px}
-  .tt input[type=text]{width:4.6em;padding:5px 5px}
-  .tt input.wide{width:5.4em}
+  .tt{font-size:14px}
+  .tt th{font-size:10.5px;letter-spacing:.04em}
+  .tt td,.tt th{padding:6px 3px}
+  .tt input[type=text]{width:4.3em;padding:5px 4px;font-size:15px}
+  .tt input.wide{width:5em}
   .eqs{font-size:14.5px;padding:8px 8px}
   .pt-detail{grid-template-columns:1fr}
 }
@@ -910,6 +916,8 @@ function judgeAbund(p, g){
 }
 function judgeMiss(p, g){
   var key = p.answer, v = g.v, dp = g.dp, U = p.isos[p.unk];
+  /* a bare mass number is a guess, not a calculation, even when it happens to land within the tolerance */
+  if(dp === 0 && v === U.A) return { ok:false, code:'massnum', noScore:near(v, key, TOL_MASS) };
   if(near(v, key, TOL_MASS)) return { ok:true, code:'ok' };
   var M = function(c){ return dp >= 2 ? near(v, c, TOL_MASS) : Math.abs(rnd(c, dp) - v) < 1e-9; };
   if(v <= 0) return { ok:false, code:'neg' };
@@ -990,13 +998,18 @@ function solMissLines(p, setupOnly){
   L.push(lbl('Let m = mass of ' + nm(p, u, true)));
   L.push(p.avgs + ' = ' + I.map(function(i, k){ return k === u ? 'm(' + i.ds + ')' : i.ms + '(' + i.ds + ')'; }).join(' + '));
   if(setupOnly) return L;
-  var kp = [], ks = 0;
-  I.forEach(function(i, k){ if(k !== u){ var x = rnd(i.m * i.p / 100, 4); kp.push(fx(x, 4)); ks += x; } });
+  var kp, ks, d;
+  /* show 4 decimals, or more if rounding the known part to 4 would change the rounded answer */
+  for(d = 4; d <= 8; d++){
+    kp = []; ks = 0;
+    I.forEach(function(i, k){ if(k !== u){ var x = rnd(i.m * i.p / 100, d); kp.push(fx(x, d)); ks += x; } });
+    if(fx(rnd(p.avg - ks, d) / U.p * 100, 2) === fx(p.answer, 2)) break;
+  }
   L.push(p.avgs + ' = ' + kp.join(' + ') + ' + ' + U.ds + 'm');
-  if(kp.length > 1) L.push(p.avgs + ' = ' + fx(ks, 4) + ' + ' + U.ds + 'm');
-  L.push(p.avgs + ' − ' + fx(ks, 4) + ' = ' + U.ds + 'm');
-  L.push(fx(p.avg - ks, 4) + ' = ' + U.ds + 'm');
-  L.push('m = ' + fx(p.avg - ks, 4) + ' ÷ ' + U.ds + ' = ' + ans(fx(p.answer, 2) + ' amu'));
+  if(kp.length > 1) L.push(p.avgs + ' = ' + fx(ks, d) + ' + ' + U.ds + 'm');
+  L.push(p.avgs + ' − ' + fx(ks, d) + ' = ' + U.ds + 'm');
+  L.push(fx(p.avg - ks, d) + ' = ' + U.ds + 'm');
+  L.push('m = ' + fx(p.avg - ks, d) + ' ÷ ' + U.ds + ' = ' + ans(fx(p.answer, 2) + ' amu'));
   return L;
 }
 function solLines(p){ return p.kind === 'abund' ? solAbundLines(p) : p.kind === 'miss' ? solMissLines(p) : solAvgLines(p); }
@@ -1555,12 +1568,12 @@ function tRender(){
   var rows = '';
   P.isos.forEach(function(i, k){
     var who = nm(P, k);
-    rows += '<tr><td>' + cap(nm(P, k, true)) + '</td><td class="n">' + i.ms + '</td><td class="n">' + (k === P.rest ? 'the rest' : i.ps + '%') + '</td>' +
+    rows += '<tr><td>' + cap(nm(P, k, true)) + '</td><td class="n md">' + i.ms + '<br><span>' + (k === P.rest ? 'the rest' : i.ps + '%') + '</span></td>' +
       '<td><input type="text" data-k="' + k + '" data-c="d" autocomplete="off" spellcheck="false" inputmode="decimal" aria-label="Decimal abundance of ' + who + '"></td>' +
       '<td><input type="text" class="wide" data-k="' + k + '" data-c="x" autocomplete="off" spellcheck="false" inputmode="decimal" aria-label="Mass times decimal for ' + who + '"></td></tr>';
   });
-  el('t-table').innerHTML = '<thead><tr><th>Isotope</th><th>Mass</th><th>Abundance</th><th>Decimal</th><th>Mass × decimal</th></tr></thead><tbody>' + rows + '</tbody>' +
-    '<tfoot><tr><td colspan="4">Add the products</td><td><input type="text" class="wide" data-c="s" autocomplete="off" spellcheck="false" inputmode="decimal" aria-label="Sum of the products"></td></tr></tfoot>';
+  el('t-table').innerHTML = '<thead><tr><th>Isotope</th><th>Mass (amu), abundance</th><th>Decimal</th><th>Mass × decimal</th></tr></thead><tbody>' + rows + '</tbody>' +
+    '<tfoot><tr><td colspan="3">Add the products</td><td><input type="text" class="wide" data-c="s" autocomplete="off" spellcheck="false" inputmode="decimal" aria-label="Sum of the products"></td></tr></tfoot>';
   each(el('t-table').querySelectorAll('input'), function(inp){ inp.addEventListener('keydown', function(e){ if(e.key === 'Enter') tCheck(); }); });
   setFb(el('t-msg'), 'hint', 'Type a decimal and a product for each isotope, then the total. Press <b>Check the table</b> whenever you like.');
 }

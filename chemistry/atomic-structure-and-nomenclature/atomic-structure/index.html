@@ -319,7 +319,6 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
 .pair .and{color:var(--mute);font-size:14px;margin:0 .45em}
 .pair.m-hit{background:var(--ok-bg);border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
 .pair.m-wrong{background:var(--no-bg);border-color:var(--no);box-shadow:inset 0 0 0 1px var(--no)}
-.pair.m-miss{border-style:dashed;border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
 .pair[disabled]{opacity:1;cursor:default}
 .fb ul{margin:6px 0 0;padding-left:20px}
 .fb li{margin:4px 0}
@@ -1529,7 +1528,7 @@ function abGoalCheck(){
   var g = AB.goal;
   if(!g) return;
   var okP = AB.p === g.n.Z, okN = AB.n === g.n.N, okE = AB.e === g.n.Z, fb = el('ab-goalfb');
-  function mk(lab, ok){ return lab + ' ' + (ok ? '<b>✓</b>' : '·'); }
+  function mk(lab, ok){ return lab + ' ' + (ok ? '<b>✓</b>' : '✗'); }
   el('ab-goal').innerHTML = 'Build a neutral atom of ' + g.text + ' <span class="chk">' + [mk('protons', okP), mk('neutrons', okN), mk('electrons', okE)].join(' &nbsp; ') + '</span>';
   if(okP && okN && okE){
     if(!g.done){ g.done = true; g.built++; }
@@ -1927,7 +1926,7 @@ function checkIso(){
   each(btns, function(b){ sel.push(b.getAttribute('aria-pressed') === 'true'); });
   var res = judgeIso(P, sel), fb = el('p-fb');
   scoreOnce(res.ok);
-  isoMark(res.marks);
+  isoMark(res.marks.map(function(m){ return m === 'miss' ? 'ok' : m; }));
   if(res.ok){
     P.done = true;
     each(btns, function(b){ b.disabled = true; });
@@ -1940,7 +1939,7 @@ function checkIso(){
   });
   var missed = res.marks.filter(function(m){ return m === 'miss'; }).length;
   setFb(fb, 'bad', '<b>Not quite.</b>' + (lines.length ? '<ul>' + lines.join('') + '</ul>' : ' ') +
-    (missed ? (lines.length ? '' : '') + 'You missed ' + (missed === 1 ? 'a pair that is' : missed + ' pairs that are') + ' isotopes (outlined with a dashed border). Look for the same number of protons.' : ''));
+    (missed ? (lines.length ? 'Also, you' : 'You') + ' missed ' + (missed === 1 ? 'a pair that is' : missed + ' pairs that are') + ' isotopes. Look for the same number of protons.' : ''));
 }
 function showIso(){
   var btns = el('p-work').querySelectorAll('.pair');

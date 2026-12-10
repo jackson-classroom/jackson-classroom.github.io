@@ -285,6 +285,8 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
   th,td{padding:8px 6px}
   .wk-show{grid-template-columns:1fr;gap:2px}
   .wk-show .v{margin-bottom:6px}
+  .b-lab{font-size:16px}
+  .b-lab.big{font-size:17px}
 }
 @media (prefers-reduced-motion:no-preference){
   .fb.show{animation:pop .18s ease-out}
@@ -697,10 +699,10 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
 
   <div class="next">
     <div>
-      <div class="nt">Next: Unit 2 Practice Exam</div>
-      <p>Put the whole unit together: atoms and isotopes, Bohr diagrams, ions, and naming every kind of compound.</p>
+      <div class="nt">That’s the end of Unit 2</div>
+      <p>Go back to any topic page to review: atoms and isotopes, Bohr diagrams, ions, and naming every kind of compound.</p>
     </div>
-    <a href="/chemistry/atomic-structure-and-nomenclature/practice-exam/">Go to the practice exam &#8594;</a>
+    <a href="/chemistry/atomic-structure-and-nomenclature/">&#8592; Back to Unit 2</a>
   </div>
 </section>
 
@@ -1337,7 +1339,7 @@ var SCENES = {
       eDot('a', ringPt(O[0], O[1], 40, 45), sr[0]) + eDot('b', ringPt(Hr0[0], Hr0[1], 22, 225), sr[1]) +
       eDot('a', ringPt(O[0], O[1], 40, 135), sl[0]) + eDot('b', ringPt(Hl0[0], Hl0[1], 22, 315), sl[1]) +
       lab(240, 30, 'big', 'O atom: 2, 6', 1, 0) + lab(Hr0[0].toFixed(0), 226, '', 'H atom: 1', 1, 0) + lab(Hl0[0].toFixed(0), 226, '', 'H atom: 1', 1, 0) +
-      lab(240, 30, 'big', 'O counts 4 + 4 shared = 8', 0, 1) + lab(240, 184, 'big', 'H₂O molecule', 0, 1) + lab(240, 202, '', 'each H counts 2 shared = 2, a full first level', 0, 1);
+      lab(240, 30, 'big', 'O counts 4 + 4 shared = 8', 0, 1) + lab(240, 184, 'big', 'H₂O molecule', 0, 1) + lab(240, 202, '', 'each H counts 2 shared: full', 0, 1);
     return svgWrap('0 0 480 236', 'Bohr diagrams of an oxygen atom and two hydrogen atoms', out);
   }
 };

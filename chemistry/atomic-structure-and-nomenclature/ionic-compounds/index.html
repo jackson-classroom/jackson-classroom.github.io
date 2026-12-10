@@ -241,6 +241,8 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
   .sig-fig{max-width:250px;margin:0 auto}
   .field label{min-width:auto;flex:1 1 100%}
   .it-row{grid-template-columns:1fr;gap:8px}
+  #bt-read div{flex-wrap:wrap;gap:0 12px}
+  #bt-read div span:last-child{margin-left:auto}
   .cbar{grid-template-columns:5.6em minmax(0,1fr) 2.6em;gap:8px;font-size:13px}
   .itile{width:46px;height:46px}
   .itile b{font-size:17px}
@@ -1047,9 +1049,9 @@ function rdAnalyze(raw){
    ========================================================= */
 var BT_CY = 84, BT_R = [20, 33, 46, 59];
 var BT = [
-  { tab:'Na + Cl', w:420,
-    atoms:[ { s:'Na', z:11, sh:[2,8,1], x:125, metal:true, q:1, name:'sodium', ion:'sodium ion' },
-            { s:'Cl', z:17, sh:[2,8,7], x:295, q:-1, name:'chlorine', ion:'chloride ion' } ],
+  { tab:'Na + Cl', w:340,
+    atoms:[ { s:'Na', z:11, sh:[2,8,1], x:85, metal:true, q:1, name:'sodium', ion:'sodium ion' },
+            { s:'Cl', z:17, sh:[2,8,7], x:255, q:-1, name:'chlorine', ion:'chloride ion' } ],
     moves:[ { f:0, fa:0, t:1, ta:180 } ],
     eq:'<span class="ic c">Na<sup>+</sup></span> + <span class="ic a">Cl<sup>−</sup></span>', formula:'NaCl', fname:'sodium chloride', sum:'(1+) + (1−) = 0',
     text:[
@@ -1057,9 +1059,9 @@ var BT = [
       '<b>The electron moves.</b> Sodium gives up its one outer electron, and chlorine takes it into the empty spot in its outer shell. The metal loses; the nonmetal gains.',
       '<b>Now they’re ions.</b> Sodium has 11 protons but only 10 electrons, so it’s <b>Na<sup>+</sup></b>. Its outer shell is gone, and the full shell of 8 underneath is now its outer shell. Chlorine has 17 protons and 18 electrons, so it’s <b>Cl<sup>−</sup></b>, the chloride ion.',
       '<b>Opposites attract.</b> The pull between Na<sup>+</sup> and Cl<sup>−</sup> is the ionic bond. One Na<sup>+</sup> cancels one Cl<sup>−</sup>, so the formula is <b>NaCl</b>: sodium chloride.' ] },
-  { tab:'Mg + O', w:420,
-    atoms:[ { s:'Mg', z:12, sh:[2,8,2], x:125, metal:true, q:2, name:'magnesium', ion:'magnesium ion' },
-            { s:'O', z:8, sh:[2,6], x:292, q:-2, name:'oxygen', ion:'oxide ion' } ],
+  { tab:'Mg + O', w:340,
+    atoms:[ { s:'Mg', z:12, sh:[2,8,2], x:85, metal:true, q:2, name:'magnesium', ion:'magnesium ion' },
+            { s:'O', z:8, sh:[2,6], x:252, q:-2, name:'oxygen', ion:'oxide ion' } ],
     moves:[ { f:0, fa:-22.5, t:1, ta:202.5 }, { f:0, fa:22.5, t:1, ta:157.5 } ],
     eq:'<span class="ic c">Mg<sup>2+</sup></span> + <span class="ic a">O<sup>2−</sup></span>', formula:'MgO', fname:'magnesium oxide', sum:'(2+) + (2−) = 0',
     text:[
@@ -1095,7 +1097,7 @@ function btPt(a, shell, ang){ var t = ang * Math.PI / 180, r = BT_R[shell]; retu
 function angEq(a, b){ var d = ((a - b) % 360 + 360) % 360; return d < 1 || d > 359; }
 function dot(p, fill, id){ return '<circle' + (id ? ' id="' + id + '"' : '') + ' cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="4.3" fill="' + fill + '"/>'; }
 function btSVG(sc, step, moving){
-  var h = '<svg viewBox="0 0 ' + sc.w + ' 176" role="img" aria-label="' +
+  var h = '<svg viewBox="0 0 ' + sc.w + ' 176" style="max-width:' + Math.round(sc.w * 1.5) + 'px;margin:0 auto" role="img" aria-label="' +
     (step >= 2 ? 'Bohr diagrams of the ions ' : 'Bohr diagrams of the atoms ') + sc.atoms.map(function(a){ return step >= 2 ? ionU(a.s, a.q) : a.s; }).join(', ') + '">';
   h += '<defs><marker id="bt-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3B4A48"/></marker></defs>';
   sc.atoms.forEach(function(a, ai){
@@ -1123,7 +1125,7 @@ function btSVG(sc, step, moving){
       }
     }
     var lab = step >= 2
-      ? '<text x="' + a.x + '" y="160" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="18" fill="' + (a.metal ? '#0B4E58' : '#6E4F18') + '">' + ionU(a.s, a.q) + '</text>'
+      ? '<text x="' + a.x + '" y="160" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="18" fill="' + (a.metal ? '#0B4E58' : '#6E4F18') + '">' + a.s + '<tspan font-size="12" dy="-8">' + chgTxt(a.q) + '</tspan></text>'
       : '<text x="' + a.x + '" y="160" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="15" fill="#3B4A48">' + a.s + ' atom</text>';
     h += lab;
   });

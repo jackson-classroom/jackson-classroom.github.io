@@ -43,12 +43,12 @@ h1 em{font-style:italic;color:var(--water-dk)}
 .sig-calc{font-family:var(--mono);font-size:13px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
 .sig-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:center}
 .sig-rows{margin-top:12px;display:grid;gap:3px}
-.sig-r{display:grid;grid-template-columns:3.4em 4.6em minmax(0,1fr) 3em;align-items:baseline;gap:8px;font-family:var(--mono);font-size:clamp(14px,2.6vw,17px);font-weight:500;font-variant-numeric:tabular-nums;border-bottom:1px dashed var(--line);padding-bottom:3px}
+.sig-r{display:grid;grid-template-columns:50px 70px minmax(0,1fr) 46px;align-items:baseline;gap:8px;font-family:var(--mono);font-size:clamp(14px,2.6vw,17px);font-weight:500;font-variant-numeric:tabular-nums;border-bottom:1px dashed var(--line);padding-bottom:3px}
 .sig-r.head{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);font-weight:400;border-bottom:none}
 .sig-r .act{font-weight:400;color:var(--ink2);font-size:.88em}
-.sig-r .q{text-align:right;color:var(--water-dk);font-weight:600}
-.sig-r .q.neg{color:var(--no)}
-.sig-r .q.zero{color:var(--mute)}
+.sig-r .qv{text-align:right;color:var(--water-dk);font-weight:600}
+.sig-r .qv.neg{color:var(--no)}
+.sig-r .qv.zero{color:var(--mute)}
 .sig-r.dim{color:var(--mute)}
 .sig-note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin-top:14px}
 .sig-note b{color:var(--water-dk);font-weight:600}
@@ -169,6 +169,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
 .readrows div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:4px 0;font-size:15.5px}
 .readrows div span:first-child{color:var(--ink2)}
 .readrows div span:last-child{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.im .readrows div span:last-child,.ic .readrows div span:last-child{white-space:nowrap}
 .readrows div.hl span:last-child{color:var(--water-dk);font-weight:600}
 
 /* nuclear notation: mass number over atomic number, in front of the symbol */
@@ -392,14 +393,14 @@ sup.ma{margin-right:.06em}
         <div class="sig-calc">Group → charge</div>
         <div class="sig-rows">
           <div class="sig-r head"><span>Group</span><span>Valence</span><span>To fill the outer level</span><span style="text-align:right">Ion</span></div>
-          <div class="sig-r"><span>1</span><span>1</span><span class="act">loses 1</span><span class="q">1+</span></div>
-          <div class="sig-r"><span>2</span><span>2</span><span class="act">loses 2</span><span class="q">2+</span></div>
-          <div class="sig-r"><span>13</span><span>3</span><span class="act">loses 3</span><span class="q">3+</span></div>
-          <div class="sig-r dim"><span>14</span><span>4</span><span class="act">usually shares</span><span class="q zero">none</span></div>
-          <div class="sig-r"><span>15</span><span>5</span><span class="act">gains 3</span><span class="q neg">3−</span></div>
-          <div class="sig-r"><span>16</span><span>6</span><span class="act">gains 2</span><span class="q neg">2−</span></div>
-          <div class="sig-r"><span>17</span><span>7</span><span class="act">gains 1</span><span class="q neg">1−</span></div>
-          <div class="sig-r"><span>18</span><span>8</span><span class="act">already full</span><span class="q zero">0</span></div>
+          <div class="sig-r"><span>1</span><span>1</span><span class="act">loses 1</span><span class="qv">1+</span></div>
+          <div class="sig-r"><span>2</span><span>2</span><span class="act">loses 2</span><span class="qv">2+</span></div>
+          <div class="sig-r"><span>13</span><span>3</span><span class="act">loses 3</span><span class="qv">3+</span></div>
+          <div class="sig-r dim"><span>14</span><span>4</span><span class="act">usually shares</span><span class="qv zero">none</span></div>
+          <div class="sig-r"><span>15</span><span>5</span><span class="act">gains 3</span><span class="qv neg">3−</span></div>
+          <div class="sig-r"><span>16</span><span>6</span><span class="act">gains 2</span><span class="qv neg">2−</span></div>
+          <div class="sig-r"><span>17</span><span>7</span><span class="act">gains 1</span><span class="qv neg">1−</span></div>
+          <div class="sig-r"><span>18</span><span>8</span><span class="act">already full</span><span class="qv zero">0</span></div>
         </div>
         <div class="sig-note">Metals <b>lose</b> electrons and become positive. Nonmetals <b>gain</b> electrons and become negative.</div>
       </div>
