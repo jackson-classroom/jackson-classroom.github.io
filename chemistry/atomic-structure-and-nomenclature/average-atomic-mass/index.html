@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Average Atomic Mass — Weighted Averages of Isotopes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#131E1D; --ink2:#3B4A48; --mute:#5F6D6B;
+  --wash:#E3E9E8; --card:#FBFCFB; --line:#C9D3D1; --line-soft:#E0E7E6;
+  --water:#12727F; --water-dk:#0B4E58; --water-lite:#BFDEE2;
+  --brass:#9A6E22; --brass-lite:#F5E9CF;
+  --ok:#26694A; --ok-bg:#E4F0E8;
+  --no:#A93A2A; --no-bg:#F7E6E2;
+  --lcd:#1E2B29; --lcd-ink:#BFEFD0;
+  --i0:#00849C; --i1:#B5782A; --i2:#7B4FA0;
+  --display:"Instrument Serif",Georgia,serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wash);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+sup,sub{line-height:0;font-size:.72em}
+
+.bar{position:sticky;top:0;z-index:50;background:rgba(227,233,232,.93);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:880px;margin:0 auto;padding:10px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.bar-title{font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.bar-sub{font-family:var(--mono);font-size:11.5px;color:var(--mute);letter-spacing:.02em}
+
+header.hero{padding:64px 0 44px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--water-dk)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(42px,7.4vw,74px);line-height:1;margin:16px 0 0;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--water-dk)}
+.lede{font-size:clamp(18px,2.3vw,21px);max-width:47ch;color:var(--ink2);margin:20px 0 0}
+
+/* hero signature: chlorine's two isotopes and their average */
+.sig-readout{margin:38px 0 0;padding:24px 26px;background:var(--card);border:1px solid var(--line);border-radius:4px}
+.sig-calc{font-family:var(--mono);font-size:13px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.sig-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:center}
+.sig-rows{margin-top:12px;display:grid;gap:4px}
+.sig-r{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.75fr);align-items:baseline;gap:10px;font-family:var(--mono);font-size:clamp(14px,2.4vw,19px);font-weight:500;font-variant-numeric:tabular-nums;border-bottom:1px dashed var(--line);padding-bottom:3px}
+.sig-r span:not(:first-child){text-align:right;white-space:nowrap}
+.sig-r span:first-child{white-space:nowrap}
+.sig-r.head{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);font-weight:400;border-bottom:none}
+.sig-r.hl{color:var(--water-dk)}
+.sig-note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin-top:14px}
+.sig-note b{color:var(--water-dk);font-weight:600}
+.sig-cap{font-size:13.5px;line-height:1.45;color:var(--mute);margin:8px 0 0}
+.sw{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:0;flex:none}
+
+.jump{display:flex;gap:8px;flex-wrap:wrap;padding:0 0 8px}
+.jump a{font-family:var(--mono);font-size:12px;text-decoration:none;color:var(--ink2);border:1px solid var(--line);background:var(--card);border-radius:3px;padding:5px 10px}
+.jump a:hover{border-color:var(--water);color:var(--water-dk)}
+
+section{padding:44px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.tasktag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--water-dk);background:var(--water-lite);border-radius:2px;padding:3px 7px;white-space:nowrap}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,4.4vw,40px);line-height:1.08;margin:0;letter-spacing:-.01em}
+h3{font-family:var(--body);font-weight:600;font-size:17px;margin:26px 0 8px}
+h3[id]{scroll-margin-top:64px}
+p{margin:14px 0}
+ul,ol{margin:14px 0;padding-left:22px}
+li{margin:7px 0}
+a{color:var(--water-dk)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--brass);background:var(--brass-lite);padding:14px 18px;border-radius:0 3px 3px 0;margin:22px 0;font-size:16px}
+.note b{font-weight:600}
+.rulebox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin:24px 0}
+.rulebox.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.rulebox.one{grid-template-columns:minmax(0,1fr)}
+.rulecard{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--water);border-radius:0 4px 4px 0;padding:18px 20px;min-width:0}
+.rulecard .op{font-family:var(--display);font-size:30px;line-height:1.05;color:var(--water-dk)}
+.rulecard h4{font-family:var(--body);font-size:15.5px;font-weight:600;margin:8px 0 6px}
+.rulecard p{margin:0;font-size:15.5px;color:var(--ink2)}
+.rulecard .ex{font-family:var(--mono);font-size:13.5px;color:var(--water-dk);margin-top:8px}
+.rulecard.miss{border-left-color:var(--no)}
+.rulecard.miss h4{margin-top:0}
+.rulecard .wrong{font-family:var(--mono);font-size:14.5px;color:var(--mute);text-decoration:line-through;text-decoration-color:var(--no);text-decoration-thickness:2px;margin:6px 0}
+.rulecard .right{font-family:var(--mono);font-size:14.5px;color:var(--ok);margin:6px 0}
+.formula{font-family:var(--mono);font-size:clamp(15px,2.4vw,18px);color:var(--water-dk);background:#fff;border:1px solid var(--line-soft);border-radius:3px;padding:12px 14px;margin-top:6px;line-height:1.7}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px;margin:24px 0}
+.card-label{font-family:var(--mono);font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--mute);margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.score{font-family:var(--mono);font-size:12px;color:var(--mute);margin-left:auto;text-transform:none;letter-spacing:0}
+.smallprint{font-size:14.5px;color:var(--mute)}
+.setup{font-size:15px;color:var(--ink2);margin:0 0 14px}
+
+button{font-family:var(--mono);font-size:13px;letter-spacing:.03em;cursor:pointer;background:var(--ink);color:#F6F8F7;border:1px solid var(--ink);border-radius:3px;padding:9px 15px}
+button:hover{background:var(--water-dk);border-color:var(--water-dk)}
+button.ghost{background:transparent;color:var(--ink2);border-color:var(--line)}
+button.ghost:hover{background:var(--line-soft);color:var(--ink);border-color:var(--water)}
+button[disabled]{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2.5px solid var(--water);outline-offset:2px}
+button.small{font-size:12px;padding:6px 11px}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+input[type=text]{font-family:var(--mono);font-size:19px;font-variant-numeric:tabular-nums;border:1px solid #93A5A2;border-radius:3px;padding:9px 11px;width:170px;background:#fff;color:var(--ink);box-shadow:inset 0 1px 3px rgba(19,30,29,.12)}
+input.el-in{width:210px}
+input[type=range]{width:100%;accent-color:var(--water);margin:8px 0 2px}
+.field{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:14px 0 0}
+.field label{font-size:15px;color:var(--ink2);min-width:170px}
+.field[hidden]{display:none}
+.unit-tag{font-family:var(--mono);font-size:15px;color:var(--mute)}
+
+.fb{margin-top:14px;padding:12px 15px;border-radius:3px;font-size:15.5px;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--ok-bg);border-left:3px solid var(--ok);color:#1B4E36}
+.fb.bad{background:var(--no-bg);border-left:3px solid var(--no);color:#7E2A1D}
+.fb.hint{background:var(--line-soft);border-left:3px solid var(--water);color:var(--ink2)}
+.fb b{font-weight:600}
+.fb kbd,.typing-tip kbd{font-family:var(--mono);font-size:13px;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:3px;padding:1px 5px}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.tab{font-family:var(--mono);font-size:12.5px;background:transparent;color:var(--ink2);border:1px solid var(--line);border-radius:3px;padding:7px 12px}
+.tab[aria-selected="true"]{background:var(--ink);color:#F6F8F7;border-color:var(--ink)}
+
+table{border-collapse:collapse;width:100%;font-size:15px;margin:18px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line-soft)}
+th{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);font-weight:500}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.q{font-family:var(--mono);color:var(--brass);font-weight:600}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.t-yes{color:var(--ok);font-weight:600}
+.t-no{color:var(--no);font-weight:600}
+
+.q{border-top:1px solid var(--line-soft);padding:20px 0 4px}
+.q:first-of-type{border-top:none}
+.q .stem{font-weight:500;margin:0 0 12px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:11px 14px;font-family:var(--body);font-size:16px;cursor:pointer;line-height:1.45}
+.opt:hover{border-color:var(--water);background:#fff;color:var(--ink)}
+.opt.picked-yes{background:var(--ok-bg);border-color:var(--ok)}
+.opt.picked-no{background:var(--no-bg);border-color:var(--no)}
+.opt.reveal{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.opt[disabled]{cursor:default;opacity:.94}
+
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:14.5px}
+.next{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;background:var(--ink);color:#EDF2F1;border-radius:4px;padding:22px 24px;margin:34px 0 0}
+.next p{margin:0;font-size:16px;color:#C3D0CE}
+.next .nt{font-family:var(--display);font-size:26px;color:#fff;margin:0 0 4px}
+.next a{font-family:var(--mono);font-size:13px;text-decoration:none;background:#F6F8F7;color:var(--ink);border-radius:3px;padding:10px 16px;white-space:nowrap}
+.next a:hover{background:var(--water-lite)}
+
+.prob{font-size:17.5px;line-height:1.55;margin:4px 0 0}
+.prob b{font-weight:600}
+.scaf{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
+.scaf[hidden]{display:none}
+.scaf-lab{font-family:var(--mono);font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--water-dk)}
+::placeholder{font-family:var(--body);font-style:italic;font-size:14px;color:#7F8D8B;opacity:1}
+.typing-tip{font-size:14px;color:var(--mute);margin:8px 0 0}
+
+/* ---------- shared: figures, charts, readouts ---------- */
+.fig svg{display:block;width:100%;height:auto}
+.chart text{font-family:var(--mono)}
+.chart .ax{font-size:11px;fill:#5F6D6B}
+.chart .bl{font-size:12px;fill:#131E1D;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+.chart .bv{font-size:11.5px;fill:#3B4A48;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+.chart .avl{font-size:12px;fill:#131E1D;font-weight:500;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+.chart .sm{font-size:10px;fill:#5F6D6B}
+.panel{background:#fff;border:1px solid var(--line-soft);border-radius:3px;margin-top:12px;padding:6px 4px}
+.panel svg{max-width:500px;margin:0 auto}
+.readrows{display:grid;gap:2px;margin:10px 0 0}
+.readrows div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:4px 0;font-size:15.5px}
+.readrows div span:first-child{display:flex;align-items:baseline}
+.readrows div span:last-child{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.readrows div.hl span:last-child{color:var(--water-dk);font-weight:600}
+.msg{font-size:16px;margin:14px 0 0}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--ink2);margin:8px 0 0}
+.legend span{display:inline-flex;align-items:baseline}
+
+/* ---------- tile anatomy ---------- */
+.anat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center;margin:22px 0}
+.tile{position:relative;width:150px;height:172px;background:#fff;border:2px solid var(--ink);border-radius:5px;font-family:var(--body);text-align:center}
+.tile .tz{position:absolute;top:8px;left:11px;font-family:var(--mono);font-size:20px;color:var(--no);border-bottom:2px solid var(--no);line-height:1.1}
+.tile .ts{display:block;font-size:58px;font-weight:600;line-height:1;padding-top:40px}
+.tile .tn{display:block;font-size:14px;color:var(--ink2);margin-top:4px}
+.tile .tm{display:inline-block;font-family:var(--mono);font-size:19px;color:var(--ok);background:var(--ok-bg);border-radius:3px;padding:0 6px;margin-top:4px}
+.callouts{display:grid;gap:12px}
+.callout{background:var(--card);border:1px solid var(--line);border-radius:0 4px 4px 0;padding:12px 16px;font-size:15.5px}
+.callout.zno{border-left:3px solid var(--no)}
+.callout.zok{border-left:3px solid var(--ok)}
+.callout b{font-weight:600}
+
+/* ---------- 100 atoms ---------- */
+.hund{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:24px;align-items:start;margin-top:14px}
+.hund-fig svg{display:block;width:100%;height:auto;max-width:290px}
+.hund-fig g{cursor:pointer}
+.hund-fig g:hover circle{stroke:#131E1D;stroke-width:1.5}
+.hund-fig .dn{font-family:var(--mono);font-size:8.5px;font-weight:600;fill:#fff;text-anchor:middle;pointer-events:none}
+.sl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:10px;font-size:15px}
+.sl label,.sl>span:first-child{color:var(--ink2);display:flex;align-items:baseline}
+.slv{font-family:var(--mono);font-weight:600;color:var(--ink);white-space:nowrap}
+
+/* ---------- equations ---------- */
+.eqs{font-family:var(--mono);font-size:16px;font-variant-numeric:tabular-nums;background:#fff;border:1px solid var(--line-soft);border-radius:3px;padding:10px 12px;margin-top:12px;line-height:1.75}
+.eqs>div{padding:1px 6px 1px 1.7em;text-indent:-1.2em;border-radius:3px}
+.eqs>div.new{background:var(--brass-lite)}
+.eqs .ans{color:var(--ok);font-weight:600}
+.eqs .lbl{font-family:var(--body);color:var(--mute);font-size:14.5px}
+.fb .eqs{font-size:15px;margin:10px 0 4px}
+.eqs[hidden]{display:none}
+
+/* ---------- worked examples ---------- */
+.wk-q{font-size:17px;margin:4px 0 0}
+.wk-text{min-height:4.4em}
+.wk-count{font-family:var(--mono);font-size:12px;color:var(--mute);margin-left:auto}
+.mmt{margin:14px 0 0}
+.mmt td,.mmt th{padding:8px 10px}
+.mmt td.new{background:var(--brass-lite)}
+.mmt tfoot td{border-bottom:none;border-top:2px solid var(--ink);font-weight:600}
+.mmt tfoot tr+tr td{border-top:1px solid var(--line-soft)}
+.mmt tfoot td.n{color:var(--ok)}
+.dt{margin:14px 0 4px;font-size:15.5px;max-width:520px}
+
+/* ---------- practice scaffolds ---------- */
+.tt{margin:10px 0 0;font-size:15px}
+.tt td{padding:6px 7px;white-space:nowrap}
+.tt tfoot td{border-bottom:none;border-top:2px solid var(--ink)}
+.tt input[type=text]{font-size:16px;padding:5px 7px;width:5.2em}
+.tt input.wide{width:6.2em}
+.tt input.ok-in{border-color:var(--ok);background:var(--ok-bg)}
+.tt input.no-in{border-color:var(--no);background:var(--no-bg)}
+
+/* ---------- periodic table ---------- */
+.pt-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;margin-top:6px}
+.pt{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));grid-template-rows:repeat(7,auto) 10px auto auto;gap:2px;min-width:640px}
+.pt .el{font-family:var(--mono);padding:3px 0 2px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:2px;text-align:center;line-height:1.15;letter-spacing:0;min-width:0}
+.pt .el:hover{border-color:var(--water);background:#F2F8F8;color:var(--ink)}
+.pt .el .z{display:block;font-size:8.5px;color:var(--mute)}
+.pt .el .s{display:block;font-family:var(--body);font-weight:600;font-size:13.5px}
+.pt .el .m{display:block;font-size:8.5px;color:var(--ink2)}
+.pt .el.rad{background:#EEF2F1}
+.pt .el.rad .s{color:var(--ink2)}
+.pt .el.on,.pt .el.on:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.pt .el.on .z,.pt .el.on .m{color:var(--lcd-ink)}
+.pt .gap{font-family:var(--mono);font-size:9px;color:var(--mute);display:flex;align-items:center;justify-content:center;border:1px dashed var(--line);border-radius:2px;text-align:center;line-height:1.1}
+.pt-detail{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
+.pt-detail .tile{width:118px;height:136px}
+.pt-detail .tile .ts{font-size:44px;padding-top:32px}
+.pt-detail .tile .tz{font-size:16px;color:var(--ink2);border-bottom:none}
+.pt-detail .tile .tm{font-size:16px}
+.pt-facts{font-size:15.5px;min-width:0}
+.pt-facts .mm{font-family:var(--mono);font-size:clamp(22px,4vw,28px);font-weight:500;color:var(--ok)}
+.pt-facts p{margin:6px 0}
+
+@media (max-width:700px){
+  .hund{grid-template-columns:1fr}
+  .hund-fig svg{margin:0 auto}
+}
+@media (max-width:640px){
+  .anat{grid-template-columns:1fr;justify-items:start}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .card{padding:16px}
+  .sig-readout{padding:20px 16px}
+  .sig-grid{grid-template-columns:1fr}
+  .sig-fig{max-width:300px;margin:0 auto;width:100%}
+  .field label{min-width:auto;flex:1 1 100%}
+  .mmt td,.mmt th{padding:7px 5px}
+  .mmt{font-size:13.5px}
+  .mmt th{font-size:10.5px;letter-spacing:.05em}
+  .tt td,.tt th{padding:6px 4px}
+  .tt input[type=text]{width:4.6em;padding:5px 5px}
+  .tt input.wide{width:5.4em}
+  .eqs{font-size:14.5px;padding:8px 8px}
+  .pt-detail{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){
+  .fb.show{animation:pop .18s ease-out}
+  @keyframes pop{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+
+<nav class="bar">
+  <div class="bar-in">
+    <span class="bar-title">Average Atomic Mass</span>
+    <span class="bar-sub">Isotopes and the amu · weighted averages · working backward</span>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Unit 2 · Average atomic mass</div>
+  <h1>Every atomic mass is an <em>average</em>.</h1>
+  <p class="lede">Chlorine’s mass on the periodic table is 35.45 amu, but not a single chlorine atom has that mass. Chlorine is a mix of two isotopes, chlorine-35 and chlorine-37. The periodic table lists their <b>average</b>, weighted by how common each one is.</p>
+
+  <div class="sig-readout">
+    <div class="sig-grid">
+      <div>
+        <div class="sig-calc">Chlorine in nature</div>
+        <div class="sig-rows">
+          <div class="sig-r head"><span>Isotope</span><span>Mass</span><span>Abundance</span></div>
+          <div class="sig-r"><span><i class="sw" style="background:var(--i0)"></i>Chlorine-35</span><span>34.969 amu</span><span>75.78%</span></div>
+          <div class="sig-r"><span><i class="sw" style="background:var(--i1)"></i>Chlorine-37</span><span>36.966 amu</span><span>24.22%</span></div>
+          <div class="sig-r hl"><span>Average</span><span>35.45 amu</span><span></span></div>
+        </div>
+        <div class="sig-note">35.45 is the <b>weighted average</b> of both isotopes. It sits closer to chlorine-35 because about 3 out of every 4 chlorine atoms are chlorine-35.</div>
+      </div>
+      <div class="sig-fig">
+        <div class="fig chart" id="hero-fig"></div>
+        <p class="sig-cap">Percent abundance of each chlorine isotope, placed at its mass. The dashed line marks the average.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Jump to a section">
+  <a href="#why">Why the decimals?</a>
+  <a href="#amu">The amu</a>
+  <a href="#weighted">Weighted averages</a>
+  <a href="#method">The method</a>
+  <a href="#sense">Sense check</a>
+  <a href="#backward">Working backward</a>
+  <a href="#watch">Watch-outs</a>
+  <a href="#practice">Practice</a>
+  <a href="#check">Check yourself</a>
+</nav>
+
+<!-- ============ WHY ============ -->
+<section id="why">
+  <div class="sec-head"><span class="tasktag">The idea</span><h2>Why atomic masses have decimals</h2></div>
+  <p>On the last page you met <b>isotopes</b>: atoms of the same element with different numbers of neutrons. Every chlorine atom has 17 protons. Some have 18 neutrons and some have 20, so their mass numbers are 35 and 37. They’re called chlorine-35 and chlorine-37.</p>
+  <p>Chlorine atoms anywhere, in pool water or in a pinch of table salt, are a mix of both. About 3 out of every 4 are chlorine-35. So the number on the periodic table can’t describe one atom. It describes the whole mix.</p>
+  <div class="rulebox">
+    <div class="rulecard"><div class="op">isotopes</div><h4>Same element, different mass</h4><p>Same number of protons, different number of neutrons. Chlorine-35 and chlorine-37 are both chlorine.</p></div>
+    <div class="rulecard"><div class="op">% abundance</div><h4>How common each isotope is</h4><p>The percent of an element’s atoms that are one isotope. Chlorine is 75.78% chlorine-35 and 24.22% chlorine-37.</p></div>
+    <div class="rulecard"><div class="op">35.45 amu</div><h4>Average atomic mass</h4><p>The weighted average mass of all the isotopes. It’s the number with decimals on the periodic table.</p></div>
+  </div>
+
+  <div class="anat">
+    <div class="tile" role="img" aria-label="Periodic table tile for chlorine: atomic number 17, symbol Cl, average atomic mass 35.45">
+      <span class="tz">17</span><span class="ts">Cl</span><span class="tn">Chlorine</span><span class="tm">35.45</span>
+    </div>
+    <div class="callouts">
+      <div class="callout zno"><b>17 is the atomic number.</b> Every chlorine atom has 17 protons, so it’s always a whole number.</div>
+      <div class="callout zok"><b>35.45 is the average atomic mass.</b> It averages chlorine-35 and chlorine-37, so it has decimals. No single chlorine atom has a mass of 35.45 amu.</div>
+    </div>
+  </div>
+  <p class="smallprint">The mix of isotopes is almost the same in every natural sample on Earth. That’s why one number on the periodic table works for everyone’s chlorine.</p>
+
+  <h3 id="amu">The atomic mass unit</h3>
+  <p>Atoms are far too light to weigh in grams comfortably, so chemists use a tiny unit made just for them: the <b>atomic mass unit</b>, or <b>amu</b>.</p>
+  <div class="rulebox one">
+    <div class="rulecard"><div class="op">1 amu = 1/12 the mass of one carbon-12 atom</div><p style="margin-top:8px">Carbon-12 is the standard, so a carbon-12 atom is exactly 12 amu by definition. Every other atom’s mass is measured against it.</p></div>
+  </div>
+  <p>Protons and neutrons each have a mass of about 1 amu. Electrons are so light (about 0.0005 amu) that they barely count. So an isotope’s mass in amu is <b>close to its mass number</b>, but not exactly equal to it. Chlorine-35 has a mass of 34.969 amu, not 35. Explore a few elements below. Compare each isotope’s mass number (in its name) with its mass in amu.</p>
+
+  <div class="card">
+    <div class="card-label"><span>Isotope explorer</span></div>
+    <div class="tabs" role="tablist" aria-label="Element" id="ex-tabs"></div>
+    <div class="panel fig chart" id="ex-fig"></div>
+    <div class="tbl-scroll"><table id="ex-table"></table></div>
+    <p class="msg" id="ex-msg" aria-live="polite" style="margin-top:0"></p>
+  </div>
+  <div class="note"><b>Which number do you use?</b> In average atomic mass problems, use each isotope’s mass in amu (34.969), not its mass number (35). The mass number is a count of protons and neutrons, so it’s always a whole number. Using it gives an answer that is close, but wrong in the second decimal place.</div>
+  <p class="smallprint">Why isn’t chlorine-35 exactly 35 amu? The protons and neutrons in a nucleus weigh a little less together than apart, because some mass became the energy that holds the nucleus together. You won’t need to calculate this.</p>
+</section>
+
+<!-- ============ WEIGHTED ============ -->
+<section id="weighted">
+  <div class="sec-head"><span class="tasktag">Intuition</span><h2>What a weighted average is</h2></div>
+  <p>You already live with weighted averages. Say tests count for 70% of your grade and homework counts for 30%. Your test average is 80 and your homework average is 100. What’s your grade?</p>
+  <div class="rulebox two">
+    <div class="rulecard miss"><h4>Plain average: 90</h4><div class="wrong">(80 + 100) ÷ 2 = 90</div><p>This pretends tests and homework count the same. They don’t.</p></div>
+    <div class="rulecard"><h4 style="margin-top:0">Weighted average: 86</h4><div class="right">80 × 0.70 + 100 × 0.30 = 56 + 30 = 86</div><p>Tests count more, so the grade lands closer to the test score.</p></div>
+  </div>
+  <p>Atoms work the same way. The more common an isotope is, the more it counts toward the average. To see why, open a bag of exactly 100 atoms. Add up the masses of all 100, then divide by 100. Change the mix with the sliders, or click an atom to swap its isotope.</p>
+
+  <div class="card">
+    <div class="card-label"><span>A bag of 100 atoms</span></div>
+    <div class="tabs" role="tablist" aria-label="Element" id="h-tabs">
+      <button type="button" class="tab" role="tab" data-s="Cl" aria-selected="true">Chlorine</button>
+      <button type="button" class="tab" role="tab" data-s="B" aria-selected="false">Boron</button>
+      <button type="button" class="tab" role="tab" data-s="Cu" aria-selected="false">Copper</button>
+      <button type="button" class="tab" role="tab" data-s="Li" aria-selected="false">Lithium</button>
+      <button type="button" class="tab" role="tab" data-s="Mg" aria-selected="false">Magnesium (3 isotopes)</button>
+    </div>
+    <div class="hund">
+      <div>
+        <div class="hund-fig" id="h-fig"></div>
+        <p class="smallprint" style="margin:6px 0 0">Each dot is one atom, labeled with its mass number. Click a dot to swap its isotope.</p>
+      </div>
+      <div>
+        <div id="h-sliders"></div>
+        <div class="btn-row" style="margin-top:10px">
+          <button type="button" class="small" id="h-nat">Nature’s mix</button>
+          <button type="button" class="ghost small" id="h-half">Equal amounts</button>
+          <button type="button" class="ghost small" id="h-shuf">Shake the bag</button>
+        </div>
+        <div class="readrows" id="h-rows" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="eqs" id="h-eq"></div>
+    <p class="msg" id="h-msg" aria-live="polite"></p>
+  </div>
+
+  <h3>From counts to decimals</h3>
+  <p>Look at the line under the bag. Dividing the total by 100 gives the same answer as multiplying each isotope’s mass by its share of the bag: 76 atoms out of 100 is 76%, or 0.76. A real sample has an enormous number of atoms, not 100, so you use each isotope’s <b>percent abundance</b> instead of a count. The idea is the same.</p>
+</section>
+
+<!-- ============ METHOD ============ -->
+<section id="method">
+  <div class="sec-head"><span class="tasktag">The method</span><h2>Calculating average atomic mass</h2></div>
+  <p>Multiply each isotope’s mass by its abundance written as a decimal. Then add up the results.</p>
+  <div class="rulebox one">
+    <div class="rulecard">
+      <h4 style="margin-top:0">Average atomic mass</h4>
+      <div class="formula">average = (mass<sub>1</sub> × fraction<sub>1</sub>) + (mass<sub>2</sub> × fraction<sub>2</sub>) + …<br>or, for short: average = Σ (mass × fraction)</div>
+      <p style="margin-top:10px">Each fraction is a percent abundance written as a decimal. The fractions always add up to 1, because the percents add up to 100%. Σ (sigma) means “add one of these for every isotope.”</p>
+    </div>
+  </div>
+  <h3>Four steps</h3>
+  <ol>
+    <li><b>Change each percent to a decimal</b> by dividing by 100: 75.78% → 0.7578. If one abundance is “the rest,” subtract the others from 100% first.</li>
+    <li><b>Multiply</b> each isotope’s mass by its decimal.</li>
+    <li><b>Add</b> the products. Don’t divide by the number of isotopes: the decimals already did the averaging.</li>
+    <li><b>Round and check.</b> Round to two decimal places, like the periodic table. Then make sure the answer lands between the isotope masses, pulled toward the most common one.</li>
+  </ol>
+
+  <div class="card">
+    <div class="card-label"><span>Worked example</span><span class="wk-count" id="mw-count"></span></div>
+    <div class="tabs" role="tablist" aria-label="Choose a worked example" id="mw-tabs"></div>
+    <p class="wk-q" id="mw-q"></p>
+    <div class="tbl-scroll"><table class="mmt" id="mw-table"></table></div>
+    <div class="fb hint show wk-text" id="mw-text" aria-live="polite"></div>
+    <div class="btn-row">
+      <button type="button" id="mw-next">Next step</button>
+      <button type="button" class="ghost" id="mw-prev">Back</button>
+      <button type="button" class="ghost" id="mw-restart">Start over</button>
+    </div>
+  </div>
+  <div class="note"><b>Significant figures.</b> Keep every digit until the last step, then round to two decimal places in amu. That matches the periodic table and the precision of typical data, like 34.969 amu and 75.78%. If a problem gives rougher data, like 75%, your answer can’t be more precise than the data.</div>
+</section>
+
+<!-- ============ SENSE ============ -->
+<section id="sense">
+  <div class="sec-head"><span class="tasktag">Sense check</span><h2>Where the average lands</h2></div>
+  <p>Before you trust an answer, check where it lands. Picture the isotopes sitting on a seesaw at their masses, each one as heavy as it is common. The average atomic mass is the <b>balance point</b>. Slide the mix and watch the balance point move.</p>
+
+  <div class="card">
+    <div class="card-label"><span>Find the balance point</span></div>
+    <div class="tabs" role="tablist" aria-label="Element" id="b-tabs"></div>
+    <div class="panel fig chart" id="b-fig"></div>
+    <div class="sl"><label for="b-range" id="b-lab"></label><span class="slv" id="b-val"></span></div>
+    <input type="range" id="b-range" min="0" max="100" step="1">
+    <div class="btn-row" style="margin-top:6px">
+      <button type="button" class="small" id="b-nat">Nature’s mix</button>
+      <button type="button" class="ghost small" id="b-half">50 / 50</button>
+    </div>
+    <div class="eqs" id="b-eq"></div>
+    <p class="msg" id="b-msg" aria-live="polite"></p>
+  </div>
+
+  <div class="rulebox">
+    <div class="rulecard"><div class="op">between</div><h4>Always between the masses</h4><p>The average can’t be lighter than the lightest isotope or heavier than the heaviest. If yours is, something went wrong.</p></div>
+    <div class="rulecard"><div class="op">pulled</div><h4>Pulled toward the most common isotope</h4><p>With two isotopes, the average is always closer to the more common one. With more, the most common one pulls hardest.</p></div>
+    <div class="rulecard"><div class="op">halfway</div><h4>Halfway only at 50/50</h4><p>A plain average is right only when the isotopes are equally common, which almost never happens in nature.</p></div>
+  </div>
+
+  <h3>Does the rounded average name the most common isotope?</h3>
+  <p>Often, yes. Round chlorine’s 35.45 and you get 35, and chlorine-35 is the most common isotope. The trick works when one isotope clearly dominates. Check it against real elements:</p>
+  <div class="tbl-scroll">
+    <table>
+      <thead><tr><th>Element</th><th>Average</th><th>Rounds to</th><th>Most common isotope</th><th>Works?</th></tr></thead>
+      <tbody>
+        <tr><td>Lithium</td><td class="n">6.94</td><td class="n">7</td><td>lithium-7 (92.41%)</td><td class="t-yes">Yes</td></tr>
+        <tr><td>Boron</td><td class="n">10.81</td><td class="n">11</td><td>boron-11 (80.1%)</td><td class="t-yes">Yes</td></tr>
+        <tr><td>Neon</td><td class="n">20.18</td><td class="n">20</td><td>neon-20 (90.48%)</td><td class="t-yes">Yes</td></tr>
+        <tr><td>Magnesium</td><td class="n">24.31</td><td class="n">24</td><td>magnesium-24 (78.99%)</td><td class="t-yes">Yes</td></tr>
+        <tr><td>Chlorine</td><td class="n">35.45</td><td class="n">35</td><td>chlorine-35 (75.78%)</td><td class="t-yes">Yes</td></tr>
+        <tr><td>Potassium</td><td class="n">39.10</td><td class="n">39</td><td>potassium-39 (93.26%)</td><td class="t-yes">Yes</td></tr>
+        <tr><td>Rubidium</td><td class="n">85.47</td><td class="n">85</td><td>rubidium-85 (72.17%)</td><td class="t-yes">Yes</td></tr>
+        <tr><td>Copper</td><td class="n">63.55</td><td class="n">64</td><td>copper-63 (69.15%)</td><td class="t-no">No</td></tr>
+        <tr><td>Gallium</td><td class="n">69.72</td><td class="n">70</td><td>gallium-69 (60.11%)</td><td class="t-no">No</td></tr>
+        <tr><td>Bromine</td><td class="n">79.90</td><td class="n">80</td><td>bromine-79 (50.69%)</td><td class="t-no">No</td></tr>
+        <tr><td>Silver</td><td class="n">107.87</td><td class="n">108</td><td>silver-107 (51.84%)</td><td class="t-no">No</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>When two isotopes are both common, the average lands between them, and rounding can point to a mass number that doesn’t exist in nature. There’s no natural copper-64, gallium-70, bromine-80 or silver-108. Use the trick as a quick sense check, not as a rule.</p>
+</section>
+
+<!-- ============ BACKWARD ============ -->
+<section id="backward">
+  <div class="sec-head"><span class="tasktag">Honors</span><h2>Working backward</h2></div>
+  <p>The same equation works in reverse. If you know the average atomic mass, you can find a missing piece: the abundances, or the mass of one isotope.</p>
+  <div class="rulebox two">
+    <div class="rulecard"><div class="op">x and 1 − x</div><h4>Missing abundances (two isotopes)</h4><p>Call one fraction x. The other is 1 − x, because the fractions add up to 1. Then solve average = mass<sub>1</sub>(x) + mass<sub>2</sub>(1 − x).</p></div>
+    <div class="rulecard"><div class="op">solve for m</div><h4>A missing mass</h4><p>Write the equation with m for the unknown mass. Multiply out the parts you know, subtract them from the average, and divide by the missing isotope’s decimal.</p></div>
+  </div>
+
+  <div class="card">
+    <div class="card-label"><span>Worked example</span><span class="wk-count" id="bw-count"></span></div>
+    <div class="tabs" role="tablist" aria-label="Choose a worked example" id="bw-tabs"></div>
+    <p class="wk-q" id="bw-q"></p>
+    <div class="eqs" id="bw-eqs"></div>
+    <div class="fb hint show wk-text" id="bw-text" aria-live="polite"></div>
+    <div class="btn-row">
+      <button type="button" id="bw-next">Next step</button>
+      <button type="button" class="ghost" id="bw-prev">Back</button>
+      <button type="button" class="ghost" id="bw-restart">Start over</button>
+    </div>
+  </div>
+  <div class="note"><b>A shortcut for two isotopes.</b> On the balance above, the average sat the same fraction of the way from the lighter mass to the heavier mass as the heavier isotope’s abundance. So the fraction of the heavier isotope = (average − lighter mass) ÷ (heavier mass − lighter mass). For Element X: (63.75 − 62.95) ÷ (64.95 − 62.95) = 0.80 ÷ 2.00 = 0.400. Same answer: 40.0% X-65.</div>
+  <p class="smallprint">Your answers can only be as precise as the average you start from. With an average rounded to two decimal places, give abundances to one decimal place and masses to two. They may differ a little from the values in data tables, and that’s fine.</p>
+</section>
+
+<!-- ============ WATCH ============ -->
+<section id="watch">
+  <div class="sec-head"><span class="tasktag">Common mistakes</span><h2>Watch-outs</h2></div>
+  <div class="rulebox">
+    <div class="rulecard miss">
+      <h4>Using the percent as a plain number</h4>
+      <p>A percent has to become a decimal first. An answer about 100 times too big is the giveaway.</p>
+      <div class="wrong">34.969 × 75.78 + 36.966 × 24.22 = 3545.27 amu</div>
+      <div class="right">34.969 × 0.7578 + 36.966 × 0.2422 = 35.45 amu</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Taking a plain average</h4>
+      <p>Adding the masses and dividing by 2 treats both isotopes as equally common. They almost never are.</p>
+      <div class="wrong">(34.969 + 36.966) ÷ 2 = 35.97 amu</div>
+      <div class="right">Weighted by abundance: 35.45 amu</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Using mass numbers</h4>
+      <p>Mass numbers are counts. Use the isotope masses in amu.</p>
+      <div class="wrong">35 × 0.7578 + 37 × 0.2422 = 35.48 amu</div>
+      <div class="right">34.969 × 0.7578 + 36.966 × 0.2422 = 35.45 amu</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Leaving out an isotope</h4>
+      <p>Every isotope counts. Here the answer is lighter than the lightest isotope, which is impossible.</p>
+      <div class="wrong">Mg: 23.985(0.7899) + 24.986(0.1000) = 21.44 amu</div>
+      <div class="right">… + 25.983(0.1101) = 24.31 amu</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Abundances that don’t add up to 100%</h4>
+      <p>Add up the percents before you start. If they don’t make 100%, an isotope is missing or a number is wrong.</p>
+      <div class="wrong">Neon: 90.48% + 9.25% = 99.73%</div>
+      <div class="right">90.48% + 0.27% + 9.25% = 100.00%</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Dividing by the number of isotopes</h4>
+      <p>The decimals already do the averaging. Just add the products.</p>
+      <div class="wrong">(26.50 + 8.95) ÷ 2 = 17.73 amu</div>
+      <div class="right">26.50 + 8.95 = 35.45 amu</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Thinking every atom has the average mass</h4>
+      <p>35.45 amu is an average of two kinds of atoms. Not one chlorine atom has that mass.</p>
+      <div class="wrong">One chlorine atom: 35.45 amu</div>
+      <div class="right">One chlorine atom: 34.969 or 36.966 amu</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Rounding too early or too far</h4>
+      <p>Keep every digit until the end. Then round to two decimal places, like the periodic table.</p>
+      <div class="wrong">26.5 + 9.0 = 35.5 amu</div>
+      <div class="right">26.4995 + 8.9532 = 35.4527 → 35.45 amu</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRACTICE ============ -->
+<section id="practice">
+  <div class="sec-head"><span class="tasktag">Practice</span><h2>Average atomic mass practice</h2></div>
+  <p>Pick a kind of problem, or mix them up. “Which element?” needs a periodic table: use your Chem Ref sheet or press <b>Periodic table</b>. Under averaging problems you can <b>build the table</b>. Under the Honors problems (abundance and missing mass) you can <b>show the setup</b>.</p>
+  <p class="smallprint">Your score counts a problem as solved when your first check is right. Using “Show answer” counts as a miss. Averages within 0.02 amu, masses within 0.03 amu and abundances within 0.3% are accepted, so small differences in rounding are fine.</p>
+
+  <div class="card">
+    <div class="card-label"><span>Generated problems</span><span class="score" id="p-score">0 of 0</span></div>
+    <div class="tabs" role="tablist" aria-label="Kind of problem" id="p-tabs">
+      <button type="button" class="tab" role="tab" data-k="avg" aria-selected="true">Find the average</button>
+      <button type="button" class="tab" role="tab" data-k="which" aria-selected="false">Which element?</button>
+      <button type="button" class="tab" role="tab" data-k="abund" aria-selected="false">Find the abundance</button>
+      <button type="button" class="tab" role="tab" data-k="miss" aria-selected="false">Find the missing mass</button>
+      <button type="button" class="tab" role="tab" data-k="mix" aria-selected="false">Mix it up</button>
+    </div>
+    <p class="prob" id="p-prob" style="margin-top:16px"></p>
+    <div class="tbl-scroll"><table class="dt" id="p-data"></table></div>
+    <div class="field">
+      <label for="p-in" id="p-label">Average atomic mass</label>
+      <input type="text" id="p-in" autocomplete="off" spellcheck="false" inputmode="decimal" placeholder="Type a number">
+      <span class="unit-tag" id="p-unit">amu</span>
+    </div>
+    <div class="field" id="p-el-row" hidden>
+      <label for="p-el">Element</label>
+      <input type="text" id="p-el" class="el-in" autocomplete="off" spellcheck="false" placeholder="Type a symbol or name">
+    </div>
+    <p class="typing-tip" id="p-tip"></p>
+    <div class="btn-row">
+      <button type="button" id="p-check">Check</button>
+      <button type="button" class="ghost" id="p-show">Show answer</button>
+      <button type="button" class="ghost" id="p-new">New problem</button>
+      <button type="button" class="ghost" id="p-ptbtn" aria-expanded="false">Periodic table</button>
+    </div>
+    <div class="fb" id="p-fb" aria-live="polite"></div>
+    <div id="p-pt" hidden style="margin-top:14px"></div>
+
+    <div class="scaf" id="t-wrap" hidden>
+      <div class="scaf-lab">Build the table</div>
+      <p class="setup" style="margin-top:6px">Fill in each decimal and each product, then add the products. The table checks each box. Rounding the total is up to you.</p>
+      <div class="tbl-scroll"><table class="tt" id="t-table"></table></div>
+      <div class="btn-row" style="margin-top:10px">
+        <button type="button" class="ghost small" id="t-check">Check the table</button>
+        <button type="button" class="ghost small" id="t-clear">Clear</button>
+      </div>
+      <div class="fb hint show" id="t-msg" aria-live="polite"></div>
+    </div>
+
+    <div class="scaf" id="e-wrap" hidden>
+      <div class="scaf-lab">Set up the equation</div>
+      <p class="setup" style="margin-top:6px">Stuck? See the equation with the numbers plugged in. Solving it is up to you, and it doesn’t count against your score.</p>
+      <div class="btn-row" style="margin-top:6px"><button type="button" class="ghost small" id="e-show" aria-expanded="false">Show the setup</button></div>
+      <div class="eqs" id="e-box" hidden></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHECK ============ -->
+<section id="check">
+  <div class="sec-head"><h2>Check yourself</h2></div>
+  <p>Ten questions on isotopes, the amu, average atomic mass and working backward.</p>
+  <div class="card" id="quiz"></div>
+
+  <div class="next">
+    <div>
+      <div class="nt">Next: Electrons and the Bohr Model</div>
+      <p>Place electrons in energy levels and draw Bohr models of the first 20 elements.</p>
+    </div>
+    <a href="/chemistry/atomic-structure-and-nomenclature/bohr-model/">Go to page 3 &#8594;</a>
+  </div>
+</section>
+
+<footer>
+  <p>Isotopes, the atomic mass unit, and average atomic mass as a weighted average, including working backward to find abundances and isotope masses. Isotope masses and abundances are standard values, rounded; averages match the periodic table to two decimal places. The practice problems are generated fresh every time.</p>
+  <p><a href="/chemistry/atomic-structure-and-nomenclature/">← Unit 2 — Atomic Structure and Nomenclature</a></p>
+</footer>
+
+</div><!-- /wrap -->
+
+<script>
+/* =========================================================
+   helpers
+   ========================================================= */
+function el(id){ return document.getElementById(id); }
+function setFb(node,kind,html){ node.className = 'fb show ' + kind; node.innerHTML = html; }
+function hideFb(node){ node.className = 'fb'; }
+function Score(node){
+  var r = 0, t = 0;
+  return { add:function(ok){ t++; if(ok) r++; node.textContent = r + ' of ' + t; } };
+}
+function each(list, fn){ Array.prototype.forEach.call(list, fn); }
+function tabs(host, onPick){
+  each(host.querySelectorAll('.tab'), function(b){
+    b.addEventListener('click', function(){
+      each(host.querySelectorAll('.tab'), function(o){ o.setAttribute('aria-selected', String(o === b)); });
+      onPick(b);
+    });
+  });
+}
+function tabButtons(list, sel){
+  return list.map(function(t, i){
+    return '<button type="button" class="tab" role="tab" data-i="' + i + '" aria-selected="' + (i === sel) + '">' + t + '</button>';
+  }).join('');
+}
+var ISO_COLORS = ['#00849C', '#B5782A', '#7B4FA0'];
+
+/*CORE-START*/
+/* =========================================================
+   core: elements, isotopes, numbers, problems, judging (no DOM)
+   ========================================================= */
+/* symbol, name, standard atomic weight to 2 decimals ; (n) = mass number of a long-lived isotope, no stable isotopes */
+var EL_DATA = 'H,Hydrogen,1.01;He,Helium,4.00;Li,Lithium,6.94;Be,Beryllium,9.01;B,Boron,10.81;C,Carbon,12.01;N,Nitrogen,14.01;O,Oxygen,16.00;F,Fluorine,19.00;Ne,Neon,20.18;Na,Sodium,22.99;Mg,Magnesium,24.31;Al,Aluminum,26.98;Si,Silicon,28.09;P,Phosphorus,30.97;S,Sulfur,32.06;Cl,Chlorine,35.45;Ar,Argon,39.95;K,Potassium,39.10;Ca,Calcium,40.08;Sc,Scandium,44.96;Ti,Titanium,47.87;V,Vanadium,50.94;Cr,Chromium,52.00;Mn,Manganese,54.94;Fe,Iron,55.85;Co,Cobalt,58.93;Ni,Nickel,58.69;Cu,Copper,63.55;Zn,Zinc,65.38;Ga,Gallium,69.72;Ge,Germanium,72.63;As,Arsenic,74.92;Se,Selenium,78.97;Br,Bromine,79.90;Kr,Krypton,83.80;Rb,Rubidium,85.47;Sr,Strontium,87.62;Y,Yttrium,88.91;Zr,Zirconium,91.22;Nb,Niobium,92.91;Mo,Molybdenum,95.95;Tc,Technetium,(98);Ru,Ruthenium,101.07;Rh,Rhodium,102.91;Pd,Palladium,106.42;Ag,Silver,107.87;Cd,Cadmium,112.41;In,Indium,114.82;Sn,Tin,118.71;Sb,Antimony,121.76;Te,Tellurium,127.60;I,Iodine,126.90;Xe,Xenon,131.29;Cs,Cesium,132.91;Ba,Barium,137.33;La,Lanthanum,138.91;Ce,Cerium,140.12;Pr,Praseodymium,140.91;Nd,Neodymium,144.24;Pm,Promethium,(145);Sm,Samarium,150.36;Eu,Europium,151.96;Gd,Gadolinium,157.25;Tb,Terbium,158.93;Dy,Dysprosium,162.50;Ho,Holmium,164.93;Er,Erbium,167.26;Tm,Thulium,168.93;Yb,Ytterbium,173.05;Lu,Lutetium,174.97;Hf,Hafnium,178.49;Ta,Tantalum,180.95;W,Tungsten,183.84;Re,Rhenium,186.21;Os,Osmium,190.23;Ir,Iridium,192.22;Pt,Platinum,195.08;Au,Gold,196.97;Hg,Mercury,200.59;Tl,Thallium,204.38;Pb,Lead,207.2;Bi,Bismuth,208.98;Po,Polonium,(209);At,Astatine,(210);Rn,Radon,(222);Fr,Francium,(223);Ra,Radium,(226);Ac,Actinium,(227);Th,Thorium,232.04;Pa,Protactinium,231.04;U,Uranium,238.03;Np,Neptunium,(237);Pu,Plutonium,(244);Am,Americium,(243);Cm,Curium,(247);Bk,Berkelium,(247);Cf,Californium,(251);Es,Einsteinium,(252);Fm,Fermium,(257);Md,Mendelevium,(258);No,Nobelium,(259);Lr,Lawrencium,(262);Rf,Rutherfordium,(267);Db,Dubnium,(268);Sg,Seaborgium,(269);Bh,Bohrium,(270);Hs,Hassium,(269);Mt,Meitnerium,(278);Ds,Darmstadtium,(281);Rg,Roentgenium,(282);Cn,Copernicium,(285);Nh,Nihonium,(286);Fl,Flerovium,(289);Mc,Moscovium,(290);Lv,Livermorium,(293);Ts,Tennessine,(294);Og,Oganesson,(294)';
+var ELEMENTS = EL_DATA.split(';').map(function(r, i){
+  var p = r.split(','), br = p[2].charAt(0) === '(';
+  return { sym:p[0], name:p[1], z:i + 1, ms:p[2], M:parseFloat(br ? p[2].slice(1) : p[2]), br:br };
+});
+var EL = {};
+ELEMENTS.forEach(function(e){ EL[e.sym] = e; });
+
+/* natural isotopes: [mass number, mass in amu, percent abundance], kept as strings so their decimals show as written.
+   Each list adds up to exactly 100%, and each weighted average rounds to the periodic table value above. */
+var ISO_DATA = {
+  C:  [[12, '12.000', '98.93'], [13, '13.003', '1.07']],
+  Li: [[6, '6.015', '7.59'], [7, '7.016', '92.41']],
+  B:  [[10, '10.013', '19.9'], [11, '11.009', '80.1']],
+  Ne: [[20, '19.992', '90.48'], [21, '20.994', '0.27'], [22, '21.991', '9.25']],
+  Mg: [[24, '23.985', '78.99'], [25, '24.986', '10.00'], [26, '25.983', '11.01']],
+  Si: [[28, '27.977', '92.23'], [29, '28.976', '4.68'], [30, '29.974', '3.09']],
+  Cl: [[35, '34.969', '75.78'], [37, '36.966', '24.22']],
+  K:  [[39, '38.964', '93.26'], [40, '39.964', '0.01'], [41, '40.962', '6.73']],
+  Cu: [[63, '62.930', '69.15'], [65, '64.928', '30.85']],
+  Ga: [[69, '68.926', '60.11'], [71, '70.925', '39.89']],
+  Br: [[79, '78.918', '50.69'], [81, '80.916', '49.31']],
+  Rb: [[85, '84.912', '72.17'], [87, '86.909', '27.83']],
+  Ag: [[107, '106.905', '51.84'], [109, '108.905', '48.16']],
+  Sb: [[121, '120.904', '57.21'], [123, '122.904', '42.79']]
+};
+
+function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
+function randInt(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+function shuffle(a){ for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+function sumOf(a){ return a.reduce(function(s, x){ return s + x; }, 0); }
+/* round half away from zero, safe against binary noise like 17.725 -> 17.7249999 */
+function rnd(v, d){ var f = Math.pow(10, d), s = v < 0 ? -1 : 1; return s * Math.round(Math.abs(v) * f * (1 + 1e-12)) / f; }
+function fx(v, d){ var r = rnd(v, d); if(r === 0) r = 0; return r.toFixed(d); }
+function minus(s){ return String(s).replace(/-/g, '−'); }
+function dpOf(s){ s = String(s); var i = s.indexOf('.'); return i === -1 ? 0 : s.length - i - 1; }
+/* '75.78' -> '0.7578' ; '19.9' -> '0.199' ; '24' -> '0.24' */
+function pctDec(ps){ return fx(parseFloat(ps) / 100, dpOf(ps) + 2); }
+function near(a, b, t){ return Math.abs(a - b) <= t + 1e-9; }
+function numWord(n){ return ['zero', 'one', 'two', 'three', 'four'][n]; }
+
+function isoRec(A, ms, ps){ return { A:A, ms:ms, m:parseFloat(ms), ps:ps, p:parseFloat(ps), ds:pctDec(ps) }; }
+function isosOf(sym){ return ISO_DATA[sym].map(function(r){ return isoRec(r[0], r[1], r[2]); }); }
+function wavg(I){ var s = 0; I.forEach(function(i){ s += i.m * i.p / 100; }); return s; }
+function isoLabel(sym, A, short){ return short ? sym + '-' + A : EL[sym].name.toLowerCase() + '-' + A; }
+
+/* names in problems: real 'chlorine-35' / 'Cl-35' ; made-up 'X-46' ; mystery element 'isotope 1' */
+function nm(p, k, short){
+  if(p.kind === 'which') return 'isotope ' + (k + 1);
+  if(!p.real) return p.label + '-' + p.isos[k].A;
+  return isoLabel(p.sym, p.isos[k].A, short);
+}
+function elName(p){ return p.real ? EL[p.sym].name.toLowerCase() : 'Element ' + p.label; }
+
+/* ---------- problem pools ---------- */
+/* Br is left out of averaging problems: it is so close to 50/50 that a plain average lands within 0.02 amu of the answer */
+var AVG_POOL = ['Li', 'B', 'C', 'Ne', 'Mg', 'Si', 'Cl', 'K', 'Cu', 'Ga', 'Rb', 'Ag', 'Sb'];
+var WHICH_POOL = AVG_POOL;
+var ABUND_POOL = ['Li', 'B', 'Cl', 'Cu', 'Ga', 'Br', 'Rb', 'Ag', 'Sb'];
+/* [element, index of the isotope whose mass is missing] ; the missing isotope is always at least 20% abundant */
+var MISS_LIST = [['Li', 1], ['B', 1], ['C', 0], ['Ne', 0], ['Mg', 0], ['Si', 0], ['Cl', 0], ['Cl', 1], ['K', 0], ['Cu', 0], ['Cu', 1],
+                 ['Ga', 0], ['Ga', 1], ['Br', 0], ['Br', 1], ['Rb', 0], ['Rb', 1], ['Ag', 0], ['Ag', 1], ['Sb', 0], ['Sb', 1]];
+var FICT = ['X', 'Q', 'Z', 'J'];   /* none of these is a real element symbol */
+
+/* made-up isotopes: masses with 2 decimals a little under the mass number, abundances with 2 decimals adding to 100.00% */
+function fictMassStr(A){ return fx(A - randInt(1, 9) / 100, 2); }
+function fictOK(I){
+  var key = wavg(I), n = I.length, plain = sumOf(I.map(function(i){ return i.m; })) / n;
+  if(Math.abs(plain - key) < 0.04) return false;
+  if(n === 2 && Math.abs(I[0].m * I[1].p / 100 + I[1].m * I[0].p / 100 - key) < 0.04) return false;
+  var most = 0, close = 0;
+  I.forEach(function(i, k){
+    if(i.p > I[most].p) most = k;
+    if(Math.abs(i.m - key) < Math.abs(I[close].m - key)) close = k;
+  });
+  return most === close;
+}
+function fictIsos(n){
+  for(var t = 0; t < 500; t++){
+    var A = randInt(20, 140), As = [A], P;
+    if(n === 2){
+      As.push(A + pick([1, 2, 2, 2, 3]));
+      var a = randInt(300, 1700) * 5;                      /* hundredths of a percent: 15.00% to 85.00% */
+      if(Math.abs(a - 5000) < 1000) continue;
+      P = [a, 10000 - a];
+    } else {
+      As.push(A + 1, A + 2);
+      var big = randInt(1100, 1700) * 5, small = randInt(100, (10000 - big) / 5 - 100) * 5;
+      P = shuffle([big, small, 10000 - big - small]);
+    }
+    var I = As.map(function(a2, i){ return isoRec(a2, fictMassStr(a2), (P[i] / 100).toFixed(2)); });
+    if(fictOK(I)) return I;
+  }
+  return [isoRec(46, '45.95', '62.40'), isoRec(48, '47.95', '37.60')];
+}
+
+/* ---------- problem makers ---------- */
+function makeAvg(kind){
+  var p = { kind:kind };
+  if(kind === 'which' || Math.random() < 0.5){
+    p.real = true; p.sym = pick(kind === 'which' ? WHICH_POOL : AVG_POOL); p.isos = isosOf(p.sym);
+  } else {
+    p.real = false; p.label = pick(FICT); p.isos = fictIsos(Math.random() < 0.6 ? 2 : 3);
+  }
+  if(Math.random() < 0.3){
+    var cand = [];
+    p.isos.forEach(function(i, k){ if(i.p >= 1) cand.push(k); });
+    p.rest = pick(cand);
+  }
+  p.answer = wavg(p.isos);
+  if(kind === 'which') p.answerEl = p.sym;
+  return p;
+}
+function makeAbund(){
+  var p = { kind:'abund' };
+  if(Math.random() < 0.5){
+    p.real = true; p.sym = pick(ABUND_POOL); p.isos = isosOf(p.sym);
+    p.avgs = EL[p.sym].ms;
+  } else {
+    p.real = false; p.label = pick(FICT);
+    var A = randInt(20, 140), d = pick([1, 2, 2, 2]);
+    var m1h = Math.round(A * 100) - randInt(1, 9), m2h = m1h + 100 * d;   /* hundredths of an amu */
+    var x = d === 1 ? randInt(10, 90) * 100 : randInt(20, 180) * 50;    /* hundredths of a percent */
+    if(x === 5000) x = 4000;
+    var avgh = m2h - d * x / 100;                                       /* exact, so the abundance comes out clean */
+    p.isos = [isoRec(A, (m1h / 100).toFixed(2), (x / 100).toFixed(2)), isoRec(A + d, (m2h / 100).toFixed(2), ((10000 - x) / 100).toFixed(2))];
+    p.avgs = (avgh / 100).toFixed(2);
+  }
+  p.avg = parseFloat(p.avgs);
+  p.ask = Math.random() < 0.5 ? 0 : 1;
+  var a = p.isos[0], b = p.isos[1];
+  p.f0 = (b.m - p.avg) / (b.m - a.m);
+  p.answer = 100 * (p.ask === 0 ? p.f0 : 1 - p.f0);
+  return p;
+}
+function makeMiss(){
+  var p = { kind:'miss' };
+  if(Math.random() < 0.5){
+    var c = pick(MISS_LIST);
+    p.real = true; p.sym = c[0]; p.isos = isosOf(p.sym); p.unk = c[1];
+    p.avgs = EL[p.sym].ms;
+  } else {
+    p.real = false; p.label = pick(FICT);
+    p.isos = fictIsos(Math.random() < 0.7 ? 2 : 3);
+    var cand = [];
+    p.isos.forEach(function(i, k){ if(i.p >= 20) cand.push(k); });
+    p.unk = pick(cand);
+    p.avgs = fx(wavg(p.isos), 2);
+  }
+  p.avg = parseFloat(p.avgs);
+  if(p.isos.length === 2 && Math.random() < 0.3) p.rest = randInt(0, 1);
+  var known = 0;
+  p.isos.forEach(function(i, k){ if(k !== p.unk) known += i.m * i.p / 100; });
+  p.known = known;
+  p.answer = (p.avg - known) / (p.isos[p.unk].p / 100);
+  return p;
+}
+function problemKey(p){ return p.kind + ':' + (p.real ? p.sym : p.label + p.isos[0].ms) + ':' + (p.ask != null ? p.ask : '') + (p.unk != null ? p.unk : ''); }
+function makeProblem(kind, avoid){
+  var p;
+  for(var t = 0; t < 40; t++){
+    p = kind === 'abund' ? makeAbund() : kind === 'miss' ? makeMiss() : makeAvg(kind);
+    if(problemKey(p) !== avoid) break;
+  }
+  p.key = problemKey(p);
+  return p;
+}
+
+/* ---------- reading answers ---------- */
+var TOL_AVG = 0.02, TOL_PCT = 0.3, TOL_MASS = 0.03;
+/* '35.45', '35.45 amu', '75.9%', ' 75.9 % ' -> { v, dp } or null */
+function parseNum(str){
+  var s = String(str == null ? '' : str).trim();
+  if(!s) return null;
+  s = s.replace(/[−–]/g, '-').replace(/\s+/g, '');
+  s = s.replace(/(amu|percent|%)\.?$/i, '');
+  if(/^[+-]?\d{1,3}(,\d{3})+(\.\d*)?$/.test(s)) s = s.replace(/,/g, '');
+  else s = s.replace(',', '.');
+  if(!/^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)) return null;
+  var v = parseFloat(s), i = s.indexOf('.');
+  if(!isFinite(v)) return null;
+  return { v:v, dp:i === -1 ? 0 : s.length - i - 1 };
+}
+function elFromText(t){
+  var s = String(t || '').replace(/[\s.()]+/g, '').toLowerCase();
+  if(!s) return null;
+  var alias = { aluminium:'Al', caesium:'Cs', sulphur:'S' };
+  if(alias[s]) return alias[s];
+  for(var i = 0; i < ELEMENTS.length; i++){
+    var e = ELEMENTS[i];
+    if(e.sym.toLowerCase() === s || e.name.toLowerCase() === s) return e.sym;
+  }
+  return null;
+}
+
+/* ---------- judging -> { ok, code, ... } ---------- */
+function judgeAvg(p, g){
+  var I = p.isos, n = I.length, key = p.answer, v = g.v, dp = g.dp;
+  if(near(v, key, TOL_AVG)) return { ok:true, code:'ok' };
+  /* with fewer than 2 decimals, compare against each likely mistake rounded the same way */
+  var M = function(c){ return dp >= 2 ? near(v, c, TOL_AVG) : Math.abs(rnd(c, dp) - v) < 1e-9; };
+  if(near(v / 100, key, 0.05)) return { ok:false, code:'pct' };
+  if(dp < 2 && M(key)) return { ok:false, code:'round' };
+  if(M(sumOf(I.map(function(i){ return i.m; })) / n)) return { ok:false, code:'plain' };
+  if(n === 2 && M(I[0].m * I[1].p / 100 + I[1].m * I[0].p / 100)) return { ok:false, code:'swap' };
+  if(M(sumOf(I.map(function(i){ return i.A * i.p / 100; })))) return { ok:false, code:'massnum' };
+  for(var k = 0; k < n; k++){
+    var share = I[k].m * I[k].p / 100;
+    if(share > 0.05 && M(key - share)) return { ok:false, code:'forgot', k:k };
+  }
+  if(M(key / n)) return { ok:false, code:'divn' };
+  if(v < I[0].m || v > I[n - 1].m) return { ok:false, code:'outside' };
+  if(dp < 2 && Math.abs(v - key) < Math.pow(10, -dp)) return { ok:false, code:'round' };
+  return { ok:false, code:'other' };
+}
+function judgeAbund(p, g){
+  var key = p.answer, v = g.v, other = 100 - key;
+  if(near(v, key, TOL_PCT)) return { ok:true, code:'ok' };
+  if(v > 0 && v <= 1 && near(v * 100, key, TOL_PCT)) return { ok:false, code:'decimal', noScore:true };
+  if(near(v, other, TOL_PCT) || (v > 0 && v <= 1 && near(v * 100, other, TOL_PCT))) return { ok:false, code:'other' };
+  var a = p.isos[0], b = p.isos[1], fA = (b.A - p.avg) / (b.A - a.A);
+  if(near(v, 100 * (p.ask === 0 ? fA : 1 - fA), TOL_PCT)) return { ok:false, code:'massnum' };
+  if(v < 0 || v > 100) return { ok:false, code:'range' };
+  if(Math.abs(key - 50) > 2 && near(v, 50, 0.5)) return { ok:false, code:'half' };
+  if((key - 50) * (v - 50) < 0) return { ok:false, code:'side' };
+  return { ok:false, code:'other2' };
+}
+function judgeMiss(p, g){
+  var key = p.answer, v = g.v, dp = g.dp, U = p.isos[p.unk];
+  if(near(v, key, TOL_MASS)) return { ok:true, code:'ok' };
+  var M = function(c){ return dp >= 2 ? near(v, c, TOL_MASS) : Math.abs(rnd(c, dp) - v) < 1e-9; };
+  if(v <= 0) return { ok:false, code:'neg' };
+  if(Math.abs(v - U.A) < 1e-9) return { ok:false, code:'massnum' };
+  if(dp < 2 && M(key)) return { ok:false, code:'round' };
+  if(M(p.avg - p.known)) return { ok:false, code:'contrib' };
+  if(p.isos.length === 2 && M(2 * p.avg - p.isos[1 - p.unk].m)) return { ok:false, code:'plain' };
+  if(p.isos.length === 2){
+    var heavier = key > p.avg;
+    if(heavier ? v < p.avg : v > p.avg) return { ok:false, code:'side', heavier:heavier };
+  }
+  if(dp < 2 && Math.abs(v - key) < Math.pow(10, -dp)) return { ok:false, code:'round' };
+  return { ok:false, code:'other' };
+}
+function judge(p, raw, rawEl){
+  var g = parseNum(raw);
+  if(!g) return { ok:false, code:'unreadable', noScore:true };
+  var r = p.kind === 'abund' ? judgeAbund(p, g) : p.kind === 'miss' ? judgeMiss(p, g) : judgeAvg(p, g);
+  r.got = g;
+  if(p.kind === 'which'){
+    var t = String(rawEl || '').trim(), s = t ? elFromText(t) : null;
+    r.el = s;
+    if(r.ok){
+      if(!t) return { ok:false, code:'noEl', noScore:true, got:g };
+      if(!s) return { ok:false, code:'badEl', noScore:true, got:g };
+      if(s !== p.answerEl) return { ok:false, code:'wrongEl', el:s, got:g };
+    }
+  }
+  return r;
+}
+
+/* ---------- worked solutions (HTML strings) ---------- */
+function eqsHTML(lines){ return '<div class="eqs">' + lines.map(function(l){ return '<div>' + l + '</div>'; }).join('') + '</div>'; }
+function lbl(s){ return '<span class="lbl">' + s + '</span>'; }
+function ans(s){ return '<span class="ans">' + s + '</span>'; }
+function restLine(p){
+  if(p.rest == null) return null;
+  var others = p.isos.filter(function(i, k){ return k !== p.rest; }).map(function(i){ return i.ps + '%'; });
+  return lbl(cap(nm(p, p.rest)) + ' is the rest:') + ' 100% − ' + others.join(' − ') + ' = ' + p.isos[p.rest].ps + '%';
+}
+function prodsOf(I){ return I.map(function(i){ return rnd(i.m * i.p / 100, 4); }); }
+function answerText(p){
+  if(p.kind === 'abund') return fx(p.answer, 1) + '% ' + nm(p, p.ask, true);
+  if(p.kind === 'which') return fx(p.answer, 2) + ' amu, so the element is ' + EL[p.answerEl].name.toLowerCase() + ' (' + p.answerEl + ')';
+  return fx(p.answer, 2) + ' amu';
+}
+function answerPlain(p){ return p.kind === 'abund' ? fx(p.answer, 1) : fx(p.answer, 2); }
+function solAvgLines(p){
+  var I = p.isos, pr = prodsOf(I), L = [], r = restLine(p);
+  if(r) L.push(r);
+  L.push(I.map(function(i){ return i.ms + ' × ' + i.ds; }).join(' + '));
+  L.push('= ' + pr.map(function(x){ return fx(x, 4); }).join(' + '));
+  L.push('= ' + fx(sumOf(pr), 4) + ' amu → ' + ans(fx(p.answer, 2) + ' amu'));
+  if(p.kind === 'which') L.push(lbl('On the periodic table, ' + fx(p.answer, 2) + ' amu is') + ' ' + ans(EL[p.answerEl].name.toLowerCase() + ', ' + p.answerEl));
+  return L;
+}
+function solAbundLines(p, setupOnly){
+  var a = p.isos[0], b = p.isos[1], d = Math.max(dpOf(a.ms), dpOf(p.avgs)), n0 = nm(p, 0, true), n1 = nm(p, 1, true);
+  var L = [lbl('Let x = fraction of ' + n0 + ', so 1 − x = fraction of ' + n1), p.avgs + ' = ' + a.ms + 'x + ' + b.ms + '(1 − x)'];
+  if(setupOnly) return L;
+  L.push(p.avgs + ' = ' + a.ms + 'x + ' + b.ms + ' − ' + b.ms + 'x');
+  L.push(p.avgs + ' − ' + b.ms + ' = ' + a.ms + 'x − ' + b.ms + 'x');
+  L.push(minus(fx(p.avg - b.m, d)) + ' = ' + minus(fx(a.m - b.m, d)) + 'x');
+  var l0 = n0 + ': ' + fx(100 * p.f0, 1) + '%', l1 = n1 + ': ' + fx(100 * (1 - p.f0), 1) + '%';
+  L.push('x = ' + fx(p.f0, 4) + ' → ' + (p.ask === 0 ? ans(l0) : l0));
+  L.push('1 − x = ' + fx(1 - p.f0, 4) + ' → ' + (p.ask === 1 ? ans(l1) : l1));
+  return L;
+}
+function solMissLines(p, setupOnly){
+  var I = p.isos, u = p.unk, U = I[u], L = [], r = restLine(p);
+  if(r) L.push(r);
+  L.push(lbl('Let m = mass of ' + nm(p, u, true)));
+  L.push(p.avgs + ' = ' + I.map(function(i, k){ return k === u ? 'm(' + i.ds + ')' : i.ms + '(' + i.ds + ')'; }).join(' + '));
+  if(setupOnly) return L;
+  var kp = [], ks = 0;
+  I.forEach(function(i, k){ if(k !== u){ var x = rnd(i.m * i.p / 100, 4); kp.push(fx(x, 4)); ks += x; } });
+  L.push(p.avgs + ' = ' + kp.join(' + ') + ' + ' + U.ds + 'm');
+  if(kp.length > 1) L.push(p.avgs + ' = ' + fx(ks, 4) + ' + ' + U.ds + 'm');
+  L.push(p.avgs + ' − ' + fx(ks, 4) + ' = ' + U.ds + 'm');
+  L.push(fx(p.avg - ks, 4) + ' = ' + U.ds + 'm');
+  L.push('m = ' + fx(p.avg - ks, 4) + ' ÷ ' + U.ds + ' = ' + ans(fx(p.answer, 2) + ' amu'));
+  return L;
+}
+function solLines(p){ return p.kind === 'abund' ? solAbundLines(p) : p.kind === 'miss' ? solMissLines(p) : solAvgLines(p); }
+function setupLines(p){ return p.kind === 'abund' ? solAbundLines(p, true) : solMissLines(p, true); }
+function mostIdx(I){ var m = 0; I.forEach(function(i, k){ if(i.p > I[m].p) m = k; }); return m; }
+function senseLine(p){
+  var I = p.isos, n = I.length;
+  if(p.kind === 'abund'){
+    var c = Math.abs(I[0].m - p.avg) < Math.abs(I[1].m - p.avg) ? 0 : 1, pc = c === 0 ? 100 * p.f0 : 100 * (1 - p.f0);
+    return 'Sense check: the average, ' + p.avgs + ', is closer to ' + nm(p, c) + '’s mass, so ' + nm(p, c) + ' should be the more common isotope. It is: ' + fx(pc, 1) + '%. ✓';
+  }
+  if(p.kind === 'miss'){
+    var U = I[p.unk];
+    if(n === 2){
+      var lo = Math.min(I[0].m, I[1].m, p.answer), hi = Math.max(I[0].m, I[1].m, p.answer);
+      return 'Sense check: the average lands between the two masses, ' + fx(lo, dpOf(I[1 - p.unk].ms)) + ' < ' + p.avgs + ' < ' + fx(hi, Math.max(2, dpOf(I[1 - p.unk].ms))) + ', and ' + fx(p.answer, 2) + ' is close to the mass number, ' + U.A + '. ✓';
+    }
+    return 'Sense check: ' + fx(p.answer, 2) + ' amu is close to ' + nm(p, p.unk) + '’s mass number, ' + U.A + '. ✓';
+  }
+  var most = mostIdx(I);
+  return 'Sense check: ' + fx(p.answer, 2) + ' amu is between ' + I[0].ms + ' and ' + I[n - 1].ms + ' amu, and closest to ' + nm(p, most) + ', the most common isotope. ✓';
+}
+function tableNote(p){
+  if(!p.real) return '';
+  if(p.kind === 'abund'){
+    var t = p.isos[p.ask];
+    if(Math.abs(p.answer - t.p) >= 0.05) return ' Data tables list ' + t.ps + '% for ' + nm(p, p.ask) + '. Your answer differs a little because the average, ' + p.avgs + ', is rounded.';
+  }
+  if(p.kind === 'miss'){
+    var U = p.isos[p.unk];
+    if(Math.abs(p.answer - U.m) >= 0.005) return ' Data tables list ' + U.ms + ' amu for ' + nm(p, p.unk) + '. The small difference comes from rounding the average to ' + p.avgs + ' amu.';
+  }
+  return '';
+}
+function rightText(p, r){
+  var h = '<b>Correct: ' + answerText(p) + '.</b>' + eqsHTML(solLines(p)) + senseLine(p), dp = r.got ? r.got.dp : 2;
+  if((p.kind === 'avg' || p.kind === 'which') && dp !== 2)
+    h += '<br>' + (dp > 2 ? 'Your value is right. Round it to two decimal places, like the periodic table: ' : 'Your value is close enough, but write two decimal places, like the periodic table: ') + '<b>' + fx(p.answer, 2) + ' amu</b>.';
+  if(p.kind === 'abund' && dp !== 1)
+    h += '<br>' + (dp > 1 ? 'One decimal place is enough: <b>' + fx(p.answer, 1) + '%</b>. The average was rounded to two decimal places, so more digits aren’t meaningful.' : 'Write one decimal place: <b>' + fx(p.answer, 1) + '%</b>.');
+  if(p.kind === 'miss' && dp !== 2)
+    h += '<br>Give the mass to two decimal places: <b>' + fx(p.answer, 2) + ' amu</b>.';
+  return h + tableNote(p);
+}
+function pctShown(p, k){ return k === p.rest ? 'the rest' : p.isos[k].ps + '%'; }
+function avgEq(p){
+  var a = p.isos[0], b = p.isos[1];
+  return '<span class="mono">' + p.avgs + ' = ' + a.ms + 'x + ' + b.ms + '(1 − x)</span>';
+}
+function missEq(p){
+  return '<span class="mono">' + p.avgs + ' = ' + p.isos.map(function(i, k){ return k === p.unk ? 'm(' + i.ds + ')' : i.ms + '(' + i.ds + ')'; }).join(' + ') + '</span>';
+}
+function wrongText(p, r){
+  var I = p.isos, n = I.length, k, h;
+  switch(r.code){
+    case 'unreadable': return 'Type a number, like <kbd>12.34</kbd>. You can leave off the unit.';
+    case 'noEl': return '<b>Your average looks right.</b> Now find the element with that average atomic mass on the periodic table, and type its symbol or name.';
+    case 'badEl': return 'That doesn’t look like an element. Type a symbol, like <kbd>Cu</kbd>, or a name, like <kbd>copper</kbd>.';
+    case 'decimal': return '<b>That’s the fraction, not the percent.</b> Multiply by 100 to turn it into a percent.';
+    case 'wrongEl': return '<b>Your average is right: ' + fx(p.answer, 2) + ' amu.</b> But ' + EL[r.el].name.toLowerCase() + ' (' + r.el + ') has an average atomic mass of ' + EL[r.el].ms + '. Find the element whose atomic mass is closest to ' + fx(p.answer, 2) + '.';
+  }
+  if(p.kind === 'avg' || p.kind === 'which'){
+    var shown = 0;
+    while(shown === p.rest) shown++;
+    switch(r.code){
+      case 'pct': h = '<b>That’s about 100 times too big.</b> You multiplied by the percents (like ' + I[shown].ps + ') instead of the decimals (' + I[shown].ds + '). Divide each percent by 100 first.'; break;
+      case 'round': h = '<b>Close, but you rounded too far.</b> Keep every digit until the end, then round to two decimal places, like the periodic table.'; break;
+      case 'plain': h = '<b>That’s a plain average.</b> Adding the masses and dividing by ' + n + ' treats every isotope as equally common, but they aren’t. Multiply each mass by its decimal abundance, then add.'; break;
+      case 'swap': h = '<b>The masses and percents are mixed up.</b> Each mass goes with its own isotope’s abundance: ' + I[0].ms + ' with ' + pctShown(p, 0) + ', and ' + I[1].ms + ' with ' + pctShown(p, 1) + '.'; break;
+      case 'massnum': h = '<b>Use the isotope masses, not the mass numbers.</b> Mass numbers (' + I.map(function(i){ return i.A; }).join(', ') + ') are counts of protons and neutrons. The masses in amu (' + I.map(function(i){ return i.ms; }).join(', ') + ') give the exact answer.'; break;
+      case 'forgot':
+        k = r.k;
+        h = k === p.rest
+          ? '<b>You left out ' + nm(p, k) + '.</b> Its abundance isn’t printed, but it’s the rest: 100% minus the others. Every isotope counts.'
+          : '<b>You left out ' + nm(p, k) + '.</b> The abundances you used add up to only ' + fx(100 - I[k].p, 2) + '%. Include every isotope so they add up to 100%.';
+        break;
+      case 'divn': h = '<b>Don’t divide at the end.</b> The decimals already do the averaging. Just add the products.'; break;
+      case 'outside': h = '<b>Sense check:</b> the average has to land between the lightest isotope (' + I[0].ms + ' amu) and the heaviest (' + I[n - 1].ms + ' amu). Yours is outside that range. Check that every percent became a decimal and every isotope is included.'; break;
+      default: h = '<b>Not quite.</b> Change each percent to a decimal, multiply each one by its isotope’s mass, and add.' + (p.rest != null ? ' Don’t forget the isotope that makes up the rest.' : '') + ' Try <b>Build the table</b> below.';
+    }
+    if(p.kind === 'which' && r.el === p.answerEl) h += ' <i>Your element is right, but the average has to be right too.</i>';
+    return h;
+  }
+  if(p.kind === 'abund'){
+    var n0 = nm(p, 0), n1 = nm(p, 1), c = Math.abs(I[0].m - p.avg) < Math.abs(I[1].m - p.avg) ? 0 : 1;
+    switch(r.code){
+      case 'other': return '<b>That’s the other isotope’s abundance.</b> If x is the fraction of ' + n0 + ', then ' + n1 + ' is 1 − x. The question asks for <b>' + nm(p, p.ask) + '</b>.';
+      case 'massnum': return '<b>Use the isotope masses, not the mass numbers.</b> Put ' + I[0].ms + ' and ' + I[1].ms + ' into the equation, not ' + I[0].A + ' and ' + I[1].A + '.';
+      case 'range': return '<b>A percent abundance has to be between 0 and 100.</b> Set up ' + avgEq(p) + ' and solve for x.';
+      case 'half': return '<b>50% would put the average exactly halfway</b> between ' + I[0].ms + ' and ' + I[1].ms + '. The average, ' + p.avgs + ', isn’t halfway, so the split isn’t 50/50. Solve ' + avgEq(p) + ' for x.';
+      case 'side': return '<b>Sense check:</b> the average, ' + p.avgs + ', is closer to ' + nm(p, c) + '’s mass, so ' + nm(p, c) + ' must be more than 50%' + (c === p.ask ? '.' : ', and ' + nm(p, p.ask) + ' less than 50%.') + ' Solve ' + avgEq(p) + ' for x.';
+      default: return '<b>Not quite.</b> Let x be the fraction of ' + n0 + ' and 1 − x the fraction of ' + n1 + '. Solve ' + avgEq(p) + ' for x, then turn it into a percent. Press <b>Show the setup</b> below if you’re stuck.';
+    }
+  }
+  var U = I[p.unk];
+  switch(r.code){
+    case 'neg': return '<b>A mass can’t be zero or negative.</b> Change every percent to a decimal before you multiply, and subtract the known part from the average.';
+    case 'massnum': return '<b>That’s the mass number.</b> The mass in amu is close to ' + U.A + ', but not exactly. Calculate it from the average and give two decimal places.';
+    case 'round': return '<b>Close, but you rounded too far.</b> Give the mass to two decimal places.';
+    case 'contrib': return '<b>One more step.</b> ' + fx(p.avg - p.known, 4) + ' is ' + nm(p, p.unk) + '’s share of the average: its mass times its decimal. Divide by ' + U.ds + ' to get the mass itself.';
+    case 'plain': return '<b>That treats the average as a plain average.</b> The isotopes aren’t 50/50, so the average isn’t halfway between them. Solve ' + missEq(p) + ' for m.';
+    case 'side': return '<b>Sense check:</b> ' + nm(p, p.unk) + ' is the ' + (r.heavier ? 'heavier' : 'lighter') + ' isotope, so its mass has to be ' + (r.heavier ? 'more' : 'less') + ' than the average, ' + p.avgs + ' amu.';
+    default: return '<b>Not quite.</b> ' + (p.rest === p.unk ? 'First find ' + nm(p, p.unk) + '’s abundance: it’s the rest. ' : p.rest != null ? 'First find the abundance that’s “the rest.” ' : '') + 'Then solve ' + missEq(p) + ' for m: multiply out the part you know, subtract it from ' + p.avgs + ', and divide by ' + U.ds + '.';
+  }
+}
+/*CORE-END*/
+
+/* =========================================================
+   bar chart of isotope abundance
+   ========================================================= */
+function barSVG(sym, W){
+  W = W || 360;
+  var I = isosOf(sym), e = EL[sym], x0 = 42, x1 = W - 16, base = 160, top = 44;
+  var lo = I[0].A - 1, hi = I[I.length - 1].A + 1;
+  var X = function(m){ return x0 + (m - lo) / (hi - lo) * (x1 - x0); };
+  var bw = Math.min(30, (x1 - x0) / (hi - lo) * 0.42), h = '';
+  [0, 50, 100].forEach(function(g){
+    var y = base - g / 100 * (base - top);
+    h += '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + y + '" y2="' + y + '" stroke="' + (g ? '#E0E7E6' : '#9FB0AD') + '"/>' +
+      '<text x="' + (x0 - 6) + '" y="' + (y + 4) + '" text-anchor="end" class="ax">' + g + '%</text>';
+  });
+  for(var a = lo; a <= hi; a++){
+    var tx = X(a).toFixed(1);
+    h += '<line x1="' + tx + '" x2="' + tx + '" y1="' + base + '" y2="' + (base + 5) + '" stroke="#9FB0AD"/><text x="' + tx + '" y="' + (base + 17) + '" text-anchor="middle" class="ax">' + a + '</text>';
+  }
+  var xa = X(e.M);
+  h += '<line x1="' + xa.toFixed(1) + '" x2="' + xa.toFixed(1) + '" y1="' + (top - 10) + '" y2="' + base + '" stroke="#9A6E22" stroke-width="1.5" stroke-dasharray="4 3"/>';
+  I.forEach(function(i, k){
+    var bh = Math.max(1.5, i.p / 100 * (base - top)), x = X(i.m);
+    h += '<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + (base - bh).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="2" fill="' + ISO_COLORS[k] + '"><title>' + isoLabel(sym, i.A) + ': ' + i.ms + ' amu, ' + i.ps + '%</title></rect>';
+    h += '<text x="' + x.toFixed(1) + '" y="' + (base - bh - 19).toFixed(1) + '" text-anchor="middle" class="bl">' + sym + '-' + i.A + '</text>' +
+      '<text x="' + x.toFixed(1) + '" y="' + (base - bh - 6).toFixed(1) + '" text-anchor="middle" class="bv">' + i.ps + '%</text>';
+  });
+  h += '<path d="M' + xa.toFixed(1) + ',' + (base + 22) + ' l-5,8 h10 z" fill="#9A6E22"/>';
+  var lx = Math.max(x0 + 56, Math.min(x1 - 56, xa));
+  h += '<text x="' + lx.toFixed(1) + '" y="' + (base + 44) + '" text-anchor="middle" class="avl">average ' + e.ms + ' amu</text>';
+  var desc = 'Bar chart of ' + e.name.toLowerCase() + ' isotopes by mass: ' + I.map(function(i){ return isoLabel(sym, i.A) + ' at ' + i.ms + ' amu, ' + i.ps + ' percent'; }).join('; ') + '. Average atomic mass ' + e.ms + ' amu.';
+  return '<svg viewBox="0 0 ' + W + ' 212" role="img" aria-label="' + desc + '">' + h + '</svg>';
+}
+el('hero-fig').innerHTML = barSVG('Cl', 300);
+
+/* =========================================================
+   1. isotope explorer
+   ========================================================= */
+var EX_LIST = [
+  ['C', 'Carbon-12 is exactly 12.000 amu, because the amu is defined from it. Only about 1 carbon atom in 100 is carbon-13, so the average, 12.01, is barely above 12.'],
+  ['Li', 'Lithium-7 makes up 92.41% of lithium, so the average, 6.94, sits right next to it.'],
+  ['B', 'About 4 out of 5 boron atoms are boron-11, so the average, 10.81, is much closer to 11 than to 10.'],
+  ['Ne', 'Neon has three isotopes. Neon-21 is so rare (0.27%) that its bar barely shows, but it still counts in the average, 20.18.'],
+  ['Mg', 'Magnesium has three isotopes. Most of it is magnesium-24, so the average, 24.31, sits closest to 24.'],
+  ['Cl', 'About 3 out of 4 chlorine atoms are chlorine-35, so the average, 35.45, is closer to 35 than to 37.'],
+  ['K', 'Potassium-40 is only 0.01% of potassium. It’s far too rare to move the average, 39.10.'],
+  ['Cu', 'Copper is about 69% copper-63 and 31% copper-65. The average, 63.55, is closer to copper-63.'],
+  ['Br', 'Bromine is almost exactly half and half, so the average, 79.90, lands almost exactly halfway between its two isotopes.'],
+  ['Ag', 'Silver is close to half and half too. The average, 107.87, is just a little closer to silver-107, the slightly more common isotope.']
+];
+function exRender(i){
+  var sym = EX_LIST[i][0], e = EL[sym], I = isosOf(sym);
+  el('ex-fig').innerHTML = barSVG(sym, 360);
+  el('ex-table').innerHTML = '<thead><tr><th>Isotope</th><th>Protons</th><th>Neutrons</th><th>Mass number</th><th>Mass (amu)</th><th>Abundance</th></tr></thead><tbody>' +
+    I.map(function(x, k){
+      return '<tr><td style="white-space:nowrap"><i class="sw" style="background:' + ISO_COLORS[k] + '"></i>' + cap(isoLabel(sym, x.A)) + '</td><td class="n">' + e.z + '</td><td class="n">' + (x.A - e.z) + '</td><td class="n">' + x.A + '</td><td class="n">' + x.ms + '</td><td class="n">' + x.ps + '%</td></tr>';
+    }).join('') + '</tbody>';
+  el('ex-msg').innerHTML = EX_LIST[i][1];
+}
+el('ex-tabs').innerHTML = tabButtons(EX_LIST.map(function(x){ return EL[x[0]].name; }), 5);
+tabs(el('ex-tabs'), function(b){ exRender(Number(b.dataset.i)); });
+
+/* =========================================================
+   2. a bag of 100 atoms
+   ========================================================= */
+var HG = { sym:'Cl', atoms:[] };
+function natCounts(I){
+  var c = I.map(function(i){ return Math.round(i.p); }), big = mostIdx(I);
+  c[big] += 100 - sumOf(c);
+  return c;
+}
+function hFromCounts(c){
+  var a = [];
+  c.forEach(function(n, k){ for(var j = 0; j < n; j++) a.push(k); });
+  HG.atoms = shuffle(a);
+}
+function hCounts(){
+  var c = isosOf(HG.sym).map(function(){ return 0; });
+  HG.atoms.forEach(function(k){ c[k]++; });
+  return c;
+}
+function hSetCount(k, v){
+  var c = hCounts(), others = 0;
+  c.forEach(function(n, j){ if(j !== 0 && j !== k) others += n; });
+  v = Math.max(0, Math.min(v, 100 - others));
+  var diff = v - c[k], idx = shuffle(HG.atoms.map(function(x, i){ return i; }));
+  for(var t = 0; t < idx.length && diff !== 0; t++){
+    var i = idx[t];
+    if(diff > 0 && HG.atoms[i] === 0){ HG.atoms[i] = k; diff--; }
+    else if(diff < 0 && HG.atoms[i] === k){ HG.atoms[i] = 0; diff++; }
+  }
+  hRender();
+}
+function hBuild(){
+  var I = isosOf(HG.sym), h = '<div class="sl"><span><i class="sw" style="background:' + ISO_COLORS[0] + '"></i>' + cap(isoLabel(HG.sym, I[0].A)) + ' atoms (the rest)</span><span class="slv" id="h-v0"></span></div>';
+  I.forEach(function(i, k){
+    if(k === 0) return;
+    h += '<div class="sl"><label for="h-r' + k + '"><i class="sw" style="background:' + ISO_COLORS[k] + '"></i>' + cap(isoLabel(HG.sym, i.A)) + ' atoms</label><span class="slv" id="h-v' + k + '"></span></div>' +
+      '<input type="range" id="h-r' + k + '" min="0" max="100" step="1" data-k="' + k + '">';
+  });
+  el('h-sliders').innerHTML = h;
+  each(el('h-sliders').querySelectorAll('input'), function(r){
+    r.addEventListener('input', function(){ hSetCount(Number(r.dataset.k), Number(r.value)); });
+  });
+  hFromCounts(natCounts(I));
+  hRender();
+}
+function hRender(){
+  var sym = HG.sym, I = isosOf(sym), c = hCounts(), s = '', tot = 0, rows = '';
+  HG.atoms.forEach(function(k, i){
+    var cx = 11 + 22 * (i % 10), cy = 11 + 22 * Math.floor(i / 10);
+    s += '<g data-i="' + i + '"><circle cx="' + cx + '" cy="' + cy + '" r="9.6" fill="' + ISO_COLORS[k] + '"/><text x="' + cx + '" y="' + (cy + 3) + '" class="dn">' + I[k].A + '</text></g>';
+  });
+  el('h-fig').innerHTML = '<svg viewBox="0 0 220 220" role="img" aria-label="A bag of 100 ' + EL[sym].name.toLowerCase() + ' atoms: ' + I.map(function(i, k){ return c[k] + ' ' + isoLabel(sym, i.A); }).join(', ') + '">' + s + '</svg>';
+  I.forEach(function(i, k){
+    el('h-v' + k).textContent = c[k];
+    if(k > 0) el('h-r' + k).value = c[k];
+    var m = c[k] * i.m;
+    tot += m;
+    rows += '<div><span><i class="sw" style="background:' + ISO_COLORS[k] + '"></i>' + c[k] + ' × ' + i.ms + ' amu</span><span>' + fx(m, 2) + ' amu</span></div>';
+  });
+  var avg = tot / 100;
+  rows += '<div><span>Total mass of 100 atoms</span><span>' + fx(tot, 2) + ' amu</span></div>' +
+    '<div class="hl"><span>Average = total ÷ 100</span><span>' + fx(avg, 2) + ' amu</span></div>';
+  el('h-rows').innerHTML = rows;
+  el('h-eq').innerHTML = '<div><span class="lbl">Same as:</span> ' + I.map(function(i, k){ return i.ms + ' × <b>' + (c[k] / 100).toFixed(2) + '</b>'; }).join(' + ') + ' = ' + ans(fx(avg, 2) + ' amu') + '</div>';
+  var nat = natCounts(I), isNat = c.every(function(x, k){ return x === nat[k]; }), tab = EL[sym].ms, msg, all = -1;
+  c.forEach(function(x, k){ if(x === 100) all = k; });
+  if(isNat){
+    msg = 'This is <b>nature’s mix</b>, rounded to whole atoms. Its average, ' + fx(avg, 2) + ' amu, ' + (fx(avg, 2) === tab
+      ? 'matches the periodic table: ' + tab + ' amu.'
+      : 'is within 0.01 of the periodic table’s ' + tab + ' amu. With only 100 atoms, you can’t show percents like ' + I[0].ps + '% exactly.');
+  } else if(all >= 0){
+    msg = 'Every atom is ' + isoLabel(sym, I[all].A) + ', so the average is just its mass: ' + I[all].ms + ' amu.';
+  } else if(fx(avg, 2) === tab){
+    msg = 'This mix also averages ' + tab + ' amu, the periodic table value.';
+  } else {
+    var heavy = avg > EL[sym].M;
+    msg = 'This bag has more ' + (heavy ? 'heavy' : 'light') + ' atoms than a natural sample, so its average is ' + (heavy ? 'heavier' : 'lighter') + ' than the periodic table’s ' + tab + ' amu. Press <b>Nature’s mix</b> to compare.';
+  }
+  el('h-msg').innerHTML = msg;
+}
+el('h-fig').addEventListener('click', function(e){
+  var g = e.target.closest ? e.target.closest('g[data-i]') : null;
+  if(!g) return;
+  var i = Number(g.getAttribute('data-i')), n = isosOf(HG.sym).length;
+  HG.atoms[i] = (HG.atoms[i] + 1) % n;
+  hRender();
+});
+el('h-nat').addEventListener('click', function(){ hFromCounts(natCounts(isosOf(HG.sym))); hRender(); });
+el('h-half').addEventListener('click', function(){
+  var n = isosOf(HG.sym).length, c = [];
+  for(var k = 0; k < n; k++) c.push(Math.floor(100 / n));
+  c[0] += 100 - sumOf(c);
+  hFromCounts(c); hRender();
+});
+el('h-shuf').addEventListener('click', function(){ shuffle(HG.atoms); hRender(); });
+tabs(el('h-tabs'), function(b){ HG.sym = b.dataset.s; hBuild(); });
+
+/* =========================================================
+   3. worked example: the method
+   ========================================================= */
+var MW = [
+  { t:'Chlorine', kind:'avg', real:true, sym:'Cl' },
+  { t:'Copper', kind:'avg', real:true, sym:'Cu' },
+  { t:'Magnesium (3 isotopes)', kind:'avg', real:true, sym:'Mg' },
+  { t:'Element X (“the rest”)', kind:'avg', real:false, label:'X', isos:[isoRec(28, '27.98', '85.00'), isoRec(30, '29.97', '15.00')], rest:1 }
+];
+MW.forEach(function(w){ if(w.real) w.isos = isosOf(w.sym); w.answer = wavg(w.isos); });
+var MWS = { i:0, step:0 };
+function mwRender(){
+  var w = MW[MWS.i], st = MWS.step, I = w.isos, n = I.length, pr = prodsOf(I), sum = sumOf(pr), rows = '';
+  I.forEach(function(i, k){
+    var isRest = k === w.rest;
+    rows += '<tr><td style="white-space:nowrap"><i class="sw" style="background:' + ISO_COLORS[k] + '"></i>' + cap(nm(w, k, true)) + '</td><td class="n">' + i.ms + '</td>' +
+      '<td class="n' + (isRest && st === 1 ? ' new' : '') + '">' + (isRest && st === 0 ? 'the rest' : i.ps + '%') + '</td>' +
+      '<td class="n' + (st === 1 ? ' new' : '') + '">' + (st >= 1 ? i.ds : '') + '</td>' +
+      '<td class="n' + (st === 2 ? ' new' : '') + '">' + (st >= 2 ? fx(pr[k], 4) : '') + '</td></tr>';
+  });
+  el('mw-table').innerHTML = '<thead><tr><th>Isotope</th><th>Mass (amu)</th><th>Abundance</th><th>Decimal</th><th>Mass × decimal</th></tr></thead><tbody>' + rows + '</tbody>' +
+    '<tfoot><tr><td colspan="4">Add the products</td><td class="n' + (st === 3 ? ' new' : '') + '">' + (st >= 3 ? fx(sum, 4) : '') + '</td></tr>' +
+    '<tr><td colspan="4">Rounded to two decimal places</td><td class="n' + (st === 4 ? ' new' : '') + '">' + (st >= 4 ? fx(w.answer, 2) + ' amu' : '') + '</td></tr></tfoot>';
+  var name = w.real ? EL[w.sym].name : 'Element X', list = I.map(function(i, k){ return nm(w, k); });
+  el('mw-q').innerHTML = w.real
+    ? cap(name.toLowerCase()) + ' has ' + numWord(n) + ' natural isotopes. Find its average atomic mass.'
+    : 'Element X (a made-up element) has two isotopes. X-28 makes up 85.00% of its atoms, and X-30 makes up the rest. Find its average atomic mass.';
+  var t, maxDp = Math.max.apply(null, I.map(function(i){ return dpOf(i.ds); }));
+  if(st === 0){
+    t = '<b>List each isotope with its mass and percent abundance.</b> ' + (w.real
+      ? cap(name.toLowerCase()) + ' has ' + numWord(n) + ' natural isotopes: ' + list.slice(0, -1).join(', ') + (n > 2 ? ',' : '') + ' and ' + list[n - 1] + '.'
+      : 'X-30’s abundance isn’t given. It’s whatever is left over.') + ' Use the masses in amu, not the mass numbers.';
+  } else if(st === 1){
+    t = (w.rest != null ? '<b>First find the rest:</b> 100% − ' + I[1 - w.rest].ps + '% = ' + I[w.rest].ps + '%. ' : '') +
+      '<b>Change each percent to a decimal</b> by dividing by 100: ' + I.map(function(i){ return i.ps + '% → ' + i.ds; }).join(', ') + '. Check that they add up to 1: ' +
+      I.map(function(i){ return i.ds; }).join(' + ') + ' = ' + fx(sumOf(I.map(function(i){ return i.p / 100; })), maxDp) + '. ✓';
+  } else if(st === 2){
+    t = '<b>Multiply each mass by its decimal.</b> ' + I.map(function(i, k){ return i.ms + ' × ' + i.ds + ' = ' + fx(pr[k], 4); }).join('; ') + '. Keep the extra digits for now. Rounding comes at the end.';
+  } else if(st === 3){
+    t = '<b>Add the products:</b> ' + pr.map(function(x){ return fx(x, 4); }).join(' + ') + ' = ' + fx(sum, 4) + ' amu. Don’t divide by ' + n + '. The decimals already did the averaging.';
+  } else {
+    var most = mostIdx(I);
+    t = '<b>Round to two decimal places: ' + fx(w.answer, 2) + ' amu.</b> Sense check: it’s between ' + I[0].ms + ' and ' + I[n - 1].ms + ' amu, and closest to ' + nm(w, most) + ', the most common isotope. ✓' +
+      (w.real ? ' It matches ' + name.toLowerCase() + ' on the periodic table.' : '');
+  }
+  el('mw-text').innerHTML = t;
+  el('mw-count').textContent = 'Step ' + (st + 1) + ' of 5';
+  el('mw-next').disabled = st === 4;
+  el('mw-prev').disabled = st === 0;
+}
+el('mw-tabs').innerHTML = tabButtons(MW.map(function(w){ return w.t; }), 0);
+tabs(el('mw-tabs'), function(b){ MWS.i = Number(b.dataset.i); MWS.step = 0; mwRender(); });
+el('mw-next').addEventListener('click', function(){ if(MWS.step < 4){ MWS.step++; mwRender(); } });
+el('mw-prev').addEventListener('click', function(){ if(MWS.step > 0){ MWS.step--; mwRender(); } });
+el('mw-restart').addEventListener('click', function(){ MWS.step = 0; mwRender(); });
+
+/* =========================================================
+   4. the balance point
+   ========================================================= */
+var B_LIST = ['Cl', 'Cu', 'B', 'Li', 'Br', 'Ag'];
+var BAL = { sym:'Cl', p:24.22, nat:true };
+function balSVG(sym, p2){
+  var I = isosOf(sym), a = I[0], b = I[1], f = [1 - p2 / 100, p2 / 100], avg = a.m * f[0] + b.m * f[1];
+  var x0 = 30, x1 = 330, lineY = 174, beamY = 106, lo = a.A - 1, hi = b.A + 1;
+  var X = function(m){ return x0 + (m - lo) / (hi - lo) * (x1 - x0); };
+  var h = '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + lineY + '" y2="' + lineY + '" stroke="#9FB0AD" stroke-width="1.5"/>';
+  for(var m = lo; m <= hi; m++){
+    var tx = X(m).toFixed(1);
+    h += '<line x1="' + tx + '" x2="' + tx + '" y1="' + (lineY - 4) + '" y2="' + (lineY + 4) + '" stroke="#9FB0AD"/><text x="' + tx + '" y="' + (lineY + 18) + '" text-anchor="middle" class="ax">' + m + '</text>';
+  }
+  var xa = X(avg), xm = X((a.m + b.m) / 2);
+  if(Math.abs(xm - xa) > 36) h += '<line x1="' + xm.toFixed(1) + '" x2="' + xm.toFixed(1) + '" y1="' + (lineY - 9) + '" y2="' + lineY + '" stroke="#5F6D6B" stroke-dasharray="2 2"/><text x="' + xm.toFixed(1) + '" y="' + (lineY - 12) + '" text-anchor="middle" class="sm">halfway</text>';
+  h += '<line x1="' + xa.toFixed(1) + '" x2="' + xa.toFixed(1) + '" y1="' + (beamY + 30) + '" y2="' + lineY + '" stroke="#9A6E22" stroke-width="1.5" stroke-dasharray="4 3"/>';
+  h += '<circle cx="' + xa.toFixed(1) + '" cy="' + lineY + '" r="4.5" fill="#9A6E22"/>';
+  h += '<line x1="' + (X(a.m) - 12).toFixed(1) + '" x2="' + (X(b.m) + 12).toFixed(1) + '" y1="' + beamY + '" y2="' + beamY + '" stroke="#131E1D" stroke-width="5" stroke-linecap="round"/>';
+  [a, b].forEach(function(i, k){
+    var x = X(i.m), r = f[k] > 0 ? 5 + 25 * Math.sqrt(f[k]) : 7, cy = beamY - 3 - r;
+    h += f[k] > 0
+      ? '<circle cx="' + x.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + r.toFixed(1) + '" fill="' + ISO_COLORS[k] + '"/>'
+      : '<circle cx="' + x.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + r + '" fill="none" stroke="#9FB0AD" stroke-dasharray="2 2"/>';
+    h += '<text x="' + x.toFixed(1) + '" y="' + (cy - r - 19).toFixed(1) + '" text-anchor="middle" class="bl">' + sym + '-' + i.A + '</text>' +
+      '<text x="' + x.toFixed(1) + '" y="' + (cy - r - 6).toFixed(1) + '" text-anchor="middle" class="bv">' + fx(f[k] * 100, BAL.nat ? 2 : 0) + '%</text>';
+  });
+  h += '<polygon points="' + xa.toFixed(1) + ',' + (beamY + 3) + ' ' + (xa - 13).toFixed(1) + ',' + (beamY + 30) + ' ' + (xa + 13).toFixed(1) + ',' + (beamY + 30) + '" fill="#3B4A48"/>';
+  var right = xa < 230;
+  h += '<text x="' + (right ? xa + 18 : xa - 18).toFixed(1) + '" y="' + (beamY + 26) + '" text-anchor="' + (right ? 'start' : 'end') + '" class="avl">average ' + fx(avg, 2) + '</text>';
+  return '<svg viewBox="0 0 360 200" role="img" aria-label="A balance beam over a number line of mass in amu. ' + isoLabel(sym, a.A) + ' sits at ' + a.ms + ' and ' + isoLabel(sym, b.A) + ' at ' + b.ms + '. The balance point, the average, is at ' + fx(avg, 2) + ' amu.">' + h + '</svg>';
+}
+function bRender(){
+  var sym = BAL.sym, I = isosOf(sym), a = I[0], b = I[1], nA = isoLabel(sym, a.A), nB = isoLabel(sym, b.A);
+  var p2s = BAL.nat ? b.ps : String(BAL.p), p1s = BAL.nat ? a.ps : String(100 - BAL.p);
+  var f2 = BAL.p / 100, avg = a.m * (1 - f2) + b.m * f2;
+  el('b-fig').innerHTML = balSVG(sym, BAL.p);
+  el('b-range').value = Math.round(BAL.p);
+  el('b-range').setAttribute('aria-valuetext', p2s + ' percent ' + nB);
+  el('b-lab').textContent = 'Percent ' + nB;
+  el('b-val').textContent = p2s + '%';
+  el('b-eq').innerHTML = '<div>' + a.ms + ' × ' + pctDec(p1s) + ' + ' + b.ms + ' × ' + pctDec(p2s) + ' = ' + ans(fx(avg, 2) + ' amu') + '</div>';
+  var msg;
+  if(BAL.p === 0) msg = 'Only ' + nA + ' atoms, so the balance point sits right under them. The average is just ' + a.ms + ' amu.';
+  else if(BAL.p === 100) msg = 'Only ' + nB + ' atoms, so the balance point sits right under them. The average is just ' + b.ms + ' amu.';
+  else if(BAL.p === 50) msg = '<b>Equal amounts</b>, so the balance point is exactly halfway: ' + fx(avg, 2) + ' amu. This is the only mix where a plain average gives the right answer.';
+  else {
+    msg = 'The balance point sits closer to <b>' + (f2 > 0.5 ? nB : nA) + '</b>, the more common isotope. It’s ' + p2s + '% of the way from ' + nA + '’s mass to ' + nB + '’s mass, the same as ' + nB + '’s abundance.';
+    if(BAL.nat) msg += ' This is nature’s mix: the periodic table lists ' + EL[sym].ms + ' amu.';
+  }
+  el('b-msg').innerHTML = msg;
+}
+el('b-tabs').innerHTML = tabButtons(B_LIST.map(function(s){ return EL[s].name; }), 0);
+tabs(el('b-tabs'), function(b){ BAL.sym = B_LIST[Number(b.dataset.i)]; BAL.nat = true; BAL.p = isosOf(BAL.sym)[1].p; bRender(); });
+el('b-range').addEventListener('input', function(){ BAL.nat = false; BAL.p = Number(this.value); bRender(); });
+el('b-nat').addEventListener('click', function(){ BAL.nat = true; BAL.p = isosOf(BAL.sym)[1].p; bRender(); });
+el('b-half').addEventListener('click', function(){ BAL.nat = false; BAL.p = 50; bRender(); });
+
+/* =========================================================
+   5. worked examples: working backward
+   ========================================================= */
+var BW = [
+  { t:'Abundances: Element X', q:'Element X (a made-up element) has two isotopes: X-63 at 62.95 amu and X-65 at 64.95 amu. Its average atomic mass is 63.75 amu. What is the percent abundance of each isotope?', steps:[
+    { l:[lbl('Let x = fraction of X-63'), lbl('Then 1 − x = fraction of X-65')], t:'<b>Name the unknowns.</b> You don’t know either abundance, but as decimals they must add up to 1. So if X-63 is x, X-65 is whatever is left: 1 − x.' },
+    { l:['63.75 = 62.95x + 64.95(1 − x)'], t:'<b>Write the average atomic mass equation</b> with everything you know: average = mass × fraction + mass × fraction.' },
+    { l:['63.75 = 62.95x + 64.95 − 64.95x'], t:'<b>Distribute</b> 64.95 across the parentheses: 64.95 × 1 = 64.95, and 64.95 × (−x) = −64.95x.' },
+    { l:['63.75 − 64.95 = 62.95x − 64.95x', '−1.20 = −2.00x'], t:'<b>Collect like terms.</b> Get the plain numbers on one side and the x terms on the other, then combine each side.' },
+    { l:['x = −1.20 ÷ −2.00 = 0.600', ans('X-63: 60.0%') + ' and ' + ans('X-65: 1 − 0.600 = 0.400, or 40.0%')], t:'<b>Solve, then turn the decimals into percents.</b> x = 0.600, so X-63 is 60.0%. X-65 is the rest: 40.0%.' },
+    { l:[lbl('Check:') + ' 62.95(0.600) + 64.95(0.400) = 37.77 + 25.98 = 63.75 ✓'], t:'<b>Check</b> by plugging your answer back in. It passes the sense check too: the average, 63.75, is closer to 62.95, and X-63 is the more common isotope.' }
+  ]},
+  { t:'Abundances: lithium', q:'Lithium’s average atomic mass is 6.94 amu. Its isotopes are lithium-6 (6.015 amu) and lithium-7 (7.016 amu). What is the percent abundance of each?', steps:[
+    { l:[lbl('Let x = fraction of Li-6'), lbl('Then 1 − x = fraction of Li-7')], t:'<b>Name the unknowns.</b> Same start every time: x for one isotope, 1 − x for the other.' },
+    { l:['6.94 = 6.015x + 7.016(1 − x)'], t:'<b>Write the equation.</b> The average comes straight from the periodic table.' },
+    { l:['6.94 = 6.015x + 7.016 − 7.016x'], t:'<b>Distribute</b> 7.016 across the parentheses.' },
+    { l:['6.94 − 7.016 = 6.015x − 7.016x', '−0.076 = −1.001x'], t:'<b>Collect like terms.</b> Watch the signs. Both sides come out negative, and the negatives cancel when you divide.' },
+    { l:['x = −0.076 ÷ −1.001 = 0.0759', ans('Li-6: 7.6%') + ' and ' + ans('Li-7: 1 − 0.0759 = 0.9241, or 92.4%')], t:'<b>Solve, then turn the decimals into percents.</b> Lithium is mostly lithium-7. Data tables list 7.59% and 92.41%, so this matches.' },
+    { l:[lbl('Check:') + ' 6.015(0.0759) + 7.016(0.9241) = 0.4565 + 6.4835 = 6.9400 ✓'], t:'<b>Check</b> by plugging back in. Sense check: the average, 6.94, sits very close to 7.016, so lithium-7 should be most of the sample, and it is.' }
+  ]},
+  { t:'Missing mass: gallium', q:'Gallium’s average atomic mass is 69.72 amu. Gallium-69 has a mass of 68.926 amu and an abundance of 60.11%. Gallium-71 makes up the rest. What is the mass of a gallium-71 atom?', steps:[
+    { l:[lbl('Ga-71 is the rest:') + ' 100% − 60.11% = 39.89%', lbl('Let m = mass of Ga-71')], t:'<b>Find every abundance first.</b> “The rest” means 100% minus the others. Then call the unknown mass m.' },
+    { l:['69.72 = 68.926(0.6011) + m(0.3989)'], t:'<b>Write the equation</b> with every percent as a decimal.' },
+    { l:['69.72 = 41.4314 + 0.3989m'], t:'<b>Multiply out the part you know:</b> 68.926 × 0.6011 = 41.4314. Keep the extra digits for now.' },
+    { l:['69.72 − 41.4314 = 0.3989m', '28.2886 = 0.3989m'], t:'<b>Subtract</b> the known part from both sides. What’s left, 28.2886, is gallium-71’s share of the average.' },
+    { l:['m = 28.2886 ÷ 0.3989 = ' + ans('70.92 amu')], t:'<b>Divide</b> by gallium-71’s decimal abundance, then round to two decimal places: <b>70.92 amu</b>.' },
+    { l:[lbl('Sense check:') + ' 68.926 < 69.72 < 70.92 ✓'], t:'<b>Sense check.</b> Gallium-71 should be heavier than the average and a little under 71 amu. It is. Data tables list 70.925 amu. The small difference comes from rounding the average to 69.72.' }
+  ]}
+];
+var BWS = { i:0, step:0 };
+function bwRender(){
+  var w = BW[BWS.i], st = BWS.step, h = '';
+  w.steps.forEach(function(s, k){
+    if(k > st) return;
+    s.l.forEach(function(line){ h += '<div' + (k === st ? ' class="new"' : '') + '>' + line + '</div>'; });
+  });
+  el('bw-q').innerHTML = w.q;
+  el('bw-eqs').innerHTML = h;
+  el('bw-text').innerHTML = w.steps[st].t;
+  el('bw-count').textContent = 'Step ' + (st + 1) + ' of ' + w.steps.length;
+  el('bw-next').disabled = st === w.steps.length - 1;
+  el('bw-prev').disabled = st === 0;
+}
+el('bw-tabs').innerHTML = tabButtons(BW.map(function(w){ return w.t; }), 0);
+tabs(el('bw-tabs'), function(b){ BWS.i = Number(b.dataset.i); BWS.step = 0; bwRender(); });
+el('bw-next').addEventListener('click', function(){ if(BWS.step < BW[BWS.i].steps.length - 1){ BWS.step++; bwRender(); } });
+el('bw-prev').addEventListener('click', function(){ if(BWS.step > 0){ BWS.step--; bwRender(); } });
+el('bw-restart').addEventListener('click', function(){ BWS.step = 0; bwRender(); });
+
+/* =========================================================
+   6. periodic table (for "Which element?")
+   ========================================================= */
+function ptPos(z){
+  if(z === 1) return [1, 1];
+  if(z === 2) return [1, 18];
+  if(z <= 10) return [2, z <= 4 ? z - 2 : z + 8];
+  if(z <= 18) return [3, z <= 12 ? z - 10 : z];
+  if(z <= 36) return [4, z - 18];
+  if(z <= 54) return [5, z - 36];
+  if(z <= 56) return [6, z - 54];
+  if(z <= 71) return [9, z - 54];
+  if(z <= 86) return [6, z - 68];
+  if(z <= 88) return [7, z - 86];
+  if(z <= 103) return [10, z - 86];
+  return [7, z - 100];
+}
+function tileHTML(e){
+  return '<div class="tile" aria-hidden="true"><span class="tz">' + e.z + '</span><span class="ts">' + e.sym + '</span><span class="tn">' + e.name + '</span><span class="tm">' + e.ms + '</span></div>';
+}
+function ptFacts(e){
+  if(e.br) return '<p><b>' + e.name + '</b> has no stable isotopes, so there’s no natural mix to average. The number in parentheses, ' + e.ms + ', is the mass number of a long-lived isotope.</p>';
+  return '<div class="mm">' + e.ms + ' amu</div><p>Average atomic mass of ' + e.name.toLowerCase() + ', ' + e.sym + '</p>';
+}
+function buildPT(host){
+  var cells = '';
+  ELEMENTS.forEach(function(e){
+    var p = ptPos(e.z);
+    cells += '<button type="button" class="el' + (e.br ? ' rad' : '') + '" data-s="' + e.sym + '" style="grid-row:' + p[0] + ';grid-column:' + p[1] + '" aria-label="' + e.name + ', ' + (e.br ? 'no stable isotopes' : e.ms + ' amu') + '">' +
+      '<span class="z">' + e.z + '</span><span class="s">' + e.sym + '</span><span class="m">' + e.ms + '</span></button>';
+  });
+  cells += '<div class="gap" style="grid-row:6;grid-column:3">57–71</div><div class="gap" style="grid-row:7;grid-column:3">89–103</div>';
+  host.innerHTML = '<p class="smallprint" style="margin:0">Scrolls sideways on a phone. Click an element to see its average atomic mass.</p><div class="pt-scroll"><div class="pt">' + cells + '</div></div><div class="pt-detail" aria-live="polite"><p class="smallprint" style="margin:0">Click an element.</p></div>';
+  var detail = host.querySelector('.pt-detail');
+  each(host.querySelectorAll('.el'), function(b){
+    b.addEventListener('click', function(){
+      each(host.querySelectorAll('.el'), function(o){ o.classList.toggle('on', o === b); });
+      detail.innerHTML = tileHTML(EL[b.dataset.s]) + '<div class="pt-facts">' + ptFacts(EL[b.dataset.s]) + '</div>';
+    });
+  });
+}
+
+/* =========================================================
+   7. practice
+   ========================================================= */
+var pScore = Score(el('p-score'));
+var pKind = 'avg', P = null;
+var KIND_LIST = { avg:['avg'], which:['which'], abund:['abund'], miss:['miss'], mix:['avg', 'avg', 'which', 'abund', 'miss'] };
+function probText(p){
+  var n = p.isos.length, E = elName(p);
+  switch(p.kind){
+    case 'avg': return p.real
+      ? cap(E) + ' has ' + numWord(n) + ' natural isotopes, listed below. What is ' + E + '’s average atomic mass?'
+      : E + ' (a made-up element) has ' + numWord(n) + ' isotopes, listed below. What is its average atomic mass?';
+    case 'which': return 'A mystery element has ' + numWord(n) + ' natural isotopes, listed below. Find its average atomic mass, then use the periodic table to name the element.';
+    case 'abund': return (p.real ? cap(E) + '’s' : E + ' (a made-up element) has two isotopes. Its') + ' average atomic mass is <b>' + p.avgs + ' amu</b>. What is the percent abundance of <b>' + nm(p, p.ask) + '</b>?';
+    case 'miss': return (p.real ? cap(E) + '’s' : E + ' (a made-up element) has ' + numWord(n) + ' isotopes. Its') + ' average atomic mass is <b>' + p.avgs + ' amu</b>. Use the data below to find the mass of one <b>' + nm(p, p.unk) + '</b> atom.';
+  }
+}
+function dataTable(p){
+  var h = '<thead><tr><th>Isotope</th><th>Mass (amu)</th><th>Abundance</th></tr></thead><tbody>';
+  p.isos.forEach(function(i, k){
+    var hideM = p.kind === 'miss' && k === p.unk, hideP = p.kind === 'abund', rest = k === p.rest;
+    h += '<tr data-m="' + (hideM ? '' : i.ms) + '" data-p="' + (hideP ? '' : rest ? 'rest' : i.ps) + '"><td>' + cap(nm(p, k)) + '</td>' +
+      (hideM ? '<td class="q">?</td>' : '<td class="n">' + i.ms + '</td>') +
+      (hideP ? '<td class="q">?</td>' : rest ? '<td>the rest</td>' : '<td class="n">' + i.ps + '%</td>') + '</tr>';
+  });
+  return h + '</tbody>';
+}
+function pNew(){
+  var kind = pick(KIND_LIST[pKind]);
+  P = makeProblem(kind, P ? P.key : null);
+  P.scored = false; P.done = false;
+  el('p-prob').innerHTML = probText(P);
+  el('p-prob').setAttribute('data-avg', P.avgs || '');
+  el('p-data').innerHTML = dataTable(P);
+  el('p-in').value = ''; el('p-el').value = '';
+  el('p-el-row').hidden = kind !== 'which';
+  el('p-label').textContent = kind === 'abund' ? 'Abundance of ' + nm(P, P.ask, true) : kind === 'miss' ? 'Mass of ' + nm(P, P.unk, true) : 'Average atomic mass';
+  el('p-unit').textContent = kind === 'abund' ? '%' : 'amu';
+  el('p-tip').innerHTML = {
+    avg:'Type just the number. The unit is already there.',
+    which:'Type the average in the first box and the element in the second. A symbol (<kbd>Cu</kbd>) or a name (<kbd>copper</kbd>) both work.',
+    abund:'Type the percent. The % sign is optional.',
+    miss:'Type the mass in amu, to two decimal places.'
+  }[kind];
+  hideFb(el('p-fb'));
+  el('t-wrap').hidden = !(kind === 'avg' || kind === 'which');
+  el('e-wrap').hidden = !(kind === 'abund' || kind === 'miss');
+  tRender();
+  eReset();
+}
+function pCheck(){
+  if(!P || P.done) return;
+  var raw = el('p-in').value, fb = el('p-fb');
+  if(!raw.trim()){ setFb(fb, 'hint', 'Type your answer first.'); return; }
+  var res = judge(P, raw, el('p-el').value);
+  if(res.noScore){ setFb(fb, 'hint', wrongText(P, res)); return; }
+  if(!P.scored){ P.scored = true; pScore.add(res.ok); }
+  if(res.ok){ P.done = true; setFb(fb, 'good', rightText(P, res)); return; }
+  setFb(fb, 'bad', wrongText(P, res));
+}
+function pShow(){
+  if(!P) return;
+  if(!P.scored){ P.scored = true; pScore.add(false); }
+  P.done = true;
+  el('p-in').value = answerPlain(P);
+  if(P.kind === 'which') el('p-el').value = P.answerEl;
+  setFb(el('p-fb'), 'hint', '<b>Answer: ' + answerText(P) + '.</b>' + eqsHTML(solLines(P)) + senseLine(P) + tableNote(P));
+}
+el('p-check').addEventListener('click', pCheck);
+el('p-show').addEventListener('click', pShow);
+el('p-new').addEventListener('click', pNew);
+el('p-in').addEventListener('keydown', function(e){ if(e.key === 'Enter') pCheck(); });
+el('p-el').addEventListener('keydown', function(e){ if(e.key === 'Enter') pCheck(); });
+tabs(el('p-tabs'), function(b){ pKind = b.dataset.k; P = null; pNew(); });
+el('p-ptbtn').addEventListener('click', function(){
+  var host = el('p-pt'), open = host.hidden;
+  if(open && !host.dataset.built){ buildPT(host); host.dataset.built = '1'; }
+  host.hidden = !open;
+  this.setAttribute('aria-expanded', String(open));
+  this.textContent = open ? 'Hide periodic table' : 'Periodic table';
+});
+
+/* ---- build the table ---- */
+function tRender(){
+  if(!P || !(P.kind === 'avg' || P.kind === 'which')) return;
+  var rows = '';
+  P.isos.forEach(function(i, k){
+    var who = nm(P, k);
+    rows += '<tr><td>' + cap(nm(P, k, true)) + '</td><td class="n">' + i.ms + '</td><td class="n">' + (k === P.rest ? 'the rest' : i.ps + '%') + '</td>' +
+      '<td><input type="text" data-k="' + k + '" data-c="d" autocomplete="off" spellcheck="false" inputmode="decimal" aria-label="Decimal abundance of ' + who + '"></td>' +
+      '<td><input type="text" class="wide" data-k="' + k + '" data-c="x" autocomplete="off" spellcheck="false" inputmode="decimal" aria-label="Mass times decimal for ' + who + '"></td></tr>';
+  });
+  el('t-table').innerHTML = '<thead><tr><th>Isotope</th><th>Mass</th><th>Abundance</th><th>Decimal</th><th>Mass × decimal</th></tr></thead><tbody>' + rows + '</tbody>' +
+    '<tfoot><tr><td colspan="4">Add the products</td><td><input type="text" class="wide" data-c="s" autocomplete="off" spellcheck="false" inputmode="decimal" aria-label="Sum of the products"></td></tr></tfoot>';
+  each(el('t-table').querySelectorAll('input'), function(inp){ inp.addEventListener('keydown', function(e){ if(e.key === 'Enter') tCheck(); }); });
+  setFb(el('t-msg'), 'hint', 'Type a decimal and a product for each isotope, then the total. Press <b>Check the table</b> whenever you like.');
+}
+function tCheck(){
+  var inputs = el('t-table').querySelectorAll('input'), filled = 0, bad = 0, why = {};
+  each(inputs, function(inp){
+    inp.classList.remove('ok-in', 'no-in');
+    if(!inp.value.trim()) return;
+    filled++;
+    var c = inp.dataset.c, k = Number(inp.dataset.k), g = parseNum(inp.value), ok = false;
+    if(g){
+      if(c === 'd'){
+        var I = P.isos[k];
+        ok = near(g.v, I.p / 100, 0.00005);
+        if(!ok) why[near(g.v, I.p, 0.005) ? 'pct' : k === P.rest ? 'rest' : 'dec'] = 1;
+      } else if(c === 'x'){
+        var J = P.isos[k], w = J.m * J.p / 100;
+        ok = near(g.v, w, Math.min(0.01, 0.3 * w));
+        if(!ok) why[near(g.v, J.m * J.p, 0.6) ? 'xpct' : 'x'] = 1;
+      } else {
+        ok = near(g.v, P.answer, TOL_AVG);
+        if(!ok) why.s = 1;
+      }
+    } else why.read = 1;
+    inp.classList.add(ok ? 'ok-in' : 'no-in');
+    if(!ok) bad++;
+  });
+  var msg = el('t-msg'), first = P.isos[P.rest === 0 ? 1 : 0];
+  if(!filled){ setFb(msg, 'hint', 'Fill in at least one box first.'); return; }
+  if(!bad){
+    if(filled === inputs.length) setFb(msg, 'good', '<b>Every box is right.</b> Your total is the average atomic mass. Round it to two decimal places and type it above.');
+    else setFb(msg, 'good', '<b>So far, so good.</b> Keep going.');
+    return;
+  }
+  var tips = [];
+  if(why.read) tips.push('Type plain numbers in the boxes.');
+  if(why.pct) tips.push('A decimal is the percent ÷ 100: ' + first.ps + '% → ' + first.ds + '.');
+  if(why.rest) tips.push('“The rest” is 100% minus the other percents. Then divide by 100.');
+  if(why.dec && !why.pct) tips.push('Divide each percent by 100 to get its decimal.');
+  if(why.xpct) tips.push('Multiply the mass by the decimal, not the percent.');
+  if(why.x && !why.xpct) tips.push('Each product is that row’s mass × its decimal. Keep at least two decimal places.');
+  if(why.s) tips.push('The total is the sum of the products in the last column. Don’t divide it by anything.');
+  setFb(msg, 'bad', '<b>' + bad + (bad === 1 ? ' box needs' : ' boxes need') + ' another look.</b> ' + tips.join(' '));
+}
+el('t-check').addEventListener('click', tCheck);
+el('t-clear').addEventListener('click', function(){ tRender(); });
+
+/* ---- show the setup ---- */
+function eReset(){
+  el('e-box').hidden = true; el('e-box').innerHTML = '';
+  el('e-show').setAttribute('aria-expanded', 'false');
+  el('e-show').textContent = 'Show the setup';
+}
+el('e-show').addEventListener('click', function(){
+  if(!P) return;
+  var box = el('e-box'), open = box.hidden;
+  if(open) box.innerHTML = setupLines(P).map(function(l){ return '<div>' + l + '</div>'; }).join('');
+  box.hidden = !open;
+  this.setAttribute('aria-expanded', String(open));
+  this.textContent = open ? 'Hide the setup' : 'Show the setup';
+});
+
+/* =========================================================
+   8. quiz
+   ========================================================= */
+var QUIZ = [
+  { stem:'The periodic table lists chlorine’s atomic mass as 35.45 amu. Why isn’t it a whole number?',
+    opts:['Chlorine atoms slowly lose mass over time','It’s a weighted average of chlorine’s isotopes, chlorine-35 and chlorine-37','Scales can’t measure atoms exactly','Some chlorine atoms have half a neutron'],
+    ans:1,
+    why:'A natural sample of chlorine is a mix: 75.78% chlorine-35 and 24.22% chlorine-37. 35.45 amu is the weighted average of the two. No single chlorine atom has a mass of 35.45 amu.' },
+  { stem:'How is the atomic mass unit (amu) defined?',
+    opts:['The mass of one hydrogen atom','1/12 the mass of one carbon-12 atom','The mass of one electron','1/100 the mass of one carbon-12 atom'],
+    ans:1,
+    why:'1 amu is exactly 1/12 the mass of a carbon-12 atom, so a carbon-12 atom is exactly 12 amu. A proton or a neutron is about 1 amu. A hydrogen atom is close, 1.008 amu, but it isn’t the definition.' },
+  { stem:'Which is the best value for the mass of one chlorine-37 atom?',
+    opts:['Exactly 37 amu','36.966 amu','35.45 amu','17 amu'],
+    ans:1,
+    why:'An isotope’s mass in amu is close to its mass number, 37, but not exactly equal to it. 35.45 amu is the average for all chlorine atoms, and 17 is chlorine’s atomic number.' },
+  { stem:'Boron is 19.9% boron-10 (10.013 amu) and 80.1% boron-11 (11.009 amu). What is boron’s average atomic mass?',
+    opts:['10.21 amu','10.51 amu','10.81 amu','1081 amu'],
+    ans:2,
+    why:'10.013 × 0.199 + 11.009 × 0.801 = 1.99 + 8.82 = 10.81 amu. 10.51 is the plain average, which ignores abundance. 10.21 pairs each mass with the wrong percent. 1081 uses the percents without changing them to decimals.' },
+  { stem:'Copper’s average atomic mass is 63.55 amu. Its two isotopes are copper-63 and copper-65. What can you conclude?',
+    opts:['Most copper atoms have a mass of 63.55 amu','Copper-63 is more common than copper-65','Copper-65 is more common than copper-63','The two isotopes are equally common'],
+    ans:1,
+    why:'Halfway between the two isotopes is about 63.93 amu. The average, 63.55, sits closer to copper-63, so copper-63 is the more common isotope (69.15%). No copper atom has a mass of 63.55 amu.' },
+  { stem:'Gallium’s average atomic mass, 69.72 amu, rounds to 70. Its natural isotopes are gallium-69 (60.11%) and gallium-71 (39.89%). What does this show?',
+    opts:['Gallium-70 must be the most common isotope','The rounding trick fails when two isotopes are both common, because the average lands between them','The periodic table value is wrong','Gallium-71 is the most common isotope'],
+    ans:1,
+    why:'Rounding the average points to the most common isotope only when one isotope clearly dominates. Gallium is split about 60/40, so the average falls between 69 and 71, and there’s no natural gallium-70.' },
+  { stem:'An element has two isotopes with masses of 24.0 amu and 26.0 amu. Which of these could NOT be its average atomic mass?',
+    opts:['24.3 amu','25.0 amu','25.9 amu','26.4 amu'],
+    ans:3,
+    why:'A weighted average always lands between the lightest and heaviest isotope masses. 26.4 amu is heavier than every atom in the sample, so it’s impossible.' },
+  { stem:'Magnesium is 78.99% Mg-24 (23.985 amu), 10.00% Mg-25 (24.986 amu) and 11.01% Mg-26 (25.983 amu). A student calculates 23.985(0.7899) + 24.986(0.1000) = 21.44 amu. What went wrong?',
+    opts:['They should have used percents, not decimals','They left out magnesium-26','They should have divided by 3','Nothing: 21.44 amu is right'],
+    ans:1,
+    why:'Every isotope must be included. The abundances used add up to only 88.99%. Adding 25.983(0.1101) = 2.86 gives 24.31 amu. A sense check catches it too: 21.44 amu is lighter than the lightest isotope.' },
+  { stem:'Copper’s isotopes are copper-63 (62.930 amu) and copper-65 (64.928 amu), and its average atomic mass is 63.55 amu. If x is the fraction of copper-63, which equation finds x?',
+    opts:['63.55 = 62.930x + 64.928x','63.55 = 62.930x + 64.928(1 − x)','63.55 = (62.930 + 64.928) ÷ 2','x = 63.55 ÷ 62.930'],
+    ans:1,
+    why:'The two fractions must add up to 1, so if copper-63 is x, copper-65 is 1 − x. Solving gives x = 0.690, or about 69.0% copper-63.' },
+  { stem:'Element Z (a made-up element) has two isotopes. Z-20 has a mass of 19.99 amu and an abundance of 75.00%. The other isotope makes up the rest. Z’s average atomic mass is 20.49 amu. What is the mass of the other isotope?',
+    opts:['5.50 amu','7.33 amu','20.99 amu','21.99 amu'],
+    ans:3,
+    why:'The other isotope is 25.00%. 20.49 = 19.99(0.7500) + m(0.2500). Subtract: 20.49 − 14.9925 = 5.4975. Divide by 0.2500: m = 21.99 amu. 5.50 is that isotope’s share of the average, before dividing. 7.33 divides by the wrong decimal (0.7500). 20.99 assumes a plain average.' }
+];
+(function buildQuiz(){
+  var host = el('quiz'), html = '';
+  QUIZ.forEach(function(q, qi){
+    html += '<div class="q"><p class="stem">' + (qi + 1) + '. ' + q.stem + '</p><div class="opts" id="q' + qi + '">';
+    q.opts.forEach(function(o, oi){ html += '<button type="button" class="opt" data-q="' + qi + '" data-o="' + oi + '">' + o + '</button>'; });
+    html += '</div><div class="fb" id="qfb' + qi + '" aria-live="polite"></div></div>';
+  });
+  host.innerHTML = html;
+  each(host.querySelectorAll('.opt'), function(b){
+    b.addEventListener('click', function(){
+      var qi = Number(b.dataset.q), oi = Number(b.dataset.o), q = QUIZ[qi];
+      each(el('q' + qi).querySelectorAll('.opt'), function(other, i){
+        other.disabled = true;
+        if(i === q.ans) other.classList.add('reveal');
+      });
+      b.classList.add(oi === q.ans ? 'picked-yes' : 'picked-no');
+      setFb(el('qfb' + qi), oi === q.ans ? 'good' : 'bad', '<b>' + (oi === q.ans ? 'Yes.' : 'Not this one.') + '</b> ' + q.why);
+    });
+  });
+})();
+
+/* boot */
+exRender(5);
+hBuild();
+mwRender();
+bRender();
+bwRender();
+pNew();
+</script>
+</body>
+</html>

@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electrons and the Bohr Model — Drawing Electrons in Energy Levels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#131E1D; --ink2:#3B4A48; --mute:#5F6D6B;
+  --wash:#E3E9E8; --card:#FBFCFB; --line:#C9D3D1; --line-soft:#E0E7E6;
+  --water:#12727F; --water-dk:#0B4E58; --water-lite:#BFDEE2;
+  --brass:#9A6E22; --brass-lite:#F5E9CF;
+  --ok:#26694A; --ok-bg:#E4F0E8;
+  --no:#A93A2A; --no-bg:#F7E6E2;
+  --lcd:#1E2B29; --lcd-ink:#BFEFD0;
+  --display:"Instrument Serif",Georgia,serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wash);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+sup{line-height:0;font-size:.72em}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+.bar{position:sticky;top:0;z-index:50;background:rgba(227,233,232,.93);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:880px;margin:0 auto;padding:10px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.bar-title{font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.bar-sub{font-family:var(--mono);font-size:11.5px;color:var(--mute);letter-spacing:.02em}
+
+header.hero{padding:64px 0 44px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--water-dk)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(42px,7.4vw,74px);line-height:1;margin:16px 0 0;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--water-dk)}
+.lede{font-size:clamp(18px,2.3vw,21px);max-width:47ch;color:var(--ink2);margin:20px 0 0}
+
+/* hero signature: sodium's Bohr diagram, level by level */
+.sig-readout{margin:38px 0 0;padding:24px 26px;background:var(--card);border:1px solid var(--line);border-radius:4px}
+.sig-calc{font-family:var(--mono);font-size:13px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.sig-grid{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:24px;align-items:center}
+.sig-rows{margin-top:12px;display:grid;gap:4px}
+.sig-r{display:grid;grid-template-columns:5.4em minmax(0,1fr);align-items:baseline;gap:10px;font-family:var(--mono);font-size:clamp(17px,3.4vw,22px);font-weight:500;font-variant-numeric:tabular-nums;border-bottom:1px dashed var(--line);padding-bottom:3px}
+.sig-r .tg{font-size:12px;font-weight:400;letter-spacing:.04em;color:var(--mute);white-space:nowrap;margin-left:8px}
+.sig-r.head{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);font-weight:400;border-bottom:none}
+.sig-r.val{color:var(--brass)}
+.sig-r.val .tg{color:var(--brass)}
+.sig-note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin-top:14px}
+.sig-note b{color:var(--water-dk);font-weight:600}
+.sig-fig svg{display:block;width:100%;height:auto}
+
+.jump{display:flex;gap:8px;flex-wrap:wrap;padding:0 0 8px}
+.jump a{font-family:var(--mono);font-size:12px;text-decoration:none;color:var(--ink2);border:1px solid var(--line);background:var(--card);border-radius:3px;padding:5px 10px}
+.jump a:hover{border-color:var(--water);color:var(--water-dk)}
+
+section{padding:44px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.tasktag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--water-dk);background:var(--water-lite);border-radius:2px;padding:3px 7px;white-space:nowrap}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,4.4vw,40px);line-height:1.08;margin:0;letter-spacing:-.01em}
+h3{font-family:var(--body);font-weight:600;font-size:17px;margin:26px 0 8px}
+p{margin:14px 0}
+ul,ol{margin:14px 0;padding-left:22px}
+li{margin:7px 0}
+a{color:var(--water-dk)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--brass);background:var(--brass-lite);padding:14px 18px;border-radius:0 3px 3px 0;margin:22px 0;font-size:16px}
+.note b{font-weight:600}
+.rulebox{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:24px 0}
+.rulebox.four{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.rulecard{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--water);border-radius:0 4px 4px 0;padding:18px 20px;min-width:0}
+.rulecard .op{font-family:var(--display);font-size:30px;line-height:1.05;color:var(--water-dk)}
+.rulecard h4{font-family:var(--body);font-size:15.5px;font-weight:600;margin:8px 0 6px}
+.rulecard p{margin:0;font-size:15.5px;color:var(--ink2)}
+.rulecard .ex{font-family:var(--mono);font-size:13.5px;color:var(--water-dk);margin-top:8px}
+.rulecard.miss{border-left-color:var(--no)}
+.rulecard.miss h4{margin-top:0}
+.rulecard .wrong{font-family:var(--mono);font-size:14.5px;color:var(--mute);text-decoration:line-through;text-decoration-color:var(--no);text-decoration-thickness:2px;margin:6px 0}
+.rulecard .right{font-family:var(--mono);font-size:14.5px;color:var(--ok);margin:6px 0}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px;margin:24px 0}
+.card-label{font-family:var(--mono);font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--mute);margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.score{font-family:var(--mono);font-size:12px;color:var(--mute);margin-left:auto;text-transform:none;letter-spacing:0}
+.smallprint{font-size:14.5px;color:var(--mute)}
+
+button{font-family:var(--mono);font-size:13px;letter-spacing:.03em;cursor:pointer;background:var(--ink);color:#F6F8F7;border:1px solid var(--ink);border-radius:3px;padding:9px 15px}
+button:hover{background:var(--water-dk);border-color:var(--water-dk)}
+button.ghost{background:transparent;color:var(--ink2);border-color:var(--line)}
+button.ghost:hover{background:var(--line-soft);color:var(--ink);border-color:var(--water)}
+button[disabled]{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2.5px solid var(--water);outline-offset:2px}
+button.small{font-size:12px;padding:6px 11px}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+input[type=text]{font-family:var(--mono);font-size:19px;font-variant-numeric:tabular-nums;border:1px solid #93A5A2;border-radius:3px;padding:9px 11px;width:170px;background:#fff;color:var(--ink);box-shadow:inset 0 1px 3px rgba(19,30,29,.12)}
+input[type=text].wide{width:240px;max-width:100%}
+input[type=range]{width:100%;accent-color:var(--water);margin:10px 0 2px}
+select{font-family:var(--body);font-size:16px;padding:8px 10px;border:1px solid #93A5A2;border-radius:3px;background:#fff;color:var(--ink);max-width:100%}
+.field{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:14px 0 0}
+.field label{font-size:15px;color:var(--ink2);min-width:120px}
+.field.wl label{min-width:150px}
+
+.fb{margin-top:14px;padding:12px 15px;border-radius:3px;font-size:15.5px;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--ok-bg);border-left:3px solid var(--ok);color:#1B4E36}
+.fb.bad{background:var(--no-bg);border-left:3px solid var(--no);color:#7E2A1D}
+.fb.hint{background:var(--line-soft);border-left:3px solid var(--water);color:var(--ink2)}
+.fb b{font-weight:600}
+.fb .mono{font-size:15px}
+.fb ul{margin:6px 0 0;padding-left:20px}
+.fb li{margin:4px 0}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.tab{font-family:var(--mono);font-size:12.5px;background:transparent;color:var(--ink2);border:1px solid var(--line);border-radius:3px;padding:7px 12px}
+.tab[aria-selected="true"]{background:var(--ink);color:#F6F8F7;border-color:var(--ink)}
+
+table{border-collapse:collapse;width:100%;font-size:15px;margin:18px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line-soft)}
+th{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);font-weight:500}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.vt{min-width:560px}
+.vt th,.vt td{text-align:center;padding:8px 6px}
+.vt th:first-child,.vt td:first-child{text-align:left;white-space:nowrap}
+.vt td.v{font-family:var(--mono);font-size:19px;font-weight:600;color:var(--brass)}
+.vt td.a{font-family:var(--mono);font-size:13.5px;color:var(--water-dk)}
+
+.q{border-top:1px solid var(--line-soft);padding:20px 0 4px}
+.q:first-of-type{border-top:none}
+.q .stem{font-weight:500;margin:0 0 12px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:11px 14px;font-family:var(--body);font-size:16px;cursor:pointer;line-height:1.45}
+.opt:hover{border-color:var(--water);background:#fff;color:var(--ink)}
+.opt.picked-yes{background:var(--ok-bg);border-color:var(--ok)}
+.opt.picked-no{background:var(--no-bg);border-color:var(--no)}
+.opt.reveal{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.opt[disabled]{cursor:default;opacity:.94}
+
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:14.5px}
+.next{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;background:var(--ink);color:#EDF2F1;border-radius:4px;padding:22px 24px;margin:34px 0 0}
+.next p{margin:0;font-size:16px;color:#C3D0CE}
+.next .nt{font-family:var(--display);font-size:26px;color:#fff;margin:0 0 4px}
+.next a{font-family:var(--mono);font-size:13px;text-decoration:none;background:#F6F8F7;color:var(--ink);border-radius:3px;padding:10px 16px;white-space:nowrap}
+.next a:hover{background:var(--water-lite)}
+
+.prob{font-size:17.5px;line-height:1.55;margin:4px 0 0}
+.prob b{font-weight:600}
+.scaf-lab{font-family:var(--mono);font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--water-dk)}
+::placeholder{font-family:var(--body);font-style:italic;font-size:14px;color:#7F8D8B;opacity:1}
+.typing-tip{font-size:14px;color:var(--mute);margin:8px 0 0}
+.typing-tip kbd{font-family:var(--mono);font-size:13px;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:3px;padding:1px 5px}
+.fig svg{display:block;width:100%;height:auto}
+
+/* ---------- Bohr diagrams (drawn by bohrSVG) ---------- */
+.b-ring{fill:none;stroke:#93A5A2;stroke-width:1.6;pointer-events:none}
+.b-ring.dash{stroke:#B3C0BE;stroke-dasharray:3 5}
+.b-ring.act{stroke:var(--water);stroke-width:2.6;stroke-dasharray:none}
+.b-hit{fill:none;stroke:transparent;stroke-width:20;cursor:pointer;pointer-events:stroke}
+.b-g:hover .b-ring{stroke:var(--water);stroke-width:2.6}
+.b-nuc{fill:#EEF2F1;stroke:#93A5A2;stroke-width:1.5}
+.b-nt{font-family:var(--mono);font-size:11.5px;font-weight:500;fill:var(--ink);text-anchor:middle;pointer-events:none}
+.b-nt.q{font-size:22px;fill:var(--mute)}
+.b-nt.big{font-family:var(--body);font-size:21px;font-weight:600}
+.b-e{fill:var(--water-dk);stroke:#fff;stroke-width:1.2}
+.b-e.val{fill:var(--brass)}
+.b-e[data-act]{cursor:pointer}
+.b-ehit{fill:transparent;cursor:pointer}
+.b-lbg{fill:#fff;pointer-events:none}
+.b-lbl{font-family:var(--mono);font-size:10px;fill:var(--mute);text-anchor:middle;pointer-events:none}
+.fig-key{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:13px;color:var(--mute);margin-top:6px}
+.fig-key i{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+.fig-key .k-e{background:var(--water-dk)}
+.fig-key .k-v{background:var(--brass)}
+
+/* ---------- theater analogy ---------- */
+.th-fig{max-width:540px;margin:0 auto}
+.th-stage{fill:var(--brass-lite);stroke:var(--brass);stroke-width:1.5}
+.th-arc{fill:none;stroke:var(--line);stroke-width:1.2}
+.th-seat{fill:#fff;stroke:#93A5A2;stroke-width:1.4}
+.th-seat.on{fill:var(--water-dk);stroke:var(--water-dk)}
+.th-t{font-family:var(--mono);font-size:10.5px;fill:var(--mute);text-anchor:middle}
+.th-msg{font-size:16px;margin:10px 0 0;min-height:3.2em}
+
+/* ---------- fill in order ---------- */
+.fa-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fa-top label{font-size:15px;color:var(--ink2);margin-right:4px}
+.fa-top button{min-width:40px}
+.fa{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:26px;align-items:center;margin-top:14px}
+.fa-fig{background:#fff;border:1px solid var(--line-soft);border-radius:3px;padding:6px}
+.fa-rows{display:grid;gap:2px}
+.fa-row{display:grid;grid-template-columns:4.8em 4.4em minmax(0,1fr);gap:10px;align-items:baseline;border-bottom:1px dashed var(--line);padding:5px 0;font-size:15.5px}
+.fa-row .c{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.fa-row .t{font-size:13px;color:var(--mute)}
+.fa-row.on{color:var(--water-dk);font-weight:600}
+.fa-row.on .t{color:var(--water-dk);font-weight:400}
+.fa-arr{font-family:var(--mono);font-size:clamp(22px,4vw,28px);font-weight:500;color:var(--water-dk);margin-top:14px;font-variant-numeric:tabular-nums}
+.fa-arr small{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:400}
+.fa-msg{font-size:16px;margin:14px 0 0;min-height:3.2em}
+
+/* ---------- worked example ---------- */
+.wk{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:24px;align-items:center;margin-top:14px}
+.wk-fig{background:#fff;border:1px solid var(--line-soft);border-radius:3px;padding:6px}
+.wk .fb{margin-top:0}
+.wk-text{min-height:6.4em}
+.wk-count{font-family:var(--mono);font-size:12px;color:var(--mute);margin-left:auto;text-transform:none;letter-spacing:0}
+
+/* ---------- builder ---------- */
+.b-target{font-size:16px;margin:12px 0 0}
+.bld{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:24px;align-items:center;margin-top:14px}
+.bld-fig{background:#fff;border:1px solid var(--line-soft);border-radius:3px;padding:6px}
+.bld-side .field{margin-top:8px}
+.bld-side .field label{min-width:84px}
+input[type=text].num{width:9.6em;font-size:17px;padding:7px 10px}
+.lv-rows{display:grid;gap:6px;margin-top:8px}
+.lvr{display:flex;align-items:center;gap:10px}
+.lv-name{font-size:15px;color:var(--ink2);min-width:4.4em}
+.lv-n{font-family:var(--mono);font-size:18px;min-width:1.7em;text-align:center;font-variant-numeric:tabular-nums}
+.lvr button{width:38px;padding:5px 0;font-size:17px;line-height:1.1}
+.bld-sum{font-size:15px;color:var(--ink2);margin:12px 0 0}
+.bld-sum b{font-family:var(--mono);font-weight:500;color:var(--water-dk)}
+
+/* ---------- elements 1-20 table ---------- */
+.mt-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;margin-top:12px}
+.mt{display:grid;grid-template-columns:24px repeat(2,minmax(0,1fr)) 14px repeat(6,minmax(0,1fr));gap:3px;min-width:384px}
+.mt button{font-family:var(--mono);letter-spacing:0;min-width:0}
+.mt-gl,.mt-pl{background:transparent;color:var(--mute);border:1px dashed var(--line);padding:3px 0;font-size:12px;border-radius:3px}
+.mt-gl:hover,.mt-pl:hover{background:var(--line-soft);color:var(--ink);border-color:var(--water)}
+.mt-gl.col-on{background:var(--brass-lite);color:var(--brass);border:1px solid var(--brass)}
+.mt-pl.row-on{background:var(--water-lite);color:var(--water-dk);border:1px solid var(--water)}
+.mt-gl.on,.mt-pl.on,.mt-gl.on:hover,.mt-pl.on:hover{background:var(--ink);color:#fff;border:1px solid var(--ink)}
+.mt-c{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:4px 0 3px;text-align:center;line-height:1.15}
+.mt-c:hover{border-color:var(--water);background:#F2F8F8;color:var(--ink)}
+.mt-c .z{display:block;font-size:9px;color:var(--mute)}
+.mt-c .s{display:block;font-family:var(--body);font-weight:600;font-size:15px}
+.mt-c .i{display:block;font-size:10.5px;color:var(--ink2);min-height:1.45em;white-space:nowrap}
+.mt.m-lev .mt-c .i{color:var(--water-dk);font-weight:600;font-size:13px}
+.mt.m-val .mt-c .i{color:var(--brass);font-weight:600;font-size:13px}
+.mt-c.row-on{background:#EAF4F5;border-color:var(--water)}
+.mt-c.col-on{background:#FBF4E4;border-color:var(--brass)}
+.mt-c.on,.mt-c.on:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.mt .mt-c.on .z,.mt .mt-c.on .i{color:var(--lcd-ink)}
+.mt-later{border:1px dashed var(--line);border-radius:3px;font-family:var(--mono);font-size:10.5px;color:var(--mute);display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;line-height:1.25}
+.mt-legend{margin:10px 0 0}
+.mt-detail{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
+.mt-one{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:24px;align-items:center}
+.mt-facts{font-size:15.5px;min-width:0}
+.mt-facts .nm{font-family:var(--display);font-size:30px;line-height:1.1}
+.mt-facts .ar{font-family:var(--mono);font-size:clamp(22px,4vw,28px);font-weight:500;color:var(--water-dk);margin:2px 0 6px}
+.mt-facts p{margin:6px 0}
+.mt-facts .cl-lv{color:var(--water-dk)}
+.mt-facts .cl-va{color:var(--brass)}
+.mt-facts .aside{font-size:14.5px;color:var(--mute)}
+.line-sum{font-size:16px;margin:0 0 12px}
+.lineup{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:12px 10px}
+.lineup figure{margin:0;text-align:center}
+.lineup svg{display:block;width:100%;height:auto}
+.lineup figcaption{font-size:13px;line-height:1.3;color:var(--ink2)}
+.lineup figcaption b{display:block;font-weight:600;color:var(--ink)}
+.lineup figcaption .m{font-family:var(--mono);color:var(--water-dk)}
+
+/* ---------- practice ---------- */
+.p-tag:empty{display:none}
+.p-tag{margin:14px 0 6px}
+.badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brass);background:var(--brass-lite);border:1px solid #E3CFA2;border-radius:2px;padding:3px 8px}
+.p-fig{max-width:270px;margin:14px 0 0;background:#fff;border:1px solid var(--line-soft);border-radius:3px;padding:6px}
+
+/* ---------- full periodic table (practice reference) ---------- */
+.pt-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;margin-top:6px}
+.pt{display:grid;grid-template-columns:14px repeat(18,minmax(0,1fr));grid-template-rows:auto repeat(7,auto) 10px auto auto;gap:2px;min-width:660px}
+.pt .el{font-family:var(--mono);padding:3px 0 2px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:2px;text-align:center;line-height:1.15;letter-spacing:0;min-width:0}
+.pt .el:hover{border-color:var(--water);background:#F2F8F8;color:var(--ink)}
+.pt .el .z{display:block;font-size:8.5px;color:var(--mute)}
+.pt .el .s{display:block;font-family:var(--body);font-weight:600;font-size:13.5px}
+.pt .el .m{display:block;font-size:8.5px;color:var(--ink2)}
+.pt .el.rad{background:#EEF2F1}
+.pt .el.on,.pt .el.on:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.pt .el.on .z,.pt .el.on .m{color:var(--lcd-ink)}
+.pt .gap{font-family:var(--mono);font-size:9px;color:var(--mute);display:flex;align-items:center;justify-content:center;border:1px dashed var(--line);border-radius:2px;text-align:center;line-height:1.1}
+.pt .ph{font-family:var(--mono);font-size:9.5px;color:var(--mute);display:flex;align-items:flex-end;justify-content:center}
+.pt .ph.pr{align-items:center}
+.pt-detail{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
+.tile{position:relative;width:118px;height:136px;background:#fff;border:2px solid var(--ink);border-radius:5px;font-family:var(--body);text-align:center}
+.tile .tz{position:absolute;top:8px;left:11px;font-family:var(--mono);font-size:16px;color:var(--ink2);line-height:1.1}
+.tile .ts{display:block;font-size:44px;font-weight:600;line-height:1;padding-top:32px}
+.tile .tn{display:block;font-size:14px;color:var(--ink2);margin-top:4px}
+.tile .tm{display:inline-block;font-family:var(--mono);font-size:16px;color:var(--ok);background:var(--ok-bg);border-radius:3px;padding:0 6px;margin-top:4px}
+.pt-facts{font-size:15.5px;min-width:0}
+.pt-facts p{margin:6px 0}
+
+@media (max-width:640px){
+  .fa,.wk,.bld,.mt-one{grid-template-columns:1fr}
+  .fa-fig,.wk-fig,.bld-fig,.mt-one .fig{max-width:290px;width:100%;margin:0 auto}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .card{padding:16px}
+  .sig-readout{padding:20px 18px}
+  .sig-grid{grid-template-columns:1fr}
+  .sig-fig{max-width:250px;margin:0 auto}
+  .field label{min-width:auto;flex:1 1 100%}
+  .bld-side .field label{min-width:84px;flex:0 0 auto}
+  .pt-detail{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){
+  .fb.show{animation:pop .18s ease-out}
+  @keyframes pop{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+  .b-e.new{animation:epop .35s ease-out;transform-box:fill-box;transform-origin:center}
+  @keyframes epop{from{opacity:0;transform:scale(2.2)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+
+<nav class="bar">
+  <div class="bar-in">
+    <span class="bar-title">Electrons and the Bohr Model</span>
+    <span class="bar-sub">Energy levels · Bohr diagrams · valence electrons</span>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Unit 2 · The Bohr model</div>
+  <h1>Every electron has its <em>level</em>.</h1>
+  <p class="lede">You know the nucleus holds the protons and neutrons, and the electrons are outside it. But where, exactly? In 1913, Niels Bohr proposed that electrons can’t be just anywhere. They sit in fixed energy levels around the nucleus, and the levels fill in order. Learn that order and you can draw any of the first 20 elements.</p>
+
+  <div class="sig-readout">
+    <div class="sig-grid">
+      <div>
+        <div class="sig-calc">Sodium · element 11</div>
+        <div class="sig-rows">
+          <div class="sig-r head"><span>Level</span><span>Electrons</span></div>
+          <div class="sig-r"><span>Level 1</span><span>2<span class="tg">full</span></span></div>
+          <div class="sig-r"><span>Level 2</span><span>8<span class="tg">full</span></span></div>
+          <div class="sig-r val"><span>Level 3</span><span>1<span class="tg">valence electron</span></span></div>
+        </div>
+        <div class="sig-note">Written as <b>2-8-1</b>. Eleven protons in the nucleus, eleven electrons around it, filled from the inside out.</div>
+      </div>
+      <div class="sig-fig fig" id="hero-fig"></div>
+    </div>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Jump to a section">
+  <a href="#idea">Bohr’s idea</a>
+  <a href="#fill">Filling the levels</a>
+  <a href="#draw">Drawing a diagram</a>
+  <a href="#build">Build one</a>
+  <a href="#valence">Valence electrons</a>
+  <a href="#watch">Watch-outs</a>
+  <a href="#practice">Practice</a>
+  <a href="#check">Check yourself</a>
+</nav>
+
+<!-- ============ IDEA ============ -->
+<section id="idea">
+  <div class="sec-head"><span class="tasktag">The idea</span><h2>Electrons live in energy levels</h2></div>
+  <p>The nucleus is a tiny, heavy center. The electrons move around it. Before Bohr, scientists pictured electrons circling the nucleus the way planets circle the Sun, at any distance at all. Bohr’s idea was that an electron can only be at certain fixed distances from the nucleus. Each allowed distance is an <b>energy level</b>, also called a <b>shell</b>.</p>
+  <div class="rulebox">
+    <div class="rulecard"><div class="op">Fixed levels</div><h4>Only certain places</h4><p>An electron is in one level or another, never in between. It’s like the rungs of a ladder: you can stand on a rung, but not in the air between two rungs.</p></div>
+    <div class="rulecard"><div class="op">Inside first</div><h4>Low levels fill first</h4><p>Lower levels are closer to the nucleus and have less energy. Electrons fill the lowest open level before they start the next one.</p></div>
+    <div class="rulecard"><div class="op">Limited room</div><h4>Each level holds only so many</h4><p>Level 1 is small and holds just 2 electrons. The levels farther out are bigger and hold more.</p></div>
+  </div>
+
+  <h3>Picture a theater</h3>
+  <p>Think of a theater where the rows of seats curve around the stage. People take the closest open seats first, and they fill a whole row before anyone sits in the next row back. The front row is short, with only 2 seats. The next rows have 8 seats each. Slide to let people in.</p>
+  <div class="card">
+    <div class="card-label"><span>Seats around a stage</span></div>
+    <div class="fig th-fig" id="th-fig"></div>
+    <input type="range" id="th-range" min="0" max="20" step="1" value="11" aria-label="Number of people in the theater">
+    <p class="th-msg" id="th-msg" aria-live="polite"></p>
+  </div>
+  <p>A Bohr diagram works the same way. The nucleus is the stage, the energy levels are the rows, and the electrons are the people. The only difference is that in an atom the rows go all the way around.</p>
+</section>
+
+<!-- ============ FILL ============ -->
+<section id="fill">
+  <div class="sec-head"><span class="tasktag">The rule</span><h2>Filling the levels</h2></div>
+  <p>For the first 20 elements, you only need to know how many electrons each level holds. Fill a level until it’s full, then move out to the next one.</p>
+  <div class="rulebox four">
+    <div class="rulecard"><div class="op">2</div><h4>Level 1</h4><p>Closest to the nucleus. Holds 2 electrons.</p><div class="ex">H: 1 · He: 2</div></div>
+    <div class="rulecard"><div class="op">8</div><h4>Level 2</h4><p>Holds 8. Fills from lithium (3) to neon (10).</p><div class="ex">Ne: 2-8</div></div>
+    <div class="rulecard"><div class="op">8</div><h4>Level 3</h4><p>Takes 8. Fills from sodium (11) to argon (18).</p><div class="ex">Ar: 2-8-8</div></div>
+    <div class="rulecard"><div class="op">1, 2</div><h4>Level 4</h4><p>Starts with potassium (19) and calcium (20).</p><div class="ex">K: 2-8-8-1</div></div>
+  </div>
+  <p>The short way to write where the electrons are is to list how many sit in each level, from the inside out, with dashes between. Sodium’s 11 electrons are <b>2-8-1</b>: 2 in level 1, 8 in level 2, and 1 in level 3. This is the atom’s <b>electron arrangement</b>.</p>
+
+  <div class="card">
+    <div class="card-label"><span>Fill in order</span><span class="score" id="fa-count"></span></div>
+    <div class="fa-top">
+      <label for="fa-sel">Element</label>
+      <button type="button" class="ghost small" id="fa-prev" aria-label="Previous element">◀</button>
+      <select id="fa-sel"></select>
+      <button type="button" class="ghost small" id="fa-next" aria-label="Next element">▶</button>
+    </div>
+    <div class="fa">
+      <div class="fig fa-fig" id="fa-fig"></div>
+      <div>
+        <div class="fa-rows" id="fa-tally"></div>
+        <div class="fa-arr" id="fa-arr"></div>
+      </div>
+    </div>
+    <p class="fa-msg" id="fa-msg" aria-live="polite"></p>
+    <div class="btn-row">
+      <button type="button" id="fa-play">Play</button>
+      <button type="button" class="ghost" id="fa-step">Add one electron</button>
+      <button type="button" class="ghost" id="fa-all">Show all</button>
+      <button type="button" class="ghost" id="fa-reset">Start over</button>
+    </div>
+  </div>
+  <div class="note"><b>Level 3 isn’t always done at 8.</b> In bigger atoms, level 3 can hold more than 8 electrons. You’ll see that later in chemistry. For elements 1 to 20, once level 3 has 8, the next electron starts level 4.</div>
+</section>
+
+<!-- ============ DRAW ============ -->
+<section id="draw">
+  <div class="sec-head"><span class="tasktag">The method</span><h2>Drawing a Bohr diagram</h2></div>
+  <p>A Bohr diagram shows the nucleus in the middle and each energy level as a circle around it. Electrons are dots on the circles. Everything you need is on the periodic table.</p>
+  <ol>
+    <li><b>Protons.</b> The atomic number is the number of protons. Write it in the nucleus.</li>
+    <li><b>Neutrons.</b> Round the average atomic mass to a whole number to get the mass number. Then neutrons = mass number − protons. Write it in the nucleus too.</li>
+    <li><b>Electrons.</b> A neutral atom has the same number of electrons as protons.</li>
+    <li><b>Fill the levels.</b> Draw a circle for each level you need. Put 2 electrons in level 1, up to 8 in level 2, up to 8 in level 3, and the rest in level 4.</li>
+    <li><b>Write the arrangement</b>, like 2-8-1, and check that it adds up to the number of electrons.</li>
+  </ol>
+
+  <div class="card">
+    <div class="card-label"><span>Worked example</span><span class="wk-count" id="wk-count"></span></div>
+    <div class="tabs" role="tablist" aria-label="Choose a worked example" id="wk-tabs">
+      <button type="button" class="tab" role="tab" data-z="8" aria-selected="true">Oxygen</button>
+      <button type="button" class="tab" role="tab" data-z="17" aria-selected="false">Chlorine</button>
+      <button type="button" class="tab" role="tab" data-z="19" aria-selected="false">Potassium</button>
+    </div>
+    <div class="wk">
+      <div class="fig wk-fig" id="wk-fig"></div>
+      <div class="fb hint show wk-text" id="wk-text" aria-live="polite"></div>
+    </div>
+    <div class="btn-row">
+      <button type="button" id="wk-next">Next step</button>
+      <button type="button" class="ghost" id="wk-prev">Back</button>
+      <button type="button" class="ghost" id="wk-restart">Start over</button>
+    </div>
+  </div>
+  <div class="note"><b>Why round the atomic mass?</b> The atomic mass on the periodic table is an average over all of an element’s isotopes, which is why it has decimals. A single atom has a whole number of neutrons. For the first 20 elements, rounding the atomic mass gives the mass number of the most common isotope. Chlorine’s 35.45 rounds to 35, and most chlorine atoms are chlorine-35.</div>
+</section>
+
+<!-- ============ BUILD ============ -->
+<section id="build">
+  <div class="sec-head"><span class="tasktag">Try it</span><h2>Build a Bohr diagram</h2></div>
+  <p>Pick an element. Fill in the nucleus, then add electrons: click a circle to put an electron in that level, and click an electron to take it away. The + and − buttons do the same thing. Press <b>Check</b> when you think it’s right.</p>
+  <div class="card">
+    <div class="card-label"><span>Bohr diagram builder</span></div>
+    <div class="fa-top">
+      <label for="b-sel">Element</label>
+      <select id="b-sel"></select>
+      <button type="button" class="ghost small" id="b-rand">Random element</button>
+    </div>
+    <p class="b-target" id="b-target"></p>
+    <div id="b-host"></div>
+    <div class="btn-row">
+      <button type="button" id="b-check">Check</button>
+      <button type="button" class="ghost" id="b-show">Show me</button>
+      <button type="button" class="ghost" id="b-clear">Clear</button>
+    </div>
+    <div class="fb" id="b-fb" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ VALENCE ============ -->
+<section id="valence">
+  <div class="sec-head"><span class="tasktag">The outer level</span><h2>Valence electrons and the periodic table</h2></div>
+  <p>The electrons in the outermost occupied level are called <b>valence electrons</b>. They’re the farthest from the nucleus, so they’re the ones that meet other atoms. Sodium (2-8-1) has <b>1</b> valence electron. Chlorine (2-8-7) has <b>7</b>. In the diagrams on this page, valence electrons are gold.</p>
+  <p>The periodic table is arranged by electrons, so where an element sits tells you about its levels and its valence electrons. Click an element to see its Bohr diagram. Click a period number (down the side) or a group number (across the top) to line up a whole row or column.</p>
+
+  <div class="card">
+    <div class="card-label"><span>Elements 1 to 20</span><span class="score">scrolls sideways on a small phone</span></div>
+    <div class="tabs" role="tablist" aria-label="What each tile shows" id="mt-tabs">
+      <button type="button" class="tab" role="tab" data-m="sym" aria-selected="false">Symbols</button>
+      <button type="button" class="tab" role="tab" data-m="arr" aria-selected="true">Arrangement</button>
+      <button type="button" class="tab" role="tab" data-m="lev" aria-selected="false">Levels</button>
+      <button type="button" class="tab" role="tab" data-m="val" aria-selected="false">Valence electrons</button>
+    </div>
+    <div class="mt-scroll"><div class="mt" id="mt"></div></div>
+    <p class="smallprint mt-legend" id="mt-legend"></p>
+    <div class="mt-detail" id="mt-detail" aria-live="polite"></div>
+  </div>
+
+  <div class="rulebox">
+    <div class="rulecard"><div class="op">Row → levels</div><h4>Period number = occupied levels</h4><p>Everything in period 3, from sodium to argon, has electrons in 3 levels.</p><div class="ex">Na 2-8-1 · Ar 2-8-8</div></div>
+    <div class="rulecard"><div class="op">Column → valence</div><h4>Group number gives valence electrons</h4><p>Groups 1 and 2 have 1 and 2. Groups 13 to 18 have 3 to 8: drop the 1 from the group number.</p><div class="ex">Li, Na, K: 1 · O, S: 6</div></div>
+    <div class="rulecard"><div class="op">Full = stable</div><h4>Noble gases</h4><p>Group 18 elements have a full outer level: 8 electrons, or 2 for helium. That makes them stable, so they almost never react.</p><div class="ex">He 2 · Ne 2-8 · Ar 2-8-8</div></div>
+  </div>
+
+  <div class="tbl-scroll">
+    <table class="vt">
+      <thead><tr><th>Group</th><th>1</th><th>2</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th></tr></thead>
+      <tbody>
+        <tr><td>Valence electrons</td><td class="v">1</td><td class="v">2</td><td class="v">3</td><td class="v">4</td><td class="v">5</td><td class="v">6</td><td class="v">7</td><td class="v">8*</td></tr>
+        <tr><td>Period 3 example</td><td class="a">Na 2-8-1</td><td class="a">Mg 2-8-2</td><td class="a">Al 2-8-3</td><td class="a">Si 2-8-4</td><td class="a">P 2-8-5</td><td class="a">S 2-8-6</td><td class="a">Cl 2-8-7</td><td class="a">Ar 2-8-8</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="smallprint">*Helium, at the top of group 18, has 2. Its only level is level 1, and 2 fills it.</p>
+
+  <h3>The patterns keep going</h3>
+  <p>You only draw elements 1 to 20 on this page, but the row and column patterns work for the rest of groups 1, 2 and 13 to 18. Bromine, element 35, is in period 4 and group 17. So bromine has electrons in 4 levels and has 7 valence electrons, the same as chlorine above it.</p>
+  <div class="note"><b>Why valence electrons matter.</b> Atoms without a full outer level can gain or lose electrons to get one, like the noble gases. That’s how ions form, and it’s the next page.</div>
+</section>
+
+<!-- ============ WATCH ============ -->
+<section id="watch">
+  <div class="sec-head"><span class="tasktag">Common mistakes</span><h2>Watch-outs</h2></div>
+  <div class="rulebox">
+    <div class="rulecard miss">
+      <h4>Overfilling level 1</h4>
+      <p>Level 1 is small. It holds 2 electrons, never more.</p>
+      <div class="wrong">Li: 3</div>
+      <div class="right">Li: 2-1</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Starting a new level too soon</h4>
+      <p>Fill each level completely before you put anything in the next one.</p>
+      <div class="wrong">Na: 2-7-2</div>
+      <div class="right">Na: 2-8-1</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Putting 9 in level 3</h4>
+      <p>For elements up to 20, level 3 takes 8. Then level 4 starts.</p>
+      <div class="wrong">K: 2-8-9</div>
+      <div class="right">K: 2-8-8-1</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Writing it backward</h4>
+      <p>Start with level 1, the one closest to the nucleus, and work outward.</p>
+      <div class="wrong">Na: 1-8-2</div>
+      <div class="right">Na: 2-8-1</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Using the mass number for electrons</h4>
+      <p>Electrons match protons. The mass number counts protons and neutrons together.</p>
+      <div class="wrong">Na: 23 electrons</div>
+      <div class="right">Na: 11 electrons</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Skipping the rounding or the subtraction</h4>
+      <p>Round the atomic mass to get the mass number, then subtract the protons.</p>
+      <div class="wrong">Cl: 35.45 neutrons</div>
+      <div class="right">Cl: 35 − 17 = 18 neutrons</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Using the whole group number</h4>
+      <p>For groups 13 to 18, drop the 1. Group 17 has 7 valence electrons, not 17.</p>
+      <div class="wrong">Cl: 17 valence electrons</div>
+      <div class="right">Cl: 2-8-7, so 7</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Counting every electron as valence</h4>
+      <p>Valence electrons are only the ones in the outermost level.</p>
+      <div class="wrong">Mg: 12 valence electrons</div>
+      <div class="right">Mg: 2-8-2, so 2</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Giving helium 8</h4>
+      <p>Helium is in group 18, but its only level is full with 2.</p>
+      <div class="wrong">He: 8 valence electrons</div>
+      <div class="right">He: 2, a full level 1</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRACTICE ============ -->
+<section id="practice">
+  <div class="sec-head"><span class="tasktag">Practice</span><h2>Bohr model practice</h2></div>
+  <p>Pick a kind of problem, or mix them up. For atomic numbers and masses, use your Chem Ref sheet or the <b>Periodic table</b> button below the problem.</p>
+  <p class="smallprint">Your score counts a problem as solved when your first check is right. Using “Show answer” counts as a miss.</p>
+
+  <div class="card">
+    <div class="card-label"><span>Generated problems</span><span class="score" id="p-score">0 of 0</span></div>
+    <div class="tabs" role="tablist" aria-label="Kind of problem" id="p-tabs">
+      <button type="button" class="tab" role="tab" data-k="draw" aria-selected="true">Draw it</button>
+      <button type="button" class="tab" role="tab" data-k="name" aria-selected="false">Name it</button>
+      <button type="button" class="tab" role="tab" data-k="lv" aria-selected="false">Levels and valence</button>
+      <button type="button" class="tab" role="tab" data-k="arr" aria-selected="false">Electron arrangement</button>
+      <button type="button" class="tab" role="tab" data-k="mix" aria-selected="false">Mix it up</button>
+    </div>
+    <div class="p-tag" id="p-tag"></div>
+    <p class="prob" id="p-prob" style="margin-top:16px"></p>
+    <div class="p-fig fig" id="p-fig"></div>
+    <div id="p-bld"></div>
+    <div class="field" id="p-f-name">
+      <label for="p-name">Element</label>
+      <input type="text" class="wide" id="p-name" autocomplete="off" spellcheck="false" placeholder="Type a name or symbol">
+    </div>
+    <div id="p-f-lv">
+      <div class="field wl"><label for="p-lv">Occupied levels</label><input type="text" id="p-lv" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="Type a number"></div>
+      <div class="field wl"><label for="p-va">Valence electrons</label><input type="text" id="p-va" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="Type a number"></div>
+    </div>
+    <div class="field" id="p-f-arr">
+      <label for="p-arr">Arrangement</label>
+      <input type="text" class="wide" id="p-arr" autocomplete="off" spellcheck="false" placeholder="Numbers with dashes">
+    </div>
+    <p class="typing-tip" id="p-tip"></p>
+    <div class="btn-row">
+      <button type="button" id="p-check">Check</button>
+      <button type="button" class="ghost" id="p-show">Show answer</button>
+      <button type="button" class="ghost" id="p-new">New problem</button>
+      <button type="button" class="ghost" id="p-ptbtn" aria-expanded="false">Periodic table</button>
+    </div>
+    <div class="fb" id="p-fb" aria-live="polite"></div>
+    <div id="p-pt" hidden style="margin-top:14px"></div>
+  </div>
+</section>
+
+<!-- ============ CHECK ============ -->
+<section id="check">
+  <div class="sec-head"><h2>Check yourself</h2></div>
+  <p>Ten questions on energy levels, Bohr diagrams and valence electrons.</p>
+  <div class="card" id="quiz"></div>
+
+  <div class="next">
+    <div>
+      <div class="nt">Next: The Periodic Table and Ions</div>
+      <p>See how atoms gain or lose valence electrons to get a full outer level, and how the periodic table predicts the ions they form.</p>
+    </div>
+    <a href="/chemistry/atomic-structure-and-nomenclature/periodic-table-and-ions/">Go to page 4 &#8594;</a>
+  </div>
+</section>
+
+<footer>
+  <p>Energy levels, Bohr diagrams, electron arrangements and valence electrons for elements 1 to 20. Neutron counts use the most common isotope, found by rounding the standard atomic mass (two decimal places). The practice problems are generated fresh every time.</p>
+  <p><a href="/chemistry/atomic-structure-and-nomenclature/">← Unit 2 — Atomic Structure and Nomenclature</a></p>
+</footer>
+
+</div><!-- /wrap -->
+
+<script>
+/* =========================================================
+   helpers
+   ========================================================= */
+function el(id){ return document.getElementById(id); }
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+function setFb(node,kind,html){ node.className = 'fb show ' + kind; node.innerHTML = html; }
+function hideFb(node){ node.className = 'fb'; }
+function Score(node){
+  var r = 0, t = 0;
+  return { add:function(ok){ t++; if(ok) r++; node.textContent = r + ' of ' + t; } };
+}
+function each(list, fn){ Array.prototype.forEach.call(list, fn); }
+function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+function tabs(host, onPick){
+  each(host.querySelectorAll('.tab'), function(b){
+    b.addEventListener('click', function(){
+      each(host.querySelectorAll('.tab'), function(o){ o.setAttribute('aria-selected', String(o === b)); });
+      onPick(b);
+    });
+  });
+}
+function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+/*CORE-START*/
+/* =========================================================
+   core: elements, electron arrangements, problems, judging (no DOM)
+   ========================================================= */
+/* symbol, name, standard atomic weight to 2 decimals ; (n) = mass number of a long-lived isotope, no stable isotopes */
+var EL_DATA = 'H,Hydrogen,1.01;He,Helium,4.00;Li,Lithium,6.94;Be,Beryllium,9.01;B,Boron,10.81;C,Carbon,12.01;N,Nitrogen,14.01;O,Oxygen,16.00;F,Fluorine,19.00;Ne,Neon,20.18;Na,Sodium,22.99;Mg,Magnesium,24.31;Al,Aluminum,26.98;Si,Silicon,28.09;P,Phosphorus,30.97;S,Sulfur,32.06;Cl,Chlorine,35.45;Ar,Argon,39.95;K,Potassium,39.10;Ca,Calcium,40.08;Sc,Scandium,44.96;Ti,Titanium,47.87;V,Vanadium,50.94;Cr,Chromium,52.00;Mn,Manganese,54.94;Fe,Iron,55.85;Co,Cobalt,58.93;Ni,Nickel,58.69;Cu,Copper,63.55;Zn,Zinc,65.38;Ga,Gallium,69.72;Ge,Germanium,72.63;As,Arsenic,74.92;Se,Selenium,78.97;Br,Bromine,79.90;Kr,Krypton,83.80;Rb,Rubidium,85.47;Sr,Strontium,87.62;Y,Yttrium,88.91;Zr,Zirconium,91.22;Nb,Niobium,92.91;Mo,Molybdenum,95.95;Tc,Technetium,(98);Ru,Ruthenium,101.07;Rh,Rhodium,102.91;Pd,Palladium,106.42;Ag,Silver,107.87;Cd,Cadmium,112.41;In,Indium,114.82;Sn,Tin,118.71;Sb,Antimony,121.76;Te,Tellurium,127.60;I,Iodine,126.90;Xe,Xenon,131.29;Cs,Cesium,132.91;Ba,Barium,137.33;La,Lanthanum,138.91;Ce,Cerium,140.12;Pr,Praseodymium,140.91;Nd,Neodymium,144.24;Pm,Promethium,(145);Sm,Samarium,150.36;Eu,Europium,151.96;Gd,Gadolinium,157.25;Tb,Terbium,158.93;Dy,Dysprosium,162.50;Ho,Holmium,164.93;Er,Erbium,167.26;Tm,Thulium,168.93;Yb,Ytterbium,173.05;Lu,Lutetium,174.97;Hf,Hafnium,178.49;Ta,Tantalum,180.95;W,Tungsten,183.84;Re,Rhenium,186.21;Os,Osmium,190.23;Ir,Iridium,192.22;Pt,Platinum,195.08;Au,Gold,196.97;Hg,Mercury,200.59;Tl,Thallium,204.38;Pb,Lead,207.2;Bi,Bismuth,208.98;Po,Polonium,(209);At,Astatine,(210);Rn,Radon,(222);Fr,Francium,(223);Ra,Radium,(226);Ac,Actinium,(227);Th,Thorium,232.04;Pa,Protactinium,231.04;U,Uranium,238.03;Np,Neptunium,(237);Pu,Plutonium,(244);Am,Americium,(243);Cm,Curium,(247);Bk,Berkelium,(247);Cf,Californium,(251);Es,Einsteinium,(252);Fm,Fermium,(257);Md,Mendelevium,(258);No,Nobelium,(259);Lr,Lawrencium,(262);Rf,Rutherfordium,(267);Db,Dubnium,(268);Sg,Seaborgium,(269);Bh,Bohrium,(270);Hs,Hassium,(269);Mt,Meitnerium,(278);Ds,Darmstadtium,(281);Rg,Roentgenium,(282);Cn,Copernicium,(285);Nh,Nihonium,(286);Fl,Flerovium,(289);Mc,Moscovium,(290);Lv,Livermorium,(293);Ts,Tennessine,(294);Og,Oganesson,(294)';
+var ELEMENTS = EL_DATA.split(';').map(function(r, i){
+  var p = r.split(','), br = p[2].charAt(0) === '(';
+  return { sym:p[0], name:p[1], z:i + 1, ms:p[2], M:parseFloat(br ? p[2].slice(1) : p[2]), br:br };
+});
+var EL = {};
+ELEMENTS.forEach(function(e){ EL[e.sym] = e; });
+var FIRST20 = ELEMENTS.slice(0, 20);
+var CAPS = [2, 8, 8];   /* levels 1, 2, 3 for elements 1 to 20 ; level 4 takes the rest */
+/* main-group elements past 20, for the "patterns keep going" problems */
+var BEYOND = ['Ga','Ge','As','Se','Br','Kr','Rb','Sr','In','Sn','Sb','Te','I','Xe','Cs','Ba','Tl','Pb','Bi'];
+
+function byZ(z){ return ELEMENTS[z - 1]; }
+function sumArr(a){ var s = 0; for(var i = 0; i < a.length; i++) s += a[i]; return s; }
+function rint(lo, hi){ return lo + Math.floor(Math.random() * (hi - lo + 1)); }
+function pickC(a){ return a[Math.floor(Math.random() * a.length)]; }
+function pl(n, w){ return n + ' ' + w + (n === 1 ? '' : 's'); }
+function lname(z){ return byZ(z).name.toLowerCase(); }
+
+/* electron arrangement of n electrons (n <= 20): fill 2, 8, 8, then level 4 */
+function shellsOf(n){
+  var out = [], left = n;
+  for(var i = 0; i < 4 && left > 0; i++){
+    var k = i < 3 ? Math.min(CAPS[i], left) : left;
+    out.push(k); left -= k;
+  }
+  return out;
+}
+function arrText(sh){ return sh.join('-'); }
+/* builder state [2,8,0,1,...] -> '2-8-0-1' (trailing empty levels dropped) */
+function arrOf(sh){
+  var last = -1;
+  for(var i = 0; i < sh.length; i++) if(sh[i] > 0) last = i;
+  return last < 0 ? '0' : sh.slice(0, last + 1).join('-');
+}
+function sumText(sh){ return sh.length > 1 ? sh.join(' + ') + ' = ' + sumArr(sh) : String(sh[0]); }
+/* '2 + 8 + 1 = 11 electrons' or '1 electron' */
+function eCount(sh){ return sh.length > 1 ? sumText(sh) + ' electrons' : pl(sh[0], 'electron'); }
+function massNum(z){ return Math.round(byZ(z).M); }
+function neutronsOf(z){ return massNum(z) - z; }
+
+/* periodic table position: [row, column] ; rows 9 and 10 hold the lanthanides and actinides */
+function ptPos(z){
+  if(z === 1) return [1, 1];
+  if(z === 2) return [1, 18];
+  if(z <= 10) return [2, z <= 4 ? z - 2 : z + 8];
+  if(z <= 18) return [3, z <= 12 ? z - 10 : z];
+  if(z <= 36) return [4, z - 18];
+  if(z <= 54) return [5, z - 36];
+  if(z <= 56) return [6, z - 54];
+  if(z <= 71) return [9, z - 54];
+  if(z <= 86) return [6, z - 68];
+  if(z <= 88) return [7, z - 86];
+  if(z <= 103) return [10, z - 86];
+  return [7, z - 100];
+}
+function periodOf(z){ var r = ptPos(z)[0]; return r >= 9 ? r - 3 : r; }
+function groupOf(z){ var p = ptPos(z); return p[0] >= 9 ? 3 : p[1]; }
+/* main-group elements only (groups 1, 2, 13-18) */
+function valenceOf(z){ if(z === 2) return 2; var g = groupOf(z); return g <= 2 ? g : g - 10; }
+function levelsOf(z){ return periodOf(z); }
+
+/* typed element name or symbol -> { e, spell } or null */
+var ALT = { aluminium:['Al'], sulphur:['S'], caesium:['Cs'], phosphorous:['P', 1], flourine:['F', 1], florine:['F', 1], flurine:['F', 1], potasium:['K', 1], magnesuim:['Mg', 1], clorine:['Cl', 1], chlorene:['Cl', 1], calcuim:['Ca', 1], berylium:['Be', 1], hydrogren:['H', 1], heluim:['He', 1], nitrogin:['N', 1], silicone:['Si', 1] };
+function findElement(str){
+  var s = String(str || '').trim().replace(/\s+atoms?$/i, '').replace(/[.\s]+$/, '').replace(/\s+/g, ' ');
+  if(!s) return null;
+  var low = s.toLowerCase();
+  for(var i = 0; i < ELEMENTS.length; i++){
+    var e = ELEMENTS[i];
+    if(e.name.toLowerCase() === low || e.sym.toLowerCase() === low) return { e:e, spell:false };
+  }
+  if(ALT[low]) return { e:EL[ALT[low][0]], spell:!!ALT[low][1] };
+  return null;
+}
+
+/* typed arrangement '2-8-1', '2, 8, 1', '2 8 1' -> [2,8,1] ; null if blank ; 'bad' if unreadable */
+function parseArr(str){
+  var s = String(str || '').trim();
+  if(!s) return null;
+  if(/[^0-9\s,\-–—−.\/·+]/.test(s)) return 'bad';
+  var parts = s.split(/[\s,\-–—−.\/·+]+/).filter(function(x){ return x !== ''; });
+  if(!parts.length) return 'bad';
+  return parts.map(Number);
+}
+function sameArr(a, b){
+  if(a.length !== b.length) return false;
+  for(var i = 0; i < a.length; i++) if(a[i] !== b[i]) return false;
+  return true;
+}
+
+/* ---- judge a built diagram: sh = electrons in levels 1-4, ps/ns = typed protons/neutrons ---- */
+function judgeDiagram(z, sh, ps, ns){
+  var e = byZ(z), A = massNum(z), N = A - z, tot = sumArr(sh);
+  ps = String(ps == null ? '' : ps).trim(); ns = String(ns == null ? '' : ns).trim();
+  if(!ps && !ns && !tot) return { code:'empty' };
+  if(!ps || !ns) return { code:'nucBlank' };
+  if(!/^\d+(\.\d+)?$/.test(ps) || !/^\d+(\.\d+)?$/.test(ns)) return { code:'nucBad' };
+  if(!tot) return { code:'noE' };
+  var p = Number(ps), n = Number(ns), issues = [];
+  if(p !== z && n !== N && p === N && n === z) issues.push({ c:'swap' });
+  else {
+    if(p !== z) issues.push({ c:p === A ? 'pMass' : 'p', v:p });
+    if(n !== N){
+      if(n === A) issues.push({ c:'nMass' });
+      else if(n !== Math.round(n) || Math.abs(n - (e.M - z)) < 0.006) issues.push({ c:'nDec' });
+      else if(n === z) issues.push({ c:'nP' });
+      else issues.push({ c:'n', v:n });
+    }
+  }
+  for(var i = 0; i < 3; i++) if(sh[i] > CAPS[i]) issues.push({ c:'over', lv:i, k:sh[i] });
+  var outer = -1;
+  for(i = 0; i < sh.length; i++) if(sh[i] > 0) outer = i;
+  for(i = 0; i < outer; i++){
+    if(sh[i] < CAPS[i]){ issues.push({ c:sh[i] === 0 ? 'skip0' : 'skip', lv:i, k:sh[i], out:outer }); break; }
+  }
+  if(tot !== z) issues.push({ c:tot === A ? 'eMass' : 'eTotal', tot:tot });
+  return { ok:!issues.length, code:issues.length ? 'wrong' : 'ok', issues:issues, tot:tot };
+}
+
+/* ---- judge "name it" ---- */
+function judgeName(z, str, nucShown){
+  var raw = String(str || '').trim();
+  if(!raw) return { code:'blank' };
+  if(/^\d+$/.test(raw)) return { code:'number', val:Number(raw) };
+  var f = findElement(raw);
+  if(!f) return { code:'unknown' };
+  var g = f.e.z, sh = shellsOf(z), L = sh.length, V = sh[L - 1];
+  if(g === z) return { ok:true, code:'ok', spell:f.spell, e:f.e };
+  var r = { ok:false, e:f.e };
+  if(nucShown && g === neutronsOf(z)) r.code = 'neutrons';
+  else if(nucShown && g === massNum(z)) r.code = 'mass';
+  else if(L > 1 && g === V) r.code = 'outer';
+  else if(g <= 20 && Math.abs(g - z) === 1) r.code = 'offByOne';
+  else if(g <= 20 && groupOf(g) === groupOf(z)) r.code = 'sameGroup';
+  else if(g <= 20 && periodOf(g) === L) r.code = 'samePeriod';
+  else if(g === L) r.code = 'levels';
+  else r.code = 'other';
+  return r;
+}
+
+/* ---- judge "levels and valence" ---- */
+function judgeLV(z, a, b){
+  var L = levelsOf(z), V = valenceOf(z), G = groupOf(z);
+  var sa = String(a || '').trim(), sb = String(b || '').trim();
+  if(!sa || !sb) return { code:'blank' };
+  if(!/^\d+$/.test(sa) || !/^\d+$/.test(sb)) return { code:'unreadable' };
+  var lv = Number(sa), va = Number(sb);
+  var r = { lv:lv, va:va, lvOk:lv === L, vaOk:va === V };
+  r.ok = r.lvOk && r.vaOk;
+  r.code = r.ok ? 'ok' : 'wrong';
+  if(!r.lvOk && !r.vaOk && lv === V && va === L) r.swap = true;
+  if(!r.lvOk) r.lvCode = lv === z ? 'total' : (lv === G && G !== L ? 'group' : 'other');
+  if(!r.vaOk){
+    if(z === 2 && (va === 8 || va === 18)) r.vaCode = 'he';
+    else if(G >= 13 && va === G) r.vaCode = 'group';
+    else if(va === z) r.vaCode = 'total';
+    else if(va === 0) r.vaCode = 'zero';
+    else if(z > 2 && V < 8 && V !== 4 && va === 8 - V) r.vaCode = 'needed';
+    else if(va === L) r.vaCode = 'levels';
+    else r.vaCode = 'other';
+  }
+  return r;
+}
+
+/* ---- judge "electron arrangement" ---- */
+function judgeArr(z, str){
+  var t = parseArr(str);
+  if(t === null) return { code:'blank' };
+  if(t === 'bad') return { code:'unreadable' };
+  var S = shellsOf(z), sum = sumArr(t);
+  if(sameArr(t, S)) return { ok:true, code:'ok' };
+  var r = { ok:false, t:t, sum:sum };
+  if(t.length > 1 && sameArr(t.slice().reverse(), S)) r.code = 'reversed';
+  else if(t.length === 1 && t[0] === z) r.code = 'total';
+  else if(sum !== z) r.code = sum === massNum(z) ? 'mass' : 'sum';
+  else if(t[0] > 2) r.code = 'over1';
+  else if(t.length > 1 && t[1] > 8) r.code = 'over2';
+  else if(t.length > 2 && t[2] > 8) r.code = 'over3';
+  else if(t.indexOf(0) !== -1) r.code = 'zero';
+  else r.code = 'skip';
+  return r;
+}
+
+/* ---- problem generator ---- */
+var KINDS = ['draw', 'name', 'lv', 'arr'];
+function makeProblem(kind, avoidZ){
+  var p = { kind:kind, beyond:false, nuc:false }, z;
+  if(kind === 'lv' && Math.random() < 0.3){
+    p.beyond = true;
+    do { z = EL[pickC(BEYOND)].z; } while(z === avoidZ);
+  } else {
+    do { z = rint(1, 20); } while(z === avoidZ);
+  }
+  p.z = z;
+  if(kind === 'name') p.nuc = Math.random() < 0.5;
+  return p;
+}
+/*CORE-END*/
+
+/* =========================================================
+   drawing: Bohr diagrams
+   ========================================================= */
+var R_NUC = 25, R_STEP = 23;
+function ringR(i){ return R_NUC + R_STEP * (i + 1); }
+/* angles (radians, 0 = top, clockwise) for k electrons on a ring of radius r, in the order they were added:
+   one at the top, bottom, right and left, then a second one beside each */
+function eAngles(k, r){
+  var out = [], i;
+  if(k > 8){ for(i = 0; i < k; i++) out.push(2 * Math.PI * i / k); return out; }
+  var base = [0, Math.PI, Math.PI / 2, 3 * Math.PI / 2], d = 7.5 / r;
+  for(i = 0; i < k; i++){
+    var q = i % 4, paired = i >= 4 || k > i + 4;
+    out.push(base[q] + (paired ? (i < 4 ? -d : d) : 0));
+  }
+  return out;
+}
+function nucVal(v){
+  var s = String(v == null || v === '' ? '?' : v);
+  return esc(s.length > 3 ? s.slice(0, 3) + '…' : s);
+}
+/* o: shells, rings, box, p, n, hideNuc, nucText, valence, labels, dashEmpty, active, newAt, interactive, label */
+function bohrSVG(o){
+  var sh = o.shells || [], rings = Math.max(o.rings || 0, sh.length), box = Math.max(o.box || rings, 1);
+  var half = ringR(box - 1) + 13, c = half, W = 2 * half, s, i, f = function(x){ return x.toFixed(1); };
+  s = '<svg viewBox="0 0 ' + W + ' ' + W + '"' + (o.label ? ' role="img" aria-label="' + esc(o.label) + '"' : ' aria-hidden="true"') + '>';
+  var outer = -1;
+  for(i = 0; i < sh.length; i++) if(sh[i] > 0) outer = i;
+  for(i = 0; i < rings; i++){
+    var r = ringR(i), cls = 'b-ring' + (!(sh[i] > 0) && o.dashEmpty ? ' dash' : '') + (o.active === i ? ' act' : '');
+    s += '<g class="b-g"><circle class="' + cls + '" cx="' + c + '" cy="' + c + '" r="' + r + '"/>';
+    if(o.interactive) s += '<circle class="b-hit" data-act="add" data-lv="' + i + '" cx="' + c + '" cy="' + c + '" r="' + r + '"/>';
+    s += '</g>';
+  }
+  if(o.labels){
+    for(i = 0; i < rings; i++){
+      var r2 = ringR(i), lx = c - r2 * 0.7071, ly = c + r2 * 0.7071;
+      s += '<circle class="b-lbg" cx="' + f(lx) + '" cy="' + f(ly) + '" r="7"/><text class="b-lbl" x="' + f(lx) + '" y="' + f(ly + 3.5) + '">' + (i + 1) + '</text>';
+    }
+  }
+  s += '<circle class="b-nuc" cx="' + c + '" cy="' + c + '" r="' + R_NUC + '"/>';
+  if(o.nucText != null) s += '<text class="b-nt big" x="' + c + '" y="' + (c + 7.5) + '">' + esc(o.nucText) + '</text>';
+  else if(o.hideNuc) s += '<text class="b-nt q" x="' + c + '" y="' + (c + 7.5) + '">?</text>';
+  else s += '<text class="b-nt" x="' + c + '" y="' + (c - 2.5) + '">' + nucVal(o.p) + ' p</text><text class="b-nt" x="' + c + '" y="' + (c + 11.5) + '">' + nucVal(o.n) + ' n</text>';
+  for(i = 0; i < sh.length; i++){
+    var k = sh[i];
+    if(!k) continue;
+    var r3 = ringR(i), angs = eAngles(k, r3), val = o.valence && i === outer;
+    for(var j = 0; j < angs.length; j++){
+      var x = f(c + r3 * Math.sin(angs[j])), y = f(c - r3 * Math.cos(angs[j]));
+      var isNew = o.newAt && o.newAt[0] === i && o.newAt[1] === j;
+      var act = o.interactive ? ' data-act="rm" data-lv="' + i + '"' : '';
+      if(o.interactive) s += '<circle class="b-ehit"' + act + ' cx="' + x + '" cy="' + y + '" r="10.5"/>';
+      s += '<circle class="b-e' + (val ? ' val' : '') + (isNew ? ' new' : '') + '"' + act + ' cx="' + x + '" cy="' + y + '" r="5.6"/>';
+    }
+  }
+  return s + '</svg>';
+}
+function keyHTML(){ return '<div class="fig-key" aria-hidden="true"><span><i class="k-e"></i>electron</span><span><i class="k-v"></i>valence electron</span></div>'; }
+function levelsList(sh){
+  return sh.map(function(k, i){ return pl(k, 'electron') + ' in level ' + (i + 1); }).join(', ');
+}
+function describe(z){
+  var sh = shellsOf(z), e = byZ(z);
+  return 'Bohr diagram of ' + e.name.toLowerCase() + ': ' + z + ' protons and ' + neutronsOf(z) + ' neutrons in the nucleus; ' + levelsList(sh) + '.';
+}
+function listJoin(a){ return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+function elOptions(sel, zSel){
+  sel.innerHTML = FIRST20.map(function(e){ return '<option value="' + e.z + '"' + (e.z === zSel ? ' selected' : '') + '>' + e.z + ' · ' + e.name + ' (' + e.sym + ')</option>'; }).join('');
+}
+
+/* =========================================================
+   1. hero
+   ========================================================= */
+el('hero-fig').innerHTML = bohrSVG({ shells:[2, 8, 1], p:11, n:12, valence:true, label:describe(11) }) + keyHTML();
+
+/* =========================================================
+   2. theater analogy
+   ========================================================= */
+var TH_ROWS = [{ r:50, k:2 }, { r:82, k:8 }, { r:114, k:8 }, { r:146, k:8 }];
+function thRender(){
+  var n = Number(el('th-range').value), cx = 180, cy = 182, fill = shellsOf(n), s;
+  s = '<svg viewBox="16 22 328 180" role="img" aria-label="' + n + (n === 1 ? ' person' : ' people') + ' seated in curved rows around a stage, front rows first">';
+  TH_ROWS.forEach(function(R, i){
+    s += '<path class="th-arc" d="M' + (cx - R.r) + ' ' + cy + ' A' + R.r + ' ' + R.r + ' 0 0 1 ' + (cx + R.r) + ' ' + cy + '"/>';
+    for(var j = 0; j < R.k; j++){
+      var th = Math.PI - (j + 0.5) * Math.PI / R.k;
+      var x = cx + R.r * Math.cos(th), y = cy - R.r * Math.sin(th);
+      s += '<circle class="th-seat' + (j < (fill[i] || 0) ? ' on' : '') + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="7.5"/>';
+    }
+    s += '<text class="th-t" x="' + (cx - R.r) + '" y="' + (cy + 14) + '">' + (i + 1) + '</text>';
+    s += '<text class="th-t" x="' + (cx + R.r) + '" y="' + (cy + 14) + '">' + (i + 1) + '</text>';
+  });
+  s += '<path class="th-stage" d="M' + (cx - 27) + ' ' + cy + ' A27 27 0 0 1 ' + (cx + 27) + ' ' + cy + ' Z"/>';
+  s += '<text class="th-t" x="' + cx + '" y="' + (cy - 7) + '">stage</text>';
+  s += '<text class="th-t" x="' + cx + '" y="' + (cy + 14) + '">rows</text>';
+  el('th-fig').innerHTML = s + '</svg>';
+  var msg;
+  if(!n) msg = 'The theater is empty. Slide to let people in.';
+  else {
+    var caps = [2, 8, 8, 8];
+    var parts = fill.map(function(k, i){ return k === caps[i] ? 'row ' + (i + 1) + ' full (' + k + ')' : k + ' in row ' + (i + 1); });
+    msg = '<b>' + (n === 1 ? '1 person' : n + ' people') + ':</b> ' + listJoin(parts) + '.';
+    var last = fill.length - 1;
+    if(last > 0 && fill[last] === 1) msg += ' Nobody sat in row ' + (last + 1) + ' until row ' + last + ' was full.';
+    else if(last > 0 && fill[last] === caps[last]) msg += ' Row ' + (last + 1) + ' is full. The next person starts row ' + (last + 2) + '.';
+    else if(n === 2) msg += ' The front row is full. The next person has to start row 2.';
+  }
+  el('th-msg').innerHTML = msg;
+}
+el('th-range').addEventListener('input', thRender);
+
+/* =========================================================
+   3. fill in order
+   ========================================================= */
+var FA = { z:11, k:0, timer:null };
+elOptions(el('fa-sel'), FA.z);
+function faMsg(z, k){
+  var nm = lname(z);
+  if(k === 0) return 'Press <b>Play</b>, or add one electron at a time. A ' + nm + ' atom has <b>' + pl(z, 'electron') + '</b> to place.';
+  var part = shellsOf(k), L = part.length - 1, j = part[L], m;
+  if(k === 1) m = 'Electron 1 goes into <b>level 1</b>, the level closest to the nucleus.';
+  else if(j === 1 && L === 3) m = 'Level 3 has 8, so electron 19 starts <b>level 4</b>.';
+  else if(j === 1) m = 'Level ' + L + ' is full with ' + CAPS[L - 1] + ', so electron ' + k + ' starts <b>level ' + (L + 1) + '</b>.';
+  else if(L < 3 && j === CAPS[L]) m = 'Electron ' + k + ' fills <b>level ' + (L + 1) + '</b>. It now has ' + CAPS[L] + (L === 2 ? ', all it takes for elements up to 20.' : ', all it can hold.');
+  else if(L === 3) m = 'Electron ' + k + ' joins <b>level 4</b>.';
+  else m = 'Electron ' + k + ' joins <b>level ' + (L + 1) + '</b>, which still has room (' + j + ' of ' + CAPS[L] + ').';
+  if(k === z){
+    var sh = shellsOf(z), V = sh[sh.length - 1];
+    m += ' <b>Done: ' + nm + ' is ' + arrText(sh) + '.</b> ' + (sh.length > 1 ? 'Its outer level, level ' + sh.length + ', holds ' + pl(V, 'valence electron') + '.' : 'Its only level holds ' + pl(V, 'valence electron') + '.');
+  }
+  return m;
+}
+function faRender(isNew){
+  var z = FA.z, full = shellsOf(z), part = shellsOf(FA.k), L = full.length;
+  var nextLv = FA.k < z ? shellsOf(FA.k + 1).length - 1 : -1;
+  var lastLv = FA.k ? part.length - 1 : -1;
+  el('fa-fig').innerHTML = bohrSVG({
+    shells:part, rings:L, box:4, p:z, n:neutronsOf(z), labels:true, dashEmpty:true,
+    active:isNew ? lastLv : nextLv, newAt:isNew ? [lastLv, part[lastLv] - 1] : null,
+    valence:FA.k === z,
+    label:'Bohr diagram of ' + lname(z) + ' with ' + pl(FA.k, 'electron') + ' placed so far' + (FA.k ? ': ' + levelsList(part) : '') + '.'
+  });
+  var rows = '';
+  for(var i = 0; i < L; i++){
+    var k = part[i] || 0, capTxt = i < 3 ? ' of ' + CAPS[i] : '', t = '';
+    if(i < 3 && k === CAPS[i]) t = 'full';
+    else if(k === 0 && i === 3) t = 'starts after level 3 has 8';
+    else if(k === 0) t = 'empty';
+    else t = i < 3 ? 'room for ' + (CAPS[i] - k) + ' more' : '';
+    if(FA.k === z && i === L - 1) t = (t === 'full' ? 'full · ' : '') + 'outer level';
+    rows += '<div class="fa-row' + ((isNew ? lastLv : nextLv) === i ? ' on' : '') + '"><span>Level ' + (i + 1) + '</span><span class="c">' + k + capTxt + '</span><span class="t">' + t + '</span></div>';
+  }
+  el('fa-tally').innerHTML = rows;
+  el('fa-arr').innerHTML = '<small>Arrangement so far</small>' + (FA.k ? arrText(part) : '–');
+  el('fa-msg').innerHTML = faMsg(z, FA.k);
+  el('fa-count').textContent = FA.k + ' of ' + z + ' electrons';
+  el('fa-step').disabled = FA.k >= z;
+  el('fa-all').disabled = FA.k >= z;
+  el('fa-play').textContent = FA.timer ? 'Pause' : (FA.k >= z ? 'Replay' : 'Play');
+}
+function faStop(){ if(FA.timer){ clearInterval(FA.timer); FA.timer = null; } }
+function faSet(z){ faStop(); FA.z = z; FA.k = 0; el('fa-sel').value = z; faRender(false); }
+el('fa-play').addEventListener('click', function(){
+  if(FA.timer){ faStop(); faRender(false); return; }
+  if(FA.k >= FA.z) FA.k = 0;
+  FA.timer = setInterval(function(){
+    FA.k++;
+    if(FA.k >= FA.z) faStop();
+    faRender(true);
+  }, 650);
+  faRender(false);
+});
+el('fa-step').addEventListener('click', function(){ faStop(); if(FA.k < FA.z){ FA.k++; faRender(true); } });
+el('fa-all').addEventListener('click', function(){ faStop(); FA.k = FA.z; faRender(false); });
+el('fa-reset').addEventListener('click', function(){ faStop(); FA.k = 0; faRender(false); });
+el('fa-sel').addEventListener('change', function(){ faSet(Number(this.value)); });
+el('fa-prev').addEventListener('click', function(){ faSet(FA.z > 1 ? FA.z - 1 : 20); });
+el('fa-next').addEventListener('click', function(){ faSet(FA.z < 20 ? FA.z + 1 : 1); });
+
+/* =========================================================
+   4. worked example
+   ========================================================= */
+var WK = { z:8, step:0 };
+function wkSteps(z){
+  var e = byZ(z), nm = e.name.toLowerCase(), A = massNum(z), N = A - z, full = shellsOf(z), L = full.length, steps = [];
+  steps.push({ t:'Draw a Bohr diagram for <b>' + nm + ', ' + e.sym + '</b>. Find it on your periodic table: atomic number <b>' + z + '</b>, average atomic mass <b>' + e.ms + '</b>.', p:false, n:false, rings:0, sh:[] });
+  steps.push({ t:'<b>Protons = atomic number = ' + z + '.</b> Write ' + z + ' p in the nucleus.', p:true, n:false, rings:0, sh:[] });
+  steps.push({ t:'<b>Neutrons = mass number − protons.</b> Round ' + e.ms + ' to ' + A + ', the mass number of the most common ' + nm + ' isotope. Then ' + A + ' − ' + z + ' = <b>' + N + ' neutrons</b>.', p:true, n:true, rings:0, sh:[] });
+  steps.push({ t:'<b>Electrons = protons = ' + z + '.</b> The atom is neutral, so it has one electron for each proton. ' + z + ' electrons need ' + L + ' levels. Place them from the inside out.', p:true, n:true, rings:L, sh:[] });
+  var left = z, sh = [];
+  full.forEach(function(k, i){
+    var before = left, t;
+    left -= k;
+    sh = sh.concat([k]);
+    if(i === 3) t = '<b>Level 4 gets the last ' + k + '.</b> ' + before + ' − ' + k + ' = 0 left.';
+    else if(k === CAPS[i] && left > 0) t = (i === 2 ? '<b>Level 3 takes 8</b> for elements up to 20.' : '<b>Level ' + (i + 1) + ' holds ' + CAPS[i] + '.</b> Fill it.') + ' ' + before + ' − ' + k + ' = ' + left + ' left.';
+    else if(k === CAPS[i]) t = '<b>Level ' + (i + 1) + ' holds ' + CAPS[i] + ', and exactly ' + k + ' are left.</b> Put them all there. 0 left.';
+    else t = '<b>Level ' + (i + 1) + ' could hold ' + CAPS[i] + ', but only ' + k + ' are left.</b> Put all ' + k + ' there. 0 left.';
+    steps.push({ t:t, p:true, n:true, rings:L, sh:sh.slice(), act:i });
+  });
+  var V = full[L - 1];
+  steps.push({ t:'<b>Write the arrangement from the inside out: ' + arrText(full) + '.</b> Check: ' + sumText(full) + '. The outer level has ' + V + ', so ' + nm + ' has <b>' + pl(V, 'valence electron') + '</b>.', p:true, n:true, rings:L, sh:full.slice(), val:true });
+  return steps;
+}
+function wkRender(){
+  var steps = wkSteps(WK.z), st = steps[WK.step], z = WK.z;
+  el('wk-fig').innerHTML = bohrSVG({
+    shells:st.sh, rings:st.rings, box:shellsOf(z).length, p:st.p ? z : '?', n:st.n ? neutronsOf(z) : '?',
+    dashEmpty:true, labels:st.rings > 0, valence:st.val, active:st.act,
+    label:'Bohr diagram of ' + lname(z) + ' so far' + (st.sh.length ? ': ' + levelsList(st.sh) : '') + '.'
+  }) + (st.val ? keyHTML() : '');
+  el('wk-text').innerHTML = st.t;
+  el('wk-count').textContent = 'Step ' + (WK.step + 1) + ' of ' + steps.length;
+  el('wk-next').disabled = WK.step >= steps.length - 1;
+  el('wk-prev').disabled = WK.step === 0;
+}
+tabs(el('wk-tabs'), function(b){ WK.z = Number(b.dataset.z); WK.step = 0; wkRender(); });
+el('wk-next').addEventListener('click', function(){ WK.step++; wkRender(); });
+el('wk-prev').addEventListener('click', function(){ if(WK.step) WK.step--; wkRender(); });
+el('wk-restart').addEventListener('click', function(){ WK.step = 0; wkRender(); });
+
+/* =========================================================
+   5. builder (used here and in "Draw it" practice)
+   ========================================================= */
+function Builder(host, opts){
+  var id = opts.id, sh = [0, 0, 0, 0], rows = '', i;
+  for(i = 0; i < 4; i++){
+    rows += '<div class="lvr"><span class="lv-name">Level ' + (i + 1) + '</span>' +
+      '<button type="button" class="ghost lv-b" data-lv="' + i + '" data-d="-1" aria-label="Remove an electron from level ' + (i + 1) + '">−</button>' +
+      '<span class="lv-n" id="' + id + '-c' + i + '">0</span>' +
+      '<button type="button" class="lv-b" data-lv="' + i + '" data-d="1" aria-label="Add an electron to level ' + (i + 1) + '">+</button></div>';
+  }
+  function nucField(k, lab){
+    return '<div class="field"><label for="' + id + '-' + k + '">' + lab + '</label><input type="text" class="num" id="' + id + '-' + k + '" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="Type a number"></div>';
+  }
+  host.innerHTML = '<div class="bld"><div class="bld-fig fig" id="' + id + '-fig"></div><div class="bld-side">' +
+    '<div class="scaf-lab">Nucleus</div>' + nucField('p', 'Protons') + nucField('n', 'Neutrons') +
+    '<div class="scaf-lab" style="margin-top:18px">Electrons</div><div class="lv-rows">' + rows + '</div>' +
+    '<p class="bld-sum" id="' + id + '-sum" aria-live="polite"></p></div></div>';
+  var pIn = el(id + '-p'), nIn = el(id + '-n'), fig = el(id + '-fig');
+  function render(newAt){
+    var p = pIn.value.trim(), n = nIn.value.trim();
+    fig.innerHTML = bohrSVG({
+      shells:sh, rings:4, box:4, p:p, n:n, interactive:true, labels:true, newAt:newAt,
+      label:'Your Bohr diagram: nucleus ' + (p || '?') + ' protons and ' + (n || '?') + ' neutrons; ' + sh.map(function(k, j){ return 'level ' + (j + 1) + ': ' + k; }).join(', ') + '.'
+    });
+    for(var j = 0; j < 4; j++){
+      el(id + '-c' + j).textContent = sh[j];
+      host.querySelector('.lv-b[data-lv="' + j + '"][data-d="-1"]').disabled = !sh[j];
+      host.querySelector('.lv-b[data-lv="' + j + '"][data-d="1"]').disabled = sh[j] >= 18;
+    }
+    var tot = sumArr(sh);
+    el(id + '-sum').innerHTML = tot ? 'Total: <b>' + pl(tot, 'electron') + '</b> · arrangement <b>' + arrOf(sh) + '</b>' : 'No electrons yet.';
+  }
+  function change(lv, d){
+    var v = sh[lv] + d;
+    if(v < 0 || v > 18) return;
+    sh[lv] = v;
+    render(d > 0 ? [lv, v - 1] : null);
+    if(opts.onChange) opts.onChange();
+  }
+  host.addEventListener('click', function(ev){
+    var t = ev.target && ev.target.closest ? ev.target.closest('[data-act],[data-d]') : null;
+    if(!t || !host.contains(t) || t.disabled) return;
+    var lv = Number(t.getAttribute('data-lv'));
+    if(t.hasAttribute('data-d')) change(lv, Number(t.getAttribute('data-d')));
+    else change(lv, t.getAttribute('data-act') === 'add' ? 1 : -1);
+  });
+  [pIn, nIn].forEach(function(inp){
+    inp.addEventListener('input', function(){ render(null); });
+    inp.addEventListener('keydown', function(e){ if(e.key === 'Enter' && opts.onEnter) opts.onEnter(); });
+  });
+  render(null);
+  return {
+    reset:function(){ sh = [0, 0, 0, 0]; pIn.value = ''; nIn.value = ''; render(null); },
+    get:function(){ return { sh:sh.slice(), p:pIn.value, n:nIn.value }; },
+    fill:function(z){ var f = shellsOf(z); sh = [0, 1, 2, 3].map(function(j){ return f[j] || 0; }); pIn.value = z; nIn.value = neutronsOf(z); render(null); }
+  };
+}
+
+/* messages for a built diagram */
+var ORD = ['level 1', 'level 2', 'level 3', 'level 4'];
+function diagramSummary(z){
+  var e = byZ(z), sh = shellsOf(z);
+  return e.name + ': ' + z + ' protons, ' + neutronsOf(z) + ' neutrons, and ' + z + ' electrons arranged ' + arrText(sh) + '.';
+}
+function issueMsg(z, it){
+  var e = byZ(z), A = massNum(z), N = A - z;
+  switch(it.c){
+    case 'swap':  return '<b>Protons and neutrons are swapped.</b> Protons = atomic number. Neutrons = rounded atomic mass − protons.';
+    case 'pMass': return '<b>Protons: ' + it.v + ' is the mass number</b>, protons and neutrons together. The number of protons is the atomic number.';
+    case 'p':     return '<b>Protons:</b> the number of protons is the atomic number. Look up ' + e.name.toLowerCase() + '’s atomic number.';
+    case 'nMass': return '<b>Neutrons: ' + A + ' is the mass number</b>, protons and neutrons together. Subtract the protons.';
+    case 'nDec':  return '<b>Neutrons:</b> round the atomic mass to a whole number first (' + e.ms + ' → ' + A + '), then subtract the protons. An atom can’t have part of a neutron.';
+    case 'nP':    return '<b>Neutrons:</b> the number of neutrons isn’t always the same as the number of protons. Neutrons = rounded atomic mass − protons.';
+    case 'n':     return '<b>Neutrons:</b> neutrons = rounded atomic mass − protons. Round ' + e.ms + ' first.';
+    case 'over':  return it.lv === 2
+      ? '<b>Level 3 has ' + it.k + '.</b> For elements 1 to 20, level 3 takes 8, and then level 4 starts.'
+      : '<b>' + cap(ORD[it.lv]) + ' has ' + it.k + ', but it holds only ' + CAPS[it.lv] + '.</b>';
+    case 'skip0': return '<b>You skipped ' + ORD[it.lv] + '.</b> It’s empty, but ' + ORD[it.out] + ' has electrons. Fill the levels from the inside out.';
+    case 'skip':  return '<b>' + cap(ORD[it.lv]) + ' isn’t full yet</b> (' + it.k + ' of ' + CAPS[it.lv] + '), but ' + ORD[it.out] + ' has electrons. Fill each level before you start the next.';
+    case 'eMass': return '<b>You drew ' + it.tot + ' electrons, the mass number.</b> Electrons match protons, not protons + neutrons.';
+    case 'eTotal':return '<b>Total electrons: you drew ' + it.tot + '.</b> ' + cap(e.name.toLowerCase()) + ' has ' + z + ' protons, so a neutral atom has ' + z + ' electrons.';
+  }
+  return '';
+}
+var HINT_ONLY = { empty:'Fill in the nucleus and add some electrons first.', nucBlank:'Fill in both numbers in the nucleus: protons and neutrons.', nucBad:'Type whole numbers for the protons and neutrons.', noE:'Now add the electrons: click a circle, or use the + buttons.' };
+function diagramFeedback(z, r){
+  if(HINT_ONLY[r.code]) return { kind:'hint', html:HINT_ONLY[r.code], hintOnly:true };
+  if(r.ok){
+    var sh = shellsOf(z), V = sh[sh.length - 1];
+    return { kind:'good', html:'<b>Correct!</b> ' + diagramSummary(z) + ' Its outer level holds ' + pl(V, 'valence electron') + '.' };
+  }
+  var items = r.issues.map(function(it){ return issueMsg(z, it); });
+  return { kind:'bad', html:items.length === 1 ? items[0] : 'A few things to fix:<ul><li>' + items.join('</li><li>') + '</li></ul>' };
+}
+function diagramAnswer(z){
+  var e = byZ(z), A = massNum(z), sh = shellsOf(z);
+  return '<b>Answer: ' + diagramSummary(z) + '</b> Neutrons: ' + e.ms + ' rounds to ' + A + ', and ' + A + ' − ' + z + ' = ' + neutronsOf(z) + '. Electrons: ' + levelsList(sh) + '.';
+}
+
+var B1 = Builder(el('b-host'), { id:'b', onEnter:bCheck });
+var BZ = 12;
+elOptions(el('b-sel'), BZ);
+function bSet(z){
+  BZ = z; el('b-sel').value = z;
+  var e = byZ(z);
+  el('b-target').innerHTML = 'Build <b>' + e.name.toLowerCase() + ' (' + e.sym + ')</b>: atomic number <b>' + z + '</b>, average atomic mass <b>' + e.ms + '</b>.';
+  B1.reset(); hideFb(el('b-fb'));
+}
+function bCheck(){
+  var st = B1.get(), m = diagramFeedback(BZ, judgeDiagram(BZ, st.sh, st.p, st.n));
+  setFb(el('b-fb'), m.kind, m.html);
+}
+el('b-sel').addEventListener('change', function(){ bSet(Number(this.value)); });
+el('b-rand').addEventListener('click', function(){ var z; do { z = Math.floor(Math.random() * 20) + 1; } while(z === BZ); bSet(z); });
+el('b-check').addEventListener('click', bCheck);
+el('b-show').addEventListener('click', function(){ B1.fill(BZ); setFb(el('b-fb'), 'hint', diagramAnswer(BZ)); });
+el('b-clear').addEventListener('click', function(){ B1.reset(); hideFb(el('b-fb')); });
+
+/* =========================================================
+   6. elements 1-20 table
+   ========================================================= */
+var MT = { mode:'arr', z:11, line:null };
+var MT_COL = { 1:2, 2:3, 13:5, 14:6, 15:7, 16:8, 17:9, 18:10 };
+var MT_LEGEND = {
+  sym:'Group numbers run across the top and period numbers run down the side. Groups 3 to 12 start at element 21, so they aren’t shown.',
+  arr:'Read across a row: the number of levels stays the same while the last number climbs by one. Read down a column: the last number stays the same.',
+  lev:'Each number is how many energy levels hold electrons. Every element in a row has the same number, and it matches the period number.',
+  val:'Each number is how many valence electrons the atom has. Every element in a column has the same number, except helium.'
+};
+(function mtBuild(){
+  var h = '';
+  [1, 2, 13, 14, 15, 16, 17, 18].forEach(function(g){
+    h += '<button type="button" class="mt-gl" data-g="' + g + '" style="grid-row:1;grid-column:' + MT_COL[g] + '" aria-label="Line up group ' + g + '">' + g + '</button>';
+  });
+  for(var p = 1; p <= 4; p++){
+    h += '<button type="button" class="mt-pl" data-p="' + p + '" style="grid-row:' + (p + 1) + ';grid-column:1" aria-label="Line up period ' + p + '">' + p + '</button>';
+  }
+  FIRST20.forEach(function(e){
+    var g = groupOf(e.z), p = periodOf(e.z);
+    h += '<button type="button" class="mt-c" data-z="' + e.z + '" data-g="' + g + '" data-p="' + p + '" style="grid-row:' + (p + 1) + ';grid-column:' + MT_COL[g] + '"><span class="z">' + e.z + '</span><span class="s">' + e.sym + '</span><span class="i"></span></button>';
+  });
+  h += '<div class="mt-later" style="grid-row:5;grid-column:4 / 11">Elements 21 to 36 come later</div>';
+  var host = el('mt');
+  host.innerHTML = h;
+  each(host.querySelectorAll('.mt-c'), function(b){ b.addEventListener('click', function(){ MT.z = Number(b.dataset.z); MT.line = null; mtRender(); }); });
+  each(host.querySelectorAll('.mt-gl'), function(b){ b.addEventListener('click', function(){ MT.line = { t:'g', v:Number(b.dataset.g) }; mtRender(); }); });
+  each(host.querySelectorAll('.mt-pl'), function(b){ b.addEventListener('click', function(){ MT.line = { t:'p', v:Number(b.dataset.p) }; mtRender(); }); });
+})();
+function mtInfo(z){
+  var sh = shellsOf(z);
+  if(MT.mode === 'arr') return arrText(sh);
+  if(MT.mode === 'lev') return String(sh.length);
+  if(MT.mode === 'val') return String(sh[sh.length - 1]);
+  return '';
+}
+function mtOneHTML(z){
+  var e = byZ(z), nm = e.name.toLowerCase(), sh = shellsOf(z), L = sh.length, V = sh[L - 1], G = groupOf(z), note;
+  if(z === 2) note = 'Helium sits in group 18 with the other noble gases, but it has only one level. Level 1 is full with 2, so helium’s outer level is full. It’s stable and almost never reacts.';
+  else if(G === 18) note = cap(nm) + ' is a noble gas. Its outer level is full with 8, which makes it stable, so it almost never reacts.';
+  else {
+    var mates = FIRST20.filter(function(o){ return o.z !== z && groupOf(o.z) === G; }).map(function(o){ return o.name.toLowerCase(); });
+    note = cap(listJoin(mates)) + (mates.length > 1 ? ' are' : ' is') + ' in group ' + G + ' too, with ' + pl(V, 'valence electron') + (mates.length > 1 ? ' each.' : '.');
+  }
+  return '<div class="mt-one"><div class="fig">' + bohrSVG({ shells:sh, p:z, n:neutronsOf(z), valence:true, label:describe(z) }) + keyHTML() + '</div>' +
+    '<div class="mt-facts"><div class="nm">' + e.name + ', ' + e.sym + '</div><div class="ar">' + arrText(sh) + '</div>' +
+    '<p>' + z + ' protons · ' + neutronsOf(z) + ' neutrons · ' + z + ' electrons</p>' +
+    '<p><b class="cl-lv">Period ' + periodOf(z) + '</b> → ' + pl(L, 'occupied energy level') + '</p>' +
+    '<p><b class="cl-va">Group ' + G + '</b> → ' + pl(V, 'valence electron') + '</p>' +
+    '<p class="aside">' + note + '</p></div></div>';
+}
+var LINE_SUM = {
+  g1:'<b>Group 1:</b> every element has <b>1 valence electron</b>. Each step down the column adds a level: hydrogen has 1 level, potassium has 4.',
+  g2:'<b>Group 2:</b> every element has <b>2 valence electrons</b>, with one more level each step down.',
+  g18:'<b>Group 18, the noble gases:</b> every outer level is <b>full</b>. Helium is full with 2. Neon and argon are full with 8.',
+  p1:'<b>Period 1:</b> <b>1 level</b>. Level 1 holds only 2 electrons, so this row has just hydrogen and helium.',
+  p2:'<b>Period 2:</b> <b>2 levels</b>. Moving right adds one valence electron at a time, from 1 for lithium to a full 8 for neon.',
+  p3:'<b>Period 3:</b> <b>3 levels</b>. The same story one level out: 1 for sodium, up to a full 8 for argon.',
+  p4:'<b>Period 4:</b> <b>4 levels</b>. Potassium and calcium start level 4. The rest of this row, elements 21 to 36, comes later.'
+};
+function mtLineHTML(line){
+  var list = FIRST20.filter(function(e){ return line.t === 'g' ? groupOf(e.z) === line.v : periodOf(e.z) === line.v; });
+  var sum = LINE_SUM[line.t + line.v];
+  if(!sum){
+    var V = line.v - 10;
+    sum = '<b>Group ' + line.v + ':</b> every element has <b>' + pl(V, 'valence electron') + '</b>. The column keeps going past element 20, and those elements have ' + V + ' too.';
+  }
+  var figs = list.map(function(e){
+    var sh = shellsOf(e.z);
+    return '<figure>' + bohrSVG({ shells:sh, nucText:e.sym, valence:true, box:4, label:e.name + ': ' + arrText(sh) }) + '<figcaption><b>' + e.name + '</b><span class="m">' + arrText(sh) + '</span></figcaption></figure>';
+  }).join('');
+  return '<p class="line-sum">' + sum + '</p><div class="lineup">' + figs + '</div>' + keyHTML();
+}
+function mtRender(){
+  var host = el('mt'), selG = null, selP = null;
+  host.className = 'mt m-' + MT.mode;
+  if(MT.line){ if(MT.line.t === 'g') selG = MT.line.v; else selP = MT.line.v; }
+  else { selG = groupOf(MT.z); selP = periodOf(MT.z); }
+  each(host.querySelectorAll('.mt-c'), function(b){
+    var z = Number(b.dataset.z), info = mtInfo(z), on = !MT.line && z === MT.z;
+    b.querySelector('.i').textContent = info || ' ';
+    b.classList.toggle('on', on);
+    b.classList.toggle('row-on', Number(b.dataset.p) === selP);
+    b.classList.toggle('col-on', Number(b.dataset.g) === selG);
+    b.setAttribute('aria-pressed', String(on));
+    b.setAttribute('aria-label', byZ(z).name + (MT.mode === 'arr' ? ', ' + info : MT.mode === 'lev' ? ', ' + pl(Number(info), 'level') : MT.mode === 'val' ? ', ' + pl(Number(info), 'valence electron') : ''));
+  });
+  each(host.querySelectorAll('.mt-gl'), function(b){
+    var g = Number(b.dataset.g);
+    b.classList.toggle('on', !!MT.line && MT.line.t === 'g' && MT.line.v === g);
+    b.classList.toggle('col-on', g === selG);
+  });
+  each(host.querySelectorAll('.mt-pl'), function(b){
+    var p = Number(b.dataset.p);
+    b.classList.toggle('on', !!MT.line && MT.line.t === 'p' && MT.line.v === p);
+    b.classList.toggle('row-on', p === selP);
+  });
+  el('mt-legend').innerHTML = MT_LEGEND[MT.mode];
+  el('mt-detail').innerHTML = MT.line ? mtLineHTML(MT.line) : mtOneHTML(MT.z);
+}
+tabs(el('mt-tabs'), function(b){ MT.mode = b.dataset.m; mtRender(); });
+
+/* =========================================================
+   7. full periodic table (practice reference)
+   ========================================================= */
+function buildPT(host){
+  var cells = '';
+  for(var g = 1; g <= 18; g++) cells += '<span class="ph" style="grid-row:1;grid-column:' + (g + 1) + '" aria-hidden="true">' + g + '</span>';
+  for(var p = 1; p <= 7; p++) cells += '<span class="ph pr" style="grid-row:' + (p + 1) + ';grid-column:1" aria-hidden="true">' + p + '</span>';
+  ELEMENTS.forEach(function(e){
+    var pos = ptPos(e.z);
+    cells += '<button type="button" class="el' + (e.br ? ' rad' : '') + '" data-s="' + e.sym + '" style="grid-row:' + (pos[0] + 1) + ';grid-column:' + (pos[1] + 1) + '" aria-label="' + e.name + ', atomic number ' + e.z + ', atomic mass ' + e.ms + '">' +
+      '<span class="z">' + e.z + '</span><span class="s">' + e.sym + '</span><span class="m">' + e.ms + '</span></button>';
+  });
+  cells += '<div class="gap" style="grid-row:7;grid-column:4">57–71</div><div class="gap" style="grid-row:8;grid-column:4">89–103</div>';
+  host.innerHTML = '<p class="smallprint" style="margin:0 0 4px">Group numbers run across the top, period numbers down the side. It scrolls sideways on a phone.</p>' +
+    '<div class="pt-scroll"><div class="pt">' + cells + '</div></div>' +
+    '<div class="pt-detail" aria-live="polite"><p class="smallprint" style="margin:0">Click an element for its atomic number and atomic mass.</p></div>';
+  var detail = host.querySelector('.pt-detail');
+  each(host.querySelectorAll('.el'), function(b){
+    b.addEventListener('click', function(){
+      var e = EL[b.dataset.s];
+      each(host.querySelectorAll('.el'), function(o){ o.classList.toggle('on', o === b); });
+      detail.innerHTML = '<div class="tile" aria-hidden="true"><span class="tz">' + e.z + '</span><span class="ts">' + e.sym + '</span><span class="tn">' + e.name + '</span><span class="tm">' + e.ms + '</span></div>' +
+        '<div class="pt-facts"><p><b>' + e.name + ', ' + e.sym + '</b></p><p>Atomic number <b>' + e.z + '</b> · average atomic mass <b>' + e.ms + '</b></p></div>';
+    });
+  });
+}
+
+/* =========================================================
+   8. practice
+   ========================================================= */
+var pScore = Score(el('p-score'));
+var pKind = 'draw', P = null;
+var B2 = Builder(el('p-bld'), { id:'pb', onEnter:pCheck });
+
+function samePeriod3(G){ for(var i = 10; i < 18; i++) if(groupOf(i + 1) === G) return FIRST20[i]; return null; }
+function pNew(){
+  var kind = pKind === 'mix' ? pick(KINDS) : pKind;
+  P = makeProblem(kind, P ? P.z : null);
+  P.scored = false; P.done = false;
+  var z = P.z, e = byZ(z), nm = e.name.toLowerCase(), sh = shellsOf(z), prob, tip;
+  el('p-fig').hidden = kind !== 'name';
+  el('p-bld').hidden = kind !== 'draw';
+  el('p-f-name').hidden = kind !== 'name';
+  el('p-f-lv').hidden = kind !== 'lv';
+  el('p-f-arr').hidden = kind !== 'arr';
+  el('p-tag').innerHTML = P.beyond ? '<span class="badge">Beyond element 20 · use the patterns</span>' : '';
+  if(kind === 'draw'){
+    prob = 'Draw a Bohr diagram for <b>' + nm + ' (' + e.sym + ')</b>. Fill in the nucleus, then add the electrons.';
+    tip = 'Click a circle to add an electron to that level. Click an electron to take it away. Press <kbd>Enter</kbd> in a nucleus box to check.';
+    B2.reset();
+  } else if(kind === 'name'){
+    prob = 'Which element does this Bohr diagram show? ' + (P.nuc ? 'The nucleus is shown.' : 'The nucleus is hidden, so count the electrons.');
+    tip = 'Type the name or the symbol. Either one works.';
+    el('p-fig').innerHTML = bohrSVG({ shells:sh, p:z, n:neutronsOf(z), hideNuc:!P.nuc, box:4,
+      label:'Bohr diagram. ' + (P.nuc ? 'Nucleus: ' + z + ' protons and ' + neutronsOf(z) + ' neutrons. ' : 'Nucleus hidden. ') + cap(levelsList(sh)) + '.' });
+    el('p-name').value = '';
+  } else if(kind === 'lv'){
+    prob = P.beyond
+      ? '<b>' + e.name + ' (' + e.sym + ')</b> is element ' + z + ', too big to draw on this page. Find it on your periodic table and use the patterns. How many energy levels hold electrons in a ' + nm + ' atom, and how many valence electrons does it have?'
+      : 'How many energy levels hold electrons in a <b>' + nm + ' (' + e.sym + ')</b> atom, and how many valence electrons does it have?';
+    tip = P.beyond ? 'Period (row) number → levels. Group (column) number → valence electrons.' : 'Work out the electron arrangement first if it helps.';
+    el('p-lv').value = ''; el('p-va').value = '';
+  } else {
+    prob = 'Write the electron arrangement for <b>' + nm + ' (' + e.sym + ')</b>.';
+    tip = 'One number per level, starting with level 1. Separate them with dashes, commas or spaces.';
+    el('p-arr').value = '';
+  }
+  el('p-prob').innerHTML = prob;
+  el('p-tip').innerHTML = tip;
+  hideFb(el('p-fb'));
+}
+
+/* ---- feedback text ---- */
+function nameMsg(z, r, nucShown){
+  var sh = shellsOf(z), L = sh.length, V = sh[L - 1], g = r.e, gn = g ? g.name : '';
+  switch(r.code){
+    case 'neutrons':  return '<b>You matched the neutrons.</b> ' + gn + ' has ' + g.z + ' protons. The number of protons, not neutrons, decides which element an atom is. Read the protons in the nucleus.';
+    case 'mass':      return '<b>That’s the mass number,</b> protons + neutrons. The element is decided by the protons alone.';
+    case 'outer':     return '<b>That’s just the outer level.</b> ' + gn + ' has only ' + pl(g.z, 'electron') + '. Add up the electrons in every level.';
+    case 'offByOne':  return '<b>Close.</b> ' + gn + ' has ' + pl(g.z, 'electron') + '. Count again, level by level.';
+    case 'sameGroup': return '<b>Right column, wrong row.</b> ' + gn + ' has the same number of valence electrons (' + V + '), but its electrons fill ' + pl(shellsOf(g.z).length, 'level') + '. This atom has ' + pl(L, 'level') + ', so it’s in period ' + L + '.';
+    case 'samePeriod':return '<b>Right row, wrong column.</b> ' + gn + ' is also in period ' + L + '. But its outer level has ' + valenceOf(g.z) + ', and this atom’s outer level has ' + V + '.';
+    case 'levels':    return '<b>That’s the number of levels.</b> Count the electrons, not the circles.';
+  }
+  return '<b>Not quite.</b> ' + (g ? gn + ' has ' + pl(g.z, 'electron') + '. ' : '') + 'Add up the electrons in every level. In a neutral atom, that’s the atomic number.' + (nucShown ? ' Or read the protons in the nucleus.' : '');
+}
+function lvMsg(z, r){
+  var e = byZ(z), nm = e.name.toLowerCase(), L = levelsOf(z), V = valenceOf(z), G = groupOf(z), big = z > 20, out = [];
+  if(r.swap) return '<b>You swapped the two numbers.</b> Levels is how many circles hold electrons (the period). Valence electrons is how many are in the outermost circle.';
+  out.push(r.lvOk ? '<b>Levels: right.</b>' : '<b>Levels:</b> ' + ({
+    total:'that’s the total number of electrons. Count the levels, not the electrons.',
+    group:'that’s the group number. Levels come from the period (row), not the group (column).'
+  }[r.lvCode] || (big ? 'read the period (row) number for ' + nm + ' on your periodic table. Period number = occupied levels.' : 'count the numbers in ' + nm + '’s electron arrangement, one per level. Or read its period (row) number.')));
+  out.push(r.vaOk ? '<b>Valence electrons: right.</b>' : '<b>Valence electrons:</b> ' + ({
+    he:'helium is the exception. It’s in group 18, but its only level, level 1, is full with just 2.',
+    group:'for groups 13 to 18, drop the 1. Group ' + G + ' has ' + (G - 10) + ', not ' + G + '.',
+    total:'that’s every electron. Valence electrons are only the ones in the outermost level.',
+    zero:'every atom has valence electrons. They’re whatever is in the outermost level, even when that level is full.',
+    needed:'that’s how many more it would take to fill the outer level. Count the electrons already there.',
+    levels:'that’s the number of levels. Count the electrons in the outermost level instead.'
+  }[r.vaCode] || (big ? 'use the group. Groups 1 and 2 have 1 and 2 valence electrons, and groups 13 to 18 have 3 to 8.' : 'write out ' + nm + '’s electron arrangement. The last number is the valence electrons.')));
+  return out.join('<br>');
+}
+function lvExplain(z){
+  var e = byZ(z), nm = e.name.toLowerCase(), L = levelsOf(z), V = valenceOf(z), G = groupOf(z);
+  if(z <= 20) return cap(nm) + '’s arrangement is ' + arrText(shellsOf(z)) + (L === 1 ? ': 1 level, holding ' + pl(V, 'electron') + '.' : ': ' + L + ' levels, with ' + V + ' in the outer one.') + ' It’s in period ' + L + ', group ' + G + '.';
+  var mate = samePeriod3(G);
+  return cap(nm) + ' is in period ' + L + ', so ' + pl(L, 'level') + ', and group ' + G + ', so ' + V + ' valence electrons, the same as ' + mate.name.toLowerCase() + '.';
+}
+function arrMsg(z, r){
+  var nm = lname(z);
+  switch(r.code){
+    case 'reversed': return '<b>Backward.</b> Start with level 1, the level closest to the nucleus, and work outward.';
+    case 'total':    return '<b>That’s the total.</b> Split the ' + z + ' electrons into levels: level 1 first, then level 2, and so on.';
+    case 'mass':     return '<b>Your levels add up to ' + r.sum + ', the mass number.</b> Electrons match protons: ' + nm + ' has ' + z + '.';
+    case 'sum':      return '<b>Your levels add up to ' + r.sum + ', but ' + nm + ' has ' + z + ' electrons.</b> A neutral atom has one electron for each proton.';
+    case 'over1':    return '<b>Level 1 holds only 2.</b> Put 2 there, then move out to level 2.';
+    case 'over2':    return '<b>Level 2 holds only 8.</b> Once it has 8, move out to level 3.';
+    case 'over3':    return '<b>Level 3 takes 8, then level 4 starts.</b> For elements up to 20, electrons 19 and 20 go in level 4.';
+    case 'zero':     return '<b>Don’t write empty levels.</b> Fill each level in order, and stop when you run out of electrons.';
+  }
+  return '<b>Fill each level before you start the next.</b> Your arrangement starts a new level while an inner one still has room.';
+}
+
+function pCheck(){
+  if(!P || P.done) return;
+  var fb = el('p-fb'), z = P.z, e = byZ(z), r, ok, html;
+  if(P.kind === 'draw'){
+    var st = B2.get();
+    r = judgeDiagram(z, st.sh, st.p, st.n);
+    var m = diagramFeedback(z, r);
+    if(m.hintOnly){ setFb(fb, 'hint', m.html); return; }
+    ok = r.ok; html = m.html;
+  } else if(P.kind === 'name'){
+    r = judgeName(z, el('p-name').value, P.nuc);
+    if(r.code === 'blank'){ setFb(fb, 'hint', 'Type the element’s name or symbol first.'); return; }
+    if(r.code === 'number'){ setFb(fb, 'hint', r.val === z ? '<b>That’s the right atomic number.</b> Now type the element’s name or symbol.' : 'Type the element’s name or symbol, not a number.'); return; }
+    if(r.code === 'unknown'){ setFb(fb, 'hint', 'I don’t recognize that element. Check the spelling, or type its symbol.'); return; }
+    ok = r.ok;
+    var sh = shellsOf(z);
+    html = ok ? '<b>Correct: ' + e.name + ', ' + e.sym + '.</b> ' + (P.nuc ? 'The nucleus has ' + pl(z, 'proton') + ', and the electrons match: ' + eCount(sh) + '.' : 'Count the electrons: ' + eCount(sh) + ', so ' + pl(z, 'proton') + '.') + (r.spell ? ' (Spelling: ' + e.name.toLowerCase() + '.)' : '')
+              : nameMsg(z, r, P.nuc);
+  } else if(P.kind === 'lv'){
+    r = judgeLV(z, el('p-lv').value, el('p-va').value);
+    if(r.code === 'blank'){ setFb(fb, 'hint', 'Fill in both boxes: levels and valence electrons.'); return; }
+    if(r.code === 'unreadable'){ setFb(fb, 'hint', 'Type a whole number in each box.'); return; }
+    ok = r.ok;
+    html = ok ? '<b>Correct: ' + pl(levelsOf(z), 'level') + ' and ' + pl(valenceOf(z), 'valence electron') + '.</b> ' + lvExplain(z) : lvMsg(z, r);
+  } else {
+    r = judgeArr(z, el('p-arr').value);
+    if(r.code === 'blank'){ setFb(fb, 'hint', 'Type the arrangement first.'); return; }
+    if(r.code === 'unreadable'){ setFb(fb, 'hint', 'Type just numbers, one per level, separated by dashes, commas or spaces.'); return; }
+    ok = r.ok;
+    html = ok ? '<b>Correct: ' + arrText(shellsOf(z)) + '.</b> ' + (shellsOf(z).length > 1 ? 'Check: ' + eCount(shellsOf(z)) + '.' : cap(e.name.toLowerCase()) + '’s ' + pl(z, 'electron') + (z > 1 ? ' fill' : ' sits in') + ' level 1.') : arrMsg(z, r);
+  }
+  if(!P.scored){ P.scored = true; pScore.add(ok); }
+  if(ok) P.done = true;
+  setFb(fb, ok ? 'good' : 'bad', html);
+}
+function pShow(){
+  if(!P) return;
+  if(!P.scored){ P.scored = true; pScore.add(false); }
+  P.done = true;
+  var z = P.z, e = byZ(z), sh = shellsOf(z), html;
+  if(P.kind === 'draw'){ B2.fill(z); html = diagramAnswer(z); }
+  else if(P.kind === 'name'){ el('p-name').value = e.name; html = '<b>Answer: ' + e.name + ', ' + e.sym + '.</b> ' + eCount(sh) + ', so ' + pl(z, 'proton') + '.'; }
+  else if(P.kind === 'lv'){ el('p-lv').value = levelsOf(z); el('p-va').value = valenceOf(z); html = '<b>Answer: ' + pl(levelsOf(z), 'level') + ' and ' + pl(valenceOf(z), 'valence electron') + '.</b> ' + lvExplain(z); }
+  else { el('p-arr').value = arrText(sh); html = '<b>Answer: ' + arrText(sh) + '.</b> ' + cap(levelsList(sh)) + '.'; }
+  setFb(el('p-fb'), 'hint', html);
+}
+el('p-check').addEventListener('click', pCheck);
+el('p-show').addEventListener('click', pShow);
+el('p-new').addEventListener('click', pNew);
+['p-name', 'p-lv', 'p-va', 'p-arr'].forEach(function(id){
+  el(id).addEventListener('keydown', function(e){ if(e.key === 'Enter') pCheck(); });
+});
+tabs(el('p-tabs'), function(b){ pKind = b.dataset.k; P = null; pNew(); });
+el('p-ptbtn').addEventListener('click', function(){
+  var host = el('p-pt'), open = host.hidden;
+  if(open && !host.dataset.built){ buildPT(host); host.dataset.built = '1'; }
+  host.hidden = !open;
+  this.setAttribute('aria-expanded', String(open));
+  this.textContent = open ? 'Hide periodic table' : 'Periodic table';
+});
+
+/* =========================================================
+   9. quiz
+   ========================================================= */
+var QUIZ = [
+  { stem:'In the Bohr model, where are the electrons?',
+    opts:['Anywhere around the nucleus, at any distance','Only in certain fixed energy levels around the nucleus','Inside the nucleus, mixed in with the protons','Spread evenly through the whole atom'],
+    ans:1,
+    why:'Bohr’s big idea was that electrons can only be at certain fixed distances from the nucleus, called energy levels. An electron is in one level or another, never in between.' },
+  { stem:'Which energy level fills first?',
+    opts:['Level 1, the level closest to the nucleus','The level farthest from the nucleus','Whichever level has the most room','All the levels fill at the same time'],
+    ans:0,
+    why:'Lower levels are closer to the nucleus and have less energy, so electrons fill them first. Level 1 fills, then level 2, and so on outward.' },
+  { stem:'What is the electron arrangement of aluminum (atomic number 13)?',
+    opts:['3-8-2','2-11','2-8-3','2-8-2-1'],
+    ans:2,
+    why:'13 electrons: 2 fill level 1, 8 fill level 2, and the last 3 go in level 3. 3-8-2 is written backward. 2-11 overfills level 2, which holds 8. 2-8-2-1 starts level 4 before level 3 is full.' },
+  { stem:'Phosphorus has atomic number 15 and atomic mass 30.97. What goes in the nucleus of its Bohr diagram?',
+    opts:['15 p, 15 n','15 p, 31 n','31 p, 16 n','15 p, 16 n'],
+    ans:3,
+    why:'Protons = atomic number = 15. Round 30.97 to 31 to get the mass number, then neutrons = 31 − 15 = 16. 31 counts protons and neutrons together, not neutrons alone.' },
+  { stem:'A Bohr diagram has electrons arranged 2-8-6. Which element is it?',
+    opts:['Oxygen','Carbon','Sulfur','Argon'],
+    ans:2,
+    why:'2 + 8 + 6 = 16 electrons, so the atom has 16 protons: sulfur. Oxygen also has 6 valence electrons, but only 2 levels (2-6). Carbon has 6 electrons in all, and argon is 2-8-8.' },
+  { stem:'How many valence electrons does a chlorine atom have?',
+    opts:['17','7','8','3'],
+    ans:1,
+    why:'Chlorine is 2-8-7, so its outer level holds 7. It’s in group 17, and for groups 13 to 18 you drop the 1. 17 is all of its electrons, and 3 is its number of levels.' },
+  { stem:'Potassium has 19 electrons. Where does the 19th electron go?',
+    opts:['Level 3, which then holds 9','Level 1, because it’s closest to the nucleus','Level 2, because it holds the most','Level 4, because level 3 already has 8'],
+    ans:3,
+    why:'For the first 20 elements, level 3 takes 8 electrons. Once it has 8, the next electron starts level 4. Potassium is 2-8-8-1.' },
+  { stem:'Calcium is in period 4 and group 2. Without drawing it, how many energy levels hold electrons, and how many valence electrons does it have?',
+    opts:['4 levels and 2 valence electrons','2 levels and 4 valence electrons','4 levels and 20 valence electrons','2 levels and 2 valence electrons'],
+    ans:0,
+    why:'The period (row) number is the number of occupied levels: 4. Group 2 elements have 2 valence electrons. Check: calcium is 2-8-8-2.' },
+  { stem:'Why do neon and argon almost never react?',
+    opts:['Their nuclei have no neutrons','Their outer energy level is full','They have only one energy level','They have no electrons in their outer level'],
+    ans:1,
+    why:'Neon (2-8) and argon (2-8-8) are noble gases. Their outer level is full with 8, which is very stable, so they have no need to gain or lose electrons.' },
+  { stem:'Bromine is element 35, too big to draw on this page. It’s in group 17, the same column as chlorine. How many valence electrons does a bromine atom have?',
+    opts:['35','17','7','4'],
+    ans:2,
+    why:'Elements in the same group have the same number of valence electrons, so bromine has 7, just like chlorine. 4 is its number of occupied levels, since it’s in period 4.' }
+];
+(function buildQuiz(){
+  var host = el('quiz'), html = '';
+  QUIZ.forEach(function(q, qi){
+    html += '<div class="q"><p class="stem">' + (qi + 1) + '. ' + q.stem + '</p><div class="opts" id="q' + qi + '">';
+    q.opts.forEach(function(o, oi){ html += '<button type="button" class="opt" data-q="' + qi + '" data-o="' + oi + '">' + o + '</button>'; });
+    html += '</div><div class="fb" id="qfb' + qi + '" aria-live="polite"></div></div>';
+  });
+  host.innerHTML = html;
+  each(host.querySelectorAll('.opt'), function(b){
+    b.addEventListener('click', function(){
+      var qi = Number(b.dataset.q), oi = Number(b.dataset.o), q = QUIZ[qi];
+      each(el('q' + qi).querySelectorAll('.opt'), function(other, i){
+        other.disabled = true;
+        if(i === q.ans) other.classList.add('reveal');
+      });
+      b.classList.add(oi === q.ans ? 'picked-yes' : 'picked-no');
+      setFb(el('qfb' + qi), oi === q.ans ? 'good' : 'bad', '<b>' + (oi === q.ans ? 'Yes.' : 'Not this one.') + '</b> ' + q.why);
+    });
+  });
+})();
+
+/* boot */
+thRender();
+faRender(false);
+wkRender();
+bSet(12);
+mtRender();
+pNew();
+</script>
+</body>
+</html>

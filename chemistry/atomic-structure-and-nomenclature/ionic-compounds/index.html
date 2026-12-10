@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ionic Compounds — Formulas and Names</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#131E1D; --ink2:#3B4A48; --mute:#5F6D6B;
+  --wash:#E3E9E8; --card:#FBFCFB; --line:#C9D3D1; --line-soft:#E0E7E6;
+  --water:#12727F; --water-dk:#0B4E58; --water-lite:#BFDEE2;
+  --brass:#9A6E22; --brass-lite:#F5E9CF;
+  --ok:#26694A; --ok-bg:#E4F0E8;
+  --no:#A93A2A; --no-bg:#F7E6E2;
+  --display:"Instrument Serif",Georgia,serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wash);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+sup,sub{line-height:0;font-size:.72em}
+
+.bar{position:sticky;top:0;z-index:50;background:rgba(227,233,232,.93);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:880px;margin:0 auto;padding:10px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.bar-title{font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.bar-sub{font-family:var(--mono);font-size:11.5px;color:var(--mute);letter-spacing:.02em}
+
+header.hero{padding:64px 0 44px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--water-dk)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(42px,7.4vw,74px);line-height:1;margin:16px 0 0;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--water-dk)}
+.lede{font-size:clamp(18px,2.3vw,21px);max-width:47ch;color:var(--ink2);margin:20px 0 0}
+
+/* hero signature: aluminum oxide, by the charges */
+.sig-readout{margin:38px 0 0;padding:24px 26px;background:var(--card);border:1px solid var(--line);border-radius:4px}
+.sig-calc{font-family:var(--mono);font-size:13px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.sig-grid{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:24px;align-items:center}
+.sig-rows{margin-top:12px;display:grid;gap:4px}
+.sig-r{display:grid;grid-template-columns:5.4em minmax(0,1fr);align-items:baseline;gap:10px;font-family:var(--mono);font-size:clamp(17px,3.4vw,22px);font-weight:500;font-variant-numeric:tabular-nums;border-bottom:1px dashed var(--line);padding-bottom:3px}
+.sig-r.head{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);font-weight:400;border-bottom:none}
+.sig-r.hl{color:var(--water-dk)}
+.sig-note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin-top:14px}
+.sig-note b{color:var(--water-dk);font-weight:600}
+.sig-fig svg{display:block;width:100%;height:auto}
+
+.jump{display:flex;gap:8px;flex-wrap:wrap;padding:0 0 8px}
+.jump a{font-family:var(--mono);font-size:12px;text-decoration:none;color:var(--ink2);border:1px solid var(--line);background:var(--card);border-radius:3px;padding:5px 10px}
+.jump a:hover{border-color:var(--water);color:var(--water-dk)}
+
+section{padding:44px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.tasktag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--water-dk);background:var(--water-lite);border-radius:2px;padding:3px 7px;white-space:nowrap}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,4.4vw,40px);line-height:1.08;margin:0;letter-spacing:-.01em}
+h3{font-family:var(--body);font-weight:600;font-size:17px;margin:26px 0 8px}
+p{margin:14px 0}
+ul,ol{margin:14px 0;padding-left:22px}
+li{margin:7px 0}
+a{color:var(--water-dk)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--brass);background:var(--brass-lite);padding:14px 18px;border-radius:0 3px 3px 0;margin:22px 0;font-size:16px}
+.note b{font-weight:600}
+.rulebox{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:24px 0}
+.rulebox.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.rulecard{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--water);border-radius:0 4px 4px 0;padding:18px 20px;min-width:0}
+.rulecard .op{font-family:var(--display);font-size:30px;line-height:1.05;color:var(--water-dk)}
+.rulecard .op.mono{font-family:var(--mono);font-size:22px;font-weight:500}
+.rulecard h4{font-family:var(--body);font-size:15.5px;font-weight:600;margin:8px 0 6px}
+.rulecard p{margin:0;font-size:15.5px;color:var(--ink2)}
+.rulecard p + p{margin-top:8px}
+.rulecard .ex{font-family:var(--mono);font-size:13.5px;color:var(--water-dk);margin-top:8px}
+.rulecard.miss{border-left-color:var(--no)}
+.rulecard.miss h4{margin-top:0}
+.rulecard .wrong{font-family:var(--mono);font-size:14.5px;color:var(--mute);text-decoration:line-through;text-decoration-color:var(--no);text-decoration-thickness:2px;margin:6px 0}
+.rulecard .right{font-family:var(--mono);font-size:14.5px;color:var(--ok);margin:6px 0}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px;margin:24px 0}
+.card-label{font-family:var(--mono);font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--mute);margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.score{font-family:var(--mono);font-size:12px;color:var(--mute);margin-left:auto;text-transform:none;letter-spacing:0}
+.smallprint{font-size:14.5px;color:var(--mute)}
+.setup{font-size:15px;color:var(--ink2);margin:0 0 14px}
+
+button{font-family:var(--mono);font-size:13px;letter-spacing:.03em;cursor:pointer;background:var(--ink);color:#F6F8F7;border:1px solid var(--ink);border-radius:3px;padding:9px 15px}
+button:hover{background:var(--water-dk);border-color:var(--water-dk)}
+button.ghost{background:transparent;color:var(--ink2);border-color:var(--line)}
+button.ghost:hover{background:var(--line-soft);color:var(--ink);border-color:var(--water)}
+button[disabled]{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2.5px solid var(--water);outline-offset:2px}
+button.small{font-size:12px;padding:6px 11px}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+input[type=text]{font-family:var(--mono);font-size:19px;border:1px solid #93A5A2;border-radius:3px;padding:9px 11px;width:170px;background:#fff;color:var(--ink);box-shadow:inset 0 1px 3px rgba(19,30,29,.12)}
+input.wide{width:100%;max-width:440px;font-size:18px}
+select{font-family:var(--body);font-size:16px;padding:8px 10px;border:1px solid #93A5A2;border-radius:3px;background:#fff;color:var(--ink);max-width:100%}
+.field{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:14px 0 0}
+.field label{font-size:15px;color:var(--ink2);min-width:120px}
+
+.fb{margin-top:14px;padding:12px 15px;border-radius:3px;font-size:15.5px;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--ok-bg);border-left:3px solid var(--ok);color:#1B4E36}
+.fb.bad{background:var(--no-bg);border-left:3px solid var(--no);color:#7E2A1D}
+.fb.hint{background:var(--line-soft);border-left:3px solid var(--water);color:var(--ink2)}
+.fb b{font-weight:600}
+.fb .mono{font-size:15px}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.tab{font-family:var(--mono);font-size:12.5px;background:transparent;color:var(--ink2);border:1px solid var(--line);border-radius:3px;padding:7px 12px}
+.tab[aria-selected="true"]{background:var(--ink);color:#F6F8F7;border-color:var(--ink)}
+
+table{border-collapse:collapse;width:100%;font-size:15px;margin:18px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+th{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);font-weight:500}
+td.f{font-family:var(--mono);white-space:nowrap}
+
+.q{border-top:1px solid var(--line-soft);padding:20px 0 4px}
+.q:first-of-type{border-top:none}
+.q .stem{font-weight:500;margin:0 0 12px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:11px 14px;font-family:var(--body);font-size:16px;cursor:pointer;line-height:1.45;letter-spacing:0}
+.opt:hover{border-color:var(--water);background:#fff;color:var(--ink)}
+.opt.picked-yes{background:var(--ok-bg);border-color:var(--ok)}
+.opt.picked-no{background:var(--no-bg);border-color:var(--no)}
+.opt.reveal{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.opt[disabled]{cursor:default;opacity:.94}
+
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:14.5px}
+.next{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;background:var(--ink);color:#EDF2F1;border-radius:4px;padding:22px 24px;margin:34px 0 0}
+.next p{margin:0;font-size:16px;color:#C3D0CE}
+.next .nt{font-family:var(--display);font-size:26px;color:#fff;margin:0 0 4px}
+.next a{font-family:var(--mono);font-size:13px;text-decoration:none;background:#F6F8F7;color:var(--ink);border-radius:3px;padding:10px 16px;white-space:nowrap}
+.next a:hover{background:var(--water-lite)}
+
+.prob{font-size:17.5px;line-height:1.55;margin:4px 0 0}
+.prob b{font-weight:600}
+.prob .f{font-size:1.12em}
+::placeholder{font-family:var(--body);font-style:italic;font-size:14px;color:#7F8D8B;opacity:1}
+.typing-tip{font-size:14px;color:var(--mute);margin:8px 0 0}
+.typing-tip kbd{font-family:var(--mono);font-size:13px;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:3px;padding:1px 5px}
+.preview{font-family:var(--mono);font-size:15px;color:var(--ink2);min-height:1.7em;margin-top:8px}
+.preview .pl{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin-right:8px}
+.preview b{font-size:18px;font-weight:500;color:var(--ink)}
+.wk-count{font-family:var(--mono);font-size:12px;color:var(--mute);margin-left:auto;text-transform:none;letter-spacing:0}
+.wk-text{min-height:4.4em}
+.fig svg{display:block;width:100%;height:auto}
+.readrows{display:grid;gap:2px;margin:10px 0 0}
+.readrows div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:4px 0;font-size:15px}
+.readrows div span:last-child{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.readrows div.hl span:last-child{color:var(--water-dk);font-weight:600}
+
+/* ---------- ion chips ---------- */
+.ic{display:inline-block;font-family:var(--mono);font-size:15px;border:1px solid;border-radius:3px;padding:1px 7px;white-space:nowrap;line-height:1.5}
+.ic.c{background:var(--water-lite);border-color:#93C4CB;color:var(--water-dk)}
+.ic.a{background:var(--brass-lite);border-color:#D9C08E;color:#6E4F18}
+.f{font-family:var(--mono);white-space:nowrap}
+
+/* ---------- electron transfer ---------- */
+.bt-fig{background:#fff;border:1px solid var(--line-soft);border-radius:3px;margin-top:12px}
+.bt-fig svg{display:block;width:100%;height:auto}
+.bt-formula{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;min-height:54px;margin-top:12px;padding:10px 14px;background:#fff;border:1px solid var(--line-soft);border-radius:3px;font-size:15.5px}
+.bt-formula .big{font-family:var(--mono);font-size:24px;font-weight:600;color:var(--ok)}
+.bt-formula .sum{font-family:var(--mono);font-size:14px;color:var(--ink2)}
+.bt-formula .ph{color:#8C9997;font-style:italic;font-size:14.5px}
+
+/* ---------- lattice ---------- */
+.lt{display:grid;grid-template-columns:290px minmax(0,1fr);gap:24px;align-items:center;margin-top:12px}
+.lt-fig svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line-soft);border-radius:3px}
+.lt-cap{font-size:14.5px;color:var(--ink2);margin:12px 0 0}
+
+/* ---------- ion tiles ---------- */
+.it-pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:0 0 6px}
+.it-pick label{display:block;font-size:12px;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.it-pick select{width:100%}
+.it-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
+.it-ctl{display:flex;align-items:center;gap:8px}
+.it-ctl .n{font-family:var(--mono);font-size:20px;min-width:1.3em;text-align:center}
+.it-ctl button{width:40px;padding:5px 0;font-size:19px;line-height:1.1}
+.it-ctl .lab{font-size:13px;color:var(--mute);font-family:var(--mono)}
+.it-tray{display:flex;flex-wrap:wrap;gap:6px;min-height:54px;align-items:center}
+.itile{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:52px;height:52px;border-radius:6px;border:1.5px solid;line-height:1.1;flex:none}
+.itile b{font-family:var(--body);font-size:19px;font-weight:600}
+.itile span{font-family:var(--mono);font-size:12.5px;margin-top:3px}
+.itile.c{background:var(--water-lite);border-color:var(--water);color:var(--water-dk)}
+.itile.a{background:var(--brass-lite);border-color:var(--brass);color:#6E4F18}
+.itile.unk span{color:var(--no);font-weight:600}
+.itile.hot{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
+.cbars{display:grid;gap:8px;margin-top:16px}
+.cbar{display:grid;grid-template-columns:7.6em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
+.cbar .lab{color:var(--ink2)}
+.cbar .val{font-family:var(--mono);font-weight:600;text-align:right}
+.cbar .trk{display:flex;gap:2px;height:24px;background:var(--line-soft);border-radius:3px;overflow:hidden}
+.cbar .trk i{display:flex;align-items:center;justify-content:center;flex:none;font-style:normal;font-family:var(--mono);font-size:11px;color:#fff;overflow:hidden;white-space:nowrap}
+.cbar.pos .trk i{background:var(--water)}
+.cbar.neg .trk i{background:var(--brass)}
+.cbar.pos .val{color:var(--water-dk)}
+.cbar.neg .val{color:#6E4F18}
+.it-f{font-family:var(--mono);font-size:24px;font-weight:600}
+
+/* ---------- criss-cross ---------- */
+.cx-fig{background:#fff;border:1px solid var(--line-soft);border-radius:3px;margin-top:12px;padding:6px 0}
+.cx-fig svg{display:block;width:100%;max-width:470px;height:auto;margin:0 auto}
+
+/* ---------- quick-fire ---------- */
+.problem{font-family:var(--mono);font-size:clamp(20px,3.6vw,26px);font-weight:500;margin:0}
+.problem small{font-family:var(--body);font-size:16px;font-weight:400;color:var(--mute);margin-left:8px}
+.stbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.stbtns button{font-family:var(--body);font-size:15.5px;letter-spacing:0;padding:10px 14px;background:#fff;color:var(--ink);border-color:var(--line)}
+.stbtns button:hover{border-color:var(--water);background:var(--water-lite);color:var(--ink)}
+.stbtns button.yes{background:var(--ok-bg);border-color:var(--ok);color:#1B4E36;opacity:1}
+.stbtns button.no{background:var(--no-bg);border-color:var(--no);color:#7E2A1D;opacity:1}
+
+/* ---------- detective ---------- */
+.rd-board{background:#fff;border:1px solid var(--line-soft);border-radius:3px;padding:16px 12px;margin-top:12px;text-align:center}
+.rd-formula{font-family:var(--mono);font-size:clamp(30px,6vw,40px);font-weight:600;line-height:1.2}
+.rd-sides{display:flex;justify-content:center;gap:12px 26px;flex-wrap:wrap;margin-top:12px}
+.rd-side{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.rd-tiles{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+.rd-tot{font-family:var(--mono);font-size:14px;color:var(--mute);min-height:1.5em}
+.rd-tot b{color:var(--ink)}
+.rd-name{font-family:var(--mono);font-size:19px;font-weight:600;color:var(--ok);min-height:1.6em;margin-top:10px}
+.rd-name.ph{color:#A8B4B2;font-weight:400;font-size:15px;font-family:var(--body);font-style:italic}
+
+/* ---------- ion chart (practice) ---------- */
+.chart{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 20px}
+.chart h4{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:500;margin:0 0 8px}
+.chart .chips{display:flex;flex-wrap:wrap;gap:5px}
+.chart .ic{font-size:13.5px}
+.chart[hidden]{display:none}
+
+@media (max-width:760px){
+  .lt{grid-template-columns:1fr}
+  .lt-fig{max-width:320px}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .card{padding:16px}
+  .sig-readout{padding:20px 18px}
+  .sig-grid{grid-template-columns:1fr}
+  .sig-fig{max-width:250px;margin:0 auto}
+  .field label{min-width:auto;flex:1 1 100%}
+  .it-row{grid-template-columns:1fr;gap:8px}
+  .cbar{grid-template-columns:5.6em minmax(0,1fr) 2.6em;gap:8px;font-size:13px}
+  .itile{width:46px;height:46px}
+  .itile b{font-size:17px}
+  th,td{padding:8px 6px}
+}
+@media (max-width:460px){
+  .it-pick{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){
+  .fb.show{animation:pop .18s ease-out}
+  @keyframes pop{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+  .cbar .trk i{transition:width .3s ease}
+}
+</style>
+</head>
+<body>
+
+<nav class="bar">
+  <div class="bar-in">
+    <span class="bar-title">Ionic Compounds</span>
+    <span class="bar-sub">Electron transfer · formula units · naming with Roman numerals</span>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Unit 2 · Ionic bonds</div>
+  <h1>Metals give. Nonmetals <em>take</em>.</h1>
+  <p class="lede">When a metal meets a nonmetal, electrons change hands. The metal becomes a positive ion, the nonmetal becomes a negative ion, and the two cling together. Writing the formula is just counting ions until the charges cancel.</p>
+
+  <div class="sig-readout">
+    <div class="sig-grid">
+      <div>
+        <div class="sig-calc">Aluminum oxide, by the charges</div>
+        <div class="sig-rows">
+          <div class="sig-r head"><span>Ions</span><span>Charge</span></div>
+          <div class="sig-r"><span>2 Al<sup>3+</sup></span><span>2 × (3+) = 6+</span></div>
+          <div class="sig-r"><span>3 O<sup>2−</sup></span><span>3 × (2−) = 6−</span></div>
+          <div class="sig-r hl"><span>Total</span><span>0</span></div>
+        </div>
+        <div class="sig-note">Each aluminum atom gives away 3 electrons, and each oxygen atom takes 2. Two aluminums and three oxygens is the smallest group where it comes out even: <b>Al<sub>2</sub>O<sub>3</sub></b>.</div>
+      </div>
+      <div class="sig-fig fig" id="hero-fig"></div>
+    </div>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Jump to a section">
+  <a href="#bond">The ionic bond</a>
+  <a href="#lattice">Formula units</a>
+  <a href="#formulas">Writing formulas</a>
+  <a href="#naming">Naming</a>
+  <a href="#roman">Roman numerals</a>
+  <a href="#watch">Watch-outs</a>
+  <a href="#practice">Practice</a>
+  <a href="#check">Check yourself</a>
+</nav>
+
+<!-- ============ BOND ============ -->
+<section id="bond">
+  <div class="sec-head"><span class="tasktag">The idea</span><h2>Electrons change hands</h2></div>
+  <p>On the last page you saw that atoms become ions by losing or gaining electrons. Metals, on the left of the periodic table, have only a few outer electrons, and they lose them. Nonmetals, on the right, are a few electrons short of a full outer shell, and they gain them.</p>
+  <p>Put a metal atom next to a nonmetal atom and both happen at once: the metal hands its outer electrons straight to the nonmetal. Now there’s a positive ion and a negative ion, and opposite charges attract. That attraction is an <b>ionic bond</b>, and the substance it makes is an <b>ionic compound</b>.</p>
+
+  <div class="card">
+    <div class="card-label"><span>Watch an electron move</span><span class="wk-count" id="bt-count"></span></div>
+    <div class="tabs" role="tablist" aria-label="Choose a pair of elements" id="bt-tabs"></div>
+    <div class="bt-fig" id="bt-fig"></div>
+    <div class="readrows" id="bt-read" aria-live="polite"></div>
+    <div class="bt-formula" id="bt-formula"></div>
+    <div class="fb hint show wk-text" id="bt-text" aria-live="polite"></div>
+    <div class="btn-row">
+      <button type="button" id="bt-next">Next step</button>
+      <button type="button" class="ghost" id="bt-prev">Back</button>
+      <button type="button" class="ghost" id="bt-restart">Start over</button>
+    </div>
+    <p class="smallprint" style="margin-bottom:0">The gold electrons are the ones that move. Dashed circles are empty spots in an outer shell.</p>
+  </div>
+
+  <div class="rulebox">
+    <div class="rulecard"><div class="op">Metal → cation</div><h4>Loses electrons</h4><p>Fewer electrons than protons leaves a positive ion. A sodium atom that loses 1 electron becomes Na<sup>+</sup>.</p></div>
+    <div class="rulecard"><div class="op">Nonmetal → anion</div><h4>Gains electrons</h4><p>More electrons than protons makes a negative ion. A chlorine atom that gains 1 electron becomes Cl<sup>−</sup>.</p></div>
+    <div class="rulecard"><div class="op">Lost = gained</div><h4>The charges cancel</h4><p>Every electron the metal gives up, the nonmetal takes. That’s why the total charge of an ionic compound always comes out to zero.</p></div>
+  </div>
+  <div class="note"><b>Ionic means metal + nonmetal.</b> When both elements are nonmetals, neither one gives electrons away. They share them instead. That’s a covalent compound, and it gets named a different way, on page 7.</div>
+</section>
+
+<!-- ============ LATTICE ============ -->
+<section id="lattice">
+  <div class="sec-head"><span class="tasktag">Formula units</span><h2>No molecules, just a pattern</h2></div>
+  <p>Ions don’t pair off into separate little molecules. Each Na<sup>+</sup> attracts <i>every</i> Cl<sup>−</sup> around it, and each Cl<sup>−</sup> attracts every Na<sup>+</sup> around it. So the ions stack into a huge repeating 3-D pattern called a <b>crystal lattice</b>, with every ion surrounded by ions of the opposite charge. A single grain of table salt holds roughly 10<sup>18</sup> ions.</p>
+
+  <div class="card">
+    <div class="card-label"><span>Grow the crystal</span></div>
+    <div class="tabs" role="tablist" aria-label="Choose a compound" id="lt-tabs">
+      <button type="button" class="tab" role="tab" data-k="nacl" aria-selected="true">Sodium chloride</button>
+      <button type="button" class="tab" role="tab" data-k="mgcl2" aria-selected="false">Magnesium chloride</button>
+    </div>
+    <div class="lt">
+      <div class="lt-fig" id="lt-fig"></div>
+      <div>
+        <div class="readrows" id="lt-read" aria-live="polite"></div>
+        <div class="btn-row">
+          <button type="button" class="ghost small" id="lt-down">Smaller</button>
+          <button type="button" class="small" id="lt-up">Bigger</button>
+        </div>
+        <p class="lt-cap" id="lt-cap"></p>
+      </div>
+    </div>
+    <p class="smallprint" style="margin-bottom:0">Flat sketches of one layer. Real crystals are 3-D, but the ratio works the same way.</p>
+  </div>
+
+  <p>So what does “NaCl” mean, if there’s no NaCl molecule? It’s a <b>formula unit</b>: the <b>lowest whole-number ratio of ions</b> in the crystal. NaCl means 1 Na<sup>+</sup> for every 1 Cl<sup>−</sup>. MgCl<sub>2</sub> means 1 Mg<sup>2+</sup> for every 2 Cl<sup>−</sup>. However big the crystal gets, the ratio stays the same, and the total charge stays zero.</p>
+
+  <h3>What all that attraction does</h3>
+  <div class="rulebox">
+    <div class="rulecard"><div class="op">801 °C</div><h4>High melting points</h4><p>Every ion is held by all the ions around it, so pulling them apart takes a lot of energy. Table salt doesn’t melt until 801 °C.</p></div>
+    <div class="rulecard"><div class="op">Brittle</div><h4>Hard, but they shatter</h4><p>Hit a crystal and one layer of ions slides over the next. Now + sits next to + and − next to −. Like charges repel, and the crystal splits apart.</p></div>
+    <div class="rulecard"><div class="op">Ions move</div><h4>Conduct when melted or dissolved</h4><p>In a solid, the ions are locked in place, so no current flows. Melt it or dissolve it in water, and the ions are free to move and carry charge.</p></div>
+  </div>
+</section>
+
+<!-- ============ FORMULAS ============ -->
+<section id="formulas">
+  <div class="sec-head"><span class="tasktag">Name → formula</span><h2>Writing formulas</h2></div>
+  <p>A name like “calcium chloride” tells you <i>which</i> ions are in the compound, but not <i>how many</i>. You figure out how many by balancing the charges. A <b>binary</b> ionic compound has just two elements: one metal and one nonmetal.</p>
+  <ol>
+    <li><b>Write each ion with its charge.</b> Get main-group charges from your Chem Ref sheet: group 1 is 1+, group 2 is 2+, aluminum is 3+, group 15 is 3−, group 16 is 2−, group 17 is 1−. If the name has a Roman numeral, that’s the metal’s charge: iron(III) is Fe<sup>3+</sup>.</li>
+    <li><b>Balance the charges.</b> Use just enough of each ion that the total positive charge equals the total negative charge.</li>
+    <li><b>Write the formula.</b> Cation first. The number of each ion becomes its subscript. Leave out the charges, and never write a subscript of 1.</li>
+  </ol>
+
+  <div class="card">
+    <div class="card-label"><span>Ion tiles: balance the charges</span></div>
+    <div class="it-pick">
+      <div><label for="it-cat">Cation (metal ion)</label><select id="it-cat"></select></div>
+      <div><label for="it-an">Anion (nonmetal ion)</label><select id="it-an"></select></div>
+    </div>
+    <div class="it-row">
+      <div class="it-ctl"><button type="button" class="ghost" id="it-cm">−</button><span class="n" id="it-cn">1</span><button type="button" id="it-cp">+</button><span class="lab">cations</span></div>
+      <div class="it-tray" id="it-ctray"></div>
+    </div>
+    <div class="it-row">
+      <div class="it-ctl"><button type="button" class="ghost" id="it-am">−</button><span class="n" id="it-anum">1</span><button type="button" id="it-ap">+</button><span class="lab">anions</span></div>
+      <div class="it-tray" id="it-atray"></div>
+    </div>
+    <div class="cbars">
+      <div class="cbar pos"><span class="lab">Total positive</span><span class="trk" id="it-pbar"></span><span class="val" id="it-pval"></span></div>
+      <div class="cbar neg"><span class="lab">Total negative</span><span class="trk" id="it-nbar"></span><span class="val" id="it-nval"></span></div>
+    </div>
+    <div class="fb" id="it-fb" aria-live="polite"></div>
+    <div class="btn-row">
+      <button type="button" class="ghost" id="it-show">Show the lowest ratio</button>
+      <button type="button" class="ghost" id="it-reset">Back to 1 and 1</button>
+    </div>
+  </div>
+
+  <h3>The criss-cross shortcut</h3>
+  <p>Adding tiles always works, but there’s a faster way. Take the number from each ion’s charge, drop the sign, and make it the <i>other</i> ion’s subscript. Then reduce the subscripts to the lowest whole-number ratio.</p>
+  <div class="card">
+    <div class="card-label"><span>Worked example</span><span class="wk-count" id="cx-count"></span></div>
+    <div class="tabs" role="tablist" aria-label="Choose a worked example" id="cx-tabs"></div>
+    <div class="cx-fig" id="cx-fig"></div>
+    <div class="fb hint show wk-text" id="cx-text" aria-live="polite"></div>
+    <div class="btn-row">
+      <button type="button" id="cx-next">Next step</button>
+      <button type="button" class="ghost" id="cx-prev">Back</button>
+      <button type="button" class="ghost" id="cx-restart">Start over</button>
+    </div>
+  </div>
+  <div class="note"><b>Always reduce.</b> Criss-crossing Mg<sup>2+</sup> and O<sup>2−</sup> gives Mg<sub>2</sub>O<sub>2</sub>. Both subscripts divide by 2, so the formula is MgO. A formula unit is the <i>lowest</i> ratio. In the same way, Pb<sup>4+</sup> and O<sup>2−</sup> give Pb<sub>2</sub>O<sub>4</sub>, which reduces to PbO<sub>2</sub>.</div>
+</section>
+
+<!-- ============ NAMING ============ -->
+<section id="naming">
+  <div class="sec-head"><span class="tasktag">Formula → name</span><h2>Naming binary ionic compounds</h2></div>
+  <p>The name has two parts, in the same order as the formula: the cation, then the anion.</p>
+  <div class="rulebox two">
+    <div class="rulecard"><div class="op">sodium</div><h4>Cation: the metal’s name, unchanged</h4><p>Na<sup>+</sup> is sodium. Al<sup>3+</sup> is aluminum. Ca<sup>2+</sup> is calcium.</p></div>
+    <div class="rulecard"><div class="op">chlor<b style="font-weight:400;color:var(--brass)">ide</b></div><h4>Anion: the root of the name + -ide</h4><p>Cl<sup>−</sup> is chloride. O<sup>2−</sup> is oxide. N<sup>3−</sup> is nitride. You met these names on the last page.</p></div>
+  </div>
+  <table>
+    <thead><tr><th>Element</th><th>Ion</th><th>Anion name</th></tr></thead>
+    <tbody>
+      <tr><td>fluorine</td><td class="f">F<sup>−</sup></td><td>fluoride</td></tr>
+      <tr><td>chlorine</td><td class="f">Cl<sup>−</sup></td><td>chloride</td></tr>
+      <tr><td>bromine</td><td class="f">Br<sup>−</sup></td><td>bromide</td></tr>
+      <tr><td>iodine</td><td class="f">I<sup>−</sup></td><td>iodide</td></tr>
+      <tr><td>oxygen</td><td class="f">O<sup>2−</sup></td><td>oxide</td></tr>
+      <tr><td>sulfur</td><td class="f">S<sup>2−</sup></td><td>sulfide</td></tr>
+      <tr><td>selenium</td><td class="f">Se<sup>2−</sup></td><td>selenide</td></tr>
+      <tr><td>nitrogen</td><td class="f">N<sup>3−</sup></td><td>nitride</td></tr>
+      <tr><td>phosphorus</td><td class="f">P<sup>3−</sup></td><td>phosphide</td></tr>
+    </tbody>
+  </table>
+  <div class="rulebox">
+    <div class="rulecard"><div class="op mono">NaCl</div><h4>sodium chloride</h4><p>One Na<sup>+</sup>, one Cl<sup>−</sup>.</p></div>
+    <div class="rulecard"><div class="op mono">Al<sub>2</sub>O<sub>3</sub></div><h4>aluminum oxide</h4><p>The name doesn’t mention the 2 or the 3. The charges take care of that.</p></div>
+    <div class="rulecard"><div class="op mono">Ca<sub>3</sub>N<sub>2</sub></div><h4>calcium nitride</h4><p>Ca<sup>2+</sup> and N<sup>3−</sup>: three of one, two of the other.</p></div>
+  </div>
+  <div class="note"><b>No prefixes, ever.</b> CaCl<sub>2</sub> is calcium chloride, not “calcium dichloride.” In an ionic compound the charges already fix the ratio, so the name never has to count. Prefixes like di- and tri- are only for compounds of two nonmetals.</div>
+  <p class="smallprint">Some ions are a group of atoms with one overall charge, like nitrate, NO<sub>3</sub><sup>−</sup>. They don’t end in -ide, and they’re on the next page.</p>
+</section>
+
+<!-- ============ ROMAN ============ -->
+<section id="roman">
+  <div class="sec-head"><span class="tasktag">Stock system</span><h2>Metals with more than one charge</h2></div>
+  <p>Iron can lose 2 electrons or 3, so it forms both Fe<sup>2+</sup> and Fe<sup>3+</sup>. Those make different compounds: FeCl<sub>2</sub> and FeCl<sub>3</sub>. “Iron chloride” doesn’t tell you which one, so the name includes the metal’s charge as a <b>Roman numeral in parentheses</b>, right after the metal: <b>iron(II) chloride</b> and <b>iron(III) chloride</b>. This is called the <b>Stock system</b>.</p>
+
+  <div class="rulebox two">
+    <div class="rulecard"><div class="op">No numeral</div><h4>Metals with only one charge</h4><p>Group 1 metals (always 1+), group 2 metals (always 2+), Al<sup>3+</sup>, Zn<sup>2+</sup>, Ag<sup>+</sup> and Cd<sup>2+</sup>. Their charge never changes, so it goes without saying: zinc chloride, not zinc(II) chloride.</p></div>
+    <div class="rulecard"><div class="op">Roman numeral</div><h4>Metals that can have more than one charge</h4><p>Most transition metals, plus tin and lead. If a metal isn’t on the one-charge list, its name needs a numeral.</p></div>
+  </div>
+  <table>
+    <thead><tr><th>Metal</th><th>Ions</th><th>Names</th></tr></thead>
+    <tbody>
+      <tr><td>iron</td><td class="f">Fe<sup>2+</sup>, Fe<sup>3+</sup></td><td>iron(II), iron(III)</td></tr>
+      <tr><td>copper</td><td class="f">Cu<sup>+</sup>, Cu<sup>2+</sup></td><td>copper(I), copper(II)</td></tr>
+      <tr><td>lead</td><td class="f">Pb<sup>2+</sup>, Pb<sup>4+</sup></td><td>lead(II), lead(IV)</td></tr>
+      <tr><td>tin</td><td class="f">Sn<sup>2+</sup>, Sn<sup>4+</sup></td><td>tin(II), tin(IV)</td></tr>
+      <tr><td>chromium</td><td class="f">Cr<sup>2+</sup>, Cr<sup>3+</sup></td><td>chromium(II), chromium(III)</td></tr>
+      <tr><td>cobalt</td><td class="f">Co<sup>2+</sup>, Co<sup>3+</sup></td><td>cobalt(II), cobalt(III)</td></tr>
+      <tr><td>manganese</td><td class="f">Mn<sup>2+</sup>, Mn<sup>4+</sup></td><td>manganese(II), manganese(IV)</td></tr>
+      <tr><td>nickel</td><td class="f">Ni<sup>2+</sup></td><td>nickel(II)</td></tr>
+      <tr><td>mercury</td><td class="f">Hg<sup>2+</sup></td><td>mercury(II)</td></tr>
+      <tr><td>gold</td><td class="f">Au<sup>+</sup>, Au<sup>3+</sup></td><td>gold(I), gold(III)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card">
+    <div class="card-label"><span>Roman numeral or not?</span><span class="score" id="rq-score">0 of 0</span></div>
+    <p class="setup">In a compound, does this metal’s name need a Roman numeral?</p>
+    <p class="problem" id="rq-metal"></p>
+    <div class="stbtns" id="rq-btns" role="group" aria-label="Your answer">
+      <button type="button" data-v="yes">Needs a Roman numeral</button>
+      <button type="button" data-v="no">No Roman numeral</button>
+    </div>
+    <div class="fb" id="rq-fb" aria-live="polite"></div>
+    <div class="btn-row"><button type="button" class="ghost" id="rq-new">Next metal</button></div>
+  </div>
+
+  <h3>The numeral is a charge, not a count</h3>
+  <p>The Roman numeral is the charge of <b>one</b> metal ion. It is not the number of metal ions, and it never becomes a subscript by itself.</p>
+  <div class="rulebox two">
+    <div class="rulecard"><div class="op mono">tin(IV) chloride</div><h4>Name → formula: the numeral gives you the charge</h4><p>(IV) means Sn<sup>4+</sup>. Balancing it takes four Cl<sup>−</sup>, so the formula is SnCl<sub>4</sub>. From here it’s the same charge balancing as before.</p></div>
+    <div class="rulecard"><div class="op mono">Fe<sub>2</sub>O<sub>3</sub></div><h4>Formula → name: work backward from the anion</h4><p>The anion’s charge never changes, so start there. Three O<sup>2−</sup> make 6−. The two iron ions must make 6+, so each is 3+: iron(III) oxide.</p></div>
+  </div>
+
+  <div class="card">
+    <div class="card-label"><span>Roman numeral detective</span><span class="wk-count" id="rd-count"></span></div>
+    <div class="tabs" role="tablist" aria-label="Choose a formula" id="rd-tabs"></div>
+    <div class="field">
+      <label for="rd-in">Or try your own</label>
+      <input type="text" id="rd-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type a formula">
+      <button type="button" class="small" id="rd-go">Investigate</button>
+    </div>
+    <div class="rd-board" id="rd-board"></div>
+    <div class="fb hint show wk-text" id="rd-text" aria-live="polite"></div>
+    <div class="btn-row">
+      <button type="button" id="rd-next">Next step</button>
+      <button type="button" class="ghost" id="rd-prev">Back</button>
+      <button type="button" class="ghost" id="rd-restart">Start over</button>
+    </div>
+  </div>
+  <div class="note"><b>Watch out for reduced formulas.</b> PbO<sub>2</sub> has a 2 in it, but lead isn’t 2+. The formula started as Pb<sub>2</sub>O<sub>4</sub> and was reduced. Two O<sup>2−</sup> make 4−, so the one lead ion is 4+: <b>lead(IV) oxide</b>. The same trap hides in CuO, which is copper(II) oxide, and SnS<sub>2</sub>, which is tin(IV) sulfide. Never read the charge off the subscripts. Always work from the anion.</div>
+</section>
+
+<!-- ============ WATCH ============ -->
+<section id="watch">
+  <div class="sec-head"><span class="tasktag">Common mistakes</span><h2>Watch-outs</h2></div>
+  <p>The practice checker below looks for each of these by name.</p>
+  <div class="rulebox">
+    <div class="rulecard miss">
+      <h4>Not reducing</h4>
+      <p>A formula unit is the lowest whole-number ratio. Divide both subscripts by any common factor.</p>
+      <div class="wrong">Mg<sub>2</sub>O<sub>2</sub></div>
+      <div class="right">MgO</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Writing charges in the formula</h4>
+      <p>You need the charges to build the formula. The finished compound is neutral, so they come out.</p>
+      <div class="wrong">Na<sup>+</sup>Cl<sup>−</sup></div>
+      <div class="right">NaCl</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Keeping the element’s name</h4>
+      <p>The anion gets an -ide ending.</p>
+      <div class="wrong">sodium chlorine</div>
+      <div class="right">sodium chloride</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Leaving out a needed numeral</h4>
+      <p>Iron can be 2+ or 3+. “Iron oxide” doesn’t say which.</p>
+      <div class="wrong">Fe<sub>2</sub>O<sub>3</sub>: iron oxide</div>
+      <div class="right">Fe<sub>2</sub>O<sub>3</sub>: iron(III) oxide</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Adding a numeral that isn’t needed</h4>
+      <p>Sodium is always 1+. Groups 1 and 2, Al, Zn, Ag and Cd never get one.</p>
+      <div class="wrong">sodium(I) chloride</div>
+      <div class="right">sodium chloride</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Reading the numeral off the subscript</h4>
+      <p>The numeral is the charge of one metal ion. FeO has one iron, but O<sup>2−</sup> makes it 2+.</p>
+      <div class="wrong">FeO: iron(I) oxide</div>
+      <div class="right">FeO: iron(II) oxide</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Forgetting the formula was reduced</h4>
+      <p>PbO<sub>2</sub> came from Pb<sub>2</sub>O<sub>4</sub>. Work from the anion: 2 O<sup>2−</sup> = 4−, so lead is 4+.</p>
+      <div class="wrong">PbO<sub>2</sub>: lead(II) oxide</div>
+      <div class="right">PbO<sub>2</sub>: lead(IV) oxide</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Using the numeral as a subscript</h4>
+      <p>(III) is iron’s charge, not the number of iron ions. Fe<sup>3+</sup> needs three Cl<sup>−</sup>.</p>
+      <div class="wrong">iron(III) chloride: Fe<sub>3</sub>Cl</div>
+      <div class="right">iron(III) chloride: FeCl<sub>3</sub></div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Prefixes on an ionic compound</h4>
+      <p>Prefixes are only for two nonmetals. Charges set the ratio here.</p>
+      <div class="wrong">calcium dichloride</div>
+      <div class="right">calcium chloride</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Treating chlorine as diatomic</h4>
+      <p>Cl<sub>2</sub> is chlorine on its own. Inside a compound, the charges decide the subscripts.</p>
+      <div class="wrong">sodium chloride: NaCl<sub>2</sub></div>
+      <div class="right">sodium chloride: NaCl</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Wrong order</h4>
+      <p>The cation, the metal, always comes first, in the formula and in the name.</p>
+      <div class="wrong">ClNa · chloride sodium</div>
+      <div class="right">NaCl · sodium chloride</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRACTICE ============ -->
+<section id="practice">
+  <div class="sec-head"><span class="tasktag">Practice</span><h2>Formulas and names</h2></div>
+  <p>Pick a kind of problem, or mix them up. Get the charges from your Chem Ref sheet, or open the ion chart under the buttons.</p>
+  <p class="smallprint">Your score counts a problem as solved when your first check is right. Using “Show answer” counts as a miss. Names aren’t case-sensitive, and “iron (III)” with a space is fine.</p>
+
+  <div class="card">
+    <div class="card-label"><span>Generated problems</span><span class="score" id="p-score">0 of 0</span></div>
+    <div class="tabs" role="tablist" aria-label="Kind of problem" id="p-tabs">
+      <button type="button" class="tab" role="tab" data-k="nf" aria-selected="true">Name → formula</button>
+      <button type="button" class="tab" role="tab" data-k="fn" aria-selected="false">Formula → name</button>
+      <button type="button" class="tab" role="tab" data-k="rn" aria-selected="false">Roman numerals</button>
+      <button type="button" class="tab" role="tab" data-k="mix" aria-selected="false">Mix it up</button>
+    </div>
+    <p class="prob" id="p-prob" style="margin-top:16px"></p>
+    <div class="field">
+      <label for="p-in" id="p-label">Formula</label>
+      <input type="text" class="wide" id="p-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type a formula">
+    </div>
+    <p class="typing-tip" id="p-tip"></p>
+    <div class="preview" id="p-prev"></div>
+    <div class="btn-row">
+      <button type="button" id="p-check">Check</button>
+      <button type="button" class="ghost" id="p-show">Show answer</button>
+      <button type="button" class="ghost" id="p-new">New problem</button>
+      <button type="button" class="ghost" id="p-chartbtn" aria-expanded="false" aria-controls="p-chart">Ion chart</button>
+    </div>
+    <div class="fb" id="p-fb" aria-live="polite"></div>
+    <div class="chart" id="p-chart" hidden></div>
+  </div>
+</section>
+
+<!-- ============ CHECK ============ -->
+<section id="check">
+  <div class="sec-head"><h2>Check yourself</h2></div>
+  <p>Ten questions on ionic bonds, formula units, formulas and names.</p>
+  <div class="card" id="quiz"></div>
+
+  <div class="next">
+    <div>
+      <div class="nt">Next: Polyatomic Ions</div>
+      <p>Some ions are a group of atoms with one overall charge, like nitrate and sulfate. Same charge balancing, plus parentheses.</p>
+    </div>
+    <a href="/chemistry/atomic-structure-and-nomenclature/polyatomic-ions/">Go to page 6 &#8594;</a>
+  </div>
+</section>
+
+<footer>
+  <p>Ionic bonds as electron transfer, formula units, and writing and naming binary ionic compounds with the Stock system. The practice problems are generated fresh every time.</p>
+  <p><a href="/chemistry/atomic-structure-and-nomenclature/">← Unit 2 — Atomic Structure and Nomenclature</a></p>
+</footer>
+
+</div><!-- /wrap -->
+
+<script>
+/* =========================================================
+   helpers
+   ========================================================= */
+function el(id){ return document.getElementById(id); }
+function setFb(node,kind,html){ node.className = 'fb show ' + kind; node.innerHTML = html; }
+function hideFb(node){ node.className = 'fb'; }
+function Score(node){
+  var r = 0, t = 0;
+  return { add:function(ok){ t++; if(ok) r++; node.textContent = r + ' of ' + t; } };
+}
+function each(list, fn){ Array.prototype.forEach.call(list, fn); }
+function tabs(host, onPick){
+  each(host.querySelectorAll('.tab'), function(b){
+    b.addEventListener('click', function(){
+      each(host.querySelectorAll('.tab'), function(o){ o.setAttribute('aria-selected', String(o === b)); });
+      onPick(b);
+    });
+  });
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/*CORE-START*/
+/* =========================================================
+   core: ions, compounds, problems, judging (no DOM)
+   ========================================================= */
+function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
+function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+function gcd(a, b){ a = Math.abs(a); b = Math.abs(b); while(b){ var t = b; b = a % b; a = t; } return a; }
+var ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+var ROMAN_VAL = { i:1, ii:2, iii:3, iv:4, v:5, vi:6, vii:7, viii:8 };
+
+var SYMNAME = (function(){
+  var o = {};
+  ('H hydrogen,He helium,Li lithium,Be beryllium,B boron,C carbon,N nitrogen,O oxygen,F fluorine,Ne neon,Na sodium,Mg magnesium,Al aluminum,Si silicon,P phosphorus,S sulfur,Cl chlorine,Ar argon,K potassium,Ca calcium,' +
+   'Sc scandium,Ti titanium,V vanadium,Cr chromium,Mn manganese,Fe iron,Co cobalt,Ni nickel,Cu copper,Zn zinc,Ga gallium,Ge germanium,As arsenic,Se selenium,Br bromine,Kr krypton,Rb rubidium,Sr strontium,Y yttrium,Zr zirconium,' +
+   'Nb niobium,Mo molybdenum,Tc technetium,Ru ruthenium,Rh rhodium,Pd palladium,Ag silver,Cd cadmium,In indium,Sn tin,Sb antimony,Te tellurium,I iodine,Xe xenon,Cs cesium,Ba barium,La lanthanum,Ce cerium,Pr praseodymium,Nd neodymium,' +
+   'Pm promethium,Sm samarium,Eu europium,Gd gadolinium,Tb terbium,Dy dysprosium,Ho holmium,Er erbium,Tm thulium,Yb ytterbium,Lu lutetium,Hf hafnium,Ta tantalum,W tungsten,Re rhenium,Os osmium,Ir iridium,Pt platinum,Au gold,Hg mercury,' +
+   'Tl thallium,Pb lead,Bi bismuth,Po polonium,At astatine,Rn radon,Fr francium,Ra radium,Ac actinium,Th thorium,Pa protactinium,U uranium,Np neptunium,Pu plutonium,Am americium,Cm curium,Bk berkelium,Cf californium,Es einsteinium,Fm fermium,' +
+   'Md mendelevium,No nobelium,Lr lawrencium,Rf rutherfordium,Db dubnium,Sg seaborgium,Bh bohrium,Hs hassium,Mt meitnerium,Ds darmstadtium,Rg roentgenium,Cn copernicium,Nh nihonium,Fl flerovium,Mc moscovium,Lv livermorium,Ts tennessine,Og oganesson')
+  .split(',').forEach(function(p){ var q = p.split(' '); o[q[0]] = q[1]; });
+  return o;
+})();
+var SYMS = Object.keys(SYMNAME);
+
+/* metals: q = charges it forms ; multi = more than one possible charge, so the Stock name carries a Roman numeral */
+var METALS = {
+  Li:{ name:'lithium', q:[1] }, Na:{ name:'sodium', q:[1] }, K:{ name:'potassium', q:[1] },
+  Rb:{ name:'rubidium', q:[1] }, Cs:{ name:'cesium', q:[1], alt:['caesium'] },
+  Be:{ name:'beryllium', q:[2] }, Mg:{ name:'magnesium', q:[2] }, Ca:{ name:'calcium', q:[2] },
+  Sr:{ name:'strontium', q:[2] }, Ba:{ name:'barium', q:[2] },
+  Al:{ name:'aluminum', q:[3], alt:['aluminium'] }, Zn:{ name:'zinc', q:[2] }, Ag:{ name:'silver', q:[1] }, Cd:{ name:'cadmium', q:[2] },
+  Fe:{ name:'iron', q:[2,3], multi:true, say:'can be 2+ or 3+' },
+  Cu:{ name:'copper', q:[1,2], multi:true, say:'can be 1+ or 2+' },
+  Pb:{ name:'lead', q:[2,4], multi:true, say:'can be 2+ or 4+' },
+  Sn:{ name:'tin', q:[2,4], multi:true, say:'can be 2+ or 4+' },
+  Cr:{ name:'chromium', q:[2,3], multi:true, say:'can be 2+ or 3+' },
+  Co:{ name:'cobalt', q:[2,3], multi:true, say:'can be 2+ or 3+' },
+  Mn:{ name:'manganese', q:[2,4], multi:true, say:'can have several charges, including 2+ and 4+' },
+  Ni:{ name:'nickel', q:[2], multi:true, say:'is a transition metal that can have more than one charge (2+ is the common one)' },
+  Hg:{ name:'mercury', q:[2], multi:true, say:'can be 1+ or 2+' },
+  Au:{ name:'gold', q:[1,3], multi:true, say:'can be 1+ or 3+' }
+};
+/* monatomic anions: q = size of the negative charge */
+var ANIONS = {
+  F:{ el:'fluorine', ion:'fluoride', q:1, grp:17 }, Cl:{ el:'chlorine', ion:'chloride', q:1, grp:17 },
+  Br:{ el:'bromine', ion:'bromide', q:1, grp:17 }, I:{ el:'iodine', ion:'iodide', q:1, grp:17 },
+  O:{ el:'oxygen', ion:'oxide', q:2, grp:16 }, S:{ el:'sulfur', ion:'sulfide', q:2, grp:16, alt:['sulphide'] },
+  Se:{ el:'selenium', ion:'selenide', q:2, grp:16 },
+  N:{ el:'nitrogen', ion:'nitride', q:3, grp:15 }, P:{ el:'phosphorus', ion:'phosphide', q:3, grp:15 }
+};
+var DIATOMIC = { H:1, N:1, O:1, F:1, Cl:1, Br:1, I:1 };
+var METAL_BY_NAME = {}, ANION_BY_NAME = {}, EL_BY_NAME = {};
+(function(){
+  Object.keys(METALS).forEach(function(s){ var m = METALS[s]; METAL_BY_NAME[m.name] = s; (m.alt || []).forEach(function(a){ METAL_BY_NAME[a] = s; }); });
+  Object.keys(ANIONS).forEach(function(s){ var a = ANIONS[s]; ANION_BY_NAME[a.ion] = s; (a.alt || []).forEach(function(x){ ANION_BY_NAME[x] = s; }); });
+  SYMS.forEach(function(s){ EL_BY_NAME[SYMNAME[s]] = s; });
+  EL_BY_NAME.sulphur = 'S'; EL_BY_NAME.aluminium = 'Al'; EL_BY_NAME.caesium = 'Cs';
+})();
+
+/* text */
+function chgTxt(q){ var a = Math.abs(q); return (a === 1 ? '' : a) + (q > 0 ? '+' : '−'); }
+function chgWord(q){ return Math.abs(q) + (q > 0 ? '+' : '−'); }
+function ionH(sym, q){ return sym + '<sup>' + chgTxt(q) + '</sup>'; }
+var SUPC = { '1':'¹', '2':'²', '3':'³', '4':'⁴', '+':'⁺', '−':'⁻' };
+function ionU(sym, q){ return sym + chgTxt(q).split('').map(function(c){ return SUPC[c] || c; }).join(''); }
+function fH(f){ return String(f).replace(/([A-Za-z])(\d+)/g, '$1<sub>$2</sub>'); }
+function nameOf(sym){ return SYMNAME[sym] || sym; }
+function signed(x){ return x === 0 ? '0' : Math.abs(x) + (x > 0 ? '+' : '−'); }
+function andList(a){ return a.length === 1 ? a[0] : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+
+/* a binary ionic compound from a metal, its charge, and an anion */
+function makeCompound(m, q, a){
+  var qa = ANIONS[a].q, g = gcd(q, qa), nc = qa / g, na = q / g, M = METALS[m];
+  return { m:m, q:q, a:a, qa:qa, g:g, nc:nc, na:na, multi:!!M.multi,
+    formula: m + (nc > 1 ? nc : '') + a + (na > 1 ? na : ''),
+    name: M.name + (M.multi ? '(' + ROMAN[q] + ')' : '') + ' ' + ANIONS[a].ion };
+}
+
+/* problem pools: real, everyday-enough compounds */
+var POOL_FIXED = [], POOL_MULTI = [];
+(function(){
+  ['Li','Na','K','Mg','Ca','Sr','Ba','Al','Zn','Ag'].forEach(function(m){
+    ['F','Cl','Br','I','O','S','N','P'].forEach(function(a){
+      if(m === 'Ag' && (a === 'N' || a === 'P')) return;
+      POOL_FIXED.push(makeCompound(m, METALS[m].q[0], a));
+    });
+  });
+  ('Fe2:F Cl Br I O S;Fe3:F Cl Br O S;Cu1:Cl Br I O S;Cu2:F Cl Br O S;Pb2:F Cl Br I O S;Pb4:F Cl O;' +
+   'Sn2:F Cl Br I O S;Sn4:F Cl Br I O S;Cr2:F Cl Br I S;Cr3:F Cl Br I O S;Co2:F Cl Br I O S;Co3:F Cl O;' +
+   'Mn2:F Cl Br I O S;Mn4:O;Ni2:F Cl Br I O S;Hg2:F Cl Br I O S;Au1:Cl I;Au3:Cl Br')
+  .split(';').forEach(function(r){
+    var p = r.split(':'), m = p[0].replace(/\d/g, ''), q = Number(p[0].replace(/\D/g, ''));
+    p[1].split(' ').forEach(function(a){ POOL_MULTI.push(makeCompound(m, q, a)); });
+  });
+})();
+
+/* kind: nf name->formula | fn formula->name | rn Roman numerals (both ways) | mix */
+function makeProblem(kind, avoid){
+  var k = kind === 'mix' ? pick(['nf','fn','rn']) : kind, p = null;
+  for(var t = 0; t < 40; t++){
+    if(k === 'nf') p = { kind:k, dir:'nf', c:pick(POOL_FIXED) };
+    else if(k === 'fn') p = { kind:k, dir:'fn', c:pick(POOL_FIXED) };
+    else if(Math.random() < 1 / 6) p = { kind:k, dir:'fn', c:pick(POOL_FIXED) };   /* a metal that does NOT need a numeral */
+    else p = { kind:k, dir:Math.random() < 0.5 ? 'nf' : 'fn', c:pick(POOL_MULTI) };
+    if(p.c.formula !== avoid) break;
+  }
+  return p;
+}
+function promptHTML(p){
+  if(p.dir === 'nf') return 'Write the formula for <b>' + p.c.name + '</b>.';
+  return 'Name <b class="f">' + fH(p.c.formula) + '</b>.' + (p.kind === 'rn' ? ' Use a Roman numeral only if the metal needs one.' : '');
+}
+function answerText(p){ return p.dir === 'nf' ? p.c.formula : p.c.name; }
+function answerHTML(p){ return p.dir === 'nf' ? '<span class="f">' + fH(p.c.formula) + '</span>' : p.c.name; }
+function workHTML(c){
+  return c.nc + ' ' + ionH(c.m, c.q) + ' = ' + (c.nc * c.q) + '+ and ' + c.na + ' ' + ionH(c.a, -c.qa) + ' = ' + (c.na * c.qa) + '−, so the total charge is 0.';
+}
+function backHTML(c){
+  var neg = c.na * c.qa, mn = METALS[c.m].name;
+  return c.na + ' ' + ionH(c.a, -c.qa) + ' = ' + neg + '−, so ' +
+    (c.nc === 1 ? 'the one ' + mn + ' ion is ' + neg + '+: ' : 'the ' + c.nc + ' ' + mn + ' ions share ' + neg + '+, and each is ') + ionH(c.m, c.q) + '.';
+}
+function explainHTML(p){
+  var c = p.c, M = METALS[c.m];
+  if(p.dir === 'nf') return (c.multi ? 'The (' + ROMAN[c.q] + ') means ' + ionH(c.m, c.q) + '. ' : '') + workHTML(c);
+  if(!c.multi) return cap(M.name) + ' is always ' + ionH(c.m, c.q) + ', so there’s no Roman numeral.';
+  return backHTML(c);
+}
+
+/* ---- reading a typed formula ---- */
+/* s: letters and digits only. ci = case-insensitive, matching only the symbols in syms */
+function tokenize(s, syms, ci){
+  var out = [], i = 0, k;
+  while(i < s.length){
+    var sym = null, two = s.substr(i, 2), one = s.charAt(i);
+    if(ci){
+      for(k = 0; k < syms.length && !sym; k++) if(syms[k].length === 2 && two.length === 2 && syms[k].toLowerCase() === two.toLowerCase()) sym = syms[k];
+      for(k = 0; k < syms.length && !sym; k++) if(syms[k].length === 1 && syms[k].toLowerCase() === one.toLowerCase()) sym = syms[k];
+    } else {
+      if(/^[A-Z][a-z]$/.test(two) && syms.indexOf(two) !== -1) sym = two;
+      else if(/^[A-Z]$/.test(one) && syms.indexOf(one) !== -1) sym = one;
+    }
+    if(!sym) return null;
+    i += sym.length;
+    var m = /^\d+/.exec(s.slice(i)), n = 1;
+    if(m){
+      if(m[0].charAt(0) === '0') return null;
+      i += m[0].length; n = parseInt(m[0], 10);
+    }
+    out.push({ sym:sym, n:n, one:!!m && n === 1 });
+  }
+  return out.length ? out : null;
+}
+function cleanFormula(raw){
+  return String(raw == null ? '' : raw).replace(/[₀-₉]/g, function(d){ return String(d.charCodeAt(0) - 0x2080); }).trim();
+}
+var CHARGE_RE = /[+\-−–^⁺⁻¹²³⁴⁵⁶⁷⁸⁹⁰]/;
+function judgeFormula(c, raw){
+  var s = cleanFormula(raw);
+  if(!s) return { code:'empty' };
+  if(CHARGE_RE.test(s)) return { code:'charges', scored:true };
+  s = s.replace(/\s+/g, '');
+  if(/[^A-Za-z0-9]/.test(s)) return { code:'unreadable' };
+  var cs = tokenize(s, SYMS, false), ci = tokenize(s, [c.m, c.a], true), toks, caseNote = false;
+  function symsOf(t){ return t.map(function(x){ return x.sym; }); }
+  var csOk = cs && cs.length === 2 && ((cs[0].sym === c.m && cs[1].sym === c.a) || (cs[0].sym === c.a && cs[1].sym === c.m));
+  if(csOk) toks = cs;
+  else if(ci && (!cs || symsOf(cs).join() !== symsOf(ci).join())){
+    if(cs) return { code:'caps', scored:true, read:symsOf(cs) };
+    toks = ci; caseNote = true;
+  } else if(cs) toks = cs;
+  else return { code:'unreadable' };
+  var syms = symsOf(toks);
+  var bad = syms.filter(function(x){ return x !== c.m && x !== c.a; });
+  if(bad.length){
+    var missing = [c.m, c.a].filter(function(x){ return syms.indexOf(x) === -1; });
+    return { code:'symbol', scored:true, got:bad[0], want:missing[0] || null };
+  }
+  if(syms.length === 1) return { code:'missingEl', scored:true };
+  if(syms.length > 2 || syms[0] === syms[1]) return { code:'repeat', scored:true };
+  if(syms[0] === c.a) return { code:'order', scored:true };
+  var n1 = toks[0].n, n2 = toks[1].n, one = toks[0].one || toks[1].one;
+  if(n1 === c.nc && n2 === c.na) return one ? { code:'one', scored:true } : { code:'ok', caseNote:caseNote };
+  if(n1 * c.q === n2 * c.qa) return { code:'unreduced', scored:true, g:gcd(n1, n2) };
+  if(c.multi && c.q > 1 && n1 === c.q && n2 === 1) return { code:'romanSub', scored:true };
+  if(c.multi){
+    var qs = METALS[c.m].q;
+    for(var i = 0; i < qs.length; i++){
+      if(qs[i] !== c.q && n1 * qs[i] === n2 * c.qa && gcd(n1, n2) === 1) return { code:'otherCharge', scored:true, q2:qs[i] };
+    }
+  }
+  if(n1 * c.qa === n2 * c.q) return { code:'swapped', scored:true };
+  if(DIATOMIC[c.a] && n1 === c.nc && n2 === 2 * c.na) return { code:'diatomic', scored:true };
+  if(n1 === 1 && n2 === 1) return { code:'noSubs', scored:true };
+  return { code:'unbalanced', scored:true, n1:n1, n2:n2 };
+}
+
+/* ---- reading a typed name ---- */
+var PREFIXES = ['mono','mon','di','tri','tetra','tetr','penta','pent','hexa','hex','hepta','hept','octa','oct','nona','non','deca','dec'];
+var ATE_RE = /^(per|hypo)?(fluor|chlor|brom|iod|ox|sulf|sulph|selen|nitr|phosph)(ate|ite)$/;
+var OUS_IC_RE = /^(ferr|cupr|plumb|stann|chrom|cobalt|mangan|mercur|aur|nickel)(ous|ic)$/;
+function knownWord(w){ return METAL_BY_NAME[w] || ANION_BY_NAME[w] || EL_BY_NAME[w]; }
+function hasPrefix(w){
+  if(PREFIXES.indexOf(w) !== -1) return true;
+  if(knownWord(w)) return false;
+  for(var i = 0; i < PREFIXES.length; i++){
+    var p = PREFIXES[i];
+    if(w.indexOf(p) === 0 && w.length > p.length && knownWord(w.slice(p.length))) return true;
+  }
+  return false;
+}
+function normName(raw){
+  var s = String(raw == null ? '' : raw).toLowerCase();
+  s = s.replace(/[‘’'"`.,;:!?]/g, ' ').replace(/[\-–—_]/g, ' ');
+  s = s.replace(/\s*\(\s*/g, '(').replace(/\s*\)\s*/g, ') ');
+  return s.replace(/\s+/g, ' ').trim();
+}
+function nameParts(s){
+  var words = [], nums = [];
+  s.split(' ').forEach(function(p){
+    if(!p) return;
+    var m = /^([a-z]*)\(([^)]*)\)([a-z]*)$/.exec(p);
+    if(m){
+      if(m[1]) words.push(m[1]);
+      nums.push({ raw:m[2], parens:true });
+      if(m[3]) words.push(m[3]);
+      return;
+    }
+    if(/[()]/.test(p)){ var q = p.replace(/[()]/g, ''); if(q) words.push(q); return; }
+    if(words.length === 1 && (ROMAN_VAL[p] || /^\d+$/.test(p))){ nums.push({ raw:p, parens:false }); return; }
+    words.push(p);
+  });
+  nums.forEach(function(n){
+    var r = n.raw.replace(/l/g, 'i');
+    if(/^\d+$/.test(r)){ n.kind = 'arabic'; n.val = parseInt(r, 10); }
+    else if(ROMAN_VAL[r]){ n.kind = 'roman'; n.val = ROMAN_VAL[r]; }
+    else { n.kind = 'bad'; n.val = null; }
+  });
+  return { words:words, nums:nums };
+}
+function judgeName(c, raw){
+  var rawS = String(raw == null ? '' : raw).trim();
+  if(!rawS) return { code:'empty' };
+  var compact = cleanFormula(rawS).replace(/\s+/g, '');
+  if(/^[A-Za-z0-9]+$/.test(compact) && /[A-Z].*[A-Z]|\d/.test(compact) && tokenize(compact, SYMS, false)) return { code:'typedFormula' };
+  var P = nameParts(normName(rawS)), w = P.words, M = METALS[c.m], A = ANIONS[c.a];
+  for(var i = 0; i < w.length; i++) if(hasPrefix(w[i])) return { code:'prefix', scored:true };
+  if(w.length && OUS_IC_RE.test(w[0])) return { code:'ousIc', scored:true };
+  if(w.length >= 2 && !METAL_BY_NAME[w[0]] && METAL_BY_NAME[w[w.length - 1]] && (ANION_BY_NAME[w[0]] || EL_BY_NAME[w[0]] || ATE_RE.test(w[0]))) return { code:'order', scored:true };
+  if(w.length < 2) return { code:'incomplete' };
+  if(w.length > 2) return { code:'shape' };
+  var m0 = METAL_BY_NAME[w[0]];
+  if(!m0){
+    var e0 = EL_BY_NAME[w[0]];
+    if(e0) return { code:'wrongMetal', scored:true, got:e0 };
+    if(SYMNAME[cap(w[0])]) return { code:'symbolName', scored:true };
+    return { code:'spellMetal' };
+  }
+  if(m0 !== c.m) return { code:'wrongMetal', scored:true, got:m0 };
+  var w1 = w[1], a1 = ANION_BY_NAME[w1];
+  if(!a1){
+    var e1 = EL_BY_NAME[w1];
+    if(e1 === c.a) return { code:'elementName', scored:true };
+    if(ATE_RE.test(w1)) return { code:'ateIte', scored:true };
+    if(/ide$/.test(w1) && w1.slice(0, 3) === A.ion.slice(0, 3)) return { code:'badIde', scored:true };
+    if(e1) return { code:'wrongAnion', scored:true, got:e1, asElement:true };
+    if(SYMNAME[cap(w1)]) return { code:'symbolName', scored:true };
+    return { code:'spellAnion' };
+  }
+  if(a1 !== c.a) return { code:'wrongAnion', scored:true, got:a1 };
+  if(P.nums.length > 1) return { code:'shape' };
+  var n = P.nums[0];
+  if(!M.multi) return n ? { code:'extraRoman', scored:true } : { code:'ok' };
+  if(!n) return { code:'missingRoman', scored:true };
+  if(n.kind === 'arabic') return { code:'arabic', scored:true, val:n.val };
+  if(n.kind === 'bad') return { code:'badRoman', scored:true };
+  if(n.val === c.q) return { code:'ok', noParens:!n.parens };
+  if(c.g > 1 && (n.val === c.na || n.val === c.nc)) return { code:'reduced', scored:true, val:n.val };
+  if(n.val === c.nc) return { code:'romanFromSub', scored:true, val:n.val };
+  if(n.val === c.qa) return { code:'anionCharge', scored:true, val:n.val };
+  return { code:'wrongRoman', scored:true, val:n.val };
+}
+function judge(p, raw){ return p.dir === 'nf' ? judgeFormula(p.c, raw) : judgeName(p.c, raw); }
+
+function otherAnion(a){ return a === 'O' ? ['chlorine', 'chloride'] : ['oxygen', 'oxide']; }
+function hintHTML(p, r){
+  var c = p.c, M = METALS[c.m], A = ANIONS[c.a], mn = M.name;
+  var cat = ionH(c.m, c.q), ani = ionH(c.a, -c.qa), ex;
+  switch(r.code){
+    case 'empty': return 'Type your answer first.';
+    case 'unreadable': return 'Type a formula with element symbols and plain numbers for subscripts. Leave out spaces, charges and parentheses.';
+    case 'typedFormula': return 'Type the <b>name</b> of the compound, not its formula.';
+    case 'incomplete': return 'A binary ionic name has two parts: the metal, then the nonmetal with an -ide ending.';
+    case 'shape': return 'Type just the name: the metal (with a Roman numeral, if it needs one), then the nonmetal with an -ide ending.';
+    case 'spellMetal': return 'Check the spelling of the metal. ' + c.m + ' is spelled <b>' + mn + '</b>.';
+    case 'spellAnion': return 'Check the spelling of the anion. The ' + A.el + ' ion is spelled <b>' + A.ion + '</b>.';
+    case 'charges': return '<b>Leave the charges out.</b> You need the charges to build the formula, but the finished compound is neutral, so its formula shows only symbols and subscripts.';
+    case 'caps': return '<b>Capital letters matter.</b> What you typed reads as ' + andList(r.read.filter(function(x, i, a){ return a.indexOf(x) === i; }).map(nameOf)) + '. Every symbol starts with a capital letter, and a second letter is lowercase.';
+    case 'symbol': return r.want
+      ? '<b>Check your symbols.</b> ' + r.got + ' is ' + nameOf(r.got) + '. The symbol for ' + nameOf(r.want) + ' is ' + r.want + '.'
+      : '<b>Extra element.</b> ' + r.got + ' (' + nameOf(r.got) + ') isn’t in ' + c.name + '. A binary compound has just two elements.';
+    case 'missingEl': return '<b>Something’s missing.</b> A binary ionic compound has two elements: the metal, then the nonmetal.';
+    case 'repeat': return '<b>Write each element once</b>, with a subscript to show how many: the metal, then the nonmetal.';
+    case 'order': return p.dir === 'nf'
+      ? '<b>Cation first.</b> The metal always comes first in the formula, then the nonmetal.'
+      : '<b>Cation first.</b> Name the metal first, then the nonmetal with its -ide ending.';
+    case 'one': return '<b>Right ratio, but leave out the 1s.</b> A symbol with no subscript already means one.';
+    case 'unreduced': return '<b>Balanced, but not reduced.</b> Both subscripts can be divided by ' + r.g + '. A formula unit is the lowest whole-number ratio of ions.';
+    case 'romanSub': return '<b>The Roman numeral is a charge, not a subscript.</b> (' + ROMAN[c.q] + ') means each ' + mn + ' ion is ' + cat + '. Now add ' + ani + ' ions until the charges cancel.';
+    case 'otherCharge': return '<b>That’s the wrong charge for ' + mn + '.</b> Your formula only balances if ' + mn + ' is ' + ionH(c.m, r.q2) + ', which would be ' + mn + '(' + ROMAN[r.q2] + '). The (' + ROMAN[c.q] + ') in this name means ' + cat + '.';
+    case 'swapped': return '<b>Criss-cross, don’t copy.</b> You gave each ion its own charge as its subscript. Each charge number goes to the <i>other</i> ion: ' + cat + ' and ' + ani + '.';
+    case 'diatomic': return '<b>' + cap(A.el) + ' isn’t diatomic inside a compound.</b> ' + fH(c.a + '2') + ' is the element on its own. In an ionic compound, the charges set the subscripts: ' + cat + ' and ' + ani + '.';
+    case 'noSubs': return '<b>The charges don’t cancel one to one.</b> One ' + cat + ' and one ' + ani + ' leave a total charge of ' + signed(c.q - c.qa) + '. Add ions until the positive and negative totals match.';
+    case 'unbalanced': return '<b>The charges don’t cancel.</b> Your formula has ' + r.n1 + ' ' + cat + ' (' + (r.n1 * c.q) + '+) and ' + r.n2 + ' ' + ani + ' (' + (r.n2 * c.qa) + '−). The totals have to match.';
+    case 'prefix': return '<b>No prefixes on ionic compounds.</b> Prefixes like di- and tri- are only for compounds of two nonmetals. In an ionic compound the charges already fix the ratio, so the name doesn’t count anything.';
+    case 'ousIc': return '<b>Use the Stock system.</b> Write the metal’s name, then its charge as a Roman numeral in parentheses, then the anion.';
+    case 'wrongMetal': return '<b>Check the metal.</b> You named ' + nameOf(r.got) + ' (' + r.got + '), but this compound has ' + c.m + '.';
+    case 'symbolName': return '<b>Write out the names</b>, not the symbols. A compound’s name uses the full element names.';
+    case 'elementName': ex = otherAnion(c.a); return '<b>Change the ending.</b> When a nonmetal becomes an anion, its name gets an -ide ending, the way ' + ex[0] + ' becomes ' + ex[1] + '.';
+    case 'ateIte': return '<b>-ate and -ite are for polyatomic ions</b>, groups of atoms with oxygen in them (next page). A single ' + A.el + ' ion gets the -ide ending.';
+    case 'badIde': ex = otherAnion(c.a); return '<b>Almost.</b> Keep just the root of the element’s name, then add -ide, the way ' + ex[0] + ' becomes ' + ex[1] + '.';
+    case 'wrongAnion': return '<b>Check the nonmetal.</b> You named ' + (r.asElement ? nameOf(r.got) : ANIONS[r.got].ion) + ', which is ' + r.got + '. This compound has ' + c.a + '.';
+    case 'missingRoman': return '<b>' + cap(mn) + ' needs a Roman numeral.</b> ' + cap(mn) + ' ' + M.say + ', so the name has to say which. Work out its charge from the anion.';
+    case 'extraRoman': return '<b>No Roman numeral here.</b> ' + cap(mn) + ' is always ' + cat + ', so its charge goes without saying. Roman numerals are only for metals that can have more than one charge.';
+    case 'arabic': return r.val === c.q
+      ? '<b>Right charge, but use a Roman numeral:</b> (' + ROMAN[c.q] + '), not (' + r.val + ').'
+      : '<b>Write the charge as a Roman numeral</b> in parentheses, like (II). And check the charge: work it out from the anion.';
+    case 'badRoman': return '<b>That isn’t a Roman numeral you need here.</b> Charges 1 to 4 are I, II, III and IV.';
+    case 'reduced': return '<b>The Roman numeral is the charge, not a subscript.</b> <span class="f">' + fH(c.formula) + '</span> is a reduced formula, so you can’t read the charge off the subscripts. Work from the anion: find the total charge of the ' + A.ion + ' ions, then give the metal enough positive charge to cancel it.';
+    case 'romanFromSub': return '<b>The Roman numeral is the charge of one ' + mn + ' ion</b>, not how many ' + mn + ' ions there are. Find the total negative charge from the anions, then split it among the ' + c.nc + ' ' + mn + ' ion' + (c.nc > 1 ? 's' : '') + '.';
+    case 'anionCharge': return '<b>That’s the anion’s charge.</b> The Roman numeral is the metal’s charge. Multiply the ' + ani + ' charge by its subscript, then split that total among the ' + mn + ' ions.';
+    case 'wrongRoman': return '<b>Check the charge.</b> Multiply the anion’s charge by its subscript to get the total negative charge. The ' + mn + ' ions must add up to the same amount of positive charge.';
+  }
+  return p.dir === 'nf'
+    ? '<b>Not quite.</b> Write each ion with its charge, then add ions until the charges cancel.'
+    : '<b>Not quite.</b> Name the metal, then the nonmetal with an -ide ending.';
+}
+
+/* ---- the Roman numeral detective: formula -> case file ---- */
+var RD_SYMS = Object.keys(METALS).concat(Object.keys(ANIONS));
+function rdAnalyze(raw){
+  var s = cleanFormula(raw);
+  if(!s) return { err:'empty' };
+  if(CHARGE_RE.test(s)) return { err:'charges' };
+  s = s.replace(/\s+/g, '');
+  if(/[^A-Za-z0-9]/.test(s)) return { err:'unreadable' };
+  var t = tokenize(s, SYMS, false);
+  if(!t || !t.every(function(x){ return RD_SYMS.indexOf(x.sym) !== -1; })) t = tokenize(s, RD_SYMS, true) || t;
+  if(!t) return { err:'unreadable' };
+  if(t.length !== 2) return { err:'binary' };
+  if(ANIONS[t[0].sym] && METALS[t[1].sym]) return { err:'order' };
+  if(!METALS[t[0].sym] || !ANIONS[t[1].sym]) return { err:'binary' };
+  var m = t[0].sym, a = t[1].sym, n1 = t[0].n, n2 = t[1].n, neg = n2 * ANIONS[a].q;
+  if(n1 > 6 || n2 > 6) return { err:'big' };
+  if(neg % n1 !== 0) return { err:'frac', m:m, a:a, n1:n1, n2:n2, neg:neg };
+  var q = neg / n1;
+  if(METALS[m].q.indexOf(q) === -1) return { err:'charge', m:m, q:q };
+  return { m:m, a:a, n1:n1, n2:n2, q:q, neg:neg, f:m + (n1 > 1 ? n1 : '') + a + (n2 > 1 ? n2 : ''), c:makeCompound(m, q, a) };
+}
+/*CORE-END*/
+
+/* =========================================================
+   1. hero: two Al3+ and three O2- tiles, with charge bars
+   ========================================================= */
+(function hero(){
+  var h = '<svg viewBox="0 0 250 222" role="img" aria-label="Two aluminum ion tiles, each 3 plus, and three oxide ion tiles, each 2 minus. The positive bar, 3 plus 3, is exactly as long as the negative bar, 2 plus 2 plus 2.">';
+  function tile(x, y, sym, q, cat){
+    var f = cat ? '#BFDEE2' : '#F5E9CF', s = cat ? '#12727F' : '#9A6E22', t = cat ? '#0B4E58' : '#6E4F18';
+    return '<rect x="' + x + '" y="' + y + '" width="52" height="52" rx="6" fill="' + f + '" stroke="' + s + '" stroke-width="1.5"/>' +
+      '<text x="' + (x + 26) + '" y="' + (y + 27) + '" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-weight="600" font-size="20" fill="' + t + '">' + sym + '</text>' +
+      '<text x="' + (x + 26) + '" y="' + (y + 44) + '" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="13" fill="' + t + '">' + q + '</text>';
+  }
+  h += tile(68, 6, 'Al', '3+', true) + tile(130, 6, 'Al', '3+', true);
+  h += tile(37, 70, 'O', '2−', false) + tile(99, 70, 'O', '2−', false) + tile(161, 70, 'O', '2−', false);
+  var x0 = 58, u = 26, i;
+  for(i = 0; i < 2; i++) h += '<rect x="' + (x0 + i * 3 * u) + '" y="142" width="' + (3 * u - 2) + '" height="22" rx="2" fill="#12727F"/><text x="' + (x0 + i * 3 * u + 1.5 * u - 1) + '" y="157" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#fff">3+</text>';
+  for(i = 0; i < 3; i++) h += '<rect x="' + (x0 + i * 2 * u) + '" y="170" width="' + (2 * u - 2) + '" height="22" rx="2" fill="#9A6E22"/><text x="' + (x0 + i * 2 * u + u - 1) + '" y="185" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#fff">2−</text>';
+  h += '<text x="50" y="157" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="13" font-weight="600" fill="#0B4E58">6+</text>';
+  h += '<text x="50" y="185" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="13" font-weight="600" fill="#6E4F18">6−</text>';
+  h += '<text x="135" y="214" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="#3B4A48">total charge: 0</text>';
+  el('hero-fig').innerHTML = h + '</svg>';
+})();
+
+/* =========================================================
+   2. electron transfer with Bohr diagrams
+   ========================================================= */
+var BT_CY = 84, BT_R = [20, 33, 46, 59];
+var BT = [
+  { tab:'Na + Cl', w:420,
+    atoms:[ { s:'Na', z:11, sh:[2,8,1], x:125, metal:true, q:1, name:'sodium', ion:'sodium ion' },
+            { s:'Cl', z:17, sh:[2,8,7], x:295, q:-1, name:'chlorine', ion:'chloride ion' } ],
+    moves:[ { f:0, fa:0, t:1, ta:180 } ],
+    eq:'<span class="ic c">Na<sup>+</sup></span> + <span class="ic a">Cl<sup>−</sup></span>', formula:'NaCl', fname:'sodium chloride', sum:'(1+) + (1−) = 0',
+    text:[
+      '<b>Two neutral atoms.</b> Sodium is a metal with <b>1</b> electron in its outer shell. Chlorine is a nonmetal with <b>7</b>, one short of a full shell of 8. Each atom has as many electrons as protons, so each is neutral.',
+      '<b>The electron moves.</b> Sodium gives up its one outer electron, and chlorine takes it into the empty spot in its outer shell. The metal loses; the nonmetal gains.',
+      '<b>Now they’re ions.</b> Sodium has 11 protons but only 10 electrons, so it’s <b>Na<sup>+</sup></b>. Its outer shell is gone, and the full shell of 8 underneath is now its outer shell. Chlorine has 17 protons and 18 electrons, so it’s <b>Cl<sup>−</sup></b>, the chloride ion.',
+      '<b>Opposites attract.</b> The pull between Na<sup>+</sup> and Cl<sup>−</sup> is the ionic bond. One Na<sup>+</sup> cancels one Cl<sup>−</sup>, so the formula is <b>NaCl</b>: sodium chloride.' ] },
+  { tab:'Mg + O', w:420,
+    atoms:[ { s:'Mg', z:12, sh:[2,8,2], x:125, metal:true, q:2, name:'magnesium', ion:'magnesium ion' },
+            { s:'O', z:8, sh:[2,6], x:292, q:-2, name:'oxygen', ion:'oxide ion' } ],
+    moves:[ { f:0, fa:-22.5, t:1, ta:202.5 }, { f:0, fa:22.5, t:1, ta:157.5 } ],
+    eq:'<span class="ic c">Mg<sup>2+</sup></span> + <span class="ic a">O<sup>2−</sup></span>', formula:'MgO', fname:'magnesium oxide', sum:'(2+) + (2−) = 0',
+    text:[
+      '<b>Two neutral atoms.</b> Magnesium has <b>2</b> outer electrons. Oxygen has <b>6</b>, two short of a full shell of 8.',
+      '<b>Two electrons move.</b> Magnesium gives both of its outer electrons to the same oxygen atom. That fills oxygen’s outer shell.',
+      '<b>Now they’re ions.</b> Magnesium has 12 protons and 10 electrons: <b>Mg<sup>2+</sup></b>. Oxygen has 8 protons and 10 electrons: <b>O<sup>2−</sup></b>, the oxide ion.',
+      '<b>One of each.</b> (2+) + (2−) = 0, so one Mg<sup>2+</sup> and one O<sup>2−</sup> are enough. The formula is <b>MgO</b>: magnesium oxide. Not Mg<sub>2</sub>O<sub>2</sub>, just one of each.' ] },
+  { tab:'Mg + 2 Cl', w:500,
+    atoms:[ { s:'Cl', z:17, sh:[2,8,7], x:90, q:-1, name:'chlorine', ion:'chloride ion' },
+            { s:'Mg', z:12, sh:[2,8,2], x:250, metal:true, q:2, name:'magnesium', ion:'magnesium ion' },
+            { s:'Cl', z:17, sh:[2,8,7], x:410, q:-1, name:'chlorine', ion:'chloride ion' } ],
+    moves:[ { f:1, fa:180, t:0, ta:0 }, { f:1, fa:0, t:2, ta:180 } ],
+    eq:'<span class="ic c">Mg<sup>2+</sup></span> + 2 <span class="ic a">Cl<sup>−</sup></span>', formula:'MgCl2', fname:'magnesium chloride', sum:'(2+) + 2 × (1−) = 0',
+    text:[
+      '<b>One magnesium, two chlorines.</b> Magnesium has 2 outer electrons to give, but a chlorine atom only has room for 1. So it takes two chlorine atoms to take them both.',
+      '<b>One electron to each side.</b> Magnesium gives one electron to the chlorine on the left and one to the chlorine on the right.',
+      '<b>Now they’re ions.</b> Magnesium has 12 protons and 10 electrons: <b>Mg<sup>2+</sup></b>. Each chlorine has 17 protons and 18 electrons: <b>Cl<sup>−</sup></b>.',
+      '<b>Count the ions.</b> One Mg<sup>2+</sup> and two Cl<sup>−</sup>: (2+) + 2 × (1−) = 0. The two chlorides become a subscript: <b>MgCl<sub>2</sub></b>, magnesium chloride.' ] },
+  { tab:'2 Na + O', w:500,
+    atoms:[ { s:'Na', z:11, sh:[2,8,1], x:90, metal:true, q:1, name:'sodium', ion:'sodium ion' },
+            { s:'O', z:8, sh:[2,6], x:250, q:-2, name:'oxygen', ion:'oxide ion' },
+            { s:'Na', z:11, sh:[2,8,1], x:410, metal:true, q:1, name:'sodium', ion:'sodium ion' } ],
+    moves:[ { f:0, fa:0, t:1, ta:180 }, { f:2, fa:180, t:1, ta:0 } ],
+    eq:'2 <span class="ic c">Na<sup>+</sup></span> + <span class="ic a">O<sup>2−</sup></span>', formula:'Na2O', fname:'sodium oxide', sum:'2 × (1+) + (2−) = 0',
+    text:[
+      '<b>Two sodiums, one oxygen.</b> Oxygen needs 2 more electrons, but a sodium atom only has 1 to give. So it takes two sodium atoms.',
+      '<b>Each sodium gives one.</b> Both sodium atoms hand their single outer electron to the same oxygen atom.',
+      '<b>Now they’re ions.</b> Each sodium has 11 protons and 10 electrons: <b>Na<sup>+</sup></b>. Oxygen has 8 protons and 10 electrons: <b>O<sup>2−</sup></b>.',
+      '<b>Count the ions.</b> Two Na<sup>+</sup> and one O<sup>2−</sup>: 2 × (1+) + (2−) = 0. The formula is <b>Na<sub>2</sub>O</b>, sodium oxide. The cation still goes first.' ] }
+];
+var btI = 0, btStep = 0, btRAF = null;
+function btPt(a, shell, ang){ var t = ang * Math.PI / 180, r = BT_R[shell]; return { x:a.x + r * Math.cos(t), y:BT_CY + r * Math.sin(t) }; }
+function angEq(a, b){ var d = ((a - b) % 360 + 360) % 360; return d < 1 || d > 359; }
+function dot(p, fill, id){ return '<circle' + (id ? ' id="' + id + '"' : '') + ' cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="4.3" fill="' + fill + '"/>'; }
+function btSVG(sc, step, moving){
+  var h = '<svg viewBox="0 0 ' + sc.w + ' 176" role="img" aria-label="' +
+    (step >= 2 ? 'Bohr diagrams of the ions ' : 'Bohr diagrams of the atoms ') + sc.atoms.map(function(a){ return step >= 2 ? ionU(a.s, a.q) : a.s; }).join(', ') + '">';
+  h += '<defs><marker id="bt-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3B4A48"/></marker></defs>';
+  sc.atoms.forEach(function(a, ai){
+    var n = a.sh.length, last = n - 1, k, j;
+    for(k = 0; k < n; k++){
+      if(a.metal && k === last){
+        if(step >= 2) continue;
+        if(step === 1 && !moving){ h += '<circle cx="' + a.x + '" cy="' + BT_CY + '" r="' + BT_R[k] + '" fill="none" stroke="#C9D3D1" stroke-width="1.2" stroke-dasharray="3 4"/>'; continue; }
+      }
+      h += '<circle cx="' + a.x + '" cy="' + BT_CY + '" r="' + BT_R[k] + '" fill="none" stroke="#9FB0AD" stroke-width="1.3"/>';
+    }
+    var nuc = step >= 2 ? (a.metal ? '#BFDEE2' : '#F5E9CF') : '#E0E7E6', nst = step >= 2 ? (a.metal ? '#12727F' : '#9A6E22') : '#9FB0AD';
+    h += '<circle cx="' + a.x + '" cy="' + BT_CY + '" r="13" fill="' + nuc + '" stroke="' + nst + '"/>';
+    h += '<text x="' + a.x + '" y="' + (BT_CY + 4.5) + '" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-weight="600" font-size="12.5" fill="#131E1D">' + a.s + '</text>';
+    for(k = 0; k < last; k++){
+      var angs = a.sh[k] === 2 ? [-90, 90] : [22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5];
+      for(j = 0; j < angs.length; j++) h += dot(btPt(a, k, angs[j]), '#131E1D');
+    }
+    if(!a.metal){
+      var slots = sc.moves.filter(function(mv){ return mv.t === ai; }).map(function(mv){ return mv.ta; });
+      for(j = 0; j < 8; j++){
+        var ang = slots[0] + 45 * j, empty = slots.some(function(s){ return angEq(s, ang); });
+        if(!empty) h += dot(btPt(a, last, ang), '#131E1D');
+        else if(step === 0 || moving){ var pp = btPt(a, last, ang); h += '<circle cx="' + pp.x.toFixed(1) + '" cy="' + pp.y.toFixed(1) + '" r="4.3" fill="#fff" stroke="#9A6E22" stroke-width="1.1" stroke-dasharray="2 1.6"/>'; }
+      }
+    }
+    var lab = step >= 2
+      ? '<text x="' + a.x + '" y="160" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="18" fill="' + (a.metal ? '#0B4E58' : '#6E4F18') + '">' + ionU(a.s, a.q) + '</text>'
+      : '<text x="' + a.x + '" y="160" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="15" fill="#3B4A48">' + a.s + ' atom</text>';
+    h += lab;
+  });
+  if(step === 3){
+    sc.moves.forEach(function(mv){
+      var A = sc.atoms[mv.f], B = sc.atoms[mv.t], dir = B.x > A.x ? 1 : -1;
+      var x1 = A.x + dir * (BT_R[A.sh.length - 2] + 7), x2 = B.x - dir * (BT_R[B.sh.length - 1] + 7);
+      h += '<line x1="' + x1 + '" y1="' + BT_CY + '" x2="' + x2 + '" y2="' + BT_CY + '" stroke="#3B4A48" stroke-width="1.6" stroke-dasharray="4 3" marker-start="url(#bt-ah)" marker-end="url(#bt-ah)"/>';
+      h += '<text x="' + ((x1 + x2) / 2) + '" y="' + (BT_CY - 9) + '" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#3B4A48">attract</text>';
+    });
+  }
+  sc.moves.forEach(function(mv, j){
+    var A = sc.atoms[mv.f], B = sc.atoms[mv.t];
+    var p = (step === 0 || moving) ? btPt(A, A.sh.length - 1, mv.fa) : btPt(B, B.sh.length - 1, mv.ta);
+    h += dot(p, '#9A6E22', 'bt-mv' + j);
+  });
+  return h + '</svg>';
+}
+function btPath(sc, mv){
+  var A = sc.atoms[mv.f], B = sc.atoms[mv.t];
+  var a = btPt(A, A.sh.length - 1, mv.fa), b = btPt(B, B.sh.length - 1, mv.ta);
+  var my = (a.y + b.y) / 2, off = my < BT_CY - 1 ? -30 : (my > BT_CY + 1 ? 30 : -38);
+  return { a:a, b:b, c:{ x:(a.x + b.x) / 2, y:my + off } };
+}
+function btRead(sc, step){
+  var seen = {}, rows = '';
+  sc.atoms.forEach(function(a){
+    if(seen[a.s]) return;
+    seen[a.s] = 1;
+    var count = sc.atoms.filter(function(b){ return b.s === a.s; }).length, after = step >= 1, e = a.z - (after ? a.q : 0);
+    var label = after ? cap(a.ion) + ', ' + ionH(a.s, a.q) : cap(a.name) + ' atom';
+    if(count > 1) label = 'Each ' + (after ? a.ion + ', ' + ionH(a.s, a.q) : a.name + ' atom');
+    rows += '<div' + (after ? ' class="hl"' : '') + '><span>' + label + '</span><span>' + a.z + ' protons, ' + e + ' electrons: ' + (after ? chgWord(a.q) : '0') + '</span></div>';
+  });
+  return rows;
+}
+function btStop(){ if(btRAF){ cancelAnimationFrame(btRAF); btRAF = null; } }
+function btRender(animate){
+  btStop();
+  var sc = BT[btI], fig = el('bt-fig');
+  el('bt-count').textContent = 'Step ' + (btStep + 1) + ' of 4';
+  el('bt-text').innerHTML = sc.text[btStep];
+  el('bt-read').innerHTML = btRead(sc, btStep);
+  el('bt-formula').innerHTML = btStep === 3
+    ? '<span>' + sc.eq + ' →</span><span class="big">' + fH(sc.formula) + '</span><span>' + sc.fname + '</span><span class="sum">' + sc.sum + '</span>'
+    : '<span class="ph">The formula appears in the last step.</span>';
+  el('bt-next').disabled = btStep === 3;
+  el('bt-prev').disabled = btStep === 0;
+  if(animate && btStep === 1 && !REDUCED){
+    fig.innerHTML = btSVG(sc, 1, true);
+    fig.setAttribute('data-state', 'moving');
+    var nodes = sc.moves.map(function(mv, j){ return fig.querySelector('#bt-mv' + j); });
+    var paths = sc.moves.map(function(mv){ return btPath(sc, mv); });
+    var t0 = null, dur = 1400;
+    var frame = function(ts){
+      if(t0 === null) t0 = ts;
+      var t = Math.min(1, (ts - t0) / dur), e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, u = 1 - e;
+      paths.forEach(function(p, j){
+        nodes[j].setAttribute('cx', (u * u * p.a.x + 2 * u * e * p.c.x + e * e * p.b.x).toFixed(1));
+        nodes[j].setAttribute('cy', (u * u * p.a.y + 2 * u * e * p.c.y + e * e * p.b.y).toFixed(1));
+      });
+      if(t < 1) btRAF = requestAnimationFrame(frame);
+      else { btRAF = null; fig.innerHTML = btSVG(sc, 1, false); fig.setAttribute('data-state', 'done'); }
+    };
+    btRAF = requestAnimationFrame(frame);
+  } else {
+    fig.innerHTML = btSVG(sc, btStep, false);
+    fig.setAttribute('data-state', 'done');
+  }
+}
+(function(){
+  el('bt-tabs').innerHTML = BT.map(function(s, i){ return '<button type="button" class="tab" role="tab" data-i="' + i + '" aria-selected="' + (i === 0) + '">' + s.tab + '</button>'; }).join('');
+  tabs(el('bt-tabs'), function(b){ btI = Number(b.dataset.i); btStep = 0; btRender(false); });
+})();
+el('bt-next').addEventListener('click', function(){ if(btStep < 3){ btStep++; btRender(true); } });
+el('bt-prev').addEventListener('click', function(){ if(btStep > 0){ btStep--; btRender(false); } });
+el('bt-restart').addEventListener('click', function(){ btStep = 0; btRender(false); });
+
+/* =========================================================
+   3. crystal lattice
+   ========================================================= */
+var LT = {
+  nacl:{ sizes:[2,4,6,8,10], i:2, cat:'Na', q:1, an:'Cl', isCat:function(r, c){ return (r + c) % 2 === 0; }, cr:0.24, unit:[[0,0],[0,1]], f:'NaCl', ratio:'1 : 1' },
+  mgcl2:{ sizes:[3,6,9], i:1, cat:'Mg', q:2, an:'Cl', isCat:function(r, c){ return (r + c) % 3 === 0; }, cr:0.17, unit:[[2,0],[2,1],[2,2]], f:'MgCl2', ratio:'1 : 2' }
+};
+var ltK = 'nacl';
+function ltRender(){
+  var L = LT[ltK], n = L.sizes[L.i], cell = 300 / n, nc = 0, na = 0, r, c, h = '', lab = n <= 6;
+  for(r = 0; r < n; r++) for(c = 0; c < n; c++){
+    var x = (c + 0.5) * cell, y = (r + 0.5) * cell;
+    if(L.isCat(r, c)){
+      nc++;
+      h += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (L.cr * cell).toFixed(1) + '" fill="#12727F"/>';
+      if(lab) h += '<text x="' + x.toFixed(1) + '" y="' + (y + cell * 0.07).toFixed(1) + '" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="' + (cell * (L.q > 1 ? 0.16 : 0.22)).toFixed(1) + '" fill="#fff">' + chgTxt(L.q) + '</text>';
+    } else {
+      na++;
+      h += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (0.42 * cell).toFixed(1) + '" fill="#F5E9CF" stroke="#9A6E22" stroke-width="1.2"/>';
+      if(lab) h += '<text x="' + x.toFixed(1) + '" y="' + (y + cell * 0.1).toFixed(1) + '" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="' + (cell * 0.3).toFixed(1) + '" fill="#6E4F18">−</text>';
+    }
+  }
+  var us = L.unit, minR = Math.min.apply(null, us.map(function(u){ return u[0]; })), maxR = Math.max.apply(null, us.map(function(u){ return u[0]; }));
+  var minC = Math.min.apply(null, us.map(function(u){ return u[1]; })), maxC = Math.max.apply(null, us.map(function(u){ return u[1]; }));
+  h += '<rect x="' + (minC * cell + 2).toFixed(1) + '" y="' + (minR * cell + 2).toFixed(1) + '" width="' + ((maxC - minC + 1) * cell - 4).toFixed(1) + '" height="' + ((maxR - minR + 1) * cell - 4).toFixed(1) + '" rx="8" fill="none" stroke="#131E1D" stroke-width="2.2" stroke-dasharray="6 4"/>';
+  el('lt-fig').innerHTML = '<svg viewBox="0 0 300 300" role="img" aria-label="A flat sketch of ' + n + ' by ' + n + ' ions: ' + nc + ' ' + ionU(L.cat, L.q) + ' and ' + na + ' ' + ionU(L.an, -1) + '">' + h + '</svg>';
+  el('lt-read').innerHTML =
+    '<div><span>' + ionH(L.cat, L.q) + ' ions</span><span>' + nc + '</span></div>' +
+    '<div><span>' + ionH(L.an, -1) + ' ions</span><span>' + na + '</span></div>' +
+    '<div class="hl"><span>Ratio</span><span>' + L.ratio + '</span></div>' +
+    '<div><span>Total charge</span><span>' + nc + ' × (' + chgWord(L.q) + ') + ' + na + ' × (1−) = ' + (nc * L.q - na) + '</span></div>';
+  el('lt-cap').innerHTML = 'The dashed box marks one formula unit: <b class="f">' + fH(L.f) + '</b>. Add more ions and the counts grow, but the ratio never changes.';
+  el('lt-down').disabled = L.i === 0;
+  el('lt-up').disabled = L.i === L.sizes.length - 1;
+}
+tabs(el('lt-tabs'), function(b){ ltK = b.dataset.k; ltRender(); });
+el('lt-up').addEventListener('click', function(){ var L = LT[ltK]; if(L.i < L.sizes.length - 1){ L.i++; ltRender(); } });
+el('lt-down').addEventListener('click', function(){ var L = LT[ltK]; if(L.i > 0){ L.i--; ltRender(); } });
+
+/* =========================================================
+   4. ion tiles
+   ========================================================= */
+var IT_CATS = [['Li',1],['Na',1],['K',1],['Ag',1],['Mg',2],['Ca',2],['Ba',2],['Zn',2],['Al',3],['Cu',1],['Cu',2],['Fe',2],['Fe',3],['Sn',2],['Sn',4],['Pb',2],['Pb',4]];
+var IT_ANS = ['F','Cl','Br','I','O','S','N','P'];
+var IT_MAX = 6, it = { ci:4, ai:1, nc:1, na:1 };
+function ionLabel(m, q){ var M = METALS[m]; return ionU(m, q) + '  ' + M.name + (M.multi ? '(' + ROMAN[q] + ')' : ''); }
+(function(){
+  var fixed = '', multi = '';
+  IT_CATS.forEach(function(c, i){
+    var o = '<option value="' + i + '"' + (i === it.ci ? ' selected' : '') + '>' + ionLabel(c[0], c[1]) + '</option>';
+    if(METALS[c[0]].multi) multi += o; else fixed += o;
+  });
+  el('it-cat').innerHTML = '<optgroup label="One charge only">' + fixed + '</optgroup><optgroup label="More than one charge">' + multi + '</optgroup>';
+  el('it-an').innerHTML = IT_ANS.map(function(a, i){ return '<option value="' + i + '"' + (i === it.ai ? ' selected' : '') + '>' + ionU(a, -ANIONS[a].q) + '  ' + ANIONS[a].ion + '</option>'; }).join('');
+})();
+function itile(sym, q, cls, unk){
+  return '<span class="itile ' + cls + (unk ? ' unk' : '') + '"><b>' + sym + '</b><span>' + (unk ? '?' : chgTxt(q)) + '</span></span>';
+}
+function itRender(){
+  var c = IT_CATS[it.ci], a = IT_ANS[it.ai], q = c[1], qa = ANIONS[a].q, i;
+  var pos = it.nc * q, neg = it.na * qa, scale = Math.max(12, pos, neg), h = '';
+  el('it-cn').textContent = it.nc; el('it-anum').textContent = it.na;
+  for(i = 0, h = ''; i < it.nc; i++) h += itile(c[0], q, 'c');
+  el('it-ctray').innerHTML = h;
+  for(i = 0, h = ''; i < it.na; i++) h += itile(a, -qa, 'a');
+  el('it-atray').innerHTML = h;
+  for(i = 0, h = ''; i < it.nc; i++) h += '<i style="width:calc(' + (q / scale * 100).toFixed(2) + '% - 2px)">' + chgTxt(q) + '</i>';
+  el('it-pbar').innerHTML = h;
+  for(i = 0, h = ''; i < it.na; i++) h += '<i style="width:calc(' + (qa / scale * 100).toFixed(2) + '% - 2px)">' + chgTxt(-qa) + '</i>';
+  el('it-nbar').innerHTML = h;
+  el('it-pval').textContent = pos + '+';
+  el('it-nval').textContent = neg + '−';
+  el('it-cm').disabled = it.nc <= 1; el('it-cp').disabled = it.nc >= IT_MAX;
+  el('it-am').disabled = it.na <= 1; el('it-ap').disabled = it.na >= IT_MAX;
+  el('it-cm').setAttribute('aria-label', 'Remove one ' + ionU(c[0], q) + ' ion');
+  el('it-cp').setAttribute('aria-label', 'Add one ' + ionU(c[0], q) + ' ion');
+  el('it-am').setAttribute('aria-label', 'Remove one ' + ionU(a, -qa) + ' ion');
+  el('it-ap').setAttribute('aria-label', 'Add one ' + ionU(a, -qa) + ' ion');
+  var cmp = makeCompound(c[0], q, a), raw = c[0] + (it.nc > 1 ? it.nc : '') + a + (it.na > 1 ? it.na : ''), fb = el('it-fb');
+  if(pos === neg){
+    if(it.nc === cmp.nc && it.na === cmp.na){
+      setFb(fb, 'good', '<b>Balanced: ' + pos + '+ and ' + neg + '−.</b> ' + it.nc + ' ' + ionH(c[0], q) + ' and ' + it.na + ' ' + ionH(a, -qa) + ' is the lowest ratio, so the formula is <span class="it-f">' + fH(cmp.formula) + '</span> &nbsp;' + cmp.name + '.');
+    } else {
+      var g = gcd(it.nc, it.na);
+      setFb(fb, 'hint', '<b>Balanced, but not the lowest ratio.</b> ' + it.nc + ' : ' + it.na + ' can be divided by ' + g + '. Writing <span class="f">' + fH(raw) + '</span> would be marked wrong. Take away tiles until you can’t divide any further.');
+    }
+  } else if(pos > neg){
+    setFb(fb, 'hint', 'Total charge: <b>' + signed(pos - neg) + '</b>. Too much positive. Add an anion, or take away a cation.');
+  } else {
+    setFb(fb, 'hint', 'Total charge: <b>' + signed(pos - neg) + '</b>. Too much negative. Add a cation, or take away an anion.');
+  }
+}
+el('it-cat').addEventListener('change', function(){ it.ci = Number(this.value); it.nc = 1; it.na = 1; itRender(); });
+el('it-an').addEventListener('change', function(){ it.ai = Number(this.value); it.nc = 1; it.na = 1; itRender(); });
+el('it-cp').addEventListener('click', function(){ if(it.nc < IT_MAX){ it.nc++; itRender(); } });
+el('it-cm').addEventListener('click', function(){ if(it.nc > 1){ it.nc--; itRender(); } });
+el('it-ap').addEventListener('click', function(){ if(it.na < IT_MAX){ it.na++; itRender(); } });
+el('it-am').addEventListener('click', function(){ if(it.na > 1){ it.na--; itRender(); } });
+el('it-reset').addEventListener('click', function(){ it.nc = 1; it.na = 1; itRender(); });
+el('it-show').addEventListener('click', function(){
+  var c = IT_CATS[it.ci], cmp = makeCompound(c[0], c[1], IT_ANS[it.ai]);
+  it.nc = cmp.nc; it.na = cmp.na; itRender();
+});
+
+/* =========================================================
+   5. criss-cross worked examples
+   ========================================================= */
+var CX = [
+  { name:'aluminum oxide', c:'Al', q:3, a:'O', why:'Aluminum is always 3+', grp:'' },
+  { name:'calcium nitride', c:'Ca', q:2, a:'N', why:'Calcium is in group 2, so it’s 2+' },
+  { name:'magnesium oxide', c:'Mg', q:2, a:'O', why:'Magnesium is in group 2, so it’s 2+' },
+  { name:'lead(IV) oxide', c:'Pb', q:4, a:'O', why:'The (IV) in the name says lead is 4+' },
+  { name:'potassium sulfide', c:'K', q:1, a:'S', why:'Potassium is in group 1, so it’s 1+' }
+];
+var cxI = 0, cxStep = 0;
+function svgF(x, y, parts, col, big, small){
+  var h = '<text x="' + x + '" y="' + y + '" font-family="IBM Plex Mono,monospace" font-weight="600" fill="' + col + '">';
+  parts.forEach(function(p){
+    h += '<tspan font-size="' + big + '">' + p[0] + '</tspan>';
+    if(p[1] !== '') h += '<tspan font-size="' + small + '" dy="9">' + p[1] + '</tspan><tspan dy="-9"> </tspan>';
+  });
+  return h + '</text>';
+}
+function cxSVG(x, step){
+  var qa = ANIONS[x.a].q, g = gcd(x.q, qa), n1 = qa, n2 = x.q, W = 20.4, w = 11.4;
+  var xc = 40, xa = 172, cEnd = xc + x.c.length * W, aEnd = xa + x.a.length * W;
+  var h = '<svg viewBox="0 0 400 180" role="img" aria-label="Criss-cross for ' + x.name + '">';
+  h += '<defs><marker id="cx-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>' +
+       '<marker id="cx-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#12727F"/></marker>' +
+       '<marker id="cx-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9A6E22"/></marker></defs>';
+  h += '<text x="' + xc + '" y="62" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="34" fill="#131E1D">' + x.c + '</text>';
+  h += '<text x="' + (cEnd + 2) + '" y="38" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="19" fill="#0B4E58">' + chgTxt(x.q) + '</text>';
+  h += '<text x="' + xa + '" y="62" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="34" fill="#131E1D">' + x.a + '</text>';
+  h += '<text x="' + (aEnd + 2) + '" y="38" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="19" fill="#6E4F18">' + chgTxt(-qa) + '</text>';
+  if(step >= 1){
+    var tidy = step >= 2 && (g > 1 || n1 === 1 || n2 === 1), col = tidy ? '#A8B4B2' : '#131E1D';
+    h += '<line x1="' + (cEnd + 8) + '" y1="46" x2="' + (aEnd + 7) + '" y2="132" stroke="#12727F" stroke-width="2" marker-end="url(#cx-ah1)"/>';
+    h += '<line x1="' + (aEnd + 8) + '" y1="46" x2="' + (cEnd + 7) + '" y2="132" stroke="#9A6E22" stroke-width="2" marker-end="url(#cx-ah2)"/>';
+    h += '<text x="' + xc + '" y="160" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="34" fill="' + col + '">' + x.c + '</text>';
+    h += '<text x="' + (cEnd + 1) + '" y="170" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="19" fill="' + (tidy ? col : '#6E4F18') + '">' + n1 + '</text>';
+    h += '<text x="' + xa + '" y="160" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="34" fill="' + col + '">' + x.a + '</text>';
+    h += '<text x="' + (aEnd + 1) + '" y="170" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="19" fill="' + (tidy ? col : '#0B4E58') + '">' + n2 + '</text>';
+    if(tidy){
+      var c = makeCompound(x.c, x.q, x.a), fx = aEnd + w + 30;
+      h += '<line x1="' + (xc - 4) + '" y1="149" x2="' + (aEnd + w + 6) + '" y2="149" stroke="#A93A2A" stroke-width="2"/>';
+      h += '<text x="' + (fx + 14) + '" y="128" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="13" fill="#5F6D6B">' + (g > 1 ? '÷ ' + g : 'no 1s') + '</text>';
+      h += '<text x="' + fx + '" y="158" font-family="IBM Plex Mono,monospace" font-size="26" fill="#5F6D6B">→</text>';
+      h += svgF(fx + 34, 160, [[x.c, c.nc > 1 ? c.nc : ''], [x.a, c.na > 1 ? c.na : '']], '#26694A', 34, 19);
+    }
+  }
+  return h + '</svg>';
+}
+function cxText(x, step){
+  var qa = ANIONS[x.a].q, g = gcd(x.q, qa), c = makeCompound(x.c, x.q, x.a), raw = x.c + qa + x.a + x.q;
+  var cn = METALS[x.c].name, an = ANIONS[x.a].el;
+  switch(step){
+    case 0: return '<b>Write the ions.</b> ' + x.why + ': ' + ionH(x.c, x.q) + '. ' + cap(an) + ' is in group ' + ANIONS[x.a].grp + ', so ' + ANIONS[x.a].ion + ' is ' + ionH(x.a, -qa) + '.';
+    case 1: return '<b>Criss-cross.</b> Drop the signs. ' + cap(cn) + '’s ' + x.q + ' becomes ' + an + '’s subscript, and ' + an + '’s ' + qa + ' becomes ' + cn + '’s subscript: <span class="f">' + x.c + '<sub>' + qa + '</sub>' + x.a + '<sub>' + x.q + '</sub></span>.';
+    case 2:
+      if(g > 1) return '<b>Reduce.</b> Both subscripts divide by ' + g + '. <span class="f">' + x.c + '<sub>' + qa + '</sub>' + x.a + '<sub>' + x.q + '</sub></span> becomes <span class="f">' + fH(c.formula) + '</span>' + (c.nc === 1 && c.na === 1 ? ', because a subscript of 1 is never written' : '') + '. A formula unit is the lowest whole-number ratio.';
+      if(qa === 1 || x.q === 1) return '<b>Clean up.</b> ' + qa + ' and ' + x.q + ' have no common factor, so there’s nothing to reduce. But a subscript of 1 is never written, so <span class="f">' + x.c + '<sub>' + qa + '</sub>' + x.a + '<sub>' + x.q + '</sub></span> is just <span class="f">' + fH(c.formula) + '</span>.';
+      return '<b>Reduce if you can.</b> ' + qa + ' and ' + x.q + ' have no common factor, so <span class="f">' + fH(raw) + '</span> is already the lowest ratio.';
+    case 3: return '<b>Check.</b> ' + workHTML(c) + ' Final formula: <b class="f">' + fH(c.formula) + '</b>, with no charges and no 1s.';
+  }
+}
+function cxRender(){
+  var x = CX[cxI];
+  el('cx-fig').innerHTML = cxSVG(x, cxStep);
+  el('cx-text').innerHTML = cxText(x, cxStep);
+  el('cx-count').textContent = 'Step ' + (cxStep + 1) + ' of 4';
+  el('cx-next').disabled = cxStep === 3;
+  el('cx-prev').disabled = cxStep === 0;
+}
+(function(){
+  el('cx-tabs').innerHTML = CX.map(function(x, i){ return '<button type="button" class="tab" role="tab" data-i="' + i + '" aria-selected="' + (i === 0) + '">' + x.name + '</button>'; }).join('');
+  tabs(el('cx-tabs'), function(b){ cxI = Number(b.dataset.i); cxStep = 0; cxRender(); });
+})();
+el('cx-next').addEventListener('click', function(){ if(cxStep < 3){ cxStep++; cxRender(); } });
+el('cx-prev').addEventListener('click', function(){ if(cxStep > 0){ cxStep--; cxRender(); } });
+el('cx-restart').addEventListener('click', function(){ cxStep = 0; cxRender(); });
+
+/* =========================================================
+   6. Roman numeral or not? (quick-fire)
+   ========================================================= */
+var RQ = ['Na','K','Li','Mg','Ca','Ba','Sr','Al','Zn','Ag','Cd','Fe','Cu','Pb','Sn','Cr','Co','Mn','Ni','Hg','Au','Fe','Cu','Pb','Sn'];
+var rqState = null, rqScore = Score(el('rq-score'));
+var rqBtns = Array.prototype.slice.call(el('rq-btns').querySelectorAll('button'));
+function rqNew(){
+  var s; do { s = pick(RQ); } while(rqState && s === rqState.s);
+  rqState = { s:s, done:false };
+  el('rq-metal').innerHTML = s + '<small>' + METALS[s].name + '</small>';
+  rqBtns.forEach(function(b){ b.disabled = false; b.className = ''; });
+  hideFb(el('rq-fb'));
+}
+function rqAnswer(v){
+  if(!rqState || rqState.done) return;
+  rqState.done = true;
+  var M = METALS[rqState.s], right = M.multi ? 'yes' : 'no', ok = v === right;
+  rqScore.add(ok);
+  rqBtns.forEach(function(b){ b.disabled = true; if(b.dataset.v === right) b.className = 'yes'; else if(b.dataset.v === v) b.className = 'no'; });
+  var why = M.multi
+    ? cap(M.name) + ' ' + M.say + ', so its name shows the charge: ' + andList(M.q.map(function(q){ return M.name + '(' + ROMAN[q] + ')'; })) + '.'
+    : cap(M.name) + ' is always ' + ionH(rqState.s, M.q[0]) + ', so its name never needs a Roman numeral. Its compounds are just “' + M.name + ' chloride,” “' + M.name + ' oxide,” and so on.';
+  setFb(el('rq-fb'), ok ? 'good' : 'bad', '<b>' + (ok ? 'Yes.' : 'Not this one.') + '</b> ' + why);
+}
+rqBtns.forEach(function(b){ b.addEventListener('click', function(){ rqAnswer(b.dataset.v); }); });
+el('rq-new').addEventListener('click', rqNew);
+
+/* =========================================================
+   7. Roman numeral detective
+   ========================================================= */
+var RD_PRESETS = ['FeCl3', 'Fe2O3', 'CuO', 'Cu2S', 'PbO2', 'SnS2'];
+var rd = null, rdStep = 0;
+function rdSteps(r){
+  var M = METALS[r.m], A = ANIONS[r.a], mn = M.name, cat = ionH(r.m, r.q), ani = ionH(r.a, -A.q), c = r.c;
+  var tidy = gcd(r.n1, r.n2) > 1 ? ' By the way, <span class="f">' + fH(r.f) + '</span> should be reduced to <span class="f">' + fH(c.formula) + '</span>.' : '';
+  if(!M.multi) return [
+    '<b>Spot the metal.</b> ' + r.m + ' is ' + mn + '. ' + cap(mn) + ' only ever forms ' + cat + ', so its name never gets a Roman numeral. No detective work needed.',
+    '<b>Name it.</b> The metal’s name, then the anion: ' + A.el + ' becomes ' + A.ion + '. The name is <b>' + c.name + '</b>.' + tidy
+  ];
+  var trap = c.g > 1 && gcd(r.n1, r.n2) === 1 ? ' Notice the trap: the subscripts don’t show the charge, because <span class="f">' + fH(c.formula) + '</span> is <span class="f">' + fH(r.m + A.q + r.a + r.q) + '</span> reduced.' : '';
+  return [
+    '<b>Spot the metal.</b> ' + r.m + ' is ' + mn + '. ' + cap(mn) + ' ' + M.say + ', so the name needs a Roman numeral. The formula doesn’t show the charge, so you have to work it out.',
+    '<b>Start with the anion. Its charge never changes.</b> ' + r.a + ' is ' + A.el + ', in group ' + A.grp + ', so it’s always ' + ani + ', ' + A.ion + '.',
+    '<b>Find the total negative charge.</b> ' + (r.n2 === 1 ? 'There is 1 ' + ani + ' ion' : 'There are ' + r.n2 + ' ' + ani + ' ions') + ': ' + r.n2 + ' × (' + A.q + '−) = <b>' + r.neg + '−</b>.',
+    '<b>Balance it with the metal.</b> The compound is neutral, so the ' + mn + ' must add up to <b>' + r.neg + '+</b>. ' +
+      (r.n1 === 1 ? 'There’s only 1 ' + mn + ' ion, so it carries all ' + r.neg + '+.' : 'There are ' + r.n1 + ' ' + mn + ' ions: ' + r.neg + '+ ÷ ' + r.n1 + ' = <b>' + r.q + '+</b> each.') + ' ' + cap(mn) + ' is ' + cat + ' here.',
+    '<b>Name it.</b> ' + cat + ' is ' + mn + '(' + ROMAN[r.q] + '), and ' + ani + ' is ' + A.ion + '. The name is <b>' + c.name + '</b>.' + trap + tidy
+  ];
+}
+function rdBoard(r, k, last){
+  var M = METALS[r.m], A = ANIONS[r.a], multi = M.multi, i, h = '';
+  var showA = !multi || k >= 1, showAT = !multi ? k >= 1 : k >= 2, showC = !multi || k >= 3, showCT = !multi ? k >= 1 : k >= 3;
+  var ct = '', at = '';
+  for(i = 0; i < r.n1; i++) ct += '<span class="itile c' + (showC ? '' : ' unk') + (multi && (k === 0 || k === 3) ? ' hot' : '') + '"><b>' + r.m + '</b><span>' + (showC ? chgTxt(r.q) : '?') + '</span></span>';
+  for(i = 0; i < r.n2; i++) at += '<span class="itile a' + (multi && (k === 1 || k === 2) ? ' hot' : '') + '"><b>' + r.a + '</b><span>' + (showA ? chgTxt(-A.q) : '?') + '</span></span>';
+  h += '<div class="rd-formula">' + fH(r.f) + '</div><div class="rd-sides">';
+  h += '<div class="rd-side"><div class="rd-tiles">' + ct + '</div><div class="rd-tot">' + (showCT ? 'total <b>' + r.neg + '+</b>' : (multi && k >= 2 ? 'must total <b>?</b>' : '&nbsp;')) + '</div></div>';
+  h += '<div class="rd-side"><div class="rd-tiles">' + at + '</div><div class="rd-tot">' + (showAT ? 'total <b>' + r.neg + '−</b>' : '&nbsp;') + '</div></div></div>';
+  h += last ? '<div class="rd-name">' + r.c.name + '</div>' : '<div class="rd-name ph">The name appears in the last step.</div>';
+  return h;
+}
+function rdRender(){
+  var fb = el('rd-text');
+  if(!rd || rd.err){
+    el('rd-board').innerHTML = '<div class="rd-name ph">Pick a formula above, or type one.</div>';
+    el('rd-count').textContent = '';
+    el('rd-next').disabled = true; el('rd-prev').disabled = true;
+    return;
+  }
+  var steps = rdSteps(rd);
+  el('rd-board').innerHTML = rdBoard(rd, rdStep, rdStep === steps.length - 1);
+  setFb(fb, 'hint', steps[rdStep]);
+  fb.classList.add('wk-text');
+  el('rd-count').textContent = 'Step ' + (rdStep + 1) + ' of ' + steps.length;
+  el('rd-next').disabled = rdStep === steps.length - 1;
+  el('rd-prev').disabled = rdStep === 0;
+}
+function rdLoad(f){ rd = rdAnalyze(f); rdStep = 0; rdRender(); }
+function rdErr(r){
+  switch(r.err){
+    case 'empty': return 'Type a formula first.';
+    case 'charges': return 'Type the formula without charges, the way it’s written in a compound.';
+    case 'order': return 'Write the metal first, then the nonmetal.';
+    case 'binary': return 'The detective works on one metal from the tables above plus one of F, Cl, Br, I, O, S, Se, N or P.';
+    case 'big': return 'Those subscripts are bigger than any binary ionic formula needs. Check the formula.';
+    case 'frac': return r.n2 + ' ' + ionH(r.a, -ANIONS[r.a].q) + ' make ' + r.neg + '−, and that doesn’t split evenly among ' + r.n1 + ' ' + METALS[r.m].name + ' ions. Check the formula.';
+    case 'charge': return 'That would make ' + METALS[r.m].name + ' ' + r.q + '+, which isn’t one of its charges (' + andList(METALS[r.m].q.map(function(q){ return q + '+'; })) + '). Check the formula.';
+  }
+  return 'Type a formula with element symbols and plain numbers for subscripts.';
+}
+(function(){
+  el('rd-tabs').innerHTML = RD_PRESETS.map(function(f, i){ return '<button type="button" class="tab" role="tab" data-f="' + f + '" aria-selected="' + (i === 0) + '">' + fH(f) + '</button>'; }).join('');
+  tabs(el('rd-tabs'), function(b){ el('rd-in').value = ''; rdLoad(b.dataset.f); });
+})();
+function rdGo(){
+  var r = rdAnalyze(el('rd-in').value);
+  if(r.err){ setFb(el('rd-text'), 'bad', rdErr(r)); el('rd-text').classList.add('wk-text'); return; }
+  each(el('rd-tabs').querySelectorAll('.tab'), function(o){ o.setAttribute('aria-selected', 'false'); });
+  rd = r; rdStep = 0; rdRender();
+}
+el('rd-go').addEventListener('click', rdGo);
+el('rd-in').addEventListener('keydown', function(e){ if(e.key === 'Enter') rdGo(); });
+el('rd-next').addEventListener('click', function(){ if(rd && !rd.err && rdStep < rdSteps(rd).length - 1){ rdStep++; rdRender(); } });
+el('rd-prev').addEventListener('click', function(){ if(rd && !rd.err && rdStep > 0){ rdStep--; rdRender(); } });
+el('rd-restart').addEventListener('click', function(){ rdStep = 0; rdRender(); });
+
+/* =========================================================
+   8. practice
+   ========================================================= */
+var pScore = Score(el('p-score'));
+var pKind = 'nf', P = null;
+function pNew(){
+  P = makeProblem(pKind, P ? P.c.formula : null);
+  P.scored = false; P.done = false;
+  var nf = P.dir === 'nf';
+  el('p-prob').innerHTML = promptHTML(P);
+  el('p-in').value = '';
+  el('p-in').placeholder = nf ? 'Type a formula' : 'Type a name';
+  el('p-label').textContent = nf ? 'Formula' : 'Name';
+  el('p-tip').innerHTML = nf
+    ? 'Type subscripts as plain numbers: <kbd>H2O</kbd> for H<sub>2</sub>O. Capital letters matter in symbols.'
+    : 'Type the name in words. Put a Roman numeral in parentheses right after the metal, like <kbd>(II)</kbd>, only if the metal needs one.';
+  el('p-prev').innerHTML = '';
+  hideFb(el('p-fb'));
+}
+function pPreview(){
+  if(!P || P.dir !== 'nf'){ el('p-prev').innerHTML = ''; return; }
+  var s = cleanFormula(el('p-in').value).replace(/\s+/g, '');
+  el('p-prev').innerHTML = s ? '<span class="pl">Reads as</span><b>' + fH(esc(s)) + '</b>' : '';
+}
+function pCheck(){
+  if(!P || P.done) return;
+  var r = judge(P, el('p-in').value), fb = el('p-fb');
+  if(r.code === 'ok'){
+    if(!P.scored){ P.scored = true; pScore.add(true); }
+    P.done = true;
+    var note = '';
+    if(r.caseNote) note = '<br>Watch the capitals next time: the symbols are ' + P.c.m + ' and ' + P.c.a + '.';
+    if(r.noParens) note = '<br>Next time, put the Roman numeral in parentheses right after the metal: <b>' + P.c.name + '</b>.';
+    setFb(fb, 'good', '<b>Correct: ' + answerHTML(P) + '.</b> ' + explainHTML(P) + note);
+    return;
+  }
+  if(r.scored && !P.scored){ P.scored = true; pScore.add(false); }
+  setFb(fb, r.scored ? 'bad' : 'hint', hintHTML(P, r));
+}
+function pShow(){
+  if(!P) return;
+  if(!P.scored){ P.scored = true; pScore.add(false); }
+  P.done = true;
+  el('p-in').value = answerText(P);
+  pPreview();
+  setFb(el('p-fb'), 'hint', '<b>Answer: ' + answerHTML(P) + '.</b> ' + explainHTML(P));
+}
+el('p-check').addEventListener('click', pCheck);
+el('p-show').addEventListener('click', pShow);
+el('p-new').addEventListener('click', pNew);
+el('p-in').addEventListener('keydown', function(e){ if(e.key === 'Enter') pCheck(); });
+el('p-in').addEventListener('input', pPreview);
+tabs(el('p-tabs'), function(b){ pKind = b.dataset.k; P = null; pNew(); });
+el('p-chartbtn').addEventListener('click', function(){
+  var host = el('p-chart'), open = host.hidden;
+  if(open && !host.dataset.built){
+    var chips = function(list, cls){ return '<div class="chips">' + list.join('') + '</div>'; };
+    var fixed = ['Li','Na','K','Ag','Mg','Ca','Sr','Ba','Zn','Al'].map(function(s){ return '<span class="ic c">' + ionH(s, METALS[s].q[0]) + '</span>'; });
+    var an = ['F','Cl','Br','I','O','S','N','P'].map(function(s){ return '<span class="ic a">' + ionH(s, -ANIONS[s].q) + ' ' + ANIONS[s].ion + '</span>'; });
+    var multi = ['Fe','Cu','Pb','Sn','Cr','Co','Mn','Ni','Hg','Au'].map(function(s){ return '<span class="ic c">' + METALS[s].q.map(function(q){ return ionH(s, q); }).join(' ') + '</span>'; });
+    host.innerHTML = '<div><h4>One charge only</h4>' + chips(fixed) + '</div><div><h4>Anions</h4>' + chips(an) + '</div><div><h4>More than one charge</h4>' + chips(multi) + '</div>';
+    host.dataset.built = '1';
+  }
+  host.hidden = !open;
+  this.setAttribute('aria-expanded', String(open));
+  this.textContent = open ? 'Hide ion chart' : 'Ion chart';
+});
+
+/* =========================================================
+   9. quiz
+   ========================================================= */
+var QUIZ = [
+  { stem:'When sodium and chlorine form sodium chloride, what happens to the electrons?',
+    opts:['Sodium gives one electron to chlorine','Chlorine gives one electron to sodium','Sodium and chlorine share a pair of electrons','Sodium gives one proton to chlorine'],
+    ans:0,
+    why:'Metals lose electrons and nonmetals gain them. Sodium loses its 1 outer electron and becomes Na<sup>+</sup>; chlorine gains it and becomes Cl<sup>−</sup>. Sharing happens between two nonmetals, and protons never move.' },
+  { stem:'A magnesium atom reacts with an oxygen atom. Which ions form?',
+    opts:['Mg<sup>2+</sup> and O<sup>2−</sup>','Mg<sup>2−</sup> and O<sup>2+</sup>','Mg<sup>+</sup> and O<sup>−</sup>','Mg<sup>2+</sup> and O<sup>−</sup>'],
+    ans:0,
+    why:'Magnesium (group 2) loses its 2 outer electrons. Oxygen (group 16) gains 2 to fill its outer shell. Electrons lost equals electrons gained, so the charges cancel.' },
+  { stem:'Why is MgCl<sub>2</sub> called a formula unit instead of a molecule?',
+    opts:['MgCl<sub>2</sub> is too heavy to be a molecule','The ions form a crystal lattice, and MgCl<sub>2</sub> just gives the ratio of ions in it','A formula unit can only have two elements','The ions in MgCl<sub>2</sub> share electrons'],
+    ans:1,
+    why:'Ions don’t form separate molecules. They stack into a lattice, and the formula tells you the lowest ratio: 1 Mg<sup>2+</sup> for every 2 Cl<sup>−</sup>.' },
+  { stem:'What is the formula for calcium nitride?',
+    opts:['CaN','Ca<sub>2</sub>N<sub>3</sub>','Ca<sub>3</sub>N<sub>2</sub>','Ca<sub>3</sub>N'],
+    ans:2,
+    why:'Ca<sup>2+</sup> and N<sup>3−</sup>. Three Ca<sup>2+</sup> make 6+ and two N<sup>3−</sup> make 6−. Ca<sub>2</sub>N<sub>3</sub> gives each ion its own charge as a subscript, which is the criss-cross done backward.' },
+  { stem:'What is the formula for lead(IV) oxide?',
+    opts:['PbO','Pb<sub>2</sub>O<sub>4</sub>','PbO<sub>2</sub>','Pb<sub>4</sub>O'],
+    ans:2,
+    why:'(IV) means Pb<sup>4+</sup>. With O<sup>2−</sup>, criss-crossing gives Pb<sub>2</sub>O<sub>4</sub>, which reduces to PbO<sub>2</sub>. PbO would be lead(II) oxide, and Pb<sub>4</sub>O uses the Roman numeral as a subscript.' },
+  { stem:'What is the name of Fe<sub>2</sub>O<sub>3</sub>?',
+    opts:['iron oxide','iron(II) oxide','iron(III) oxide','diiron trioxide'],
+    ans:2,
+    why:'Three O<sup>2−</sup> make 6−, so the two iron ions share 6+, and each is Fe<sup>3+</sup>. “Iron(II)” comes from the subscript, not the charge. “Iron oxide” leaves out the needed numeral, and prefixes are only for covalent compounds.' },
+  { stem:'What is the name of CuO?',
+    opts:['copper(I) oxide','copper(II) oxide','copper oxygen','copper(II) oxygen'],
+    ans:1,
+    why:'One O<sup>2−</sup> is 2−, so the one copper ion is 2+. CuO is a reduced formula: the 1 to 1 ratio does not mean a 1+ charge. Copper(I) oxide is Cu<sub>2</sub>O. And the anion is oxide, not oxygen.' },
+  { stem:'Which name is written correctly?',
+    opts:['magnesium(II) chloride','magnesium dichloride','magnesium chlorine','magnesium chloride'],
+    ans:3,
+    why:'Magnesium is always 2+, so it never gets a Roman numeral. Ionic names never use prefixes, and the anion takes the -ide ending.' },
+  { stem:'Which compound’s name needs a Roman numeral?',
+    opts:['ZnCl<sub>2</sub>','AlCl<sub>3</sub>','SnCl<sub>2</sub>','CaCl<sub>2</sub>'],
+    ans:2,
+    why:'Tin can be 2+ or 4+, so SnCl<sub>2</sub> is tin(II) chloride. Zinc is always 2+, aluminum is always 3+, and calcium is always 2+.' },
+  { stem:'Solid sodium chloride doesn’t conduct electricity, but melted sodium chloride does. Why?',
+    opts:['In the solid the ions are locked in place; melted, they can move and carry charge','Melting turns the ions back into neutral atoms','Melting knocks extra electrons loose from the chlorine','Solid sodium chloride has no charged particles in it'],
+    ans:0,
+    why:'The solid is full of ions, but they’re held in the lattice. Melting or dissolving lets the ions move, and moving charges are an electric current.' }
+];
+(function buildQuiz(){
+  var host = el('quiz'), html = '';
+  QUIZ.forEach(function(q, qi){
+    html += '<div class="q"><p class="stem">' + (qi + 1) + '. ' + q.stem + '</p><div class="opts" id="q' + qi + '">';
+    q.opts.forEach(function(o, oi){ html += '<button type="button" class="opt" data-q="' + qi + '" data-o="' + oi + '">' + o + '</button>'; });
+    html += '</div><div class="fb" id="qfb' + qi + '" aria-live="polite"></div></div>';
+  });
+  host.innerHTML = html;
+  each(host.querySelectorAll('.opt'), function(b){
+    b.addEventListener('click', function(){
+      var qi = Number(b.dataset.q), oi = Number(b.dataset.o), q = QUIZ[qi];
+      each(el('q' + qi).querySelectorAll('.opt'), function(other, i){
+        other.disabled = true;
+        if(i === q.ans) other.classList.add('reveal');
+      });
+      b.classList.add(oi === q.ans ? 'picked-yes' : 'picked-no');
+      setFb(el('qfb' + qi), oi === q.ans ? 'good' : 'bad', '<b>' + (oi === q.ans ? 'Yes.' : 'Not this one.') + '</b> ' + q.why);
+    });
+  });
+})();
+
+/* boot */
+btRender(false);
+ltRender();
+itRender();
+cxRender();
+rqNew();
+rdLoad(RD_PRESETS[0]);
+pNew();
+</script>
+</body>
+</html>
