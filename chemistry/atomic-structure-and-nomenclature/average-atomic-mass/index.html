@@ -885,10 +885,12 @@ function judgeAvg(p, g){
   if(M(sumOf(I.map(function(i){ return i.m; })) / n)) return { ok:false, code:'plain' };
   if(n === 2 && M(I[0].m * I[1].p / 100 + I[1].m * I[0].p / 100)) return { ok:false, code:'swap' };
   if(M(sumOf(I.map(function(i){ return i.A * i.p / 100; })))) return { ok:false, code:'massnum' };
+  var best = -1;
   for(var k = 0; k < n; k++){
     var share = I[k].m * I[k].p / 100;
-    if(share > 0.05 && M(key - share)) return { ok:false, code:'forgot', k:k };
+    if(share > 0.05 && M(key - share) && (best < 0 || Math.abs(v - key + share) < Math.abs(v - key + I[best].m * I[best].p / 100))) best = k;
   }
+  if(best >= 0) return { ok:false, code:'forgot', k:best };
   if(M(key / n)) return { ok:false, code:'divn' };
   if(v < I[0].m || v > I[n - 1].m) return { ok:false, code:'outside' };
   if(dp < 2 && Math.abs(v - key) < Math.pow(10, -dp)) return { ok:false, code:'round' };
@@ -948,7 +950,13 @@ function restLine(p){
   var others = p.isos.filter(function(i, k){ return k !== p.rest; }).map(function(i){ return i.ps + '%'; });
   return lbl(cap(nm(p, p.rest)) + ' is the rest:') + ' 100% − ' + others.join(' − ') + ' = ' + p.isos[p.rest].ps + '%';
 }
-function prodsOf(I){ return I.map(function(i){ return rnd(i.m * i.p / 100, 4); }); }
+/* digits to show in the working: 4, or more if rounding the products to 4 would change the rounded answer */
+function prodDigits(I){
+  var key = wavg(I);
+  for(var d = 4; d < 8; d++){ if(fx(sumOf(I.map(function(i){ return rnd(i.m * i.p / 100, d); })), 2) === fx(key, 2)) return d; }
+  return 8;
+}
+function prodsOf(I, d){ return I.map(function(i){ return rnd(i.m * i.p / 100, d || 4); }); }
 function answerText(p){
   if(p.kind === 'abund') return fx(p.answer, 1) + '% ' + nm(p, p.ask, true);
   if(p.kind === 'which') return fx(p.answer, 2) + ' amu, so the element is ' + EL[p.answerEl].name.toLowerCase() + ' (' + p.answerEl + ')';
@@ -956,11 +964,11 @@ function answerText(p){
 }
 function answerPlain(p){ return p.kind === 'abund' ? fx(p.answer, 1) : fx(p.answer, 2); }
 function solAvgLines(p){
-  var I = p.isos, pr = prodsOf(I), L = [], r = restLine(p);
+  var I = p.isos, d = prodDigits(I), pr = prodsOf(I, d), L = [], r = restLine(p);
   if(r) L.push(r);
   L.push(I.map(function(i){ return i.ms + ' × ' + i.ds; }).join(' + '));
-  L.push('= ' + pr.map(function(x){ return fx(x, 4); }).join(' + '));
-  L.push('= ' + fx(sumOf(pr), 4) + ' amu → ' + ans(fx(p.answer, 2) + ' amu'));
+  L.push('= ' + pr.map(function(x){ return fx(x, d); }).join(' + '));
+  L.push('= ' + fx(sumOf(pr), d) + ' amu → ' + ans(fx(p.answer, 2) + ' amu'));
   if(p.kind === 'which') L.push(lbl('On the periodic table, ' + fx(p.answer, 2) + ' amu is') + ' ' + ans(EL[p.answerEl].name.toLowerCase() + ', ' + p.answerEl));
   return L;
 }
@@ -1266,16 +1274,16 @@ var MW = [
 MW.forEach(function(w){ if(w.real) w.isos = isosOf(w.sym); w.answer = wavg(w.isos); });
 var MWS = { i:0, step:0 };
 function mwRender(){
-  var w = MW[MWS.i], st = MWS.step, I = w.isos, n = I.length, pr = prodsOf(I), sum = sumOf(pr), rows = '';
+  var w = MW[MWS.i], st = MWS.step, I = w.isos, n = I.length, pd = prodDigits(I), pr = prodsOf(I, pd), sum = sumOf(pr), rows = '';
   I.forEach(function(i, k){
     var isRest = k === w.rest;
     rows += '<tr><td style="white-space:nowrap"><i class="sw" style="background:' + ISO_COLORS[k] + '"></i>' + cap(nm(w, k, true)) + '</td><td class="n">' + i.ms + '</td>' +
       '<td class="n' + (isRest && st === 1 ? ' new' : '') + '">' + (isRest && st === 0 ? 'the rest' : i.ps + '%') + '</td>' +
       '<td class="n' + (st === 1 ? ' new' : '') + '">' + (st >= 1 ? i.ds : '') + '</td>' +
-      '<td class="n' + (st === 2 ? ' new' : '') + '">' + (st >= 2 ? fx(pr[k], 4) : '') + '</td></tr>';
+      '<td class="n' + (st === 2 ? ' new' : '') + '">' + (st >= 2 ? fx(pr[k], pd) : '') + '</td></tr>';
   });
   el('mw-table').innerHTML = '<thead><tr><th>Isotope</th><th>Mass (amu)</th><th>Abundance</th><th>Decimal</th><th>Mass × decimal</th></tr></thead><tbody>' + rows + '</tbody>' +
-    '<tfoot><tr><td colspan="4">Add the products</td><td class="n' + (st === 3 ? ' new' : '') + '">' + (st >= 3 ? fx(sum, 4) : '') + '</td></tr>' +
+    '<tfoot><tr><td colspan="4">Add the products</td><td class="n' + (st === 3 ? ' new' : '') + '">' + (st >= 3 ? fx(sum, pd) : '') + '</td></tr>' +
     '<tr><td colspan="4">Rounded to two decimal places</td><td class="n' + (st === 4 ? ' new' : '') + '">' + (st >= 4 ? fx(w.answer, 2) + ' amu' : '') + '</td></tr></tfoot>';
   var name = w.real ? EL[w.sym].name : 'Element X', list = I.map(function(i, k){ return nm(w, k); });
   el('mw-q').innerHTML = w.real
@@ -1291,9 +1299,9 @@ function mwRender(){
       '<b>Change each percent to a decimal</b> by dividing by 100: ' + I.map(function(i){ return i.ps + '% → ' + i.ds; }).join(', ') + '. Check that they add up to 1: ' +
       I.map(function(i){ return i.ds; }).join(' + ') + ' = ' + fx(sumOf(I.map(function(i){ return i.p / 100; })), maxDp) + '. ✓';
   } else if(st === 2){
-    t = '<b>Multiply each mass by its decimal.</b> ' + I.map(function(i, k){ return i.ms + ' × ' + i.ds + ' = ' + fx(pr[k], 4); }).join('; ') + '. Keep the extra digits for now. Rounding comes at the end.';
+    t = '<b>Multiply each mass by its decimal.</b> ' + I.map(function(i, k){ return i.ms + ' × ' + i.ds + ' = ' + fx(pr[k], pd); }).join('; ') + '. Keep the extra digits for now. Rounding comes at the end.';
   } else if(st === 3){
-    t = '<b>Add the products:</b> ' + pr.map(function(x){ return fx(x, 4); }).join(' + ') + ' = ' + fx(sum, 4) + ' amu. Don’t divide by ' + n + '. The decimals already did the averaging.';
+    t = '<b>Add the products:</b> ' + pr.map(function(x){ return fx(x, pd); }).join(' + ') + ' = ' + fx(sum, pd) + ' amu. Don’t divide by ' + n + '. The decimals already did the averaging.';
   } else {
     var most = mostIdx(I);
     t = '<b>Round to two decimal places: ' + fx(w.answer, 2) + ' amu.</b> Sense check: it’s between ' + I[0].ms + ' and ' + I[n - 1].ms + ' amu, and closest to ' + nm(w, most) + ', the most common isotope. ✓' +

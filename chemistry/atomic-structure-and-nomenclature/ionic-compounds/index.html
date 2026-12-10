@@ -1310,7 +1310,7 @@ el('it-show').addEventListener('click', function(){
    5. criss-cross worked examples
    ========================================================= */
 var CX = [
-  { name:'aluminum oxide', c:'Al', q:3, a:'O', why:'Aluminum is always 3+', grp:'' },
+  { name:'aluminum oxide', c:'Al', q:3, a:'O', why:'Aluminum is always 3+' },
   { name:'calcium nitride', c:'Ca', q:2, a:'N', why:'Calcium is in group 2, so it’s 2+' },
   { name:'magnesium oxide', c:'Mg', q:2, a:'O', why:'Magnesium is in group 2, so it’s 2+' },
   { name:'lead(IV) oxide', c:'Pb', q:4, a:'O', why:'The (IV) in the name says lead is 4+' },
@@ -1329,8 +1329,7 @@ function cxSVG(x, step){
   var qa = ANIONS[x.a].q, g = gcd(x.q, qa), n1 = qa, n2 = x.q, W = 20.4, w = 11.4;
   var xc = 40, xa = 172, cEnd = xc + x.c.length * W, aEnd = xa + x.a.length * W;
   var h = '<svg viewBox="0 0 400 180" role="img" aria-label="Criss-cross for ' + x.name + '">';
-  h += '<defs><marker id="cx-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>' +
-       '<marker id="cx-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#12727F"/></marker>' +
+  h += '<defs><marker id="cx-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#12727F"/></marker>' +
        '<marker id="cx-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9A6E22"/></marker></defs>';
   h += '<text x="' + xc + '" y="62" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="34" fill="#131E1D">' + x.c + '</text>';
   h += '<text x="' + (cEnd + 2) + '" y="38" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="19" fill="#0B4E58">' + chgTxt(x.q) + '</text>';

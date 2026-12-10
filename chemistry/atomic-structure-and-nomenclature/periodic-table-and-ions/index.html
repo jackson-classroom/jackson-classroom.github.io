@@ -878,6 +878,8 @@ function chg(q){
   var a = Math.abs(q);
   return (a === 1 ? '' : a) + (q > 0 ? '+' : '−');
 }
+/* the same, but "1+" / "1−" written out: for labels, arithmetic and sentences */
+function chgW(q){ return q === 0 ? '0' : Math.abs(q) + (q > 0 ? '+' : '−'); }
 function ionHTML(sym, q){ return q ? sym + '<sup>' + chg(q) + '</sup>' : sym; }
 var SUP_OUT = { '0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','−':'⁻' };
 function ionText(sym, q){ return sym + (q ? chg(q).split('').map(function(c){ return SUP_OUT[c] || c; }).join('') : ''); }
@@ -895,14 +897,14 @@ function ionInfo(e){
   if(e.z >= 104) return { cat:'unk', label:'?', why:'unk' };
   if(f === 'lan' || f === 'act') return { cat:'none', label:'—', why:'inner' };
   if(g === 18) return { cat:'zero', label:'0', q:0, why:'zero' };
-  if(FIXED_TM[s]){ q = FIXED_TM[s]; return { cat:'p' + q, label:chg(q), q:q, why:'fixed' }; }
+  if(FIXED_TM[s]){ q = FIXED_TM[s]; return { cat:'p' + q, label:chgW(q), q:q, why:'fixed' }; }
   if(MULTI_ION[s]) return { cat:'var', label:'var', list:MULTI_ION[s], why:'multi' };
   if(f === 'tm') return { cat:'var', label:'var', why:'tmOther' };
   if(g === 14) return { cat:'none', label:'—', why:'g14' };
   if(METALLOIDS[s]) return { cat:'none', label:'—', why:'metalloid' };
   if(s === 'Bi' || s === 'Po' || s === 'At') return { cat:'none', label:'—', why:'rare' };
   q = GROUP_CHARGE[g];
-  return { cat:(q > 0 ? 'p' : 'n') + Math.abs(q), label:chg(q), q:q, why:(s === 'H' ? 'h' : 'rule') };
+  return { cat:(q > 0 ? 'p' : 'n') + Math.abs(q), label:chgW(q), q:q, why:(s === 'H' ? 'h' : 'rule') };
 }
 
 /* Bohr levels for this course: 2, 8, 8, then the 4th level */
@@ -931,7 +933,7 @@ function easyDelta(z){
 
 /* ---------- reading typed answers ---------- */
 var SUP_IN = { '⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁺':'+','⁻':'-','₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9' };
-var NONE_RE = /^(none|no|nope|no ion|no ions|no charge|0|zero|nothing|neutral|n\/?a|doesnt|does not|it doesnt|it does not|doesnt form one|doesnt form an ion|does not form an ion|it doesnt form an ion|it does not form an ion|no ion forms|stays neutral|it stays neutral|0 no ion|no ion 0)$/;
+var NONE_RE = /^(none|no|nope|no ion|no ions|no charge|0|zero|nothing|neutral|n\/a|doesnt|does not|it doesnt|it does not|doesnt form one|doesnt form an ion|does not form an ion|it doesnt form an ion|it does not form an ion|no ion forms|stays neutral|it stays neutral|0 no ion|no ion 0)$/;
 /* an ion typed as text -> { sym, has, q, signFirst, noSign, n } | { none } | { badSym } | null */
 function parseIon(raw){
   var s = String(raw == null ? '' : raw).trim();
@@ -1326,8 +1328,8 @@ function ionFacts(e){
     case 'rare': return { s:'Not needed', l:'You won’t need an ion of ' + nm + ' in this course.' };
     case 'h': return { s:'H<sup>+</sup>, the hydrogen ion', l:'Hydrogen can lose its only electron, leaving a bare proton. It’s the one nonmetal you’ll see as a positive ion.' };
   }
-  if(i.q > 0) return { s:ionHTML(s, i.q) + ', the ' + nm + ' ion', l:cap(nm) + ' is a metal. It loses its ' + v + ' valence electron' + (v > 1 ? 's' : '') + ', so the ion is ' + chg(i.q) + '.' };
-  return { s:ionHTML(s, i.q) + ', the ' + ANION_NAME[s] + ' ion', l:cap(nm) + ' is a nonmetal with ' + v + ' valence electrons. It gains ' + (8 - v) + ' to bring its outer level to 8, so the ion is ' + chg(i.q) + '.' };
+  if(i.q > 0) return { s:ionHTML(s, i.q) + ', the ' + nm + ' ion', l:cap(nm) + ' is a metal. It loses its ' + v + ' valence electron' + (v > 1 ? 's' : '') + ', so the ion is ' + chgW(i.q) + '.' };
+  return { s:ionHTML(s, i.q) + ', the ' + ANION_NAME[s] + ' ion', l:cap(nm) + ' is a nonmetal with ' + v + ' valence electrons. It gains ' + (8 - v) + ' to bring its outer level to 8, so the ion is ' + chgW(i.q) + '.' };
 }
 function factsHTML(e){
   var v = valenceOf(e), io = ionFacts(e), inner = familyOf(e) === 'lan' || familyOf(e) === 'act';
@@ -1460,7 +1462,7 @@ function imRender(){
   el('im-big').innerHTML = ionHTML(e.sym, q);
   el('im-p').textContent = z;
   el('im-e').textContent = n;
-  el('im-q').textContent = z + ' − ' + n + ' = ' + chg(q);
+  el('im-q').textContent = z + ' − ' + n + ' = ' + chgW(q);
   var real = d !== 0 && d === easy;
   el('im-n').textContent = d === 0 ? nm + ' atom' : (real ? (ionName(e.sym, q) || nm + ' ion') : (full ? 'not a real ion' : 'not stable yet'));
   el('im-o').textContent = n === 0 ? 'no electrons left' : (full ? 'full: ' : '') + sh[L] + ' of ' + levelCap(L);
@@ -1480,7 +1482,7 @@ function imRender(){
       else msg += 'To get a full outer level, it could lose ' + v + ' or gain ' + (lim.cap - v) + '. Which is easier?';
     }
   } else if(!full && n > 0){
-    msg = '<b>Charge so far: ' + chg(q) + '.</b> The outer level isn’t full yet (' + sh[L] + ' of ' + levelCap(L) + '). Keep going, or go back.';
+    msg = '<b>Charge so far: ' + chgW(q) + '.</b> The outer level isn’t full yet (' + sh[L] + ' of ' + levelCap(L) + '). Keep going, or go back.';
   } else if(n === 0){
     kind = 'good';
     msg = '<b>H<sup>+</sup> has no electrons left at all.</b> It’s a bare proton, with a charge of 1 − 0 = 1+. Hydrogen is a special case: it’s the hydrogen ion you’ll meet with acids.';
@@ -1519,7 +1521,7 @@ var GC_SEL = 16;
 (function(){
   var h = '';
   BT_GROUPS.forEach(function(g){
-    var q = GROUP_CHARGE[g], lab = g === 14 ? 'none' : chg(q);
+    var q = GROUP_CHARGE[g], lab = g === 14 ? 'none' : chgW(q);
     h += '<button type="button" data-g="' + g + '" aria-pressed="false" aria-label="Group ' + g + '"><span class="g">GROUP ' + g + '</span><span class="c">' + lab + '</span></button>';
   });
   el('gc-strip').innerHTML = h;
@@ -1533,7 +1535,7 @@ function gcRender(){
     h = '<div class="gc-head"><span class="big zero">0</span><span class="sub">Group 18 · 8 valence electrons (helium: 2)</span></div>' +
       '<p class="gc-ions">The outer level is <b>already full</b>. There’s nothing to gain or lose, so the noble gases don’t form ions.</p>';
   } else {
-    var loseWin = v < gain, tie = v === gain, big = g === 14 ? 'none' : chg(GROUP_CHARGE[g]);
+    var loseWin = v < gain, tie = v === gain, big = g === 14 ? 'none' : chgW(GROUP_CHARGE[g]);
     h = '<div class="gc-head"><span class="big' + (GROUP_CHARGE[g] < 0 ? ' neg' : (g === 14 ? ' zero' : '')) + '">' + big + '</span><span class="sub">Group ' + g + ' · ' + v + ' valence electron' + (v > 1 ? 's' : '') + '</span></div>';
     h += '<div class="gc-paths">' +
       '<div class="gc-path ' + (tie ? '' : (loseWin ? 'win' : 'lose')) + '"><span class="lab">Lose ' + v + '</span><span class="dots" aria-hidden="true">' + dots(v, 'out') + '</span><span class="tag">' + (tie ? 'tie' : (loseWin ? 'easier → ' + v + '+' : 'too many')) + '</span></div>' +
@@ -1567,12 +1569,12 @@ function icRender(){
   el('ic-p').textContent = Z;
   el('ic-n').textContent = A + ' − ' + Z + ' = ' + (A - Z);
   el('ic-e').textContent = IC.e;
-  el('ic-q').textContent = Z + ' − ' + IC.e + ' = ' + chg(q);
+  el('ic-q').textContent = Z + ' − ' + IC.e + ' = ' + chgW(q);
   var usual = info.q != null ? [info.q] : (info.list || []);
   var usualTxt = usual.map(function(c){ return ionHTML(e.sym, c); }).join(' or ');
   if(q === 0) msg = '<b>Neutral atom.</b> ' + Z + ' protons and ' + Z + ' electrons cancel. ' + cap(lname(e)) + ' forms ' + usualTxt + '. Can you make it?';
   else if(usual.indexOf(q) !== -1) msg = '<b>That’s ' + ionHTML(e.sym, q) + ', ' + (ionName(e.sym, q) && info.why !== 'multi' ? 'the ' + ionName(e.sym, q) : 'a real ion of ' + lname(e)) + '.</b> Notice the protons and neutrons never changed. Only the electrons did.';
-  else msg = '<b>Charge ' + chg(q) + ':</b> ' + (q > 0 ? 'fewer electrons than protons' : 'more electrons than protons') + '. That’s not an ion ' + lname(e) + ' really forms, though. It forms ' + usualTxt + '.';
+  else msg = '<b>Charge ' + chgW(q) + ':</b> ' + (q > 0 ? 'fewer electrons than protons' : 'more electrons than protons') + '. That’s not an ion ' + lname(e) + ' really forms, though. It forms ' + usualTxt + '.';
   setFb(el('ic-msg'), 'hint', msg);
   el('ic-rem').disabled = IC.e <= Math.max(0, Z - 4);
   el('ic-add').disabled = IC.e >= Z + 4;
@@ -1681,7 +1683,7 @@ function nameLine(p){
 }
 function countLine(p){
   var a = p.ans, e = p.el;
-  return 'Protons = atomic number = ' + a.p + '. Neutrons = ' + p.A + ' − ' + a.p + ' = ' + a.n + '. Electrons = ' + a.p + ' − ' + (p.q < 0 ? '(−' + (-p.q) + ')' : p.q) + ' = ' + a.e + ': a ' + chg(p.q) + ' charge means ' + Math.abs(p.q) + ' ' + (p.q > 0 ? 'fewer' : 'more') + ' electron' + (Math.abs(p.q) > 1 ? 's' : '') + ' than protons.';
+  return 'Protons = atomic number = ' + a.p + '. Neutrons = ' + p.A + ' − ' + a.p + ' = ' + a.n + '. Electrons = ' + a.p + ' − ' + (p.q < 0 ? '(−' + (-p.q) + ')' : p.q) + ' = ' + a.e + ': a ' + chgW(p.q) + ' charge means ' + Math.abs(p.q) + ' ' + (p.q > 0 ? 'fewer' : 'more') + ' electron' + (Math.abs(p.q) > 1 ? 's' : '') + ' than protons.';
 }
 function classLine(p){
   var e = p.el, where = e.group ? 'group ' + e.group : 'the ' + (p.fam === 'lan' ? 'lanthanide' : 'actinide') + ' row below the table';
@@ -1743,7 +1745,7 @@ var COUNT_MSG = {
   nUsedE:function(p){ return '<b>Subtract protons, not electrons,</b> from the mass number. Electrons have almost no mass, so they aren’t in the mass number.'; },
   nAvg:function(p){ return '<b>Use the mass number in the symbol (' + p.A + '),</b> not the average atomic mass from the table.'; },
   nOther:function(p){ return '<b>Neutrons</b> = mass number − atomic number.'; },
-  eNeutral:function(p){ return '<b>That’s the neutral atom.</b> The ' + chg(p.q) + ' charge means this ion has ' + (p.q > 0 ? 'lost' : 'gained') + ' electrons.'; },
+  eNeutral:function(p){ return '<b>That’s the neutral atom.</b> The ' + chgW(p.q) + ' charge means this ion has ' + (p.q > 0 ? 'lost' : 'gained') + ' electrons.'; },
   eSign:function(p){ return '<b>Electrons: check the direction.</b> ' + (p.q > 0 ? 'A positive charge means <b>fewer</b> electrons than protons: the atom lost electrons.' : 'A negative charge means <b>more</b> electrons than protons: the atom gained electrons.'); },
   eCharge:function(p){ return '<b>The charge isn’t the number of electrons.</b> It’s the difference: electrons = protons − charge.'; },
   eOther:function(p){ return '<b>Electrons</b> = protons − charge.'; }
@@ -1848,7 +1850,7 @@ function ionPreview(){
   else if(!a) out = 'Type the symbol, then the charge.';
   else if(a.badSym) out = '“' + esc(a.badSym) + '” isn’t an element symbol.';
   else if(a.none) out = 'Reads as: <b>no ion</b>';
-  else if(!a.sym) out = 'Reads as: a charge of <b>' + chg(a.q) + '</b>';
+  else if(!a.sym) out = 'Reads as: a charge of <b>' + chgW(a.q) + '</b>';
   else if(a.noSign) out = 'Reads as: <b>' + a.sym + '<sub>' + a.n + '</sub></b> (no charge sign)';
   else out = 'Reads as: <b>' + ionHTML(a.sym, a.has ? a.q : 0) + '</b>';
   el('p-prev').innerHTML = out;

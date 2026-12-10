@@ -1913,7 +1913,7 @@ function balanceHTML(c){
 /* how to find the metal's charge from the anion */
 function chargeWorkHTML(c){
   var y = c.y, x = c.x, T = -c.an.q * y, b = c.cat.b;
-  return 'There ' + (y === 1 ? 'is 1 ' + c.an.name + ' ion' : 'are ' + y + ' ' + c.an.name + ' ions') + ' at ' + chgWord(c.an.q) + ' each: ' + y + ' × ' + sq(c.an.q) + ' = ' + T + '−. ' +
+  return (y === 1 ? 'There is 1 ' + c.an.name + ' ion, at ' + chgWord(c.an.q) + ': ' : 'There are ' + y + ' ' + c.an.name + ' ions at ' + chgWord(c.an.q) + ' each: ') + y + ' × ' + sq(c.an.q) + ' = ' + T + '−. ' +
     (x === 1 ? 'One ' + b + ' ion balances that, so it’s ' + c.cat.q + '+.' : x + ' ' + b + ' ions share ' + T + '+, so each is ' + T + '+ ÷ ' + x + ' = ' + c.cat.q + '+.');
 }
 function nameWhyHTML(c){

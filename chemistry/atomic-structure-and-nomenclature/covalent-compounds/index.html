@@ -1053,6 +1053,8 @@ function readName(raw){
   }
   var one = parseWord(t);
   if(one) return { one:one };
+  /* three or more readable words, like "nitrogen tetrahydrogen chloride": judge the first and last, never accept */
+  if(words.length > 2 && words.every(function(w){ return parseWord(w); })) return { w1:parseWord(words[0]), w2:parseWord(words[words.length - 1]), extra:true };
   var bad = words.filter(function(w){ return !parseWord(w); })[0];
   return { soft:bad ? 'I can’t read “' + esc(bad) + '.” Check the spelling.' : 'I can’t read that name. Check the spelling.' };
 }
@@ -1110,7 +1112,7 @@ function solHTML(c, dir){
   var bal = (c.nc === 1 && c.na === 1) ? 'The charges cancel one to one.'
     : c.nc + ' × (' + cat.q + '+) = ' + (c.nc * cat.q) + '+ and ' + c.na + ' × (' + an.q + '−) = ' + (c.na * an.q) + '−.';
   var par = (cat.poly && c.nc > 1) || (an.poly && c.na > 1) ? ' Parentheses keep ' + fmt(cat.poly && c.nc > 1 ? cat.f : an.f) + ' together.' : '';
-  return 'Ionic ions: ' + CI + ' and ' + AI + '. ' + bal + par;
+  return 'Ionic. The ions are ' + CI + ' and ' + AI + '. ' + bal + par;
 }
 function bad(code, msg){ return { ok:false, code:code, msg:msg }; }
 
@@ -1205,7 +1207,7 @@ function judgeName(c, raw){
   }
   var E = expW(c), w1 = r.w1, w2 = r.w2, b1 = baseEq(w1, E[0]), b2 = baseEq(w2, E[1]);
   if(b1 && b2 && w1.pre === E[0].pre && w2.pre === E[1].pre && w1.roman === E[0].roman && w2.roman == null)
-    return { ok:true, notes:nameNotes(c, w1, w2) };
+    return r.extra ? bad('extraWords', 'A compound’s name has just two parts: the first element or cation, then the second element or anion. Take out the extra word.') : { ok:true, notes:nameNotes(c, w1, w2) };
   if(!b1 && !b2 && baseEq(w1, E[1]) && baseEq(w2, E[0]))
     return bad('order', 'Those parts are in the wrong order. ' + (c.kind === 'cov' ? 'Name the elements in the order they appear in the formula.' : 'The cation comes first, then the anion.'));
   return c.kind === 'cov' ? covNameWhy(c, w1, w2, E, b1, b2) : ionNameWhy(c, w1, w2, E, b1, b2);
@@ -1369,7 +1371,7 @@ function btText(){
   el('bt-msg').innerHTML = BT.after ? t.after : t.before;
   el('bt-e').innerHTML = BT.after ? t.read[0] : 'not bonded yet';
   el('bt-c').innerHTML = BT.after ? t.read[1] : 'none: neutral atoms';
-  el('bt-b').innerHTML = BT.after ? t.read[2] : '—';
+  el('bt-b').innerHTML = BT.after ? t.read[2] : 'none yet';
   var go = el('bt-go');
   go.textContent = BT.after ? 'Pull them apart' : 'Bond them';
   go.setAttribute('aria-pressed', String(BT.after));
