@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electron Configuration — Sublevels and the Filling Order</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#131E1D; --ink2:#3B4A48; --mute:#5F6D6B;
+  --wash:#E3E9E8; --card:#FBFCFB; --line:#C9D3D1; --line-soft:#E0E7E6;
+  --water:#12727F; --water-dk:#0B4E58; --water-lite:#BFDEE2;
+  --brass:#9A6E22; --brass-lite:#F5E9CF;
+  --ok:#26694A; --ok-bg:#E4F0E8;
+  --no:#A93A2A; --no-bg:#F7E6E2;
+  --lcd:#1E2B29; --lcd-ink:#BFEFD0;
+  /* block colors: s, p, d, f */
+  --bs:#F6EBD2; --bs-dk:#87601A;
+  --bp:#D6EAEE; --bp-dk:#0B4E58;
+  --bd:#E2EFE0; --bd-dk:#2E6A39;
+  --bf:#ECE5F2; --bf-dk:#5E4378;
+  --display:"Instrument Serif",Georgia,serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wash);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+sup{line-height:0;font-size:.72em}
+[hidden]{display:none!important}
+.tm{white-space:nowrap}
+
+.bar{position:sticky;top:0;z-index:50;background:rgba(227,233,232,.93);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:880px;margin:0 auto;padding:10px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.bar-title{font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.bar-sub{font-family:var(--mono);font-size:11.5px;color:var(--mute);letter-spacing:.02em}
+
+header.hero{padding:64px 0 44px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--water-dk)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(42px,7.4vw,74px);line-height:1;margin:16px 0 0;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--water-dk)}
+.lede{font-size:clamp(18px,2.3vw,21px);max-width:47ch;color:var(--ink2);margin:20px 0 0}
+
+/* hero signature: sulfur's configuration, grouped by level */
+.sig-readout{margin:38px 0 0;padding:24px 26px;background:var(--card);border:1px solid var(--line);border-radius:4px}
+.sig-calc{font-family:var(--mono);font-size:13px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.sig-grid{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:24px;align-items:center}
+.sig-cfg{font-family:var(--mono);font-size:clamp(21px,4vw,30px);font-weight:500;color:var(--water-dk);margin:8px 0 10px;line-height:1.45}
+.sig-rows{display:grid;gap:4px}
+.sig-r{display:grid;grid-template-columns:4.8em minmax(0,1fr) auto;align-items:baseline;gap:10px;font-family:var(--mono);font-size:clamp(15px,2.8vw,19px);font-weight:500;font-variant-numeric:tabular-nums;border-bottom:1px dashed var(--line);padding-bottom:3px}
+.sig-r .tg{font-size:12px;font-weight:400;letter-spacing:.04em;color:var(--mute);white-space:nowrap;margin-left:8px}
+.sig-r.head{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);font-weight:400;border-bottom:none}
+.sig-r.val{color:var(--brass)}
+.sig-r.val .tg{color:var(--brass)}
+.sig-note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin-top:14px}
+.sig-note b{color:var(--water-dk);font-weight:600}
+.sig-fig svg{display:block;width:100%;height:auto}
+
+.jump{display:flex;gap:8px;flex-wrap:wrap;padding:0 0 8px}
+.jump a{font-family:var(--mono);font-size:12px;text-decoration:none;color:var(--ink2);border:1px solid var(--line);background:var(--card);border-radius:3px;padding:5px 10px}
+.jump a:hover{border-color:var(--water);color:var(--water-dk)}
+
+section{padding:44px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.tasktag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--water-dk);background:var(--water-lite);border-radius:2px;padding:3px 7px;white-space:nowrap}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,4.4vw,40px);line-height:1.08;margin:0;letter-spacing:-.01em}
+h3{font-family:var(--body);font-weight:600;font-size:17px;margin:26px 0 8px}
+p{margin:14px 0}
+ul,ol{margin:14px 0;padding-left:22px}
+li{margin:7px 0}
+a{color:var(--water-dk)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--brass);background:var(--brass-lite);padding:14px 18px;border-radius:0 3px 3px 0;margin:22px 0;font-size:16px}
+.note b{font-weight:600}
+.rulebox{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:24px 0}
+.rulebox.four{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.rulecard{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--water);border-radius:0 4px 4px 0;padding:18px 20px;min-width:0}
+.rulecard .op{font-family:var(--display);font-size:30px;line-height:1.05;color:var(--water-dk)}
+.rulecard h4{font-family:var(--body);font-size:15.5px;font-weight:600;margin:8px 0 6px}
+.rulecard p{margin:0;font-size:15.5px;color:var(--ink2)}
+.rulecard .ex{font-family:var(--mono);font-size:13.5px;color:var(--water-dk);margin-top:8px}
+.rulecard.bs{border-left-color:var(--bs-dk)} .rulecard.bs .op,.rulecard.bs .ex{color:var(--bs-dk)}
+.rulecard.bp{border-left-color:var(--bp-dk)}
+.rulecard.bd{border-left-color:var(--bd-dk)} .rulecard.bd .op,.rulecard.bd .ex{color:var(--bd-dk)}
+.rulecard.bf{border-left-color:var(--bf-dk)} .rulecard.bf .op,.rulecard.bf .ex{color:var(--bf-dk)}
+.rulecard.miss{border-left-color:var(--no)}
+.rulecard.miss h4{margin-top:0}
+.rulecard .wrong{font-family:var(--mono);font-size:14.5px;color:var(--mute);text-decoration:line-through;text-decoration-color:var(--no);text-decoration-thickness:2px;margin:6px 0}
+.rulecard .right{font-family:var(--mono);font-size:14.5px;color:var(--ok);margin:6px 0}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px;margin:24px 0}
+.card-label{font-family:var(--mono);font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--mute);margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.score{font-family:var(--mono);font-size:12px;color:var(--mute);margin-left:auto;text-transform:none;letter-spacing:0}
+.smallprint{font-size:14.5px;color:var(--mute)}
+
+button{font-family:var(--mono);font-size:13px;letter-spacing:.03em;cursor:pointer;background:var(--ink);color:#F6F8F7;border:1px solid var(--ink);border-radius:3px;padding:9px 15px}
+button:hover{background:var(--water-dk);border-color:var(--water-dk)}
+button.ghost{background:transparent;color:var(--ink2);border-color:var(--line)}
+button.ghost:hover{background:var(--line-soft);color:var(--ink);border-color:var(--water)}
+button[disabled]{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2.5px solid var(--water);outline-offset:2px}
+button.small{font-size:12px;padding:6px 11px}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+input[type=text]{font-family:var(--mono);font-size:19px;font-variant-numeric:tabular-nums;border:1px solid #93A5A2;border-radius:3px;padding:9px 11px;width:170px;background:#fff;color:var(--ink);box-shadow:inset 0 1px 3px rgba(19,30,29,.12)}
+input[type=text].wide{width:240px;max-width:100%}
+input[type=text].cfg-in{width:460px;max-width:100%}
+select{font-family:var(--body);font-size:16px;padding:8px 10px;border:1px solid #93A5A2;border-radius:3px;background:#fff;color:var(--ink);max-width:100%}
+.field{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:14px 0 0}
+.field label{font-size:15px;color:var(--ink2);min-width:120px}
+.field.wl label{min-width:170px}
+
+.fb{margin-top:14px;padding:12px 15px;border-radius:3px;font-size:15.5px;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--ok-bg);border-left:3px solid var(--ok);color:#1B4E36}
+.fb.bad{background:var(--no-bg);border-left:3px solid var(--no);color:#7E2A1D}
+.fb.hint{background:var(--line-soft);border-left:3px solid var(--water);color:var(--ink2)}
+.fb b{font-weight:600}
+.fb .mono{font-size:15px}
+.fb ul{margin:6px 0 0;padding-left:20px}
+.fb li{margin:4px 0}
+.read-as{display:block;margin-top:8px;font-size:14.5px;opacity:.9}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.tab{font-family:var(--mono);font-size:12.5px;background:transparent;color:var(--ink2);border:1px solid var(--line);border-radius:3px;padding:7px 12px}
+.tab[aria-selected="true"]{background:var(--ink);color:#F6F8F7;border-color:var(--ink)}
+
+table{border-collapse:collapse;width:100%;font-size:15px;margin:18px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line-soft)}
+th{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);font-weight:500}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+.q{border-top:1px solid var(--line-soft);padding:20px 0 4px}
+.q:first-of-type{border-top:none}
+.q .stem{font-weight:500;margin:0 0 12px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:11px 14px;font-family:var(--body);font-size:16px;cursor:pointer;line-height:1.45}
+.opt:hover{border-color:var(--water);background:#fff;color:var(--ink)}
+.opt.picked-yes{background:var(--ok-bg);border-color:var(--ok)}
+.opt.picked-no{background:var(--no-bg);border-color:var(--no)}
+.opt.reveal{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.opt[disabled]{cursor:default;opacity:.94}
+.opt .c{font-family:var(--mono);font-size:15px}
+
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:14.5px}
+.next{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;background:var(--ink);color:#EDF2F1;border-radius:4px;padding:22px 24px;margin:34px 0 0}
+.next p{margin:0;font-size:16px;color:#C3D0CE}
+.next .nt{font-family:var(--display);font-size:26px;color:#fff;margin:0 0 4px}
+.next a{font-family:var(--mono);font-size:13px;text-decoration:none;background:#F6F8F7;color:var(--ink);border-radius:3px;padding:10px 16px;white-space:nowrap}
+.next a:hover{background:var(--water-lite)}
+
+.prob{font-size:17.5px;line-height:1.55;margin:4px 0 0}
+.prob b{font-weight:600}
+::placeholder{font-family:var(--body);font-style:italic;font-size:14px;color:#7F8D8B;opacity:1}
+.typing-tip{font-size:14px;color:var(--mute);margin:8px 0 0}
+.typing-tip kbd{font-family:var(--mono);font-size:13px;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:3px;padding:1px 5px}
+.fig svg{display:block;width:100%;height:auto}
+.cfg-prev{font-size:14.5px;color:var(--mute);margin:8px 0 0;min-height:1.6em}
+.cfg-prev .mono{color:var(--water-dk);font-size:16px}
+.k-s{color:var(--bs-dk)} .k-p{color:var(--bp-dk)} .k-d{color:var(--bd-dk)} .k-f{color:var(--bf-dk)}
+
+/* ---------- Bohr diagrams (drawn by bohrSVG) ---------- */
+.b-ring{fill:none;stroke:#93A5A2;stroke-width:1.6;pointer-events:none}
+.b-ring.dash{stroke:#B3C0BE;stroke-dasharray:3 5}
+.b-ring.act{stroke:var(--water);stroke-width:2.6;stroke-dasharray:none}
+.b-nuc{fill:#EEF2F1;stroke:#93A5A2;stroke-width:1.5}
+.b-nt{font-family:var(--mono);font-size:11.5px;font-weight:500;fill:var(--ink);text-anchor:middle;pointer-events:none}
+.b-nt.big{font-family:var(--body);font-size:21px;font-weight:600}
+.b-e{fill:var(--water-dk);stroke:#fff;stroke-width:1.2}
+.b-e.val{fill:var(--brass)}
+.b-lbg{fill:#fff;pointer-events:none}
+.b-lbl{font-family:var(--mono);font-size:10px;fill:var(--mute);text-anchor:middle;pointer-events:none}
+.fig-key{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:13px;color:var(--mute);margin-top:6px}
+.fig-key i{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+.fig-key .k-e{background:var(--water-dk)}
+.fig-key .k-v{background:var(--brass)}
+
+/* ---------- sublevel rows with electron spots ---------- */
+.sl{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 6px;border-bottom:1px dashed var(--line)}
+.sl .nm{font-family:var(--mono);font-weight:600;font-size:16px}
+.sl .ct{font-family:var(--mono);font-size:12.5px;color:var(--mute);white-space:nowrap}
+.sl.on{background:#EAF4F5}
+.sl.b-s .nm{color:var(--bs-dk)} .sl.b-p .nm{color:var(--bp-dk)} .sl.b-d .nm{color:var(--bd-dk)} .sl.b-f .nm{color:var(--bf-dk)}
+.slots{display:flex;flex-wrap:wrap;gap:4px}
+.slot{display:block;width:13px;height:13px;border-radius:50%;border:1.5px solid #93A5A2;background:#fff}
+.slot.on{background:var(--water-dk);border-color:var(--water-dk)}
+.b-s .slot.cap{background:var(--bs);border-color:var(--bs-dk)}
+.b-p .slot.cap{background:var(--bp);border-color:var(--bp-dk)}
+.b-d .slot.cap{background:var(--bd);border-color:var(--bd-dk)}
+.b-f .slot.cap{background:var(--bf);border-color:var(--bf-dk)}
+.lx-sum{font-size:16px;margin:12px 0 0}
+.lx-sum b{font-family:var(--mono);color:var(--water-dk)}
+.lx-note{font-size:15.5px;color:var(--ink2);margin:6px 0 0;min-height:3.2em}
+
+/* ---------- anatomy of a term ---------- */
+.anat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:30px;align-items:center}
+.anat-big{font-family:var(--mono);font-size:76px;font-weight:500;line-height:1;white-space:nowrap;padding:0 6px}
+.anat-big sup{font-size:.55em}
+.a-n{color:var(--water-dk)} .a-l{color:var(--brass)} .a-e{color:var(--ok)}
+.anat-keys > div{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
+.anat-keys b{font-family:var(--mono);font-size:22px;line-height:1.1}
+.rd-terms{display:flex;flex-wrap:wrap;gap:8px}
+.rd-t{font-family:var(--mono);font-size:22px;letter-spacing:0;background:#fff;color:var(--ink);border:1px solid var(--line);padding:6px 12px}
+.rd-t:hover{background:#F2F8F8;color:var(--ink);border-color:var(--water)}
+.rd-t.done,.rd-t.done:hover{background:var(--water-lite);border-color:var(--water);color:var(--water-dk)}
+.rd-t.on,.rd-t.on:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rd-msg{font-size:16px;min-height:3.2em;margin:14px 0 0}
+
+/* ---------- filling order + diagonal chart ---------- */
+.order-line{font-family:var(--mono);font-size:clamp(17px,3vw,22px);font-weight:500;color:var(--water-dk);background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px 18px;margin:18px 0;line-height:1.7}
+.order-line .o{white-space:nowrap}
+.order-line .ar{color:var(--mute);font-weight:400;padding:0 .3em}
+.order-line .hl{background:var(--brass-lite);color:var(--brass);border-radius:3px;padding:0 4px}
+.dg-wrap{display:grid;grid-template-columns:290px minmax(0,1fr);gap:28px;align-items:start;margin-top:8px}
+.dg{position:relative;width:290px;height:334px}
+.dg svg{position:absolute;left:0;top:0;display:block}
+.dg-ar{stroke:#C3CECC;stroke-width:2}
+.dg-ar.done{stroke:#8CC3CA}
+.dg-ar.on{stroke:var(--water);stroke-width:3}
+.dg-c{position:absolute;width:46px;height:30px;padding:0;font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:0;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:4px}
+.dg-c:hover{background:#F2F8F8;color:var(--ink);border-color:var(--water)}
+.dg-c.far{color:var(--mute);font-weight:500;border-style:dashed}
+.dg-c.done,.dg-c.done:hover{background:var(--water-lite);color:var(--water-dk);border:1px solid var(--water)}
+.dg-c.on,.dg-c.on:hover{background:var(--ink);color:#fff;border:1px solid var(--ink)}
+.dg-big{font-family:var(--mono);font-size:44px;font-weight:600;color:var(--water-dk);line-height:1}
+.dg-sub{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-top:8px}
+.dg-msg{font-size:16px;margin:12px 0 0;min-height:4.8em}
+.dg-chips{display:flex;flex-wrap:wrap;gap:5px 2px;align-items:center;font-family:var(--mono);font-size:13px;margin-top:12px}
+.dg-chip{padding:1px 6px;border-radius:3px;border:1px solid var(--line);background:#fff;color:var(--mute)}
+.dg-chip.far{border-style:dashed}
+.dg-chip.done{background:var(--water-lite);border:1px solid var(--water);color:var(--water-dk)}
+.dg-chip.on{background:var(--ink);border:1px solid var(--ink);color:#fff}
+.dg-arw{color:var(--mute);font-size:11px;padding:0 1px}
+
+/* ---------- fill-it-in stepper ---------- */
+.fa-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fa-top label{font-size:15px;color:var(--ink2);margin-right:4px}
+.fa-top button{min-width:40px}
+.fa-msg{font-size:16px;margin:14px 0 0;min-height:3.2em}
+.fl-cfg{font-family:var(--mono);font-size:clamp(19px,3.6vw,26px);font-weight:500;color:var(--water-dk);margin:16px 0 0;min-height:2.6em;line-height:1.5}
+.fl-cfg small{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:400}
+.fl{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:26px;align-items:start;margin-top:12px}
+.fl-fig,.cn-fig{background:#fff;border:1px solid var(--line-soft);border-radius:3px;padding:6px}
+.fl-lv{font-size:14.5px;color:var(--ink2);margin-top:12px}
+.fl-lv b{font-family:var(--mono);color:var(--water-dk)}
+.fl-lv .h{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);display:block}
+
+/* ---------- periodic tables ---------- */
+.pt-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;margin-top:8px}
+.pt{display:grid;grid-template-columns:14px repeat(18,minmax(0,1fr));grid-template-rows:auto repeat(7,auto) 10px auto auto;gap:2px;min-width:660px}
+.pt .el{font-family:var(--mono);padding:3px 0 2px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:2px;text-align:center;line-height:1.15;letter-spacing:0;min-width:0}
+.pt .el:hover{border-color:var(--water);background:#F2F8F8;color:var(--ink)}
+.pt .el .z{display:block;font-size:8.5px;color:var(--mute)}
+.pt .el .s{display:block;font-family:var(--body);font-weight:600;font-size:13.5px}
+.pt .el .m{display:block;font-size:8.5px;color:var(--ink2);min-height:1.2em}
+.pt .el.rad{background:#EEF2F1}
+.pt .el.on,.pt .el.on:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.pt .el.on .z,.pt .el.on .m{color:var(--lcd-ink)}
+.pt .gap{font-family:var(--mono);font-size:9px;color:var(--mute);display:flex;align-items:center;justify-content:center;border:1px dashed var(--line);border-radius:2px;text-align:center;line-height:1.1}
+.pt .ph{font-family:var(--mono);font-size:9.5px;color:var(--mute);display:flex;align-items:flex-end;justify-content:center}
+.pt .ph.pr{align-items:center}
+.bt .el.b-s,.bt .el.b-s:hover{background:var(--bs)}
+.bt .el.b-p,.bt .el.b-p:hover{background:var(--bp)}
+.bt .el.b-d,.bt .el.b-d:hover{background:var(--bd)}
+.bt .el.b-f,.bt .el.b-f:hover{background:var(--bf)}
+.bt .el .m{font-size:10px;font-weight:600}
+.bt .el.b-s .m{color:var(--bs-dk)} .bt .el.b-p .m{color:var(--bp-dk)} .bt .el.b-d .m{color:var(--bd-dk)}
+.bt.m-sym .el .m{visibility:hidden}
+.bt .el.path{border-color:var(--ink2);box-shadow:inset 0 0 0 1px var(--ink2)}
+.bt .el.after{opacity:.33}
+.bt .el.on,.bt .el.on:hover{background:var(--ink);border-color:var(--ink);color:#fff;opacity:1}
+.bt-key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--ink2);margin-top:10px}
+.bt-key i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:6px;border:1px solid}
+.bt-detail{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line);font-size:15.5px;min-height:9em}
+.bt-detail p{margin:8px 0}
+.bt-cfg{font-family:var(--mono);font-size:clamp(18px,3.4vw,24px);font-weight:500;line-height:1.5}
+.bt-path{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;font-size:13.5px;margin:10px 0}
+.seg{font-family:var(--mono);border-radius:3px;padding:2px 8px;border:1px solid;white-space:nowrap}
+.seg.b-s{background:var(--bs);border-color:var(--bs-dk)} .seg.b-p{background:var(--bp);border-color:var(--bp-dk)} .seg.b-d{background:var(--bd);border-color:var(--bd-dk)}
+.arw{color:var(--mute)}
+.pt-detail{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
+.tile{position:relative;width:118px;height:136px;background:#fff;border:2px solid var(--ink);border-radius:5px;font-family:var(--body);text-align:center}
+.tile .tz{position:absolute;top:8px;left:11px;font-family:var(--mono);font-size:16px;color:var(--ink2);line-height:1.1}
+.tile .ts{display:block;font-size:44px;font-weight:600;line-height:1;padding-top:32px}
+.tile .tn{display:block;font-size:14px;color:var(--ink2);margin-top:4px}
+.tile .tm{display:inline-block;font-family:var(--mono);font-size:16px;color:var(--ok);background:var(--ok-bg);border-radius:3px;padding:0 6px;margin-top:4px}
+.pt-facts{font-size:15.5px;min-width:0}
+.pt-facts p{margin:6px 0}
+
+/* ---------- back to Bohr ---------- */
+.cn{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:26px;align-items:center;margin-top:14px}
+.cn-cfg{font-family:var(--mono);font-size:clamp(18px,3.2vw,23px);font-weight:500;line-height:1.5;margin-bottom:8px;color:var(--ink2)}
+.cn-cfg .tm.out{color:var(--brass)}
+.cn-r{display:grid;grid-template-columns:4.6em minmax(0,1fr) auto;gap:10px;align-items:baseline;border-bottom:1px dashed var(--line);padding:5px 0;font-size:15px}
+.cn-r .c{font-family:var(--mono)}
+.cn-r .k{font-family:var(--mono);font-size:13.5px;color:var(--mute);text-align:right}
+.cn-r.val,.cn-r.val .k{color:var(--brass)}
+.cn-side p{margin:8px 0;font-size:15.5px}
+
+/* ---------- practice ---------- */
+.p-tag:empty{display:none}
+.p-tag{margin:14px 0 6px}
+.badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brass);background:var(--brass-lite);border:1px solid #E3CFA2;border-radius:2px;padding:3px 8px}
+.p-cfg{font-family:var(--mono);font-size:clamp(19px,3.6vw,25px);font-weight:500;color:var(--water-dk);margin:12px 0 0;line-height:1.5}
+
+@media (max-width:700px){
+  .dg-wrap{grid-template-columns:1fr}
+  .dg{margin:0 auto}
+}
+@media (max-width:640px){
+  .fl,.cn{grid-template-columns:1fr}
+  .fl-fig,.cn-fig{max-width:270px;width:100%;margin:0 auto}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .card{padding:16px}
+  .sig-readout{padding:20px 18px}
+  .sig-grid{grid-template-columns:1fr}
+  .sig-fig{max-width:230px;margin:0 auto}
+  .field label{min-width:auto;flex:1 1 100%}
+  .anat{grid-template-columns:1fr;gap:14px}
+  .anat-big{text-align:center;font-size:64px}
+  .pt-detail{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){
+  .fb.show{animation:pop .18s ease-out}
+  @keyframes pop{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+  .b-e.new{animation:epop .35s ease-out;transform-box:fill-box;transform-origin:center}
+  .slot.new{animation:epop .35s ease-out}
+  @keyframes epop{from{opacity:0;transform:scale(2.2)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+
+<nav class="bar">
+  <div class="bar-in">
+    <span class="bar-title">Electron Configuration</span>
+    <span class="bar-sub">Sublevels · filling order · writing configurations</span>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Unit 2 · Electron configuration</div>
+  <h1>Every electron has an <em>address</em>.</h1>
+  <p class="lede">A Bohr diagram tells you which energy level each electron is in. An electron configuration zooms in one step further. It splits each level into sublevels and lists exactly how many electrons sit in each one. Learn the order they fill and you can write it for any element up to krypton.</p>
+
+  <div class="sig-readout">
+    <div class="sig-grid">
+      <div>
+        <div class="sig-calc">Sulfur · element 16</div>
+        <div class="sig-cfg cf">1s2 2s2 2p6 3s2 3p4</div>
+        <div class="sig-rows">
+          <div class="sig-r head"><span>Level</span><span>Sublevels</span><span>Electrons</span></div>
+          <div class="sig-r"><span>Level 1</span><span class="cf">1s2</span><span>2</span></div>
+          <div class="sig-r"><span>Level 2</span><span class="cf">2s2 2p6</span><span>8</span></div>
+          <div class="sig-r val"><span>Level 3</span><span class="cf">3s2 3p4</span><span>6<span class="tg">valence</span></span></div>
+        </div>
+        <div class="sig-note">The superscripts add up to <b>16</b>, sulfur’s atomic number. The last sublevel, <b>3p</b>, is the label in sulfur’s box on your Chem Ref.</div>
+      </div>
+      <div class="sig-fig fig" id="hero-fig"></div>
+    </div>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Jump to a section">
+  <a href="#sublevels">Sublevels</a>
+  <a href="#notation">Reading one</a>
+  <a href="#order">Filling order</a>
+  <a href="#write">Writing one</a>
+  <a href="#table">Periodic table</a>
+  <a href="#bohr">Back to Bohr</a>
+  <a href="#checker">Check yours</a>
+  <a href="#watch">Watch-outs</a>
+  <a href="#practice">Practice</a>
+  <a href="#check">Check yourself</a>
+</nav>
+
+<!-- ============ SUBLEVELS ============ -->
+<section id="sublevels">
+  <div class="sec-head"><span class="tasktag">The idea</span><h2>Energy levels have sublevels</h2></div>
+  <p>On the Bohr model page, each energy level was one ring, and every electron in a level was treated the same. A closer look shows that each level is split into smaller parts called <b>sublevels</b>. Sublevels are named with letters: <b>s</b>, <b>p</b>, <b>d</b> and <b>f</b>.</p>
+  <p>Think of an energy level as one floor of a hotel, and the sublevels as the rooms on that floor. Floor 1 has a single small room. Floor 2 has that small room plus a bigger one. Each floor up adds one more room, and each new kind of room is bigger than the last.</p>
+  <div class="rulebox four">
+    <div class="rulecard bs"><div class="op">s holds 2</div><h4>s sublevel</h4><p>Every level has one, starting with level 1.</p><div class="ex">1s, 2s, 3s, 4s</div></div>
+    <div class="rulecard bp"><div class="op">p holds 6</div><h4>p sublevel</h4><p>Starts in level 2. Every level from 2 up has one.</p><div class="ex">2p, 3p, 4p</div></div>
+    <div class="rulecard bd"><div class="op">d holds 10</div><h4>d sublevel</h4><p>Starts in level 3. A step further for this class.</p><div class="ex">3d, 4d</div></div>
+    <div class="rulecard bf"><div class="op">f holds 14</div><h4>f sublevel</h4><p>Starts in level 4. Just know it’s there.</p><div class="ex">4f, 5f</div></div>
+  </div>
+  <p>The number of sublevels matches the level number. Level 1 has 1 sublevel, level 2 has 2, and level 3 has 3. Pick a level to look inside. Each dot is a spot for one electron.</p>
+  <div class="card">
+    <div class="card-label"><span>Inside each level</span></div>
+    <div class="tabs" role="tablist" aria-label="Energy level" id="lx-tabs">
+      <button type="button" class="tab" role="tab" data-n="1" aria-selected="false">Level 1</button>
+      <button type="button" class="tab" role="tab" data-n="2" aria-selected="true">Level 2</button>
+      <button type="button" class="tab" role="tab" data-n="3" aria-selected="false">Level 3</button>
+      <button type="button" class="tab" role="tab" data-n="4" aria-selected="false">Level 4</button>
+    </div>
+    <div id="lx-body" aria-live="polite" style="margin-top:12px"></div>
+  </div>
+  <div class="note"><b>So level 3 really holds 18, not 8.</b> In your Bohr diagrams, level 3 stopped at 8 and the next electron started level 4. Those 8 spots are 3s and 3p. The other 10 belong to 3d, which doesn’t start filling until after 4s. The filling order below shows why.</div>
+</section>
+
+<!-- ============ NOTATION ============ -->
+<section id="notation">
+  <div class="sec-head"><span class="tasktag">The notation</span><h2>Reading a configuration</h2></div>
+  <p>An <b>electron configuration</b> lists every sublevel that has electrons, in the order they fill, with the number of electrons in each one. Every piece has the same three parts.</p>
+  <div class="card anat">
+    <div class="anat-big" aria-label="3 p 4"><span class="a-n">3</span><span class="a-l">p</span><sup class="a-e">4</sup></div>
+    <div class="anat-keys">
+      <div><b class="a-n">3</b><span>The energy level. It’s the same level number you used in Bohr diagrams.</span></div>
+      <div><b class="a-l">p</b><span>The sublevel inside that level.</span></div>
+      <div><b class="a-e">4</b><span>How many electrons are in that sublevel. It’s a count, not a power, so never multiply it.</span></div>
+    </div>
+  </div>
+  <p>String the pieces together and you have the whole atom. Add up the superscripts and you get the total number of electrons. For a neutral atom, that equals the atomic number.</p>
+  <div class="card">
+    <div class="card-label"><span>Read sulfur’s configuration</span><span class="score" id="rd-sum"></span></div>
+    <p class="smallprint" style="margin-top:0">Click each piece, left to right.</p>
+    <div class="rd-terms" id="rd-terms"></div>
+    <p class="rd-msg" id="rd-msg" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- ============ ORDER ============ -->
+<section id="order">
+  <div class="sec-head"><span class="tasktag">The rule</span><h2>The filling order</h2></div>
+  <p>Electrons go into the lowest-energy sublevel that still has room. A sublevel fills all the way before the next one starts. The catch is that the order isn’t simply all of level 1, then all of level 2, then all of level 3. Here it is for every element up to krypton (36):</p>
+  <div class="order-line" aria-label="Filling order: 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p">
+    <span class="o">1s<span class="ar">→</span></span><span class="o">2s<span class="ar">→</span></span><span class="o">2p<span class="ar">→</span></span><span class="o">3s<span class="ar">→</span></span><span class="o">3p<span class="ar">→</span></span><span class="o"><span class="hl">4s</span><span class="ar">→</span></span><span class="o"><span class="hl">3d</span><span class="ar">→</span></span><span class="o">4p</span>
+  </div>
+  <p>Look at 4s and 3d. <b>The 4s sublevel is a little lower in energy than 3d, so 4s fills first even though its level number is bigger.</b> That’s why potassium and calcium start level 4 before level 3 is completely full.</p>
+  <h3>Way 1: the diagonal chart</h3>
+  <p>You don’t have to memorize the order. Write the sublevels in rows, one row per level, then draw diagonal arrows from upper right to lower left. Follow the arrows from the top, one at a time, and you get the filling order. Click <b>Next</b> to walk through it, or click any sublevel.</p>
+  <div class="card">
+    <div class="card-label"><span>Diagonal chart</span><span class="score" id="dg-count"></span></div>
+    <div class="dg-wrap">
+      <div class="dg" id="dg"></div>
+      <div>
+        <div id="dg-now"></div>
+        <p class="dg-msg" id="dg-msg" aria-live="polite"></p>
+        <div class="dg-chips" id="dg-chips" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="ghost" id="dg-back">Back</button>
+      <button type="button" id="dg-next">Next</button>
+      <button type="button" class="ghost" id="dg-all">Show all</button>
+      <button type="button" class="ghost" id="dg-reset">Start over</button>
+    </div>
+  </div>
+  <p>The chart keeps going past 4p, but for this class you’ll mostly stop at krypton. There’s a second way to get the same order straight from the periodic table. You’ll see it after you write a few.</p>
+</section>
+
+<!-- ============ WRITE ============ -->
+<section id="write">
+  <div class="sec-head"><span class="tasktag">The method</span><h2>Writing a configuration</h2></div>
+  <div class="rulebox four">
+    <div class="rulecard"><div class="op">1</div><h4>Count the electrons</h4><p>A neutral atom has as many electrons as protons, so use the atomic number.</p></div>
+    <div class="rulecard"><div class="op">2</div><h4>Fill in order</h4><p>Go down the filling order. Give each sublevel all it holds: 2 for s, 6 for p.</p></div>
+    <div class="rulecard"><div class="op">3</div><h4>Stop when you run out</h4><p>The last sublevel gets whatever is left, so it can be partly full.</p></div>
+    <div class="rulecard"><div class="op">4</div><h4>Check the sum</h4><p>The superscripts must add up to the atomic number.</p></div>
+  </div>
+
+  <h3>Worked example: phosphorus</h3>
+  <p>Phosphorus is element 15, so there are 15 electrons to place.</p>
+  <div class="tbl-scroll">
+    <table>
+      <thead><tr><th>Sublevel</th><th>Electrons placed</th><th>Left to place</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td class="n">1s</td><td class="n">2</td><td class="n">13</td><td>s holds 2</td></tr>
+        <tr><td class="n">2s</td><td class="n">2</td><td class="n">11</td><td>s holds 2</td></tr>
+        <tr><td class="n">2p</td><td class="n">6</td><td class="n">5</td><td>p holds 6</td></tr>
+        <tr><td class="n">3s</td><td class="n">2</td><td class="n">3</td><td>s holds 2</td></tr>
+        <tr><td class="n">3p</td><td class="n">3</td><td class="n">0</td><td>only 3 left, so 3p is partly full</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Phosphorus is <b class="mono cf">1s2 2s2 2p6 3s2 3p3</b>. Check: 2 + 2 + 6 + 2 + 3 = 15.</p>
+
+  <h3>Watch it fill</h3>
+  <p>Pick any element up to krypton. Add electrons one at a time and watch the configuration grow. The Bohr diagram shows the same electrons sorted only by level.</p>
+  <div class="card">
+    <div class="card-label"><span>Fill it in</span><span class="score" id="fl-count"></span></div>
+    <div class="fa-top">
+      <label for="fl-sel">Element</label>
+      <button type="button" class="ghost small" id="fl-prev" aria-label="Previous element">◀</button>
+      <select id="fl-sel"></select>
+      <button type="button" class="ghost small" id="fl-next" aria-label="Next element">▶</button>
+    </div>
+    <div class="fl-cfg" id="fl-cfg"></div>
+    <div class="fl">
+      <div class="fig fl-fig" id="fl-fig"></div>
+      <div>
+        <div id="fl-subs"></div>
+        <div class="fl-lv" id="fl-lv"></div>
+      </div>
+    </div>
+    <p class="fa-msg" id="fl-msg" aria-live="polite"></p>
+    <div class="btn-row">
+      <button type="button" id="fl-play">Play</button>
+      <button type="button" class="ghost" id="fl-step">Add one electron</button>
+      <button type="button" class="ghost" id="fl-all">Show all</button>
+      <button type="button" class="ghost" id="fl-reset">Start over</button>
+    </div>
+  </div>
+  <div class="note"><b>A step further: the d-block.</b> After 4s fills at calcium (20), the next ten electrons go into 3d, from scandium (21) to zinc (30). Those electrons land back in level 3, so level 3 grows past 8. Iron (26) is <span class="mono cf">1s2 2s2 2p6 3s2 3p6 4s2 3d6</span>, so its Bohr levels hold 2, 8, 14 and 2 electrons. Then 4p fills from gallium (31) to krypton (36).</div>
+</section>
+
+<!-- ============ TABLE ============ -->
+<section id="table">
+  <div class="sec-head"><span class="tasktag">The shortcut</span><h2>The periodic table is the map</h2></div>
+  <p>Here’s Way 2. The periodic table is built from the filling order. Read it like a book, left to right across a row and then down to the next row, and you pass through the sublevels in exactly the order they fill. Each region of the table is called a <b>block</b>, named for the sublevel that fills there.</p>
+  <div class="rulebox four">
+    <div class="rulecard bs"><div class="op">s-block</div><h4>Groups 1 and 2, plus helium</h4><p>Two columns wide, because s holds 2. Row 3 fills 3s.</p></div>
+    <div class="rulecard bp"><div class="op">p-block</div><h4>Groups 13 to 18</h4><p>Six columns wide, because p holds 6. Row 3 fills 3p.</p></div>
+    <div class="rulecard bd"><div class="op">d-block</div><h4>Groups 3 to 12</h4><p>The transition metals. Ten wide. It runs one level behind: row 4 fills 3d.</p></div>
+    <div class="rulecard bf"><div class="op">f-block</div><h4>The two rows below</h4><p>Lanthanides and actinides. Fourteen wide. You won’t write these.</p></div>
+  </div>
+  <p>Click an element to see its configuration and the path you read through the table to get there. Switch to <b>Last sublevel</b> to label every box with the sublevel its last electron goes into.</p>
+  <div class="card">
+    <div class="card-label"><span>Blocks of the periodic table</span><span class="score">scrolls sideways on a small phone</span></div>
+    <div class="tabs" role="tablist" aria-label="What each box shows" id="bt-tabs">
+      <button type="button" class="tab" role="tab" data-m="sym" aria-selected="true">Symbols</button>
+      <button type="button" class="tab" role="tab" data-m="last" aria-selected="false">Last sublevel</button>
+    </div>
+    <div class="pt-scroll"><div class="pt bt m-sym" id="bt"></div></div>
+    <div class="bt-key" aria-hidden="true">
+      <span><i style="background:var(--bs);border-color:var(--bs-dk)"></i>s-block</span>
+      <span><i style="background:var(--bp);border-color:var(--bp-dk)"></i>p-block</span>
+      <span><i style="background:var(--bd);border-color:var(--bd-dk)"></i>d-block</span>
+      <span><i style="background:var(--bf);border-color:var(--bf-dk)"></i>f-block</span>
+    </div>
+    <div class="bt-detail" id="bt-detail" aria-live="polite"></div>
+  </div>
+  <div class="note"><b>Your Chem Ref already does this.</b> Each element’s box on your Chem Ref sheet is labeled with its outermost orbital, which is the last sublevel being filled: <span class="mono">3p</span> for sulfur, <span class="mono">4s</span> for potassium, <span class="mono">3d</span> for iron. That label tells you where the configuration ends. Every sublevel before it in the filling order is full.</div>
+  <p>One oddball: helium sits at the top of group 18 because its only level is full, like the other noble gases. But its two electrons are in 1s, so it belongs to the s-block.</p>
+</section>
+
+<!-- ============ BACK TO BOHR ============ -->
+<section id="bohr">
+  <div class="sec-head"><span class="tasktag">The connection</span><h2>Back to Bohr: levels and valence electrons</h2></div>
+  <p>A configuration and a Bohr diagram describe the same electrons. The configuration just sorts each level into sublevels. Add up the superscripts that share a level number and you get the number of electrons in that Bohr level.</p>
+  <div class="rulebox">
+    <div class="rulecard"><div class="op">Level = period</div><h4>The highest level number</h4><p>The biggest level number in the configuration is the number of occupied levels in the Bohr diagram. It’s also the element’s period (row).</p><div class="ex cf">S: 3s2 3p4 → level 3, period 3</div></div>
+    <div class="rulecard"><div class="op">Outer s + p</div><h4>Valence electrons</h4><p>Valence electrons are all the electrons in the highest level. For the s- and p-blocks, add the s and p superscripts of that level.</p><div class="ex cf">S: 3s2 3p4 → 2 + 4 = 6</div></div>
+    <div class="rulecard"><div class="op">Same counts</div><h4>It matches the Bohr diagram</h4><p>Group the pieces by level and add. Sulfur’s level 1 has 2, level 2 has 2 + 6 = 8, and level 3 has 2 + 4 = 6.</p><div class="ex">Bohr: 2, 8 and 6</div></div>
+  </div>
+  <div class="card">
+    <div class="card-label"><span>Configuration to Bohr diagram</span></div>
+    <div class="fa-top">
+      <label for="cn-sel">Element</label>
+      <button type="button" class="ghost small" id="cn-prev" aria-label="Previous element">◀</button>
+      <select id="cn-sel"></select>
+      <button type="button" class="ghost small" id="cn-next" aria-label="Next element">▶</button>
+    </div>
+    <div class="cn">
+      <div class="fig cn-fig" id="cn-fig"></div>
+      <div class="cn-side" id="cn-side" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHECKER ============ -->
+<section id="checker">
+  <div class="sec-head"><span class="tasktag">Try it</span><h2>Check my configuration</h2></div>
+  <p>Pick an element, type its configuration, and find out exactly what’s right and what’s off. You don’t need real superscripts: type the electron counts as ordinary numbers.</p>
+  <div class="card">
+    <div class="card-label"><span>Configuration checker</span></div>
+    <div class="field">
+      <label for="ck-sel">Element</label>
+      <select id="ck-sel"></select>
+      <button type="button" class="ghost small" id="ck-rand">Random element</button>
+    </div>
+    <div class="field">
+      <label for="ck-in">Configuration</label>
+      <input type="text" class="cfg-in" id="ck-in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a configuration">
+    </div>
+    <p class="typing-tip">For each sublevel, type the level, the letter, then the number of electrons. <kbd>2p6</kbd>, <kbd>2p^6</kbd> and <kbd>2p⁶</kbd> all work. Press <kbd>Enter</kbd> to check.</p>
+    <p class="cfg-prev" id="ck-prev" aria-live="polite"></p>
+    <div class="btn-row">
+      <button type="button" id="ck-go">Check</button>
+      <button type="button" class="ghost" id="ck-show">Show the answer</button>
+    </div>
+    <div class="fb" id="ck-fb" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ WATCH ============ -->
+<section id="watch">
+  <div class="sec-head"><span class="tasktag">Common mistakes</span><h2>Watch-outs</h2></div>
+  <div class="rulebox">
+    <div class="rulecard miss">
+      <h4>Superscripts that don’t add up</h4>
+      <p>The superscripts count electrons, so they must total the atomic number. Sulfur has 16, not 18.</p>
+      <div class="wrong cf">S: 1s2 2s2 2p6 3s2 3p6</div>
+      <div class="right cf">S: 1s2 2s2 2p6 3s2 3p4</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Overfilling a sublevel</h4>
+      <p>An s sublevel holds 2 and a p sublevel holds 6. When one is full, move on to the next.</p>
+      <div class="wrong cf">Na: 1s2 2s2 2p7</div>
+      <div class="right cf">Na: 1s2 2s2 2p6 3s1</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Sublevels that don’t exist</h4>
+      <p>Level 1 has only s. Level 2 has s and p. There’s no 1p, and no 2d.</p>
+      <div class="wrong cf">Li: 1s2 1p1</div>
+      <div class="right cf">Li: 1s2 2s1</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Skipping a sublevel</h4>
+      <p>The sum can be right and the order still wrong. 2p has to fill before 3s starts.</p>
+      <div class="wrong cf">Mg: 1s2 2s2 3s2 3p6</div>
+      <div class="right cf">Mg: 1s2 2s2 2p6 3s2</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Putting 3d before 4s</h4>
+      <p>4s is lower in energy than 3d, so after 3p comes 4s.</p>
+      <div class="wrong cf">K: 1s2 2s2 2p6 3s2 3p6 3d1</div>
+      <div class="right cf">K: 1s2 2s2 2p6 3s2 3p6 4s1</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Multiplying the numbers</h4>
+      <p>In 2p<sup>6</sup>, the 2 is the level and the 6 is the electron count. That’s 6 electrons, not 12.</p>
+      <div class="wrong cf">2p6 = 12 electrons</div>
+      <div class="right cf">2p6 = 6 electrons</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Counting only the last sublevel</h4>
+      <p>Valence electrons are everything in the highest level, the s and the p together.</p>
+      <div class="wrong cf">S: 3p4 → 4 valence electrons</div>
+      <div class="right cf">S: 3s2 3p4 → 6 valence electrons</div>
+    </div>
+    <div class="rulecard miss">
+      <h4>A step further: the d level number</h4>
+      <p>The d-block runs one level behind its row. In row 4, the d sublevel is 3d.</p>
+      <div class="wrong cf">Fe: 1s2 2s2 2p6 3s2 3p6 4s2 4d6</div>
+      <div class="right cf">Fe: 1s2 2s2 2p6 3s2 3p6 4s2 3d6</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRACTICE ============ -->
+<section id="practice">
+  <div class="sec-head"><span class="tasktag">Practice</span><h2>Electron configuration practice</h2></div>
+  <p>Pick a kind of problem, or mix them up. For atomic numbers, use your Chem Ref sheet or the <b>Periodic table</b> button below the problem.</p>
+  <p class="smallprint">Your score counts a problem as solved when your first check is right. Using “Show answer” counts as a miss.</p>
+
+  <div class="card">
+    <div class="card-label"><span>Generated problems</span><span class="score" id="p-score">0 of 0</span></div>
+    <div class="tabs" role="tablist" aria-label="Kind of problem" id="p-tabs">
+      <button type="button" class="tab" role="tab" data-k="write" aria-selected="true">Write the configuration</button>
+      <button type="button" class="tab" role="tab" data-k="name" aria-selected="false">Name the element</button>
+      <button type="button" class="tab" role="tab" data-k="vl" aria-selected="false">Valence and level</button>
+      <button type="button" class="tab" role="tab" data-k="last" aria-selected="false">Last sublevel</button>
+      <button type="button" class="tab" role="tab" data-k="mix" aria-selected="false">Mix it up</button>
+    </div>
+    <div class="p-tag" id="p-tag"></div>
+    <p class="prob" id="p-prob" style="margin-top:16px"></p>
+    <div class="p-cfg" id="p-cfg"></div>
+    <div id="p-f-cfg">
+      <div class="field"><label for="p-in">Configuration</label><input type="text" class="cfg-in" id="p-in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a configuration"></div>
+      <p class="cfg-prev" id="p-prev" aria-live="polite"></p>
+    </div>
+    <div class="field" id="p-f-name">
+      <label for="p-name">Element</label>
+      <input type="text" class="wide" id="p-name" autocomplete="off" spellcheck="false" placeholder="Type a name or symbol">
+    </div>
+    <div id="p-f-vl">
+      <div class="field wl"><label for="p-lv">Highest occupied level</label><input type="text" id="p-lv" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="Type a number"></div>
+      <div class="field wl"><label for="p-va">Valence electrons</label><input type="text" id="p-va" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="Type a number"></div>
+    </div>
+    <div class="field" id="p-f-last">
+      <label for="p-last">Last sublevel</label>
+      <input type="text" id="p-last" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a sublevel">
+    </div>
+    <p class="typing-tip" id="p-tip"></p>
+    <div class="btn-row">
+      <button type="button" id="p-check">Check</button>
+      <button type="button" class="ghost" id="p-show">Show answer</button>
+      <button type="button" class="ghost" id="p-new">New problem</button>
+      <button type="button" class="ghost" id="p-ptbtn" aria-expanded="false">Periodic table</button>
+    </div>
+    <div class="fb" id="p-fb" aria-live="polite"></div>
+    <div id="p-pt" hidden style="margin-top:14px"></div>
+  </div>
+</section>
+
+<!-- ============ CHECK ============ -->
+<section id="check">
+  <div class="sec-head"><h2>Check yourself</h2></div>
+  <p>Ten questions on sublevels, the filling order, and reading configurations.</p>
+  <div class="card" id="quiz"></div>
+
+  <div class="next">
+    <div>
+      <div class="nt">Next: The Periodic Table and Ions</div>
+      <p>See how atoms gain or lose valence electrons to get a full outer level, and how the periodic table predicts the ions they form.</p>
+    </div>
+    <a href="/chemistry/atomic-structure-and-nomenclature/periodic-table-and-ions/">Go to page 5 &#8594;</a>
+  </div>
+</section>
+
+<footer>
+  <p>Sublevels, the filling order, and electron configurations for elements 1 to 36, with the s and p sublevels up front and the d-block as a step further. Chromium (24) and copper (29) are left out of the widgets and practice on purpose. The practice problems are generated fresh every time.</p>
+  <p><a href="/chemistry/atomic-structure-and-nomenclature/">← Unit 2 — Atomic Structure and Nomenclature</a></p>
+</footer>
+
+</div><!-- /wrap -->
+
+<script>
+/* =========================================================
+   helpers
+   ========================================================= */
+function el(id){ return document.getElementById(id); }
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+function setFb(node,kind,html){ node.className = 'fb show ' + kind; node.innerHTML = html; }
+function hideFb(node){ node.className = 'fb'; }
+function Score(node){
+  var r = 0, t = 0;
+  return { add:function(ok){ t++; if(ok) r++; node.textContent = r + ' of ' + t; } };
+}
+function each(list, fn){ Array.prototype.forEach.call(list, fn); }
+function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+function tabs(host, onPick){
+  each(host.querySelectorAll('.tab'), function(b){
+    b.addEventListener('click', function(){
+      each(host.querySelectorAll('.tab'), function(o){ o.setAttribute('aria-selected', String(o === b)); });
+      onPick(b);
+    });
+  });
+}
+function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+/*CORE-START*/
+/* =========================================================
+   core: elements, configurations, parsing, judging (no DOM)
+   ========================================================= */
+var EL_DATA = 'H,Hydrogen,1.01;He,Helium,4.00;Li,Lithium,6.94;Be,Beryllium,9.01;B,Boron,10.81;C,Carbon,12.01;N,Nitrogen,14.01;O,Oxygen,16.00;F,Fluorine,19.00;Ne,Neon,20.18;Na,Sodium,22.99;Mg,Magnesium,24.31;Al,Aluminum,26.98;Si,Silicon,28.09;P,Phosphorus,30.97;S,Sulfur,32.06;Cl,Chlorine,35.45;Ar,Argon,39.95;K,Potassium,39.10;Ca,Calcium,40.08;Sc,Scandium,44.96;Ti,Titanium,47.87;V,Vanadium,50.94;Cr,Chromium,52.00;Mn,Manganese,54.94;Fe,Iron,55.85;Co,Cobalt,58.93;Ni,Nickel,58.69;Cu,Copper,63.55;Zn,Zinc,65.38;Ga,Gallium,69.72;Ge,Germanium,72.63;As,Arsenic,74.92;Se,Selenium,78.97;Br,Bromine,79.90;Kr,Krypton,83.80;Rb,Rubidium,85.47;Sr,Strontium,87.62;Y,Yttrium,88.91;Zr,Zirconium,91.22;Nb,Niobium,92.91;Mo,Molybdenum,95.95;Tc,Technetium,(98);Ru,Ruthenium,101.07;Rh,Rhodium,102.91;Pd,Palladium,106.42;Ag,Silver,107.87;Cd,Cadmium,112.41;In,Indium,114.82;Sn,Tin,118.71;Sb,Antimony,121.76;Te,Tellurium,127.60;I,Iodine,126.90;Xe,Xenon,131.29;Cs,Cesium,132.91;Ba,Barium,137.33;La,Lanthanum,138.91;Ce,Cerium,140.12;Pr,Praseodymium,140.91;Nd,Neodymium,144.24;Pm,Promethium,(145);Sm,Samarium,150.36;Eu,Europium,151.96;Gd,Gadolinium,157.25;Tb,Terbium,158.93;Dy,Dysprosium,162.50;Ho,Holmium,164.93;Er,Erbium,167.26;Tm,Thulium,168.93;Yb,Ytterbium,173.05;Lu,Lutetium,174.97;Hf,Hafnium,178.49;Ta,Tantalum,180.95;W,Tungsten,183.84;Re,Rhenium,186.21;Os,Osmium,190.23;Ir,Iridium,192.22;Pt,Platinum,195.08;Au,Gold,196.97;Hg,Mercury,200.59;Tl,Thallium,204.38;Pb,Lead,207.2;Bi,Bismuth,208.98;Po,Polonium,(209);At,Astatine,(210);Rn,Radon,(222);Fr,Francium,(223);Ra,Radium,(226);Ac,Actinium,(227);Th,Thorium,232.04;Pa,Protactinium,231.04;U,Uranium,238.03;Np,Neptunium,(237);Pu,Plutonium,(244);Am,Americium,(243);Cm,Curium,(247);Bk,Berkelium,(247);Cf,Californium,(251);Es,Einsteinium,(252);Fm,Fermium,(257);Md,Mendelevium,(258);No,Nobelium,(259);Lr,Lawrencium,(262);Rf,Rutherfordium,(267);Db,Dubnium,(268);Sg,Seaborgium,(269);Bh,Bohrium,(270);Hs,Hassium,(269);Mt,Meitnerium,(278);Ds,Darmstadtium,(281);Rg,Roentgenium,(282);Cn,Copernicium,(285);Nh,Nihonium,(286);Fl,Flerovium,(289);Mc,Moscovium,(290);Lv,Livermorium,(293);Ts,Tennessine,(294);Og,Oganesson,(294)';
+var ELEMENTS = EL_DATA.split(';').map(function(r, i){
+  var p = r.split(','), br = p[2].charAt(0) === '(';
+  return { sym:p[0], name:p[1], z:i + 1, ms:p[2], br:br };
+});
+var EL = {};
+ELEMENTS.forEach(function(e){ EL[e.sym] = e; });
+
+/* filling order (lowest energy first) and sublevel sizes */
+var ORDER = ['1s','2s','2p','3s','3p','4s','3d','4p','5s','4d','5p','6s','4f','5d','6p','7s','5f','6d','7p'];
+var CAP = { s:2, p:6, d:10, f:14 };
+var LET = 'spdf';
+var MAXZ = 36;
+var SKIP = { 24:1, 29:1 };   /* chromium and copper: left out on purpose */
+
+function byZ(z){ return ELEMENTS[z - 1]; }
+function lname(z){ return byZ(z).name.toLowerCase(); }
+function nameSym(z){ return lname(z) + ' (' + byZ(z).sym + ')'; }
+function pl(n, w){ return n + ' ' + w + (n === 1 ? '' : 's'); }
+function pickC(a){ return a[Math.floor(Math.random() * a.length)]; }
+function listJoin(a){ return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+function art(l){ return (l === 's' || l === 'f') ? 'an' : 'a'; }
+
+/* periodic table position: [row, column] ; rows 9 and 10 hold the lanthanides and actinides */
+function ptPos(z){
+  if(z === 1) return [1, 1];
+  if(z === 2) return [1, 18];
+  if(z <= 10) return [2, z <= 4 ? z - 2 : z + 8];
+  if(z <= 18) return [3, z <= 12 ? z - 10 : z];
+  if(z <= 36) return [4, z - 18];
+  if(z <= 54) return [5, z - 36];
+  if(z <= 56) return [6, z - 54];
+  if(z <= 71) return [9, z - 54];
+  if(z <= 86) return [6, z - 68];
+  if(z <= 88) return [7, z - 86];
+  if(z <= 103) return [10, z - 86];
+  return [7, z - 100];
+}
+function periodOf(z){ var r = ptPos(z)[0]; return r >= 9 ? r - 3 : r; }
+function blockOf(z){
+  if(z === 2) return 's';
+  var p = ptPos(z);
+  if(p[0] >= 9) return 'f';
+  return p[1] <= 2 ? 's' : (p[1] >= 13 ? 'p' : 'd');
+}
+function covered(z){ return z >= 1 && z <= MAXZ && !SKIP[z]; }
+var VALID = [], SPZ = [], DBZ = [];
+(function(){
+  for(var z = 1; z <= MAXZ; z++){
+    if(SKIP[z]) continue;
+    VALID.push(z);
+    (blockOf(z) === 'd' ? DBZ : SPZ).push(z);
+  }
+})();
+
+/* configuration of n electrons: fill each sublevel in order, up to its size */
+function mkTerm(sub, e){ return { sub:sub, n:Number(sub.charAt(0)), l:sub.charAt(1), e:e }; }
+function configOf(n){
+  var out = [], left = n;
+  for(var i = 0; i < ORDER.length && left > 0; i++){
+    var k = Math.min(CAP[ORDER[i].charAt(1)], left);
+    out.push(mkTerm(ORDER[i], k));
+    left -= k;
+  }
+  return out;
+}
+var SUPS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+function supText(n){ return String(n).replace(/\d/g, function(d){ return SUPS.charAt(Number(d)); }); }
+function termHTML(t, cls){ return '<span class="tm' + (cls ? ' ' + cls : '') + '">' + t.sub + '<sup>' + t.e + '</sup></span>'; }
+function cfgHTML(c){ return c.map(function(t){ return termHTML(t); }).join(' '); }
+function cfgText(c){ return c.map(function(t){ return t.sub + supText(t.e); }).join(' '); }
+function cfgPlain(c){ return c.map(function(t){ return t.sub + t.e; }).join(' '); }
+function topLevel(c){ var m = 0; c.forEach(function(t){ if(t.n > m) m = t.n; }); return m; }
+function shellsOf(c){
+  var out = [];
+  c.forEach(function(t){ while(out.length < t.n) out.push(0); out[t.n - 1] += t.e; });
+  return out;
+}
+function outerTerms(c){ var L = topLevel(c); return c.filter(function(t){ return t.n === L; }); }
+function valenceOf(z){ var s = 0; outerTerms(configOf(z)).forEach(function(t){ s += t.e; }); return s; }
+function lastTerm(z){ var c = configOf(z); return c[c.length - 1]; }
+function subsOfLevel(n){ var a = []; for(var i = 0; i < Math.min(n, 4); i++) a.push(n + LET.charAt(i)); return listJoin(a); }
+
+/* ---- reading what a student typed ----
+   accepts 1s2 2s2, 1s^2, 1s², any case, commas, extra or missing spaces (1s22s22p6) */
+function normCfg(str){
+  var s = String(str == null ? '' : str);
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, function(m){
+    return '^' + m.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function(c){ return String(SUPS.indexOf(c)); }) + ' ';
+  });
+  s = s.toLowerCase().replace(/ /g, ' ').replace(/[,;+·•\-–—\/|.]/g, ' ');
+  return s.replace(/\^+/g, '^');
+}
+function parseConfig(str){
+  var s = normCfg(str);
+  if(!s.trim()) return { code:'blank' };
+  if(/[\[\]()]/.test(s)) return { code:'shorthand' };
+  var badCh = s.match(/[^0-9spdf^\s]/);
+  if(badCh) return { code:'bad', ch:badCh[0] };
+  /* glue "2p 6" and "2 p6" back together ; spaces between terms stay */
+  s = s.replace(/([spdf^])\s+(?=[\d^])/g, '$1').replace(/(\d)\s+(?=[spdf])/g, '$1').replace(/\^+/g, '^');
+  var chunks = s.trim().split(/\s+/), terms = [];
+  for(var ci = 0; ci < chunks.length; ci++){
+    var c = chunks[ci], i = 0;
+    while(i < c.length){
+      var ch = c.charAt(i);
+      if(ch === '^') return { code:'bad', ch:'^' };
+      if(LET.indexOf(ch) >= 0) return { code:'nolevel', at:c.slice(i, i + 3) };
+      var n = Number(ch); i++;
+      var nx = c.charAt(i);
+      if(LET.indexOf(nx) < 0 || nx === '') return { code:'noletter', at:c.slice(Math.max(0, i - 1), i + 2) };
+      var l = nx; i++;
+      if(c.charAt(i) === '^') i++;
+      var j = i;
+      while(j < c.length && /\d/.test(c.charAt(j))) j++;
+      var run = c.slice(i, j);
+      /* a digit right before a letter is the next sublevel's level number */
+      if(j < c.length && LET.indexOf(c.charAt(j)) >= 0 && run.length){ run = run.slice(0, -1); j--; }
+      if(!run) return { code:'nocount', sub:n + l };
+      if(run.length > 2) return { code:'bigcount', ch:run };
+      terms.push({ sub:n + l, n:n, l:l, e:Number(run) });
+      i = j;
+    }
+  }
+  return { code:'ok', terms:terms };
+}
+function noSubMsg(x){
+  if(x.n === 0) return 'There’s no level 0. Levels are numbered from 1, starting next to the nucleus.';
+  if(x.n > 7) return 'No atom has electrons in level ' + x.n + '. The levels in use run from 1 to 7.';
+  if(LET.indexOf(x.l) >= x.n) return 'There’s no <b>' + x.sub + '</b> sublevel. Level ' + x.n + ' has only ' + subsOfLevel(x.n) + '.';
+  return 'No atom has electrons in <b>' + x.sub + '</b>. The filling order stops at 7p.';
+}
+/* codes: blank shorthand bad nolevel noletter nocount bigcount (can't read) ; ok ; hint (order or 0 only) ; wrong */
+function judgeConfig(z, str){
+  var P = parseConfig(str);
+  if(P.code !== 'ok') return P;
+  var t = P.terms, nm = lname(z), cnt = {}, seen = {}, total = 0, i;
+  var nosub = [], over = [], dup = [], zero = [], fill = [], soft = [], tot = [];
+  for(i = 0; i < t.length; i++){
+    var x = t[i];
+    total += x.e;
+    if(ORDER.indexOf(x.sub) < 0){ nosub.push({ code:'nosub', html:noSubMsg(x) }); continue; }
+    if(seen[x.sub] === 1) dup.push({ code:'dup', html:'You wrote <b>' + x.sub + '</b> more than once. Put all of a sublevel’s electrons into one piece.' });
+    seen[x.sub] = (seen[x.sub] || 0) + 1;
+    if(x.e === 0) zero.push({ code:'zero', html:'Leave out a sublevel with no electrons, like <b>' + x.sub + '<sup>0</sup></b>.' });
+    if(x.e > CAP[x.l]) over.push({ code:'over', html:'<b>' + x.sub + '<sup>' + x.e + '</sup></b> is too many. ' + cap(art(x.l)) + ' ' + x.l + ' sublevel holds at most ' + CAP[x.l] + ' electrons.' });
+    cnt[x.sub] = (cnt[x.sub] || 0) + x.e;
+  }
+  /* filling order: everything before the last used sublevel has to be full */
+  var lastUsed = -1;
+  for(i = 0; i < ORDER.length; i++) if(cnt[ORDER[i]] > 0) lastUsed = i;
+  for(i = 0; i < lastUsed; i++){
+    var sb = ORDER[i], have = cnt[sb] || 0, cp = CAP[sb.charAt(1)];
+    if(have >= cp) continue;
+    var dSub = (Number(sb.charAt(0)) - 1) + 'd';
+    if(sb.charAt(1) === 's' && cnt[dSub] > 0 && ORDER.indexOf(dSub) > i)
+      fill.push({ code:'sBeforeD', html:'<b>' + sb + '</b> fills before <b>' + dSub + '</b>. ' + sb + ' is a little lower in energy, so it gets its 2 electrons first' + (have ? '.' : ', and you left it out.') });
+    else if(have === 0)
+      fill.push({ code:'skip', html:'You skipped <b>' + sb + '</b>. In the filling order it comes ' + (i ? 'right after ' + ORDER[i - 1] : 'first') + ', so it has to fill before anything later.' });
+    else
+      fill.push({ code:'notfull', html:'<b>' + sb + '</b> has only ' + have + ' of its ' + cp + ' electrons, but you went on to later sublevels. Fill ' + sb + ' all the way first.' });
+  }
+  if(total !== z){
+    var m = 'Your superscripts add up to <b>' + total + '</b>, but ' + nm + ' has <b>' + z + '</b> electrons, one for each proton.';
+    if(!nosub.length && !over.length && !fill.length && !dup.length && covered(total) && cfgPlain(configOf(total)) === cfgPlain(t)) m += ' What you wrote is the configuration of ' + lname(total) + '.';
+    tot.push({ code:'total', html:m });
+  }
+  var hard = nosub.concat(over, fill, tot, dup);
+  if(!hard.length){
+    for(i = 1; i < t.length; i++){
+      if(ORDER.indexOf(t[i].sub) < ORDER.indexOf(t[i - 1].sub)){
+        soft.push({ code:'order', html:'You have the right sublevels and numbers, but write them in filling order: <b>' + t[i].sub + '</b> comes before <b>' + t[i - 1].sub + '</b>.' });
+        break;
+      }
+    }
+  }
+  soft = zero.concat(soft);
+  if(hard.length) return { code:'wrong', issues:hard.concat(soft), terms:t, total:total };
+  if(soft.length) return { code:'hint', issues:soft, terms:t, total:total };
+  return { code:'ok', terms:t, total:total };
+}
+
+/* typed element name or symbol -> { e, spell } or null */
+var ALT = { aluminium:['Al'], sulphur:['S'], caesium:['Cs'], phosphorous:['P', 1], flourine:['F', 1], florine:['F', 1], flurine:['F', 1], potasium:['K', 1], magnesuim:['Mg', 1], clorine:['Cl', 1], chlorene:['Cl', 1], calcuim:['Ca', 1], berylium:['Be', 1], hydrogren:['H', 1], heluim:['He', 1], nitrogin:['N', 1], silicone:['Si', 1] };
+function findElement(str){
+  var s = String(str || '').trim().replace(/\s+atoms?$/i, '').replace(/[.\s]+$/, '').replace(/\s+/g, ' ');
+  if(!s) return null;
+  var low = s.toLowerCase();
+  for(var i = 0; i < ELEMENTS.length; i++){
+    var e = ELEMENTS[i];
+    if(e.name.toLowerCase() === low || e.sym.toLowerCase() === low) return { e:e, spell:false };
+  }
+  if(ALT[low]) return { e:EL[ALT[low][0]], spell:!!ALT[low][1] };
+  return null;
+}
+function judgeName(z, str){
+  var s = String(str || '').trim();
+  if(!s) return { code:'blank' };
+  if(/^\d+$/.test(s)) return { code:'number', val:Number(s) };
+  var f = findElement(s);
+  if(!f) return { code:'unknown' };
+  var g = f.e.z;
+  if(g === z) return { code:'ok', ok:true, spell:f.spell };
+  var r = { code:'wrong', ok:false, g:g }, c = configOf(z), T = c[c.length - 1];
+  if(covered(g)){
+    var gt = lastTerm(g);
+    if(gt.l === T.l && gt.e === T.e && gt.n !== T.n) r.why = 'samegroup';
+  }
+  if(!r.why){
+    if(g === T.e) r.why = 'lastsup';
+    else if(g === topLevel(c)) r.why = 'level';
+    else if(Math.abs(g - z) <= 2) r.why = 'miscount';
+  }
+  return r;
+}
+function judgeVL(z, a, b){
+  var A = String(a || '').trim(), B = String(b || '').trim();
+  if(!A || !B) return { code:'blank' };
+  if(!/^\d+$/.test(A) || !/^\d+$/.test(B)) return { code:'unreadable' };
+  var L = Number(A), V = Number(B), okL = L === topLevel(configOf(z)), okV = V === valenceOf(z);
+  return { code:okL && okV ? 'ok' : 'wrong', ok:okL && okV, okL:okL, okV:okV, L:L, V:V };
+}
+function judgeLast(z, str){
+  var s = normCfg(str).replace(/\s+/g, '');
+  if(!s) return { code:'blank' };
+  var m = s.match(/^(\d)([spdf])(?:\^?(\d{1,2}))?$/);
+  if(!m) return { code:'unreadable' };
+  var n = Number(m[1]), l = m[2], e = m[3] == null ? null : Number(m[3]), T = lastTerm(z), P = periodOf(z);
+  var r = { n:n, l:l, e:e, sub:n + l, ok:false, code:'wrong' };
+  if(n === T.n && l === T.l){
+    if(e != null && e !== T.e){ r.code = 'count'; return r; }
+    r.ok = true; r.code = 'ok'; return r;
+  }
+  if(ORDER.indexOf(n + l) < 0) r.why = 'nosub';
+  else if(l === T.l && l === 'd' && n === P) r.why = 'dlag';
+  else if(l === T.l) r.why = 'level';
+  else if(T.l === 'd' && n === P) r.why = l === 's' ? 'sfull' : 'pnot';
+  else if(l === 'd') r.why = z > 30 ? 'dfull' : 'notyet';
+  else r.why = 'block';
+  return r;
+}
+
+/* ---- problems ---- */
+var KINDS = ['write', 'name', 'vl', 'last'];
+function pickZ(pool, avoid){
+  var z, tries = 0;
+  do { z = pickC(pool); tries++; } while(z === avoid && tries < 20);
+  return z;
+}
+function makeProblem(kind, avoid){
+  var p = { kind:kind };
+  if(kind === 'vl'){ p.z = pickZ(SPZ, avoid); p.from = Math.random() < 0.5 ? 'cfg' : 'el'; }
+  else p.z = pickZ(Math.random() < (kind === 'last' ? 0.25 : 0.15) ? DBZ : SPZ, avoid);
+  p.db = blockOf(p.z) === 'd';
+  return p;
+}
+/*CORE-END*/
+
+/* =========================================================
+   shared display helpers
+   ========================================================= */
+var R_NUC = 25, R_STEP = 23;
+function ringR(i){ return R_NUC + R_STEP * (i + 1); }
+/* angles (radians, 0 = top, clockwise) for k electrons on a ring of radius r, in the order they were added:
+   one at the top, bottom, right and left, then a second one beside each */
+function eAngles(k, r){
+  var out = [], i;
+  if(k > 8){ for(i = 0; i < k; i++) out.push(2 * Math.PI * i / k); return out; }
+  var base = [0, Math.PI, Math.PI / 2, 3 * Math.PI / 2], d = 7.5 / r;
+  for(i = 0; i < k; i++){
+    var q = i % 4, paired = i >= 4 || k > i + 4;
+    out.push(base[q] + (paired ? (i < 4 ? -d : d) : 0));
+  }
+  return out;
+}
+function nucVal(v){
+  var s = String(v == null || v === '' ? '?' : v);
+  return esc(s.length > 3 ? s.slice(0, 3) + '…' : s);
+}
+/* o: shells, rings, box, p, n, hideNuc, nucText, valence, labels, dashEmpty, active, newAt, interactive, label */
+function bohrSVG(o){
+  var sh = o.shells || [], rings = Math.max(o.rings || 0, sh.length), box = Math.max(o.box || rings, 1);
+  var half = ringR(box - 1) + 13, c = half, W = 2 * half, s, i, f = function(x){ return x.toFixed(1); };
+  s = '<svg viewBox="0 0 ' + W + ' ' + W + '"' + (o.label ? ' role="img" aria-label="' + esc(o.label) + '"' : ' aria-hidden="true"') + '>';
+  var outer = -1;
+  for(i = 0; i < sh.length; i++) if(sh[i] > 0) outer = i;
+  for(i = 0; i < rings; i++){
+    var r = ringR(i), cls = 'b-ring' + (!(sh[i] > 0) && o.dashEmpty ? ' dash' : '') + (o.active === i ? ' act' : '');
+    s += '<g class="b-g"><circle class="' + cls + '" cx="' + c + '" cy="' + c + '" r="' + r + '"/>';
+    if(o.interactive) s += '<circle class="b-hit" data-act="add" data-lv="' + i + '" cx="' + c + '" cy="' + c + '" r="' + r + '"/>';
+    s += '</g>';
+  }
+  if(o.labels){
+    for(i = 0; i < rings; i++){
+      var r2 = ringR(i), lx = c - r2 * 0.7071, ly = c + r2 * 0.7071;
+      s += '<circle class="b-lbg" cx="' + f(lx) + '" cy="' + f(ly) + '" r="7"/><text class="b-lbl" x="' + f(lx) + '" y="' + f(ly + 3.5) + '">' + (i + 1) + '</text>';
+    }
+  }
+  s += '<circle class="b-nuc" cx="' + c + '" cy="' + c + '" r="' + R_NUC + '"/>';
+  if(o.nucText != null) s += '<text class="b-nt big" x="' + c + '" y="' + (c + 7.5) + '">' + esc(o.nucText) + '</text>';
+  else if(o.hideNuc) s += '<text class="b-nt q" x="' + c + '" y="' + (c + 7.5) + '">?</text>';
+  else s += '<text class="b-nt" x="' + c + '" y="' + (c - 2.5) + '">' + nucVal(o.p) + ' p</text><text class="b-nt" x="' + c + '" y="' + (c + 11.5) + '">' + nucVal(o.n) + ' n</text>';
+  for(i = 0; i < sh.length; i++){
+    var k = sh[i];
+    if(!k) continue;
+    var r3 = ringR(i), angs = eAngles(k, r3), val = o.valence && i === outer;
+    for(var j = 0; j < angs.length; j++){
+      var x = f(c + r3 * Math.sin(angs[j])), y = f(c - r3 * Math.cos(angs[j]));
+      var isNew = o.newAt && o.newAt[0] === i && o.newAt[1] === j;
+      var act = o.interactive ? ' data-act="rm" data-lv="' + i + '"' : '';
+      if(o.interactive) s += '<circle class="b-ehit"' + act + ' cx="' + x + '" cy="' + y + '" r="10.5"/>';
+      s += '<circle class="b-e' + (val ? ' val' : '') + (isNew ? ' new' : '') + '"' + act + ' cx="' + x + '" cy="' + y + '" r="5.6"/>';
+    }
+  }
+  return s + '</svg>';
+}
+function keyHTML(){ return '<div class="fig-key" aria-hidden="true"><span><i class="k-e"></i>electron</span><span><i class="k-v"></i>valence electron</span></div>'; }
+function levelsWords(sh){ return sh.map(function(k, i){ return pl(k, 'electron') + ' in level ' + (i + 1); }).join(', '); }
+function slotsHTML(cp, k, newIdx, capCls){
+  var s = '<span class="slots" aria-hidden="true">';
+  for(var i = 0; i < cp; i++) s += '<i class="slot' + (capCls ? ' cap' : '') + (i < k ? ' on' : '') + (i === newIdx ? ' new' : '') + '"></i>';
+  return s + '</span>';
+}
+function elOptions(sel, zSel){
+  sel.innerHTML = VALID.map(function(z){ var e = byZ(z); return '<option value="' + z + '"' + (z === zSel ? ' selected' : '') + '>' + z + ' · ' + e.name + ' (' + e.sym + ')</option>'; }).join('');
+}
+function stepZ(z, d){ var i = VALID.indexOf(z) + d; return VALID[(i + VALID.length) % VALID.length]; }
+function supify(node){ node.innerHTML = node.innerHTML.replace(/(\d[spdf])(\d{1,2})(?![\d<])/g, '<span class="tm">$1<sup>$2</sup></span>'); }
+function sumExpr(ts){ var s = 0; ts.forEach(function(t){ s += t.e; }); return ts.length > 1 ? ts.map(function(t){ return t.e; }).join(' + ') + ' = ' + s : String(s); }
+
+/* =========================================================
+   1. hero
+   ========================================================= */
+each(document.querySelectorAll('.cf'), supify);
+el('hero-fig').innerHTML = bohrSVG({ shells:[2, 8, 6], nucText:'S', valence:true, label:'Bohr diagram of sulfur: 2 electrons in level 1, 8 in level 2 and 6 in level 3.' }) + keyHTML();
+
+/* =========================================================
+   2. inside each level
+   ========================================================= */
+var LX_NOTE = {
+  1:'Level 1 has just one sublevel, 1s. That’s why level 1 holds only 2 electrons, and why it’s full at helium.',
+  2:'Level 2 has 2s and 2p. Together they hold the 8 electrons you put in level 2 for lithium through neon.',
+  3:'Level 3 has 3s, 3p and 3d. For elements up to 20, only 3s and 3p get electrons, so level 3 stopped at 8 in your Bohr diagrams.',
+  4:'Level 4 has 4s, 4p, 4d and 4f. Up to krypton (36), only 4s and 4p get electrons.'
+};
+function lxRender(n){
+  var rows = '', caps = [], sum = 0;
+  for(var i = 0; i < n; i++){
+    var l = LET.charAt(i), cp = CAP[l];
+    caps.push(cp); sum += cp;
+    rows += '<div class="sl b-' + l + '"><span class="nm">' + n + l + '</span>' + slotsHTML(cp, 0, -1, true) + '<span class="ct">holds ' + cp + '</span></div>';
+  }
+  el('lx-body').innerHTML = rows + '<p class="lx-sum">Level ' + n + ' has ' + pl(n, 'sublevel') + ', with room for <b>' + (caps.length > 1 ? caps.join(' + ') + ' = ' : '') + sum + '</b> electrons.</p><p class="lx-note">' + LX_NOTE[n] + '</p>';
+}
+tabs(el('lx-tabs'), function(b){ lxRender(Number(b.dataset.n)); });
+
+/* =========================================================
+   3. read sulfur's configuration
+   ========================================================= */
+var RD = configOf(16);
+(function rdBuild(){
+  el('rd-terms').innerHTML = RD.map(function(t, i){
+    return '<button type="button" class="rd-t" data-i="' + i + '" aria-label="' + t.sub + ' ' + t.e + '">' + t.sub + '<sup>' + t.e + '</sup></button>';
+  }).join('');
+  each(el('rd-terms').querySelectorAll('.rd-t'), function(b){ b.addEventListener('click', function(){ rdRender(Number(b.dataset.i)); }); });
+})();
+function rdRender(k){
+  each(el('rd-terms').querySelectorAll('.rd-t'), function(b){
+    var i = Number(b.dataset.i);
+    b.classList.toggle('done', i < k);
+    b.classList.toggle('on', i === k);
+  });
+  if(k < 0){ el('rd-msg').innerHTML = 'Start with 1s<sup>2</sup>.'; el('rd-sum').textContent = ''; return; }
+  var t = RD[k], run = 0;
+  for(var i = 0; i <= k; i++) run += RD[i].e;
+  var m = '<b>' + t.sub + '<sup>' + t.e + '</sup></b>: level ' + t.n + ', the ' + t.l + ' sublevel, with ' + pl(t.e, 'electron') + (t.e === CAP[t.l] ? ' (full: ' + t.l + ' holds ' + CAP[t.l] + ').' : ' (' + t.l + ' could hold ' + CAP[t.l] + ', so it’s partly full).') + ' Running total: ' + run + '.';
+  if(k === RD.length - 1) m += ' <b>That’s all 16 of sulfur’s electrons, matching its atomic number.</b>';
+  el('rd-msg').innerHTML = m;
+  el('rd-sum').textContent = run + ' of 16 electrons';
+}
+
+/* =========================================================
+   4. diagonal chart
+   ========================================================= */
+var DG = { i:-1 }, DG_DX = 64, DG_DY = 44, DG_X0 = 50, DG_Y0 = 34;
+function dgCenter(sub){ return [DG_X0 + LET.indexOf(sub.charAt(1)) * DG_DX, DG_Y0 + (Number(sub.charAt(0)) - 1) * DG_DY]; }
+function dgDiag(sub){ return Number(sub.charAt(0)) + LET.indexOf(sub.charAt(1)); }
+function cumThrough(i){ var s = 0; for(var j = 0; j <= i; j++) s += CAP[ORDER[j].charAt(1)]; return s; }
+(function dgBuild(){
+  var mk = function(id, col){ return '<marker id="' + id + '" viewBox="0 0 10 10" refX="7" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="' + col + '"/></marker>'; };
+  var svg = '<svg width="290" height="334" viewBox="0 0 290 334" aria-hidden="true"><defs>' + mk('dgm', '#C3CECC') + mk('dgm-d', '#8CC3CA') + mk('dgm-on', '#12727F') + '</defs>';
+  for(var k = 1; k <= 8; k++){
+    var cells = ORDER.filter(function(s){ return dgDiag(s) === k; });
+    var a = dgCenter(cells[0]), b = dgCenter(cells[cells.length - 1]);
+    svg += '<line class="dg-ar" id="dga' + k + '" x1="' + (a[0] + 0.55 * DG_DX).toFixed(1) + '" y1="' + (a[1] - 0.55 * DG_DY).toFixed(1) + '" x2="' + (b[0] - 0.6 * DG_DX).toFixed(1) + '" y2="' + (b[1] + 0.6 * DG_DY).toFixed(1) + '" marker-end="url(#dgm)"/>';
+  }
+  svg += '</svg>';
+  var btns = ORDER.map(function(s, i){
+    var c = dgCenter(s);
+    return '<button type="button" class="dg-c' + (i > 7 ? ' far' : '') + '" data-i="' + i + '" style="left:' + (c[0] - 23) + 'px;top:' + (c[1] - 15) + 'px" aria-label="' + s + ', number ' + (i + 1) + ' in the filling order">' + s + '</button>';
+  }).join('');
+  el('dg').innerHTML = svg + btns;
+  each(el('dg').querySelectorAll('.dg-c'), function(b){ b.addEventListener('click', function(){ DG.i = Number(b.dataset.i); dgRender(); }); });
+})();
+function dgRender(){
+  var i = DG.i, curK = i >= 0 ? dgDiag(ORDER[i]) : 0;
+  each(el('dg').querySelectorAll('.dg-c'), function(b){
+    var j = Number(b.dataset.i);
+    b.classList.toggle('done', j < i);
+    b.classList.toggle('on', j === i);
+  });
+  for(var k = 1; k <= 8; k++){
+    var ln = el('dga' + k), cells = ORDER.filter(function(s){ return dgDiag(s) === k; });
+    var allDone = ORDER.indexOf(cells[cells.length - 1]) <= i;
+    var cls = k === curK ? 'on' : (allDone ? 'done' : '');
+    ln.setAttribute('class', 'dg-ar' + (cls ? ' ' + cls : ''));
+    ln.setAttribute('marker-end', 'url(#' + (cls === 'on' ? 'dgm-on' : cls === 'done' ? 'dgm-d' : 'dgm') + ')');
+  }
+  var msg;
+  if(i < 0){
+    el('dg-now').innerHTML = '<div class="dg-big">·</div><div class="dg-sub">Ready</div>';
+    msg = 'Press <b>Next</b> to start at the top of the chart.';
+  } else {
+    var s = ORDER[i], l = s.charAt(1), cp = CAP[l], tot = cumThrough(i);
+    el('dg-now').innerHTML = '<div class="dg-big">' + s + '</div><div class="dg-sub">Number ' + (i + 1) + ' in the order · holds ' + cp + '</div>';
+    if(i <= 7){
+      var a = tot - cp + 1;
+      msg = s + ' holds ' + cp + ' electrons. It fills from ' + byZ(a).name.toLowerCase() + ' (' + a + ') to ' + byZ(tot).name.toLowerCase() + ' (' + tot + ').';
+      if(s === '4s') msg += ' Notice it comes before 3d: 4s is a little lower in energy.';
+      if(s === '3d') msg += ' These electrons go back into level 3. A step further for this class.';
+      if(s === '4p') msg += ' Krypton ends this sublevel. That’s as far as this page goes.';
+    } else msg = s + ' holds ' + cp + ' electrons. It’s past krypton (36), beyond what you’ll write in this class.';
+  }
+  el('dg-msg').innerHTML = msg;
+  el('dg-chips').innerHTML = ORDER.map(function(s, j){
+    return '<span class="dg-chip' + (j > 7 ? ' far' : '') + (j < i ? ' done' : '') + (j === i ? ' on' : '') + '">' + s + '</span>';
+  }).join('<span class="dg-arw">→</span>');
+  el('dg-count').textContent = (i + 1) + ' of ' + ORDER.length;
+  el('dg-back').disabled = i < 0;
+  el('dg-next').disabled = i >= ORDER.length - 1;
+  el('dg-all').disabled = i >= ORDER.length - 1;
+}
+el('dg-next').addEventListener('click', function(){ if(DG.i < ORDER.length - 1){ DG.i++; dgRender(); } });
+el('dg-back').addEventListener('click', function(){ if(DG.i >= 0){ DG.i--; dgRender(); } });
+el('dg-all').addEventListener('click', function(){ DG.i = ORDER.length - 1; dgRender(); });
+el('dg-reset').addEventListener('click', function(){ DG.i = -1; dgRender(); });
+
+/* =========================================================
+   5. fill it in (stepper)
+   ========================================================= */
+var FL = { z:16, k:0, timer:null };
+function flMsg(z, k){
+  var nm = lname(z);
+  if(k === 0) return 'Press <b>Play</b>, or add one electron at a time. ' + cap(nm) + ' has <b>' + pl(z, 'electron') + '</b> to place.';
+  var part = configOf(k), t = part[part.length - 1], cp = CAP[t.l], m;
+  if(k === 1) m = 'Electron 1 goes into <b>1s</b>, the lowest-energy sublevel.';
+  else if(t.e === 1){
+    if(t.sub === '4s') m = '3p is full, so electron 19 starts <b>4s</b>. 4s is a little lower in energy than 3d, so it comes first.';
+    else if(t.sub === '3d') m = '4s is full, so electron 21 goes into <b>3d</b>. That’s back in level 3, so level 3 now has more than 8.';
+    else m = ORDER[ORDER.indexOf(t.sub) - 1] + ' is full, so electron ' + k + ' starts <b>' + t.sub + '</b>' + (t.l === 's' ? ', the first sublevel of level ' + t.n + '.' : '.');
+  }
+  else if(t.e === cp) m = 'Electron ' + k + ' fills <b>' + t.sub + '</b>. It has all ' + cp + ' it can hold.';
+  else m = 'Electron ' + k + ' joins <b>' + t.sub + '</b>, which has room for ' + (cp - t.e) + ' more.';
+  if(k === z) m += ' <b>Done: ' + nm + ' is ' + cfgHTML(part) + '.</b> The superscripts add up to ' + z + ', and the last sublevel is ' + t.sub + '.';
+  return m;
+}
+function flRender(isNew){
+  var z = FL.z, full = configOf(z), part = configOf(FL.k), sh = shellsOf(part), fsh = shellsOf(full);
+  var lt = part.length ? part[part.length - 1] : null;
+  var nt = FL.k < z ? configOf(FL.k + 1).pop() : null;
+  var act = isNew ? lt : nt;
+  el('fl-fig').innerHTML = bohrSVG({
+    shells:sh, rings:fsh.length, box:4, nucText:byZ(z).sym, labels:true, dashEmpty:true,
+    active:act ? act.n - 1 : -1, newAt:isNew && lt ? [lt.n - 1, sh[lt.n - 1] - 1] : null,
+    valence:FL.k === z && blockOf(z) !== 'd',
+    label:'Bohr diagram of ' + lname(z) + ' with ' + pl(FL.k, 'electron') + ' placed so far' + (FL.k ? ': ' + levelsWords(sh) : '') + '.'
+  });
+  el('fl-subs').innerHTML = full.map(function(t, i){
+    var have = part[i] ? part[i].e : 0, cp = CAP[t.l];
+    var newIdx = isNew && lt && lt.sub === t.sub ? have - 1 : -1;
+    return '<div class="sl b-' + t.l + (act && act.sub === t.sub ? ' on' : '') + '"><span class="nm">' + t.sub + '</span>' + slotsHTML(cp, have, newIdx) + '<span class="ct">' + have + ' of ' + cp + '</span></div>';
+  }).join('');
+  el('fl-lv').innerHTML = '<span class="h">Bohr levels so far</span>' + fsh.map(function(x, i){ return 'Level ' + (i + 1) + ': <b>' + (sh[i] || 0) + '</b>'; }).join(' · ');
+  el('fl-cfg').innerHTML = '<small>Configuration so far</small>' + (FL.k ? cfgHTML(part) : '–');
+  el('fl-msg').innerHTML = flMsg(z, FL.k);
+  el('fl-count').textContent = FL.k + ' of ' + z + ' electrons';
+  el('fl-step').disabled = FL.k >= z;
+  el('fl-all').disabled = FL.k >= z;
+  el('fl-play').textContent = FL.timer ? 'Pause' : (FL.k >= z ? 'Replay' : 'Play');
+}
+function flStop(){ if(FL.timer){ clearInterval(FL.timer); FL.timer = null; } }
+function flSet(z){ flStop(); FL.z = z; FL.k = 0; el('fl-sel').value = z; flRender(false); }
+elOptions(el('fl-sel'), FL.z);
+el('fl-play').addEventListener('click', function(){
+  if(FL.timer){ flStop(); flRender(false); return; }
+  if(FL.k >= FL.z) FL.k = 0;
+  FL.timer = setInterval(function(){
+    FL.k++;
+    if(FL.k >= FL.z) flStop();
+    flRender(true);
+  }, 520);
+  flRender(false);
+});
+el('fl-step').addEventListener('click', function(){ flStop(); if(FL.k < FL.z){ FL.k++; flRender(true); } });
+el('fl-all').addEventListener('click', function(){ flStop(); FL.k = FL.z; flRender(false); });
+el('fl-reset').addEventListener('click', function(){ flStop(); FL.k = 0; flRender(false); });
+el('fl-sel').addEventListener('change', function(){ flSet(Number(this.value)); });
+el('fl-prev').addEventListener('click', function(){ flSet(stepZ(FL.z, -1)); });
+el('fl-next').addEventListener('click', function(){ flSet(stepZ(FL.z, 1)); });
+
+/* =========================================================
+   6. block periodic table
+   ========================================================= */
+var BT = { z:16 };
+(function btBuild(){
+  var host = el('bt'), cells = '';
+  for(var g = 1; g <= 18; g++) cells += '<span class="ph" style="grid-row:1;grid-column:' + (g + 1) + '" aria-hidden="true">' + g + '</span>';
+  for(var p = 1; p <= 7; p++) cells += '<span class="ph pr" style="grid-row:' + (p + 1) + ';grid-column:1" aria-hidden="true">' + p + '</span>';
+  ELEMENTS.forEach(function(e){
+    var pos = ptPos(e.z), b = blockOf(e.z), lab = e.z <= MAXZ ? lastTerm(e.z).sub : '';
+    cells += '<button type="button" class="el b-' + b + '" data-z="' + e.z + '" style="grid-row:' + (pos[0] + 1) + ';grid-column:' + (pos[1] + 1) + '" aria-label="' + e.name + ', element ' + e.z + ', ' + b + '-block' + (lab ? ', last sublevel ' + lab : '') + '">' +
+      '<span class="z">' + e.z + '</span><span class="s">' + e.sym + '</span><span class="m">' + lab + '</span></button>';
+  });
+  cells += '<div class="gap" style="grid-row:7;grid-column:4">57–71</div><div class="gap" style="grid-row:8;grid-column:4">89–103</div>';
+  host.innerHTML = cells;
+  each(host.querySelectorAll('.el'), function(b){ b.addEventListener('click', function(){ btSelect(Number(b.dataset.z)); }); });
+})();
+function rangeText(a, b){
+  if(a === b) return byZ(a).sym;
+  return byZ(a).sym + (b - a === 1 ? ', ' : ' to ') + byZ(b).sym;
+}
+function whereMsg(z){
+  var T = lastTerm(z), b = blockOf(z), P = periodOf(z), nm = cap(lname(z));
+  if(z === 2) return 'Helium sits in group 18, but its electrons are in 1s, so it belongs to the s-block. Its last sublevel is <b>1s</b>.';
+  if(b === 'd') return nm + ' is in the <b>d-block</b> in row ' + P + '. The d-block runs one level behind the row, so its last sublevel is <b>' + T.sub + '</b>.';
+  return nm + ' is in the <b>' + b + '-block</b> in row ' + P + ', so its last sublevel is <b>' + T.sub + '</b>. That matches the label on its box on your Chem Ref.';
+}
+function btSelect(z){
+  BT.z = z;
+  var cov = covered(z), e = byZ(z), html;
+  each(el('bt').querySelectorAll('.el'), function(t){
+    var tz = Number(t.dataset.z);
+    t.classList.toggle('on', tz === z);
+    t.classList.toggle('path', cov && tz < z);
+    t.classList.toggle('after', cov && tz > z);
+  });
+  if(cov){
+    var c = configOf(z), start = 1, segs = c.map(function(t){
+      var a = start, b = start + t.e - 1;
+      start = b + 1;
+      return '<span class="seg b-' + t.l + '"><b>' + t.sub + '<sup>' + t.e + '</sup></b> ' + rangeText(a, b) + '</span>';
+    });
+    html = '<div class="bt-cfg">' + c.map(function(t){ return termHTML(t, 'k-' + t.l); }).join(' ') + '</div>' +
+      '<p><b>' + e.name + ' (' + e.sym + '), element ' + z + '.</b> Read across the table from hydrogen to ' + lname(z) + '. Each stretch you pass through is one sublevel:</p>' +
+      '<div class="bt-path">' + segs.join('<span class="arw">→</span>') + '</div><p>' + whereMsg(z) + '</p>';
+  } else if(SKIP[z]){
+    html = '<p><b>' + e.name + ' (' + e.sym + '), element ' + z + ',</b> is in the d-block. This page doesn’t write out chromium or copper, so pick a different element.</p>';
+  } else {
+    html = '<p><b>' + e.name + ' (' + e.sym + '), element ' + z + ',</b> is in the ' + blockOf(z) + '-block, period ' + periodOf(z) + '. This page writes configurations only up to krypton (36), so pick an element in the first four rows.</p>';
+  }
+  el('bt-detail').innerHTML = html;
+}
+tabs(el('bt-tabs'), function(b){ el('bt').classList.toggle('m-sym', b.dataset.m === 'sym'); });
+
+/* =========================================================
+   7. back to Bohr
+   ========================================================= */
+var CN = { z:16 };
+function cnRender(){
+  var z = CN.z, c = configOf(z), sh = shellsOf(c), L = topLevel(c), e = byZ(z), db = blockOf(z) === 'd', ot = outerTerms(c), V = valenceOf(z), rows = '';
+  el('cn-sel').value = z;
+  el('cn-fig').innerHTML = bohrSVG({ shells:sh, nucText:e.sym, valence:!db, labels:true, box:4, label:'Bohr diagram of ' + lname(z) + ': ' + levelsWords(sh) + '.' }) + (db ? '' : keyHTML());
+  for(var n = 1; n <= L; n++){
+    var ts = c.filter(function(t){ return t.n === n; });
+    rows += '<div class="cn-r' + (n === L && !db ? ' val' : '') + '"><span>Level ' + n + '</span><span class="c">' + ts.map(function(t){ return termHTML(t); }).join(' ') + '</span><span class="k">' + sumExpr(ts) + '</span></div>';
+  }
+  var facts = '<p><b>Highest level: ' + L + '.</b> ' + cap(lname(z)) + ' is in period ' + L + ', and its Bohr diagram has ' + pl(L, 'occupied level') + '.</p>';
+  if(!db) facts += '<p><b>Valence electrons: ' + V + '.</b> ' + (ot.length > 1 ? 'Level ' + L + ' holds ' + ot.map(function(t){ return t.sub + '<sup>' + t.e + '</sup>'; }).join(' and ') + ': ' + sumExpr(ot) + '.' : 'Level ' + L + ' holds only ' + ot[0].sub + '<sup>' + ot[0].e + '</sup>.') + '</p>';
+  else facts += '<p><b>Outer level: ' + pl(V, 'electron') + '.</b> Level 4 holds only 4s<sup>2</sup>. The 3d electrons belong to level 3, an inner level. (A step further.)</p>';
+  el('cn-side').innerHTML = '<div class="cn-cfg">' + c.map(function(t){ return termHTML(t, t.n === L && !db ? 'out' : ''); }).join(' ') + '</div>' + rows + facts;
+}
+elOptions(el('cn-sel'), CN.z);
+el('cn-sel').addEventListener('change', function(){ CN.z = Number(this.value); cnRender(); });
+el('cn-prev').addEventListener('click', function(){ CN.z = stepZ(CN.z, -1); cnRender(); });
+el('cn-next').addEventListener('click', function(){ CN.z = stepZ(CN.z, 1); cnRender(); });
+
+/* =========================================================
+   8. configuration checker (shared feedback)
+   ========================================================= */
+function issuesHTML(iss){
+  if(iss.length === 1) return iss[0].html;
+  return '<ul>' + iss.slice(0, 3).map(function(x){ return '<li>' + x.html + '</li>'; }).join('') + '</ul>';
+}
+function readAs(r){ return '<span class="read-as">I read your answer as <span class="mono">' + cfgHTML(r.terms) + '</span>.</span>'; }
+/* -> { kind:'good'|'bad'|'hint', html } ; hints never count against a score */
+function cfgFeedback(z, r){
+  var C = configOf(z), T = C[C.length - 1];
+  switch(r.code){
+    case 'blank':     return { kind:'hint', html:'Type a configuration first.' };
+    case 'shorthand': return { kind:'hint', html:'Write out every sublevel, starting from 1s, without brackets or parentheses.' };
+    case 'nolevel':   return { kind:'hint', html:'Each sublevel needs its level number in front of the letter, like 2p or 3s. Check “' + esc(r.at) + '”.' };
+    case 'noletter':  return { kind:'hint', html:'After each level number comes a sublevel letter: s, p, d or f. Check “' + esc(r.at) + '”.' };
+    case 'nocount':   return { kind:'hint', html:'Put the number of electrons right after <b>' + r.sub + '</b>, as a plain number or after a ^.' };
+    case 'bigcount':  return { kind:'hint', html:'No sublevel holds more than 14 electrons, so “' + esc(r.ch) + '” can’t be one count. Put a space between sublevels.' };
+    case 'bad':       return { kind:'hint', html:/[a-z]/.test(r.ch) ? 'Only the letters s, p, d and f belong in a configuration. I can’t use “' + esc(r.ch) + '”.' : 'I can’t read “' + esc(r.ch) + '”. Use level numbers, the letters s, p, d and f, and electron counts.' };
+    case 'hint':      return { kind:'hint', html:'<b>Almost.</b> ' + issuesHTML(r.issues) + readAs(r) };
+    case 'wrong':     return { kind:'bad', html:'<b>Not yet.</b> ' + issuesHTML(r.issues) + readAs(r) };
+  }
+  return { kind:'good', html:'<b>Correct: ' + cfgHTML(C) + '.</b> The superscripts add up to ' + z + ', and the last sublevel is ' + T.sub + '.' };
+}
+function preview(inp, out){
+  var P = parseConfig(inp.value);
+  out.innerHTML = P.code === 'ok' && P.terms.length ? 'Reads as <span class="mono">' + cfgHTML(P.terms) + '</span>' : '';
+}
+elOptions(el('ck-sel'), 17);
+function ckCheck(){ var f = cfgFeedback(Number(el('ck-sel').value), judgeConfig(Number(el('ck-sel').value), el('ck-in').value)); setFb(el('ck-fb'), f.kind, f.html); }
+el('ck-go').addEventListener('click', ckCheck);
+el('ck-in').addEventListener('keydown', function(e){ if(e.key === 'Enter') ckCheck(); });
+el('ck-in').addEventListener('input', function(){ preview(el('ck-in'), el('ck-prev')); });
+el('ck-show').addEventListener('click', function(){
+  var z = Number(el('ck-sel').value), C = configOf(z);
+  setFb(el('ck-fb'), 'hint', '<b>' + cap(nameSym(z)) + ': ' + cfgHTML(C) + '.</b> Check: ' + sumExpr(C) + '.');
+});
+el('ck-sel').addEventListener('change', function(){ hideFb(el('ck-fb')); });
+el('ck-rand').addEventListener('click', function(){
+  var z = Number(el('ck-sel').value), nz;
+  do { nz = pick(Math.random() < 0.8 ? SPZ : DBZ); } while(nz === z);
+  el('ck-sel').value = nz; el('ck-in').value = ''; el('ck-prev').innerHTML = ''; hideFb(el('ck-fb'));
+});
+
+/* =========================================================
+   9. practice
+   ========================================================= */
+function buildPT(host){
+  var cells = '';
+  for(var g = 1; g <= 18; g++) cells += '<span class="ph" style="grid-row:1;grid-column:' + (g + 1) + '" aria-hidden="true">' + g + '</span>';
+  for(var p = 1; p <= 7; p++) cells += '<span class="ph pr" style="grid-row:' + (p + 1) + ';grid-column:1" aria-hidden="true">' + p + '</span>';
+  ELEMENTS.forEach(function(e){
+    var pos = ptPos(e.z);
+    cells += '<button type="button" class="el' + (e.br ? ' rad' : '') + '" data-s="' + e.sym + '" style="grid-row:' + (pos[0] + 1) + ';grid-column:' + (pos[1] + 1) + '" aria-label="' + e.name + ', atomic number ' + e.z + ', atomic mass ' + e.ms + '">' +
+      '<span class="z">' + e.z + '</span><span class="s">' + e.sym + '</span><span class="m">' + e.ms + '</span></button>';
+  });
+  cells += '<div class="gap" style="grid-row:7;grid-column:4">57–71</div><div class="gap" style="grid-row:8;grid-column:4">89–103</div>';
+  host.innerHTML = '<p class="smallprint" style="margin:0 0 4px">Group numbers run across the top, period numbers down the side. It scrolls sideways on a phone.</p>' +
+    '<div class="pt-scroll"><div class="pt">' + cells + '</div></div>' +
+    '<div class="pt-detail" aria-live="polite"><p class="smallprint" style="margin:0">Click an element for its atomic number and atomic mass.</p></div>';
+  var detail = host.querySelector('.pt-detail');
+  each(host.querySelectorAll('.el'), function(b){
+    b.addEventListener('click', function(){
+      var e = EL[b.dataset.s];
+      each(host.querySelectorAll('.el'), function(o){ o.classList.toggle('on', o === b); });
+      detail.innerHTML = '<div class="tile" aria-hidden="true"><span class="tz">' + e.z + '</span><span class="ts">' + e.sym + '</span><span class="tn">' + e.name + '</span><span class="tm">' + e.ms + '</span></div>' +
+        '<div class="pt-facts"><p><b>' + e.name + ', ' + e.sym + '</b></p><p>Atomic number <b>' + e.z + '</b> · average atomic mass <b>' + e.ms + '</b></p></div>';
+    });
+  });
+}
+var pScore = Score(el('p-score'));
+var pKind = 'write', P = null;
+function pNew(){
+  var kind = pKind === 'mix' ? pick(KINDS) : pKind;
+  P = makeProblem(kind, P ? P.z : null);
+  P.scored = false; P.done = false;
+  var z = P.z, c = configOf(z), prob, tip, showCfg = kind === 'name' || (kind === 'vl' && P.from === 'cfg');
+  el('p-f-cfg').hidden = kind !== 'write';
+  el('p-f-name').hidden = kind !== 'name';
+  el('p-f-vl').hidden = kind !== 'vl';
+  el('p-f-last').hidden = kind !== 'last';
+  el('p-cfg').hidden = !showCfg;
+  el('p-cfg').innerHTML = showCfg ? cfgHTML(c) : '';
+  el('p-tag').innerHTML = P.db ? '<span class="badge">A step further · d-block</span>' : '';
+  if(kind === 'write'){
+    prob = 'Write the electron configuration for <b>' + nameSym(z) + '</b>.';
+    tip = 'For each sublevel, type the level, the letter and the number of electrons. <kbd>2p6</kbd>, <kbd>2p^6</kbd> and <kbd>2p⁶</kbd> all work.';
+    el('p-in').value = ''; el('p-prev').innerHTML = '';
+  } else if(kind === 'name'){
+    prob = 'Which element has this electron configuration?';
+    tip = 'Type the name or the symbol. Either one works.';
+    el('p-name').value = '';
+  } else if(kind === 'vl'){
+    prob = P.from === 'cfg' ? 'An atom has this configuration. What is its highest occupied energy level, and how many valence electrons does it have?'
+      : 'For a <b>' + nameSym(z) + '</b> atom, what is the highest occupied energy level, and how many valence electrons does it have?';
+    tip = P.from === 'cfg' ? 'The level is the biggest level number. Valence electrons are all the electrons in that level.' : 'Write the configuration first if it helps.';
+    el('p-lv').value = ''; el('p-va').value = '';
+  } else {
+    prob = 'Which sublevel does the last electron of <b>' + nameSym(z) + '</b> go into?';
+    tip = 'Type the level number and the letter. It’s the label in the element’s box on your Chem Ref, so you can check yourself there.';
+    el('p-last').value = '';
+  }
+  el('p-prob').innerHTML = prob;
+  el('p-tip').innerHTML = tip;
+  hideFb(el('p-fb'));
+}
+
+/* ---- feedback text ---- */
+function nameMsg(z, r){
+  var c = configOf(z), T = c[c.length - 1], G = byZ(r.g).name;
+  if(r.why === 'samegroup'){
+    var gt = lastTerm(r.g);
+    return '<b>Close.</b> ' + G + ' also ends in ' + T.l + '<sup>' + T.e + '</sup>, but in <b>' + gt.sub + '</b>. This configuration ends in <b>' + T.sub + '</b>, so look ' + (gt.n < T.n ? 'down' : 'up') + ' the column.';
+  }
+  if(r.why === 'lastsup') return G + ' has ' + pl(r.g, 'electron') + ', which is only the last superscript. Add up <b>all</b> the superscripts to get the atomic number.';
+  if(r.why === 'level') return G + ' is element ' + r.g + ', the same as the highest level number. The atomic number is the sum of all the superscripts.';
+  if(r.why === 'miscount') return G + ' has ' + pl(r.g, 'electron') + '. You’re close: add the superscripts again carefully.';
+  return G + ' has ' + pl(r.g, 'electron') + '. Add up all the superscripts: the total is the atomic number.';
+}
+function vlExplain(z){
+  var c = configOf(z), L = topLevel(c), ot = outerTerms(c);
+  return 'The biggest level number is ' + L + '. Level ' + L + ' holds ' + listJoin(ot.map(function(t){ return t.sub + '<sup>' + t.e + '</sup>'; })) + (ot.length > 1 ? ': ' + sumExpr(ot) : '') + ', so ' + pl(valenceOf(z), 'valence electron') + '.';
+}
+function vlMsg(z, r){
+  var c = configOf(z), L = topLevel(c), V = valenceOf(z), ot = outerTerms(c), parts = [];
+  if(!r.okL && !r.okV && r.L === V && r.V === L) return '<b>Those look swapped.</b> The level is the biggest level number. Valence electrons are the electrons in that level.';
+  if(!r.okL){
+    if(r.L === c.length) parts.push('For the level, you counted the sublevels. The highest level is the biggest <b>level number</b>, the big number in front of a letter.');
+    else if(r.L === z) parts.push('For the level, ' + z + ' is the number of electrons. The highest level is the biggest level number in front of a letter.');
+    else parts.push('Check the level. It’s the biggest level number, the big number in front of a letter' + (P && P.from === 'el' ? ', and it matches the element’s period' : '') + '.');
+  } else parts.push('The level is right.');
+  if(!r.okV){
+    var sC = ot[0].e, pC = ot.length > 1 ? ot[1].e : 0;
+    if(r.V === z) parts.push('For valence electrons, ' + z + ' is every electron in the atom. Count only the ones in the highest level.');
+    else if(pC && sC !== pC && r.V === pC) parts.push('You counted only the ' + ot[1].sub + ' electrons. The ' + ot[0].sub + ' electrons are in the same level, so add them too.');
+    else if(pC && sC !== pC && r.V === sC) parts.push('You counted only the ' + ot[0].sub + ' electrons. The ' + ot[1].sub + ' electrons are in the same level, so add them too.');
+    else parts.push('For valence electrons, add the superscripts of every sublevel in the highest level.');
+  } else parts.push('The valence electrons are right.');
+  return parts.join(' ');
+}
+function lastExplain(z){
+  var T = lastTerm(z), b = blockOf(z);
+  return cap(lname(z)) + ' is in the ' + b + '-block in row ' + periodOf(z) + ', and its configuration ends in ' + T.sub + '<sup>' + T.e + '</sup>.';
+}
+function lastMsg(z, r){
+  var T = lastTerm(z), P0 = periodOf(z), nm = cap(lname(z)), b = blockOf(z);
+  switch(r.why){
+    case 'nosub':  return 'There’s no ' + r.sub + ' sublevel. Level ' + r.n + ' has only ' + subsOfLevel(r.n) + '.';
+    case 'dlag':   return '<b>Close: the letter is right.</b> But the d-block runs one level behind the row. ' + nm + ' is in row ' + P0 + ', so its d sublevel isn’t ' + r.sub + '.';
+    case 'level':  return '<b>Right letter, wrong level.</b> ' + nm + ' is in row ' + P0 + '. In the s- and p-blocks, the level number matches the row.';
+    case 'sfull':  return r.sub + ' is already full by calcium. ' + nm + ' is in the d-block, so its last electron goes into a d sublevel.';
+    case 'pnot':   return nm + ' is in the d-block, between the s- and p-blocks. ' + r.sub + ' doesn’t start until the d-block is done, at gallium.';
+    case 'dfull':  return nm + ' is past the d-block: 3d is already full by zinc. ' + nm + ' is in the p-block.';
+    case 'notyet': return nm + ' doesn’t reach any d sublevel. The first d electron belongs to scandium (21), after 4s is full.';
+  }
+  return nm + ' is in the ' + b + '-block, so its last electron goes into ' + art(b) + ' ' + b + ' sublevel.';
+}
+
+function pCheck(){
+  if(!P || P.done) return;
+  var fb = el('p-fb'), z = P.z, e = byZ(z), c = configOf(z), r, ok, html;
+  if(P.kind === 'write'){
+    r = judgeConfig(z, el('p-in').value);
+    var f = cfgFeedback(z, r);
+    if(f.kind === 'hint'){ setFb(fb, 'hint', f.html); return; }
+    ok = r.code === 'ok'; html = f.html;
+  } else if(P.kind === 'name'){
+    r = judgeName(z, el('p-name').value);
+    if(r.code === 'blank'){ setFb(fb, 'hint', 'Type the element’s name or symbol first.'); return; }
+    if(r.code === 'number'){ setFb(fb, 'hint', r.val === z ? '<b>That’s the right atomic number.</b> Now type the element’s name or symbol.' : 'Type the element’s name or symbol, not a number.'); return; }
+    if(r.code === 'unknown'){ setFb(fb, 'hint', 'I don’t recognize that element. Check the spelling, or type its symbol.'); return; }
+    ok = r.ok;
+    html = ok ? '<b>Correct: ' + e.name + ', ' + e.sym + '.</b> The superscripts add up to ' + z + ': ' + sumExpr(c) + '.' + (r.spell ? ' (Spelling: ' + lname(z) + '.)' : '') : nameMsg(z, r);
+  } else if(P.kind === 'vl'){
+    r = judgeVL(z, el('p-lv').value, el('p-va').value);
+    if(r.code === 'blank'){ setFb(fb, 'hint', 'Fill in both boxes: the highest level and the valence electrons.'); return; }
+    if(r.code === 'unreadable'){ setFb(fb, 'hint', 'Type a whole number in each box.'); return; }
+    ok = r.ok;
+    html = ok ? '<b>Correct: level ' + topLevel(c) + ' and ' + pl(valenceOf(z), 'valence electron') + '.</b> ' + vlExplain(z) : vlMsg(z, r);
+  } else {
+    r = judgeLast(z, el('p-last').value);
+    if(r.code === 'blank'){ setFb(fb, 'hint', 'Type a sublevel first: a level number and a letter.'); return; }
+    if(r.code === 'unreadable'){ setFb(fb, 'hint', 'Type just one sublevel: a level number and a letter, with no spaces needed.'); return; }
+    if(r.code === 'count'){ setFb(fb, 'hint', '<b>Right sublevel,</b> but that’s not how many electrons it has. Type just the sublevel, like the labels on your Chem Ref.'); return; }
+    ok = r.ok;
+    html = ok ? '<b>Correct: ' + lastTerm(z).sub + '.</b> ' + lastExplain(z) : lastMsg(z, r);
+  }
+  if(!P.scored){ P.scored = true; pScore.add(ok); }
+  if(ok) P.done = true;
+  setFb(fb, ok ? 'good' : 'bad', html);
+}
+function pShow(){
+  if(!P) return;
+  if(!P.scored){ P.scored = true; pScore.add(false); }
+  P.done = true;
+  var z = P.z, e = byZ(z), c = configOf(z), html;
+  if(P.kind === 'write'){ el('p-in').value = cfgText(c); el('p-prev').innerHTML = ''; html = '<b>Answer: ' + cfgHTML(c) + '.</b> Fill in order until all ' + z + ' electrons are placed: ' + sumExpr(c) + '.'; }
+  else if(P.kind === 'name'){ el('p-name').value = e.name; html = '<b>Answer: ' + e.name + ', ' + e.sym + '.</b> ' + sumExpr(c) + ', so the atomic number is ' + z + '.'; }
+  else if(P.kind === 'vl'){ el('p-lv').value = topLevel(c); el('p-va').value = valenceOf(z); html = '<b>Answer: level ' + topLevel(c) + ' and ' + pl(valenceOf(z), 'valence electron') + '.</b> ' + vlExplain(z); }
+  else { el('p-last').value = lastTerm(z).sub; html = '<b>Answer: ' + lastTerm(z).sub + '.</b> ' + lastExplain(z); }
+  setFb(el('p-fb'), 'hint', html);
+}
+el('p-check').addEventListener('click', pCheck);
+el('p-show').addEventListener('click', pShow);
+el('p-new').addEventListener('click', pNew);
+['p-in', 'p-name', 'p-lv', 'p-va', 'p-last'].forEach(function(id){
+  el(id).addEventListener('keydown', function(e){ if(e.key === 'Enter') pCheck(); });
+});
+el('p-in').addEventListener('input', function(){ preview(el('p-in'), el('p-prev')); });
+tabs(el('p-tabs'), function(b){ pKind = b.dataset.k; P = null; pNew(); });
+el('p-ptbtn').addEventListener('click', function(){
+  var host = el('p-pt'), open = host.hidden;
+  if(open && !host.dataset.built){ buildPT(host); host.dataset.built = '1'; }
+  host.hidden = !open;
+  this.setAttribute('aria-expanded', String(open));
+  this.textContent = open ? 'Hide periodic table' : 'Periodic table';
+});
+
+/* =========================================================
+   10. quiz
+   ========================================================= */
+function cf(s){ return '<span class="c">' + s.replace(/(\d[spdf])(\d{1,2})/g, '$1<sup>$2</sup>') + '</span>'; }
+var QUIZ = [
+  { stem:'How many electrons can one p sublevel hold?',
+    opts:['2','6','8','10'],
+    ans:1,
+    why:'An s sublevel holds 2, a p holds 6, a d holds 10 and an f holds 14. 8 is all of level 2 together: 2 in 2s plus 6 in 2p.' },
+  { stem:'Which of these sublevels does not exist?',
+    opts:[cf('2p'), cf('3d'), cf('1p'), cf('4s')],
+    ans:2,
+    why:'Level 1 is small. It has only one sublevel, 1s. The p sublevels start in level 2 and the d sublevels start in level 3, so 2p, 3d and 4s are all real.' },
+  { stem:'In the piece ' + cf('3p4') + ', what does the 4 tell you?',
+    opts:['There are 4 electrons in the 3p sublevel','The atom has 4 energy levels','3p is the fourth sublevel to fill','Multiply by 3: there are 12 electrons in 3p'],
+    ans:0,
+    why:'The superscript counts the electrons in that sublevel. The 3 is the level and the p is the sublevel. It’s a count, not a power, so you never multiply.' },
+  { stem:'Sodium has 11 electrons. Which is its electron configuration?',
+    opts:[cf('1s2 2s2 2p7'), cf('1s2 2s2 3s2 3p5'), cf('1s2 2p6 3s2 3p1'), cf('1s2 2s2 2p6 3s1')],
+    ans:3,
+    why:'Fill in order: 1s takes 2, 2s takes 2, 2p takes 6, and the last electron starts 3s. All four choices add up to 11, but 2p<sup>7</sup> overfills 2p, the second choice skips 2p, and the third skips 2s.' },
+  { stem:'Argon’s configuration ends in ' + cf('3p6') + '. In potassium, where does the next electron go?',
+    opts:[cf('3d'), cf('4s'), cf('4p'), cf('3f')],
+    ans:1,
+    why:'4s is a little lower in energy than 3d, so it fills first. 3d waits until 4s is full, and 4p comes after 3d. There is no 3f: level 3 has only s, p and d.' },
+  { stem:'Which element has the configuration ' + cf('1s2 2s2 2p6 3s2 3p3') + '?',
+    opts:['Nitrogen','Arsenic','Phosphorus','Sulfur'],
+    ans:2,
+    why:'Add the superscripts: 2 + 2 + 6 + 2 + 3 = 15, and element 15 is phosphorus. Nitrogen and arsenic also end in p<sup>3</sup>, but in 2p and 4p. Sulfur has one more electron and ends in 3p<sup>4</sup>.' },
+  { stem:'Chlorine is ' + cf('1s2 2s2 2p6 3s2 3p5') + '. How many valence electrons does it have?',
+    opts:['7','5','17','3'],
+    ans:0,
+    why:'Valence electrons are all the electrons in the highest level, level 3: 3s<sup>2</sup> and 3p<sup>5</sup>, so 2 + 5 = 7. 5 counts only 3p, 17 counts every electron, and 3 is the level number.' },
+  { stem:'Calcium is ' + cf('1s2 2s2 2p6 3s2 3p6 4s2') + '. What does the highest level number, 4, tell you?',
+    opts:['Calcium has 4 valence electrons','Calcium has electrons in 4 sublevels','Calcium has 4 electrons in its last sublevel','Calcium is in period 4, and its Bohr diagram has 4 occupied levels'],
+    ans:3,
+    why:'The highest level number is the number of occupied levels, and that’s also the period. Calcium’s valence electrons are the 2 in 4s. It has electrons in 6 sublevels, and its last sublevel, 4s, holds 2.' },
+  { stem:'On your Chem Ref, bromine’s box is labeled ' + cf('4p') + '. What does that tell you?',
+    opts:['Bromine has exactly 4 p electrons','Bromine’s last electron goes into the 4p sublevel','Bromine’s 4p sublevel is full','Bromine is in the d-block'],
+    ans:1,
+    why:'The label names the last sublevel being filled. Bromine is 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>6</sup> 4s<sup>2</sup> 3d<sup>10</sup> 4p<sup>5</sup>, so it ends in 4p with 5 of the 6 spots used. It’s in group 17, the p-block.' },
+  { stem:'A step further: iron has 26 electrons. Which configuration is right?',
+    opts:[cf('1s2 2s2 2p6 3s2 3p6 3d8'), cf('1s2 2s2 2p6 3s2 3p6 4s2 4p6'), cf('1s2 2s2 2p6 3s2 3p6 4s2 3d6'), cf('1s2 2s2 2p6 3s2 3p6 4s2 4d6')],
+    ans:2,
+    why:'After 3p (18 electrons), 4s takes 2 and 3d takes the last 6. The first choice skips 4s. The second is wrong because 4p doesn’t start until 3d is full, and 4d belongs to row 5.' }
+];
+(function buildQuiz(){
+  var host = el('quiz'), html = '';
+  QUIZ.forEach(function(q, qi){
+    html += '<div class="q"><p class="stem">' + (qi + 1) + '. ' + q.stem + '</p><div class="opts" id="q' + qi + '">';
+    q.opts.forEach(function(o, oi){ html += '<button type="button" class="opt" data-q="' + qi + '" data-o="' + oi + '">' + o + '</button>'; });
+    html += '</div><div class="fb" id="qfb' + qi + '" aria-live="polite"></div></div>';
+  });
+  host.innerHTML = html;
+  each(host.querySelectorAll('.opt'), function(b){
+    b.addEventListener('click', function(){
+      var qi = Number(b.dataset.q), oi = Number(b.dataset.o), q = QUIZ[qi];
+      each(el('q' + qi).querySelectorAll('.opt'), function(other, i){
+        other.disabled = true;
+        if(i === q.ans) other.classList.add('reveal');
+      });
+      b.classList.add(oi === q.ans ? 'picked-yes' : 'picked-no');
+      setFb(el('qfb' + qi), oi === q.ans ? 'good' : 'bad', '<b>' + (oi === q.ans ? 'Yes.' : 'Not this one.') + '</b> ' + q.why);
+    });
+  });
+})();
+
+/* boot */
+lxRender(2);
+rdRender(-1);
+dgRender();
+flRender(false);
+btSelect(BT.z);
+cnRender();
+pNew();
+</script>
+</body>
+</html>
