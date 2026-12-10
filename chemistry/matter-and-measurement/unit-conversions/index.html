@@ -37,7 +37,7 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(42px,7.4vw,74px);l
 h1 em{font-style:italic;color:var(--water-dk)}
 .lede{font-size:clamp(18px,2.3vw,21px);max-width:47ch;color:var(--ink2);margin:20px 0 0}
 
-/* hero signature: one speed written four ways */
+/* hero signature: one jug of water written four ways */
 .sig-readout{margin:38px 0 0;padding:24px 26px;background:var(--card);border:1px solid var(--line);border-radius:4px}
 .sig-calc{font-family:var(--mono);font-size:13px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
 .sig-grid{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:28px;align-items:center}
@@ -145,6 +145,10 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
 .prob{font-size:17.5px;line-height:1.55;margin:4px 0 0}
 .prob b{font-weight:600}
 .prob .given-eq{display:block;font-family:var(--mono);font-size:14.5px;color:var(--water-dk);margin-top:4px}
+.route{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 6px;margin:18px 0 6px;font-family:var(--mono)}
+.route .stop{background:#fff;border:1px solid var(--line);border-radius:3px;padding:0 12px;height:36px;line-height:34px;font-weight:600;font-size:16px}
+.route .link{display:inline-flex;flex-direction:column-reverse;align-items:center;font-size:11px;line-height:1.2;color:var(--mute);padding:0 2px}
+.route .link b{display:block;height:36px;line-height:36px;font-size:22px;font-weight:500;color:var(--water-dk)}
 .scaf{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
 .scaf-lab{font-family:var(--mono);font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--water-dk)}
 ::placeholder{font-family:var(--body);font-style:italic;font-size:14px;color:#7F8D8B;opacity:1}
@@ -257,7 +261,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
 <nav class="bar">
   <div class="bar-in">
     <span class="bar-title">Unit Conversions</span>
-    <span class="bar-sub">Metric prefixes · factor-label method · rates</span>
+    <span class="bar-sub">Metric prefixes · factor-label method · long chains</span>
   </div>
 </nav>
 
@@ -266,20 +270,20 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
 <header class="hero">
   <div class="eyebrow">Unit 1 · Unit conversions</div>
   <h1>Change the units, not the <em>amount</em>.</h1>
-  <p class="lede">A car going 60.0 miles per hour is also going 26.8 meters per second. Same speed, different units. Every conversion on this page works the same way: multiply by a fraction that equals 1, and let the units cancel.</p>
+  <p class="lede">A gallon jug of water holds 3.79 liters and weighs 8.34 pounds. Same water, different units. Every conversion on this page works the same way: multiply by a fraction that equals 1, and let the units cancel.</p>
 
   <div class="sig-readout">
     <div class="sig-grid">
       <div>
-        <div class="sig-calc">One speed, four ways to write it</div>
+        <div class="sig-calc">One jug of water, four ways to write it</div>
         <div class="sig-rows">
           <div class="sig-r head"><span>Number</span><span>Unit</span></div>
-          <div class="sig-r"><span>60.0</span><span>mi/h<span class="tg">speedometer</span></span></div>
-          <div class="sig-r"><span>1.00</span><span>mi/min<span class="tg">a mile a minute</span></span></div>
-          <div class="sig-r"><span>96.5</span><span>km/h<span class="tg">road signs in Canada</span></span></div>
-          <div class="sig-r hl"><span>26.8</span><span>m/s<span class="tg">science class</span></span></div>
+          <div class="sig-r"><span>1.00</span><span>gal<span class="tg">jug label</span></span></div>
+          <div class="sig-r"><span>3.79</span><span>L<span class="tg">science class</span></span></div>
+          <div class="sig-r"><span>3.79</span><span>kg<span class="tg">on a balance</span></span></div>
+          <div class="sig-r hl"><span>8.34</span><span>lb<span class="tg">bathroom scale</span></span></div>
         </div>
-        <div class="sig-note">Every row is the same speed. Changing the unit changes the <b>number</b>, never how fast the car goes.</div>
+        <div class="sig-note">Every row is the same jug. The last two use water’s density, 1.00 g/mL. Changing the unit changes the <b>number</b>, never the water.</div>
       </div>
       <div class="sig-fig" id="hero-fig"></div>
     </div>
@@ -291,9 +295,9 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
   <a href="#prefixes">Prefixes</a>
   <a href="#factor">Factor-label method</a>
   <a href="#english">English units</a>
-  <a href="#rates">Rates</a>
   <a href="#powers">Squared and cubed</a>
   <a href="#density">Density</a>
+  <a href="#chains">Long chains</a>
   <a href="#sigfigs">Sig figs</a>
   <a href="#watch">Watch-outs</a>
   <a href="#practice">Practice</a>
@@ -428,7 +432,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
 
   <div class="card" data-worked="wk-factor"></div>
 
-  <div class="note"><b>Chains are fine.</b> If no single equality gets you there, use two or three factors in a row. For metric units with two different prefixes, go through the base unit: μm → m → cm.</div>
+  <div class="note"><b>Chains are fine.</b> If no single equality gets you there, use two, three or more factors in a row. For metric units with two different prefixes, go through the base unit: μm → m → cm. There’s more on <a href="#chains">long chains</a> below.</div>
 </section>
 
 <!-- ============ ENGLISH ============ -->
@@ -453,21 +457,6 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
   <p class="smallprint">The sig figs column matters when you round your answer. There’s more on that <a href="#sigfigs">below</a>.</p>
 
   <div class="card" data-worked="wk-english"></div>
-</section>
-
-<!-- ============ RATES ============ -->
-<section id="rates">
-  <div class="sec-head"><span class="tasktag">Two units at once</span><h2>Rates</h2></div>
-  <p>A rate has a unit on top and a unit on the bottom: meters per second (m/s), miles per hour (mi/h), milliliters per minute (mL/min). Write the rate as a fraction, then convert the top and the bottom one at a time.</p>
-  <ul>
-    <li>To change the <b>top</b> unit, the factor needs that unit on its <b>bottom</b>, as usual.</li>
-    <li>To change the <b>bottom</b> unit, the factor needs that unit on its <b>top</b>, so the two cancel.</li>
-  </ul>
-  <p>The order of the factors doesn’t matter. Multiplication gives the same answer either way.</p>
-
-  <div class="card" data-worked="wk-rate"></div>
-
-  <div class="note"><b>Check both units.</b> The most common slip is converting the top and forgetting the bottom. If your answer is still “per hour,” you’re not done.</div>
 </section>
 
 <!-- ============ POWERS ============ -->
@@ -522,6 +511,31 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
   <p>Density is different from the other factors in two ways. It’s only true for one substance: 0.789 g/mL is ethanol, not water. And it’s a measured number, so its significant figures count.</p>
 
   <div class="card" data-worked="wk-density"></div>
+</section>
+
+<!-- ============ LONG CHAINS ============ -->
+<section id="chains">
+  <div class="sec-head"><span class="tasktag">Preview of Unit 4</span><h2>Long chains</h2></div>
+  <p>Some conversions need three, four or even five factors in a row. Nothing about the method changes. You just need a plan before you start, the way you’d plan a trip with a few connecting flights.</p>
+
+  <h3>Plan the route first</h3>
+  <ol>
+    <li><b>Write the start and the finish.</b> A gallon of milk, and you want its mass in pounds: gal&nbsp;→&nbsp;lb.</li>
+    <li><b>Fill in the stops.</b> Every arrow needs an equality you know or one the problem gives you. Density only connects mL and g, so the route has to pass through both.</li>
+    <li><b>One factor per arrow.</b> Four arrows means four factors. Each one cancels the unit before it.</li>
+    <li><b>Check that every unit cancels except the one you want.</b> Then do all the math at once and round once, at the end.</li>
+  </ol>
+  <div class="route" role="img" aria-label="Route: gallons to liters to milliliters to grams to pounds, one equality for each arrow">
+    <span class="stop">gal</span><span class="link"><b>→</b>1 gal = 3.785 L</span>
+    <span class="stop">L</span><span class="link"><b>→</b>1 L = 1000 mL</span>
+    <span class="stop">mL</span><span class="link"><b>→</b>1 mL = 1.03 g</span>
+    <span class="stop">g</span><span class="link"><b>→</b>1 lb = 453.6 g</span>
+    <span class="stop">lb</span>
+  </div>
+
+  <div class="card" data-worked="wk-chain"></div>
+
+  <div class="note"><b>This is exactly how mole conversions work in Unit 4.</b> There you’ll meet a new unit, the mole, and convert grams → moles → particles with chains just like these. The method won’t change. Only the equalities will be new.</div>
 </section>
 
 <!-- ============ SIG FIGS ============ -->
@@ -581,16 +595,16 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
       <div class="right">1 m³ = (100 cm)³ = 1,000,000 cm³</div>
     </div>
     <div class="rulecard miss">
-      <h4>Converting half a rate</h4>
-      <p>km/h to m/s needs two changes: km to m on top, and h to s on the bottom.</p>
-      <div class="wrong">90.0 km/h × (1000 m / 1 km) = 90,000 m/s</div>
-      <div class="right">90.0 km/h × (1000 m / 1 km) × (1 h / 3600 s) = 25.0 m/s</div>
+      <h4>Skipping a link in the chain</h4>
+      <p>L and mL are different units, so they can’t cancel. Every link in the route needs its own factor.</p>
+      <div class="wrong">3.00 gal × (3.785 L / 1 gal) × (1.00 g / 1 mL) = 11.4 g</div>
+      <div class="right">3.00 gal × (3.785 L / 1 gal) × (1000 mL / 1 L) × (1.00 g / 1 mL) = 1.14 × 10<sup>4</sup> g</div>
     </div>
     <div class="rulecard miss">
       <h4>Rounding in the middle</h4>
-      <p>Keep every digit until the end. Rounding partway through can change your last digit.</p>
-      <div class="wrong">65.0 mi/h → 105 km/h → 29.2 m/s</div>
-      <div class="right">65.0 mi/h → 104.585 km/h → 29.1 m/s</div>
+      <p>Keep every digit until the end. Rounding partway through can change your last digit. Here, 5.25 gal of water goes to pounds.</p>
+      <div class="wrong">5.25 gal → 19.9 L → 43.9 lb</div>
+      <div class="right">5.25 gal → 19.87125 L → 43.8 lb</div>
     </div>
     <div class="rulecard miss">
       <h4>Letting an exact number cut sig figs</h4>
@@ -618,8 +632,8 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
     <div class="tabs" role="tablist" aria-label="Kind of problem" id="p-tabs">
       <button type="button" class="tab" role="tab" data-k="prefix" aria-selected="true">Metric prefixes</button>
       <button type="button" class="tab" role="tab" data-k="multi" aria-selected="false">Multi-step metric</button>
+      <button type="button" class="tab" role="tab" data-k="chain" aria-selected="false">Long chains</button>
       <button type="button" class="tab" role="tab" data-k="english" aria-selected="false">English ↔ metric</button>
-      <button type="button" class="tab" role="tab" data-k="rates" aria-selected="false">Rates</button>
       <button type="button" class="tab" role="tab" data-k="powers" aria-selected="false">Squared and cubed</button>
       <button type="button" class="tab" role="tab" data-k="density" aria-selected="false">Density as a factor</button>
       <button type="button" class="tab" role="tab" data-k="mix" aria-selected="false">Mix it up</button>
@@ -655,7 +669,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
 <!-- ============ CHECK ============ -->
 <section id="check">
   <div class="sec-head"><h2>Check yourself</h2></div>
-  <p>Ten questions on metric prefixes, the factor-label method, rates, cubed units, density and significant figures.</p>
+  <p>Ten questions on metric prefixes, the factor-label method, long chains, cubed units, density and significant figures.</p>
   <div class="card" id="quiz"></div>
 
   <div class="next">
@@ -668,7 +682,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
 </section>
 
 <footer>
-  <p>Metric prefixes, the factor-label method, and conversions with English units, rates, squared and cubed units, and density. The practice problems are generated fresh every time.</p>
+  <p>Metric prefixes, the factor-label method, and conversions with English units, squared and cubed units, density, and long chains of factors. The practice problems are generated fresh every time.</p>
   <p><a href="/chemistry/matter-and-measurement/">← Unit 1 — Matter and Measurement</a></p>
 </footer>
 
@@ -750,8 +764,8 @@ function sigCount(mant, sci){
   if(!hasDot && !sci) d = d.replace(/0+$/, '');
   return d.length;
 }
-var UNIT_RE = /\s*(mm|cm|km|dm|μm|µm|um|nm|m|mg|μg|µg|ug|ng|kg|g|ml|dl|μl|µl|l|ms|μs|µs|ns|s|min|hr|h|days?|in|lbs?|mi|gal|qt)[²³23]?(\s*\/\s*(s|min|hr|h|day))?\.?\s*$/i;
-/* '0.00750', '3,450', '4.75e-6', '4.75 x 10^-6', '4.75×10⁻⁶', '29.1 m/s' -> { v, sf } or null */
+var UNIT_RE = /\s*(mm|cm|km|dm|μm|µm|um|nm|m|mg|μg|µg|ug|ng|kg|g|ml|dl|μl|µl|l|ms|μs|µs|ns|s|min|hr|h|days?|yrs?|years?|in|lbs?|mi|gal|qt)[²³23]?\.?\s*$/i;
+/* '0.00750', '3,450', '4.75e-6', '4.75 x 10^-6', '4.75×10⁻⁶', '29.1 cm' -> { v, sf } or null */
 function parseNum(str){
   var s = String(str || '').trim();
   if(!s) return null;
@@ -784,12 +798,14 @@ var EQT = {};
 EQT.min  = { big:'min', n:60, small:'s', time:true };
 EQT.h    = { big:'h', n:60, small:'min', time:true };
 EQT.day  = { big:'day', n:24, small:'h', time:true };
+EQT.yr   = { big:'yr', n:365, small:'day', time:true };
 EQT['in']= { big:'in', n:2.54, small:'cm', eng:true };
 EQT.lb   = { big:'lb', n:453.6, small:'g', sf:4, eng:true };
 EQT.mi   = { big:'mi', n:1.609, small:'km', sf:4, eng:true };
 EQT.gal  = { big:'gal', n:3.785, small:'L', sf:4, eng:true };
 EQT.qt   = { big:'qt', n:0.946, small:'L', sf:3, eng:true };
 EQT.cmmm = { big:'cm', n:10, small:'mm', metric:true };
+EQT.mgug = { big:'mg', n:1000, small:'μg', metric:true };
 EQT.cc   = { big:'cm³', n:1, small:'mL', metric:true };
 EQT.m2   = { big:'m²', n:10000, small:'cm²', lin:100, pw:2, linEq:'cm' };
 EQT.m3   = { big:'m³', n:1000000, small:'cm³', lin:100, pw:3, linEq:'cm' };
@@ -808,7 +824,7 @@ function mkFactor(e, dir){
   f.tv = f.t[0]; f.bv = f.b[0];
   return f;
 }
-function parseUnit(s){ var a = s.split('/'); return { num:[a[0]], den:a[1] ? [a[1]] : [] }; }
+function parseUnit(s){ return { num:[s], den:[] }; }
 function unitStr(num, den){ return num.join('·') + (den.length ? '/' + den.join('·') : ''); }
 /* turn a list of equality ids into factors, each one cancelling a unit you have */
 function buildChain(start, ids, extra){
@@ -816,10 +832,8 @@ function buildChain(start, ids, extra){
   ids.forEach(function(id){
     var e = (extra && extra[id]) || EQT[id], f, i;
     if(!e) throw new Error('no equality ' + id);
-    if((i = num.indexOf(e.big)) >= 0){ f = mkFactor(e, 'down'); num[i] = e.small; f.side = 'top'; }
-    else if((i = num.indexOf(e.small)) >= 0){ f = mkFactor(e, 'up'); num[i] = e.big; f.side = 'top'; }
-    else if((i = den.indexOf(e.big)) >= 0){ f = mkFactor(e, 'up'); den[i] = e.small; f.side = 'bot'; }
-    else if((i = den.indexOf(e.small)) >= 0){ f = mkFactor(e, 'down'); den[i] = e.big; f.side = 'bot'; }
+    if((i = num.indexOf(e.big)) >= 0){ f = mkFactor(e, 'down'); num[i] = e.small; }
+    else if((i = num.indexOf(e.small)) >= 0){ f = mkFactor(e, 'up'); num[i] = e.big; }
     else throw new Error('equality ' + id + ' does not fit ' + unitStr(num, den));
     f.id = id;
     out.push(f); after.push(unitStr(num, den));
@@ -846,12 +860,11 @@ function sameUnits(a, b){ return a.length === b.length && a.slice().sort().join(
 var UNAME = { m:'meters', km:'kilometers', cm:'centimeters', mm:'millimeters', 'μm':'micrometers', nm:'nanometers', dm:'decimeters',
   g:'grams', kg:'kilograms', mg:'milligrams', 'μg':'micrograms', ng:'nanograms',
   L:'liters', mL:'milliliters', dL:'deciliters', 'μL':'microliters',
-  s:'seconds', ms:'milliseconds', 'μs':'microseconds', ns:'nanoseconds', min:'minutes', h:'hours', day:'days',
+  s:'seconds', ms:'milliseconds', 'μs':'microseconds', ns:'nanoseconds', min:'minutes', h:'hours', day:'days', yr:'years',
   'in':'inches', lb:'pounds', mi:'miles', gal:'gallons', qt:'quarts',
   'm²':'square meters', 'cm²':'square centimeters', 'mm²':'square millimeters', 'km²':'square kilometers', 'in²':'square inches',
   'm³':'cubic meters', 'cm³':'cubic centimeters', 'mm³':'cubic millimeters' };
-var USING = { s:'second', min:'minute', h:'hour', day:'day' };
-function unitName(u){ return u.den.length ? UNAME[u.num[0]] + ' per ' + USING[u.den[0]] : UNAME[u.num[0]]; }
+function unitName(u){ return UNAME[u.num[0]]; }
 function uDisp(tok, val){ return tok === 'day' && String(val) !== '1' ? 'days' : tok; }
 
 /* ---------- problem templates ----------
@@ -914,18 +927,6 @@ var T_ENG = [
   { f:'qt', t:'mL', eqs:['qt','mL'], lo:0.5, hi:4, ctx:'A carton holds {G} of milk. How many milliliters is that?' },
   { f:'mL', t:'qt', eqs:['mL','qt'], lo:100, hi:999 }
 ];
-var T_RATE = [
-  { f:'km/h', t:'m/s', eqs:['km','h','min'], lo:30, hi:130, ctx:'A car travels at {G}. What is its speed in meters per second (m/s)?' },
-  { f:'m/s', t:'km/h', eqs:['km','min','h'], lo:5, hi:12, ctx:'A sprinter runs at {G}. What is that speed in kilometers per hour (km/h)?' },
-  { f:'mi/h', t:'m/s', eqs:['mi','km','h','min'], lo:60, hi:99, ctx:'A pitched baseball travels at {G}. What is its speed in meters per second (m/s)?' },
-  { f:'m/s', t:'mi/h', eqs:['km','mi','min','h'], lo:25, hi:30, ctx:'A cheetah can sprint at {G}. What is that in miles per hour (mi/h)?' },
-  { f:'mi/h', t:'km/h', eqs:['mi'], lo:25, hi:75, ctx:'A car’s speedometer reads {G}. What is that in kilometers per hour (km/h)?', dist:['km'] },
-  { f:'km/h', t:'mi/h', eqs:['mi'], lo:40, hi:120, dist:['km'] },
-  { f:'mL/min', t:'L/h', eqs:['mL','h'], lo:1, hi:5, ctx:'An IV drip delivers {G}. What is that in liters per hour (L/h)?' },
-  { f:'L/min', t:'mL/s', eqs:['mL','min'], lo:4, hi:12, ctx:'A kitchen faucet runs at {G}. What is that in milliliters per second (mL/s)?' },
-  { f:'gal/min', t:'L/h', eqs:['gal','h'], lo:3, hi:9, ctx:'A garden hose delivers {G}. How many liters per hour (L/h) is that?' },
-  { f:'mm/s', t:'m/h', eqs:['mm','min','h'], lo:0.5, hi:2, ctx:'A garden snail crawls at {G}. How many meters per hour (m/h) is that?' }
-];
 var T_POW = [
   { f:'m²', t:'cm²', eqs:['m2'], lo:0.2, hi:2, ctx:'A poster has an area of {G}. What is its area in square centimeters?', dist:['cm'] },
   { f:'cm²', t:'m²', eqs:['m2'], lo:400, hi:650, ctx:'A sheet of paper has an area of {G}. What is its area in square meters?', dist:['cm'] },
@@ -944,6 +945,7 @@ var T_POW = [
 var MATERIALS = [
   { name:'water', d:'1.00', v:'mL' }, { name:'ethanol', d:'0.789', v:'mL' },
   { name:'isopropyl alcohol', d:'0.786', v:'mL' }, { name:'glycerin', d:'1.26', v:'mL' },
+  { name:'milk', d:'1.03', v:'mL' }, { name:'honey', d:'1.42', v:'mL' },
   { name:'aluminum', d:'2.70', v:'cm³' }, { name:'iron', d:'7.87', v:'cm³' }, { name:'copper', d:'8.96', v:'cm³' },
   { name:'zinc', d:'7.14', v:'cm³' }, { name:'silver', d:'10.49', v:'cm³' }, { name:'lead', d:'11.34', v:'cm³' },
   { name:'gold', d:'19.3', v:'cm³' }
@@ -956,7 +958,26 @@ var T_DENS = [
   { f:'V', t:'kg', eqs:['D','kg'], sol:true, lo:100, hi:999, ctx:'A block of {M} has a volume of {G}. What is its mass in kilograms? The density of {M} is {D}.' },
   { f:'kg', t:'V', eqs:['kg','D'], sol:true, lo:0.5, hi:9, ctx:'A piece of {M} has a mass of {G}. What is its volume in cubic centimeters? The density of {M} is {D}.' }
 ];
-var KINDS = ['prefix','multi','english','rates','powers','density'];
+/* long chains: 3 or 4 factors mixing English, metric, time and density (dist = distractor equalities for the setup builder) */
+var T_CHAIN = [
+  { f:'yr', t:'s', eqs:['yr','day','h','min'], lo:14, hi:17.9, ctx:'A student is {G} old. How many seconds old is that? (Use 1 yr = 365 days.)', dist:['ms','μs'] },
+  { f:'yr', t:'min', eqs:['yr','day','h'], lo:1.5, hi:3.5, ctx:'A pet hamster lives about {G}. How many minutes is that? (Use 1 yr = 365 days.)', dist:['min','ms'] },
+  { f:'day', t:'s', eqs:['day','h','min'], lo:2, hi:9, ctx:'A school field trip lasts {G}. How many seconds is that?', dist:['yr','ms'] },
+  { f:'mi', t:'cm', eqs:['mi','km','cm'], lo:2, hi:15, ctx:'A hiking trail is {G} long. How many centimeters long is it?', dist:['in','mm'] },
+  { f:'mi', t:'mm', eqs:['mi','km','mm'], lo:0.5, hi:9, dist:['in','cm'] },
+  { f:'in', t:'km', eqs:['in','cm','km'], lo:1500, hi:2500, ctx:'A roll of packing tape holds {G} of tape. How many kilometers is that?', dist:['mi','mm'] },
+  { f:'km', t:'in', eqs:['km','cm','in'], lo:1.5, hi:10, ctx:'A bike path is {G} long. How many inches is that?', dist:['mi','mm'] },
+  { f:'gal', t:'lb', eqs:['gal','mL','D','lb'], liq:true, lo:1, hi:15, ctx:'A container holds {G} of {M}. What is the mass of the {M} in pounds? The density of {M} is {D}.', dist:['qt','kg'] },
+  { f:'lb', t:'gal', eqs:['lb','D','mL','gal'], liq:true, lo:5, hi:60, ctx:'What volume, in gallons, do {G} of {M} fill? The density of {M} is {D}.', dist:['qt','kg'] },
+  { f:'qt', t:'kg', eqs:['qt','mL','D','kg'], liq:true, lo:0.5, hi:4, ctx:'A bottle holds {G} of {M}. What is the mass of the {M} in kilograms? The density of {M} is {D}.', dist:['gal','lb'] },
+  { f:'kg', t:'gal', eqs:['kg','D','mL','gal'], liq:true, lo:2, hi:40, ctx:'A tank holds {G} of {M}. What volume does the {M} fill, in gallons? The density of {M} is {D}.', dist:['qt','lb'] },
+  { f:'L', t:'lb', eqs:['mL','D','lb'], liq:true, lo:0.5, hi:3, ctx:'A bottle holds {G} of {M}. What does the {M} weigh in pounds? The density of {M} is {D}.', dist:['gal','kg'] },
+  { f:'qt', t:'cm³', eqs:['qt','mL','cc'], lo:0.5, hi:4, ctx:'A carton holds {G} of juice. What is that volume in cubic centimeters?', dist:['gal','dL'] },
+  { f:'gal', t:'cm³', eqs:['gal','mL','cc'], lo:0.25, hi:5, ctx:'A can holds {G} of paint. What is that volume in cubic centimeters?', dist:['qt','dL'] },
+  { f:'μg', t:'lb', eqs:['mgug','mg','lb'], lo:100, hi:999, ctx:'A grain of sand has a mass of {G}. What is its mass in pounds?', dist:['kg','ng'] },
+  { f:'lb', t:'μg', eqs:['lb','mg','mgug'], lo:0.05, hi:0.5, ctx:'A packet of spice weighs {G}. How many micrograms is that?', dist:['kg','ng'] }
+];
+var KINDS = ['prefix','multi','chain','english','powers','density'];
 
 function tplPrefix(){
   if(Math.random() < 0.4) return pick(T_PREFIX_CTX);
@@ -965,10 +986,10 @@ function tplPrefix(){
   var others = PREFIX_SETS[base].filter(function(p){ return p !== pre; });
   return { f:up ? pu : base, t:up ? base : pu, eqs:[pu], lo:fromSmall ? 1 : 0.1, hi:fromSmall ? 999 : 99, dist:[pick(others) + base] };
 }
-/* a random given with 2 to 4 sig figs, written without ambiguous trailing zeros */
-function randGiven(lo, hi){
+/* a random given with 2 (or minSf) to 4 sig figs, written without ambiguous trailing zeros */
+function randGiven(lo, hi, minSf){
   for(var t = 0; t < 300; t++){
-    var s = t > 150 ? 3 : pick([2,3,3,3,3,4]);
+    var s = Math.max(t > 150 ? 3 : pick([2,3,3,3,3,4]), minSf || 2);
     var v = Math.exp(Math.log(lo) + Math.random() * (Math.log(hi) - Math.log(lo)));
     var str = v.toPrecision(s);
     if(/e/.test(str)) continue;
@@ -980,7 +1001,7 @@ function randGiven(lo, hi){
   return { v:Number(lo.toPrecision(3)), str:lo.toPrecision(3), sf:3 };
 }
 function tplFor(kind){
-  return kind === 'prefix' ? tplPrefix() : pick({ multi:T_MULTI, english:T_ENG, rates:T_RATE, powers:T_POW, density:T_DENS }[kind]);
+  return kind === 'prefix' ? tplPrefix() : pick({ multi:T_MULTI, chain:T_CHAIN, english:T_ENG, powers:T_POW, density:T_DENS }[kind]);
 }
 /* metric distractor for the builder when a template has none */
 function autoDist(tpl){
@@ -994,7 +1015,7 @@ function autoDist(tpl){
 function makeProblem(kind, prev){
   for(var tries = 0; tries < 60; tries++){
     var tpl = tplFor(kind), mat = null, extra = {};
-    if(kind === 'density'){
+    if(tpl.eqs.indexOf('D') !== -1){
       var pool = MATERIALS.filter(function(m){ return tpl.liq ? m.v === 'mL' : tpl.sol ? m.v === 'cm³' : true; });
       mat = pick(pool);
       extra.D = { big:mat.v, n:Number(mat.d), small:'g', sf:sigCount(mat.d), disp:mat.d, dens:true, name:mat.name };
@@ -1003,7 +1024,7 @@ function makeProblem(kind, prev){
     if(prev && prev.fromS === fromS && prev.toS === toS && tries < 20) continue;
     var start = parseUnit(fromS), target = parseUnit(toS);
     var b = buildChain(start, tpl.eqs, extra);
-    var g = randGiven(tpl.lo, tpl.hi);
+    var g = randGiven(tpl.lo, tpl.hi, kind === 'chain' ? 3 : 2); /* long chains: 3+ sig figs, so a skipped or flipped factor near 1 still shows */
     var A = g.v;
     b.chain.forEach(function(f){ A = A * f.tv / f.bv; });
     var limits = b.chain.filter(function(f){ return f.eq.sf; });
@@ -1015,7 +1036,7 @@ function makeProblem(kind, prev){
               chain:b.chain, after:b.after, end:b.end, answer:A, sf:sf, fm:fm, limits:limits };
     p.text = problemText(p);
     /* builder options: the equalities in the chain plus a distractor, each both ways up */
-    var ids = tpl.eqs.concat(tpl.dist || (kind === 'rates' ? [] : autoDist(tpl))).filter(function(id, i, a){ return a.indexOf(id) === i; });
+    var ids = tpl.eqs.concat(tpl.dist || autoDist(tpl)).filter(function(id, i, a){ return a.indexOf(id) === i; });
     p.opts = [];
     shuffle(ids).forEach(function(id){
       var e = extra[id] || EQT[id];
@@ -1032,8 +1053,7 @@ function problemText(p){
   if(tpl.ctx){
     t = tpl.ctx.replace('{G}', G).replace(/\{M\}/g, p.mat ? p.mat.name : '').replace('{D}', p.mat ? '<b>' + p.mat.d + ' g/' + p.mat.v + '</b>' : '');
     t = t.charAt(0).toUpperCase() + t.slice(1);
-  } else if(p.start.den.length) t = 'Convert ' + G + ' to ' + name + '.';
-  else t = pick(['Convert ' + G + ' to ' + name + '.', 'How many ' + name + ' are in ' + G + '?', 'Express ' + G + ' in ' + name + '.']);
+  } else t = pick(['Convert ' + G + ' to ' + name + '.', 'How many ' + name + ' are in ' + G + '?', 'Express ' + G + ' in ' + name + '.']);
   var given = [];
   p.chain.forEach(function(f){
     if(f.eq.eng && given.indexOf(eqText(f.eq)) === -1) given.push(eqText(f.eq));
@@ -1051,7 +1071,7 @@ function midRoundHit(p, v){
     for(var at = -1; at < n - 1; at++){
       var x = p.given;
       for(var i = 0; i < n; i++){ x = x * ch[i].tv / ch[i].bv; if(i < n - 1 && (at === -1 || at === i)) x = roundSF(x, r); }
-      if(near(v, x, 0.003) && !near(x, p.answer, 0.01)) return true;
+      if(near(v, x, 0.003)) return true; /* only reached when v was not accepted as correct */
     }
   }
   return false;
@@ -1073,16 +1093,13 @@ function judge(p, got){
     return r;
   }
   if(N(G)) return { ok:false, code:'same' };
-  if(p.start.den.length && n > 1){
-    /* a rate with only its top (or only its bottom) converted */
-    var sideMask = function(sd){ var m = 0; for(var j = 0; j < n; j++) if(ch[j].side === sd) m |= 1 << j; return m; };
-    var tryMask = function(m){ var pr = 1; for(var j = 0; j < n; j++) if(m & (1 << j)) pr *= ch[j].tv / ch[j].bv; return m && m !== (1 << n) - 1 && N(A / pr); };
-    if(tryMask(sideMask('bot'))) return { ok:false, code:'omit', mask:sideMask('bot') };
-    if(tryMask(sideMask('top'))) return { ok:false, code:'omit', mask:sideMask('top') };
-  }
   for(i = 0; i < n; i++){
     q = ch[i].tv / ch[i].bv;
-    if(Math.abs(q - 1) > 1e-9 && N(A / (q * q))) return { ok:false, code:'flip', i:i };
+    if(Math.abs(q - 1) > 1e-9 && N(A / (q * q))){
+      /* factors with the same value (two 60s, say) can't be told apart: list them all */
+      var same = []; for(var j2 = 0; j2 < n; j2++) if(Math.abs(ch[j2].tv / ch[j2].bv - q) < 1e-12 * q) same.push(j2);
+      return { ok:false, code:'flip', i:i, all:same };
+    }
   }
   for(i = 0; i < n; i++){
     var e = ch[i].eq;
@@ -1159,15 +1176,20 @@ el('cf-m').outerHTML = FL([F('100','cm','1','m'), OR, F('1','m','100','cm')]);
 el('cf-d').outerHTML = FL([F('0.789','g','1','mL'), OR, F('1','mL','0.789','g')]);
 
 /* =========================================================
-   hero: speed limit sign
+   hero: a gallon jug of water
    ========================================================= */
 el('hero-fig').innerHTML =
-  '<svg viewBox="0 0 190 236" role="img" aria-label="A speed limit sign reading 60">' +
-  '<rect x="4" y="4" width="182" height="228" rx="14" fill="#fff" stroke="#131E1D" stroke-width="5"/>' +
-  '<rect x="14" y="14" width="162" height="208" rx="7" fill="none" stroke="#131E1D" stroke-width="2.5"/>' +
-  '<text x="95" y="64" text-anchor="middle" font-family="IBM Plex Sans,Arial,sans-serif" font-weight="600" font-size="33" letter-spacing="3" fill="#131E1D">SPEED</text>' +
-  '<text x="95" y="104" text-anchor="middle" font-family="IBM Plex Sans,Arial,sans-serif" font-weight="600" font-size="33" letter-spacing="3" fill="#131E1D">LIMIT</text>' +
-  '<text x="95" y="200" text-anchor="middle" font-family="IBM Plex Sans,Arial,sans-serif" font-weight="600" font-size="94" fill="#131E1D">60</text>' +
+  '<svg viewBox="0 0 190 236" role="img" aria-label="A one-gallon jug of water">' +
+  '<defs><clipPath id="jug-clip"><path d="M80 26 L80 42 Q38 52 30 86 L30 210 Q30 226 46 226 L144 226 Q160 226 160 210 L160 86 Q152 54 110 42 L110 26 Z"/></clipPath></defs>' +
+  '<path d="M80 26 L80 42 Q38 52 30 86 L30 210 Q30 226 46 226 L144 226 Q160 226 160 210 L160 86 Q152 54 110 42 L110 26 Z" fill="#fff"/>' +
+  '<g clip-path="url(#jug-clip)"><rect x="20" y="78" width="150" height="160" fill="#BFDEE2"/>' +
+  '<path d="M20 78 Q42 70 64 78 T108 78 T152 78 T196 78" fill="none" stroke="#12727F" stroke-width="2.5"/></g>' +
+  '<path d="M80 26 L80 42 Q38 52 30 86 L30 210 Q30 226 46 226 L144 226 Q160 226 160 210 L160 86 Q152 54 110 42 L110 26 Z" fill="none" stroke="#131E1D" stroke-width="4" stroke-linejoin="round"/>' +
+  '<rect x="118" y="60" width="28" height="40" rx="11" fill="#E3E9E8" stroke="#131E1D" stroke-width="3"/>' +
+  '<rect x="74" y="8" width="42" height="20" rx="4" fill="#12727F" stroke="#131E1D" stroke-width="3"/>' +
+  '<rect x="46" y="128" width="98" height="62" rx="5" fill="#FBFCFB" stroke="#131E1D" stroke-width="2.5"/>' +
+  '<text x="95" y="164" text-anchor="middle" font-family="IBM Plex Mono,ui-monospace,monospace" font-weight="600" font-size="26" fill="#131E1D">1 GAL</text>' +
+  '<text x="95" y="182" text-anchor="middle" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="11" letter-spacing="2" fill="#0B4E58">WATER</text>' +
   '</svg>';
 
 /* =========================================================
@@ -1435,15 +1457,22 @@ var WORKED = {
       { fl:[Q('10.0','km',1), TIMES, F('1','mi','1.609','km',{xb:1}), OPEQ, A('6.22','mi')], t:'<b>Do the math.</b> 10.0 ÷ 1.609 = 6.2150…, or <b>6.22 mi</b> to 3 sig figs. Sense check: a mile is longer than a kilometer, so there are fewer miles than kilometers. ✓' }
     ]}
   ],
-  'wk-rate':[
-    { title:'mi/h → m/s', q:'A car is traveling at 65.0 mi/h. What is its speed in meters per second? (1 mi = 1.609 km)', steps:[
-      { fl:[F('65.0','mi','1','h')], t:'<b>Write the rate as a fraction:</b> 65.0 mi on top, 1 h on the bottom. Both units change: mi → km → m on top, and h → min → s on the bottom.' },
-      { fl:[F('65.0','mi','1','h'), TIMES, F('1.609','km','1','mi',{nw:1})], t:'<b>Top first: mi to km.</b> mi is on top of the rate, so it goes on the bottom of the factor.' },
-      { fl:[F('65.0','mi','1','h',{xt:1}), TIMES, F('1.609','km','1','mi',{xb:1}), TIMES, F('1000','m','1','km',{nw:1})], t:'<b>mi cancels. Then km to m:</b> 1 km = 1000 m, with km on the bottom.' },
-      { fl:[F('65.0','mi','1','h',{xt:1}), TIMES, F('1.609','km','1','mi',{xt:1,xb:1}), TIMES, F('1000','m','1','km',{xb:1}), TIMES, F('1','h','60','min',{nw:1})], t:'<b>km cancels. Now the bottom: h to min.</b> h is on the <i>bottom</i> of the rate, so it goes on <i>top</i> of the factor: (1 h / 60 min).' },
-      { fl:[F('65.0','mi','1','h',{xt:1,xb:1}), TIMES, F('1.609','km','1','mi',{xt:1,xb:1}), TIMES, F('1000','m','1','km',{xb:1}), TIMES, F('1','h','60','min',{xt:1}), TIMES, F('1','min','60','s',{nw:1})], t:'<b>h cancels. Then min to s:</b> (1 min / 60 s), with min on top.' },
-      { fl:[F('65.0','mi','1','h',{xt:1,xb:1}), TIMES, F('1.609','km','1','mi',{xt:1,xb:1}), TIMES, F('1000','m','1','km',{xb:1}), TIMES, F('1','h','60','min',{xt:1,xb:1}), TIMES, F('1','min','60','s',{xt:1})], t:'<b>min cancels.</b> What’s left is m on top and s on the bottom: m/s, the unit you want.' },
-      { fl:[F('65.0','mi','1','h',{xt:1,xb:1}), TIMES, F('1.609','km','1','mi',{xt:1,xb:1}), TIMES, F('1000','m','1','km',{xb:1}), TIMES, F('1','h','60','min',{xt:1,xb:1}), TIMES, F('1','min','60','s',{xt:1}), OPEQ, A('29.1','m/s')], t:'<b>Do the math.</b> 65.0 × 1.609 × 1000 ÷ 60 ÷ 60 = 29.05…, or <b>29.1 m/s</b>. Keep every digit until the end: rounding 104.585 km/h to 105 partway through would give 29.2.' }
+  'wk-chain':[
+    { title:'Gallons → pounds', q:'A gallon jug holds 1.00 gal of milk. The density of milk is 1.03 g/mL. What does the milk weigh in pounds? (1 gal = 3.785 L, 1 lb = 453.6 g)', steps:[
+      { fl:[Q('1.00','gal')], t:'<b>Plan the route before you write any factors.</b> You have gal and want lb. The density links volume and mass, but only in mL and g. So the route is gal → L → mL → g → lb: four arrows, four factors.' },
+      { fl:[Q('1.00','gal'), TIMES, F('3.785','L','1','gal',{nw:1})], t:'<b>Link 1: gal to L.</b> 1 gal = 3.785 L, written with gal on the bottom.' },
+      { fl:[Q('1.00','gal',1), TIMES, F('3.785','L','1','gal',{xb:1}), TIMES, F('1000','mL','1','L',{nw:1})], t:'<b>gal cancels. Link 2: L to mL.</b> The density is per milliliter, so you need mL before you can use it.' },
+      { fl:[Q('1.00','gal',1), TIMES, F('3.785','L','1','gal',{xt:1,xb:1}), TIMES, F('1000','mL','1','L',{xb:1}), TIMES, F('1.03','g','1','mL',{nw:1})], t:'<b>L cancels. Link 3: mL to g, with the density.</b> 1 mL of milk = 1.03 g, written with mL on the bottom.' },
+      { fl:[Q('1.00','gal',1), TIMES, F('3.785','L','1','gal',{xt:1,xb:1}), TIMES, F('1000','mL','1','L',{xt:1,xb:1}), TIMES, F('1.03','g','1','mL',{xb:1}), TIMES, F('1','lb','453.6','g',{nw:1})], t:'<b>mL cancels. Link 4: g to lb.</b> 1 lb = 453.6 g. You have grams, so this time 453.6 g goes on the bottom.' },
+      { fl:[Q('1.00','gal',1), TIMES, F('3.785','L','1','gal',{xt:1,xb:1}), TIMES, F('1000','mL','1','L',{xt:1,xb:1}), TIMES, F('1.03','g','1','mL',{xt:1,xb:1}), TIMES, F('1','lb','453.6','g',{xb:1})], t:'<b>g cancels.</b> Every unit is crossed out except lb, the one you want. Check this before you touch your calculator.' },
+      { fl:[Q('1.00','gal',1), TIMES, F('3.785','L','1','gal',{xt:1,xb:1}), TIMES, F('1000','mL','1','L',{xt:1,xb:1}), TIMES, F('1.03','g','1','mL',{xt:1,xb:1}), TIMES, F('1','lb','453.6','g',{xb:1}), OPEQ, A('8.59','lb')], t:'<b>Do the math once.</b> 1.00 × 3.785 × 1000 × 1.03 ÷ 453.6 = 8.5946…, or <b>8.59 lb</b>. 1.00 and the density 1.03 have 3 sig figs, 3.785 and 453.6 have 4, and 1000 is exact, so round to 3. Sense check: a gallon of milk weighs a little more than 8 pounds. ✓' }
+    ]},
+    { title:'Years → seconds', q:'You are 15.0 years old. How many seconds old are you? (Use 1 yr = 365 days.)', steps:[
+      { fl:[Q('15.0','yr')], t:'<b>Plan the route.</b> yr → days → h → min → s. Four arrows, and you already know every equality.' },
+      { fl:[Q('15.0','yr'), TIMES, F('365','days','1','yr',{nw:1})], t:'<b>Link 1: years to days.</b> yr goes on the bottom.' },
+      { fl:[Q('15.0','yr',1), TIMES, F('365','days','1','yr',{xb:1}), TIMES, F('24','h','1','day',{nw:1})], t:'<b>yr cancels. Link 2: days to hours.</b>' },
+      { fl:[Q('15.0','yr',1), TIMES, F('365','days','1','yr',{xt:1,xb:1}), TIMES, F('24','h','1','day',{xb:1}), TIMES, F('60','min','1','h',{nw:1}), TIMES, F('60','s','1','min',{nw:1})], t:'<b>days cancel. Links 3 and 4: hours to minutes, then minutes to seconds.</b> Each new factor cancels the unit the one before it left on top.' },
+      { fl:[Q('15.0','yr',1), TIMES, F('365','days','1','yr',{xt:1,xb:1}), TIMES, F('24','h','1','day',{xt:1,xb:1}), TIMES, F('60','min','1','h',{xt:1,xb:1}), TIMES, F('60','s','1','min',{xb:1}), OPEQ, A('4.73 × 10<sup>8</sup>','s')], t:'<b>Everything cancels except s.</b> 15.0 × 365 × 24 × 60 × 60 = 473,040,000. Every equality here is exact, so only 15.0 counts: 3 sig figs, <b>4.73 × 10<sup>8</sup> s</b>. That’s almost half a billion seconds.' }
     ]}
   ],
   'wk-powers':[
@@ -1522,7 +1551,6 @@ function pNew(){
   sRender();
 }
 function givenPart(p, cu){
-  if(p.start.den.length) return F(p.gstr, p.start.num[0], '1', p.start.den[0], { xt:cu.num[0].x, xb:cu.den[0].x });
   return Q(p.gstr, uDisp(p.start.num[0], p.gstr), cu.num[0].x);
 }
 function solutionFL(p){
@@ -1532,6 +1560,8 @@ function solutionFL(p){
   return FL(parts);
 }
 function chainText(fs){ return fs.map(fracText).join(' × '); }
+function routeText(p){ return [p.fromS].concat(p.chain.map(function(f){ return f.t[1]; })).join(' → '); }
+function hasDensity(p){ return p.chain.some(function(f){ return f.eq.dens; }); }
 function sfReason(p){
   var s = 'The given value, ' + p.gstr + ' ' + uDisp(p.fromS, p.gstr) + ', has ' + p.gsf + ' sig figs';
   p.limits.forEach(function(f){
@@ -1552,8 +1582,10 @@ function hint(p, res){
       f = ch[res.i];
       if(f.eq.dens) return '<b>The density is upside down.</b> You have ' + f.b[1] + ', so ' + f.b[1] + ' goes on the bottom: use ' + fracText(f) + ', not ' + flipText(f) + '. ' +
         (f.t[1] === 'g' ? 'Volume to mass means multiplying by the density.' : 'Mass to volume means dividing by the density.');
+      if(res.all && res.all.length > 1) return '<b>One of your factors is upside down.</b> Check ' + res.all.map(function(j){ return fracText(ch[j]); }).join(' and ') +
+        ': in each one, the unit you already have goes on the bottom so it cancels. An upside-down factor makes the answer wrong by that factor twice.';
       return '<b>A factor is upside down.</b> Use ' + fracText(f) + ', not ' + flipText(f) + '. ' +
-        (f.side === 'bot' ? 'This factor changes the bottom of the rate, so the unit you have there (' + f.t[1] + ') goes on <i>top</i> to cancel.' : 'The unit you have (' + uDisp(f.b[1], 2) + ') goes on the bottom so it cancels.') +
+        'The unit you have (' + uDisp(f.b[1], 2) + ') goes on the bottom so it cancels.' +
         ' An upside-down factor makes the answer wrong by that factor twice, which is why yours is so far off.';
     case 'notPow':
       f = ch[res.i];
@@ -1562,27 +1594,23 @@ function hint(p, res){
       return '<b>' + (e.pw === 2 ? 'Square' : 'Cube') + ' the factor.</b> ' + eqText(lin) + ', but 1 ' + e.big + ' = ' + times.join(' × ') + ' = ' + eqVal(e) + ' ' + e.small + '. Use ' + fracText(f) + '.';
     case 'omit':
       O = []; for(i = 0; i < ch.length; i++) if(res.mask & (1 << i)) O.push(i);
-      var sides = function(s){ return ch.filter(function(c){ return c.side === s; }).length; };
-      var allOf = function(s){ return O.every(function(j){ return ch[j].side === s; }) && O.length === sides(s); };
       var ofs = O.map(function(j){ return ch[j]; });
-      if(p.start.den.length && allOf('bot')) return '<b>You converted the top but not the bottom.</b> Your answer is still per ' + USING[p.start.den[0]] + '. Multiply by ' + chainText(ofs) + ' so ' + p.start.den[0] + ' cancels too.';
-      if(p.start.den.length && allOf('top')) return '<b>You converted the time but not the top unit.</b> Multiply by ' + chainText(ofs) + ' too.';
       if(O[O.length - 1] === ch.length - 1 && O.length === ch.length - O[0]) return '<b>That’s the answer in ' + p.after[O[0] - 1] + ', partway there.</b> Keep going: multiply by ' + chainText(ofs) + ' to get to ' + p.toS + '.';
-      return '<b>A step is missing.</b> It looks like you left out ' + chainText(ofs) + '.';
+      return '<b>A step is missing.</b> It looks like you left out ' + chainText(ofs) + '.' + (ch.length > 2 ? ' Write out the whole route first, ' + routeText(p) + ', with one factor for each arrow.' : '');
     case 'flipAll': return '<b>Every factor is upside down.</b> Put the unit you have on the bottom of each factor so it cancels. Try building the setup below.';
     case 'pow10':
       var k = Math.abs(res.k), big = k <= 9 ? group(String(Math.pow(10, k))) : '10' + supHTML(k);
       var eqs = ch.filter(function(c){ return !c.eq.dens && !c.eq.eng && !c.eq.time && c.eq.n !== 1; }).map(function(c){ return eqText(c.eq); });
       return '<b>Check your powers of ten.</b> The digits look right, but your answer is ' + big + ' times too ' + (res.k > 0 ? 'big' : 'small') + '.' +
         (eqs.length ? ' Check ' + (eqs.length > 1 ? 'each equality' : 'the equality') + ': ' + eqs.join(' and ') + '.' : '') +
-        (p.start.den.length || p.kind === 'density' ? '' : ' Sense check: ' + (p.answer > p.given ? 'the new unit is smaller, so the number should get bigger.' : 'the new unit is bigger, so the number should get smaller.'));
+        (hasDensity(p) ? '' : ' Sense check: ' + (p.answer > p.given ? 'the new unit is smaller, so the number should get bigger.' : 'the new unit is bigger, so the number should get smaller.'));
     case 'midRound': return '<b>Close, but it looks like you rounded partway through.</b> Keep every digit in your calculator until the last step, then round once.';
   }
   switch(p.kind){
     case 'prefix': return '<b>Not quite.</b> Count the steps between the two units on the staircase, or multiply by ' + fracText(ch[0]) + '.';
     case 'multi': return '<b>Not quite.</b> Go one step at a time' + (ch[0].eq.metric ? ', through the base unit' : '') + '. Try building the setup below.';
     case 'english': return '<b>Not quite.</b> Use the given equality, set up so ' + uDisp(p.fromS, 2) + ' cancels. Try building the setup below.';
-    case 'rates': return '<b>Not quite.</b> Convert the top unit and the bottom unit one at a time. Try building the setup below.';
+    case 'chain': return '<b>Not quite.</b> Plan the route first, ' + routeText(p) + ', then use one factor for each arrow and check that every unit cancels except ' + p.toS + '. Try building the setup below.';
     case 'powers': return '<b>Not quite.</b> Squared units need a squared factor and cubed units need a cubed one. Try building the setup below.';
     default: return '<b>Not quite.</b> Use the density as a conversion factor, with the unit you have on the bottom. Try building the setup below.';
   }
@@ -1628,9 +1656,8 @@ function sRender(){
   cu.leftN.forEach(function(a){ cu.leftD.forEach(function(b){ if(!mis && a !== b && stripPow(a) === stripPow(b)) mis = [a, b]; }); });
   var here = unitStr(cu.leftN, cu.leftD);
   if(!chain.length){
-    msg = 'You have <b>' + P.fromS + '</b> and want <b>' + P.toS + '</b>. ' + (P.start.den.length
-      ? 'Pick a factor with <b>' + P.start.num[0] + '</b> on the bottom, or one with <b>' + P.start.den[0] + '</b> on top.'
-      : 'Pick a factor with <b>' + uDisp(P.fromS, 2) + '</b> on the bottom.');
+    msg = 'You have <b>' + P.fromS + '</b> and want <b>' + P.toS + '</b>. Pick a factor with <b>' + uDisp(P.fromS, 2) + '</b> on the bottom.' +
+      (P.chain.length > 2 ? ' This one takes ' + P.chain.length + ' factors, so plan the route first.' : '');
   } else if(sameUnits(cu.leftN, P.target.num) && sameUnits(cu.leftD, P.target.den)){
     parts.push(OPEQ, '<span class="ph">? ' + U(P.toS) + '</span>');
     msg = '<b>The units work.</b> Everything cancels except <b>' + P.toS + '</b>, the unit you want. Now multiply by the numbers on top and divide by the numbers on the bottom.';
@@ -1687,10 +1714,10 @@ var QUIZ = [
     opts:['100 cm³','1000 cm³','10,000 cm³','1,000,000 cm³'],
     ans:3,
     why:'1 m³ is a cube 100 cm on each side: 100 × 100 × 100 = 1,000,000 cm³. 10,000 is the number of square centimeters in a square meter.' },
-  { stem:'A car travels at 90.0 km/h. What is its speed in meters per second?',
-    opts:['25.0 m/s','1.50 m/s','324 m/s','90,000 m/s'],
-    ans:0,
-    why:'90.0 km/h × (1000 m / 1 km) × (1 h / 60 min) × (1 min / 60 s) = 25.0 m/s. 90,000 converts only the top. 1.50 only changes hours to minutes. 324 has the factors upside down.' },
+  { stem:'A jug holds 1.50 gal of water (density 1.00 g/mL). What is the mass of the water in pounds? (1 gal = 3.785 L, 1 lb = 453.6 g)',
+    opts:['0.0125 lb','12.5 lb','5.68 × 10<sup>3</sup> lb','2.58 × 10<sup>6</sup> lb'],
+    ans:1,
+    why:'Route: gal → L → mL → g → lb. 1.50 gal × (3.785 L / 1 gal) × (1000 mL / 1 L) × (1.00 g / 1 mL) × (1 lb / 453.6 g) = 12.5 lb. 0.0125 skips the L → mL step. 5.68 × 10<sup>3</sup> is the mass in grams: it stops one step early. 2.58 × 10<sup>6</sup> has the pound factor upside down.' },
   { stem:'Which conversion factor limits the number of significant figures in your answer?',
     opts:['1 km = 1000 m','1 min = 60 s','1 in = 2.54 cm','1 qt = 0.946 L'],
     ans:3,

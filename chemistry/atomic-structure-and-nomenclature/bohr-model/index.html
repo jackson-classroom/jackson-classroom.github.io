@@ -195,8 +195,8 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
 .fa-row .t{font-size:13px;color:var(--mute)}
 .fa-row.on{color:var(--water-dk);font-weight:600}
 .fa-row.on .t{color:var(--water-dk);font-weight:400}
-.fa-arr{font-family:var(--mono);font-size:clamp(22px,4vw,28px);font-weight:500;color:var(--water-dk);margin-top:14px;font-variant-numeric:tabular-nums}
-.fa-arr small{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:400}
+.fa-sum{font-family:var(--mono);font-size:clamp(20px,3.4vw,24px);font-weight:500;color:var(--water-dk);margin-top:14px;font-variant-numeric:tabular-nums}
+.fa-sum small{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:400}
 .fa-msg{font-size:16px;margin:14px 0 0;min-height:3.2em}
 
 /* ---------- worked example ---------- */
@@ -247,7 +247,6 @@ input[type=text].num{width:9.6em;font-size:17px;padding:7px 10px}
 .mt-one{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:24px;align-items:center}
 .mt-facts{font-size:15.5px;min-width:0}
 .mt-facts .nm{font-family:var(--display);font-size:30px;line-height:1.1}
-.mt-facts .ar{font-family:var(--mono);font-size:clamp(22px,4vw,28px);font-weight:500;color:var(--water-dk);margin:2px 0 6px}
 .mt-facts p{margin:6px 0}
 .mt-facts .cl-lv{color:var(--water-dk)}
 .mt-facts .cl-va{color:var(--brass)}
@@ -337,7 +336,7 @@ input[type=text].num{width:9.6em;font-size:17px;padding:7px 10px}
           <div class="sig-r"><span>Level 2</span><span>8<span class="tg">full</span></span></div>
           <div class="sig-r val"><span>Level 3</span><span>1<span class="tg">valence electron</span></span></div>
         </div>
-        <div class="sig-note">Written as <b>2-8-1</b>. Eleven protons in the nucleus, eleven electrons around it, filled from the inside out.</div>
+        <div class="sig-note">Two full levels and <b>1 valence electron</b>. Eleven protons in the nucleus, eleven electrons around it, filled from the inside out.</div>
       </div>
       <div class="sig-fig fig" id="hero-fig"></div>
     </div>
@@ -382,11 +381,11 @@ input[type=text].num{width:9.6em;font-size:17px;padding:7px 10px}
   <p>For the first 20 elements, you only need to know how many electrons each level holds. Fill a level until it’s full, then move out to the next one.</p>
   <div class="rulebox four">
     <div class="rulecard"><div class="op">2</div><h4>Level 1</h4><p>Closest to the nucleus. Holds 2 electrons.</p><div class="ex">H: 1 · He: 2</div></div>
-    <div class="rulecard"><div class="op">8</div><h4>Level 2</h4><p>Holds 8. Fills from lithium (3) to neon (10).</p><div class="ex">Ne: 2-8</div></div>
-    <div class="rulecard"><div class="op">8</div><h4>Level 3</h4><p>Takes 8. Fills from sodium (11) to argon (18).</p><div class="ex">Ar: 2-8-8</div></div>
-    <div class="rulecard"><div class="op">1, 2</div><h4>Level 4</h4><p>Starts with potassium (19) and calcium (20).</p><div class="ex">K: 2-8-8-1</div></div>
+    <div class="rulecard"><div class="op">8</div><h4>Level 2</h4><p>Holds 8. Fills from lithium (3) to neon (10).</p><div class="ex">Ne: level 2 full with 8</div></div>
+    <div class="rulecard"><div class="op">8</div><h4>Level 3</h4><p>Takes 8. Fills from sodium (11) to argon (18).</p><div class="ex">Ar: level 3 full with 8</div></div>
+    <div class="rulecard"><div class="op">1, 2</div><h4>Level 4</h4><p>Starts with potassium (19) and calcium (20).</p><div class="ex">K: 1 in level 4</div></div>
   </div>
-  <p>The short way to write where the electrons are is to list how many sit in each level, from the inside out, with dashes between. Sodium’s 11 electrons are <b>2-8-1</b>: 2 in level 1, 8 in level 2, and 1 in level 3. This is the atom’s <b>electron arrangement</b>.</p>
+  <p>To say where an atom’s electrons are, give the number in each level, from the inside out. Sodium’s 11 electrons put <b>2 in level 1, 8 in level 2, and 1 in level 3</b>. A Bohr diagram shows the same thing as a picture.</p>
 
   <div class="card">
     <div class="card-label"><span>Fill in order</span><span class="score" id="fa-count"></span></div>
@@ -400,7 +399,7 @@ input[type=text].num{width:9.6em;font-size:17px;padding:7px 10px}
       <div class="fig fa-fig" id="fa-fig"></div>
       <div>
         <div class="fa-rows" id="fa-tally"></div>
-        <div class="fa-arr" id="fa-arr"></div>
+        <div class="fa-sum" id="fa-sum"></div>
       </div>
     </div>
     <p class="fa-msg" id="fa-msg" aria-live="polite"></p>
@@ -411,7 +410,7 @@ input[type=text].num{width:9.6em;font-size:17px;padding:7px 10px}
       <button type="button" class="ghost" id="fa-reset">Start over</button>
     </div>
   </div>
-  <div class="note"><b>Level 3 isn’t always done at 8.</b> In bigger atoms, level 3 can hold more than 8 electrons. You’ll see that later in chemistry. For elements 1 to 20, once level 3 has 8, the next electron starts level 4.</div>
+  <div class="note"><b>Level 3 isn’t always done at 8.</b> In bigger atoms, level 3 can hold more than 8 electrons. The next page, Electron Configuration, splits each level into sublevels, and that’s where the extra room comes from. For elements 1 to 20, once level 3 has 8, the next electron starts level 4.</div>
 </section>
 
 <!-- ============ DRAW ============ -->
@@ -423,7 +422,7 @@ input[type=text].num{width:9.6em;font-size:17px;padding:7px 10px}
     <li><b>Neutrons.</b> Round the average atomic mass to a whole number to get the mass number. Then neutrons = mass number − protons. Write it in the nucleus too.</li>
     <li><b>Electrons.</b> A neutral atom has the same number of electrons as protons.</li>
     <li><b>Fill the levels.</b> Draw a circle for each level you need. Put 2 electrons in level 1, up to 8 in level 2, up to 8 in level 3, and the rest in level 4.</li>
-    <li><b>Write the arrangement</b>, like 2-8-1, and check that it adds up to the number of electrons.</li>
+    <li><b>Check the total.</b> Add up the electrons in every level. The sum must equal the number of protons.</li>
   </ol>
 
   <div class="card">
@@ -471,16 +470,15 @@ input[type=text].num{width:9.6em;font-size:17px;padding:7px 10px}
 <!-- ============ VALENCE ============ -->
 <section id="valence">
   <div class="sec-head"><span class="tasktag">The outer level</span><h2>Valence electrons and the periodic table</h2></div>
-  <p>The electrons in the outermost occupied level are called <b>valence electrons</b>. They’re the farthest from the nucleus, so they’re the ones that meet other atoms. Sodium (2-8-1) has <b>1</b> valence electron. Chlorine (2-8-7) has <b>7</b>. In the diagrams on this page, valence electrons are gold.</p>
+  <p>The electrons in the outermost occupied level are called <b>valence electrons</b>. They’re the farthest from the nucleus, so they’re the ones that meet other atoms. Sodium has 1 electron in its outer level, level 3, so it has <b>1</b> valence electron. Chlorine has 7 in level 3, so it has <b>7</b>. In the diagrams on this page, valence electrons are gold.</p>
   <p>The periodic table is arranged by electrons, so where an element sits tells you about its levels and its valence electrons. Click an element to see its Bohr diagram. Click a period number (down the side) or a group number (across the top) to line up a whole row or column.</p>
 
   <div class="card">
     <div class="card-label"><span>Elements 1 to 20</span><span class="score">scrolls sideways on a small phone</span></div>
     <div class="tabs" role="tablist" aria-label="What each tile shows" id="mt-tabs">
       <button type="button" class="tab" role="tab" data-m="sym" aria-selected="false">Symbols</button>
-      <button type="button" class="tab" role="tab" data-m="arr" aria-selected="true">Arrangement</button>
       <button type="button" class="tab" role="tab" data-m="lev" aria-selected="false">Levels</button>
-      <button type="button" class="tab" role="tab" data-m="val" aria-selected="false">Valence electrons</button>
+      <button type="button" class="tab" role="tab" data-m="val" aria-selected="true">Valence electrons</button>
     </div>
     <div class="mt-scroll"><div class="mt" id="mt"></div></div>
     <p class="smallprint mt-legend" id="mt-legend"></p>
@@ -488,9 +486,9 @@ input[type=text].num{width:9.6em;font-size:17px;padding:7px 10px}
   </div>
 
   <div class="rulebox">
-    <div class="rulecard"><div class="op">Row → levels</div><h4>Period number = occupied levels</h4><p>Everything in period 3, from sodium to argon, has electrons in 3 levels.</p><div class="ex">Na 2-8-1 · Ar 2-8-8</div></div>
+    <div class="rulecard"><div class="op">Row → levels</div><h4>Period number = occupied levels</h4><p>Everything in period 3, from sodium to argon, has electrons in 3 levels.</p><div class="ex">Na to Ar: 3 levels</div></div>
     <div class="rulecard"><div class="op">Column → valence</div><h4>Group number gives valence electrons</h4><p>Groups 1 and 2 have 1 and 2. Groups 13 to 18 have 3 to 8: drop the 1 from the group number.</p><div class="ex">Li, Na, K: 1 · O, S: 6</div></div>
-    <div class="rulecard"><div class="op">Full = stable</div><h4>Noble gases</h4><p>Group 18 elements have a full outer level: 8 electrons, or 2 for helium. That makes them stable, so they almost never react.</p><div class="ex">He 2 · Ne 2-8 · Ar 2-8-8</div></div>
+    <div class="rulecard"><div class="op">Full = stable</div><h4>Noble gases</h4><p>Group 18 elements have a full outer level: 8 electrons, or 2 for helium. That makes them stable, so they almost never react.</p><div class="ex">Outer level: He 2 · Ne 8 · Ar 8</div></div>
   </div>
 
   <div class="tbl-scroll">
@@ -498,7 +496,7 @@ input[type=text].num{width:9.6em;font-size:17px;padding:7px 10px}
       <thead><tr><th>Group</th><th>1</th><th>2</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th></tr></thead>
       <tbody>
         <tr><td>Valence electrons</td><td class="v">1</td><td class="v">2</td><td class="v">3</td><td class="v">4</td><td class="v">5</td><td class="v">6</td><td class="v">7</td><td class="v">8*</td></tr>
-        <tr><td>Period 3 example</td><td class="a">Na 2-8-1</td><td class="a">Mg 2-8-2</td><td class="a">Al 2-8-3</td><td class="a">Si 2-8-4</td><td class="a">P 2-8-5</td><td class="a">S 2-8-6</td><td class="a">Cl 2-8-7</td><td class="a">Ar 2-8-8</td></tr>
+        <tr><td>Period 3 example</td><td class="a">Na</td><td class="a">Mg</td><td class="a">Al</td><td class="a">Si</td><td class="a">P</td><td class="a">S</td><td class="a">Cl</td><td class="a">Ar</td></tr>
       </tbody>
     </table>
   </div>
@@ -506,7 +504,7 @@ input[type=text].num{width:9.6em;font-size:17px;padding:7px 10px}
 
   <h3>The patterns keep going</h3>
   <p>You only draw elements 1 to 20 on this page, but the row and column patterns work for the rest of groups 1, 2 and 13 to 18. Bromine, element 35, is in period 4 and group 17. So bromine has electrons in 4 levels and has 7 valence electrons, the same as chlorine above it.</p>
-  <div class="note"><b>Why valence electrons matter.</b> Atoms without a full outer level can gain or lose electrons to get one, like the noble gases. That’s how ions form, and it’s the next page.</div>
+  <div class="note"><b>Why valence electrons matter.</b> Atoms without a full outer level can gain or lose electrons to get one, like the noble gases. That’s how ions form. You’ll see it two pages from now, right after electron configuration.</div>
 </section>
 
 <!-- ============ WATCH ============ -->
@@ -516,26 +514,26 @@ input[type=text].num{width:9.6em;font-size:17px;padding:7px 10px}
     <div class="rulecard miss">
       <h4>Overfilling level 1</h4>
       <p>Level 1 is small. It holds 2 electrons, never more.</p>
-      <div class="wrong">Li: 3</div>
-      <div class="right">Li: 2-1</div>
+      <div class="wrong">Li: 3 in level 1</div>
+      <div class="right">Li: 2 in level 1, 1 in level 2</div>
     </div>
     <div class="rulecard miss">
       <h4>Starting a new level too soon</h4>
       <p>Fill each level completely before you put anything in the next one.</p>
-      <div class="wrong">Na: 2-7-2</div>
-      <div class="right">Na: 2-8-1</div>
+      <div class="wrong">Na: 7 in level 2, 2 in level 3</div>
+      <div class="right">Na: 8 in level 2, 1 in level 3</div>
     </div>
     <div class="rulecard miss">
       <h4>Putting 9 in level 3</h4>
       <p>For elements up to 20, level 3 takes 8. Then level 4 starts.</p>
-      <div class="wrong">K: 2-8-9</div>
-      <div class="right">K: 2-8-8-1</div>
+      <div class="wrong">K: 9 in level 3</div>
+      <div class="right">K: 8 in level 3, 1 in level 4</div>
     </div>
     <div class="rulecard miss">
-      <h4>Writing it backward</h4>
-      <p>Start with level 1, the one closest to the nucleus, and work outward.</p>
-      <div class="wrong">Na: 1-8-2</div>
-      <div class="right">Na: 2-8-1</div>
+      <h4>Drawing extra levels</h4>
+      <p>Draw a circle only for a level that holds electrons. The number of circles matches the period number.</p>
+      <div class="wrong">O: 3 circles, one of them empty</div>
+      <div class="right">O: 2 circles (period 2)</div>
     </div>
     <div class="rulecard miss">
       <h4>Using the mass number for electrons</h4>
@@ -553,13 +551,13 @@ input[type=text].num{width:9.6em;font-size:17px;padding:7px 10px}
       <h4>Using the whole group number</h4>
       <p>For groups 13 to 18, drop the 1. Group 17 has 7 valence electrons, not 17.</p>
       <div class="wrong">Cl: 17 valence electrons</div>
-      <div class="right">Cl: 2-8-7, so 7</div>
+      <div class="right">Cl: 7 in its outer level, so 7</div>
     </div>
     <div class="rulecard miss">
       <h4>Counting every electron as valence</h4>
       <p>Valence electrons are only the ones in the outermost level.</p>
       <div class="wrong">Mg: 12 valence electrons</div>
-      <div class="right">Mg: 2-8-2, so 2</div>
+      <div class="right">Mg: 2 in its outer level, so 2</div>
     </div>
     <div class="rulecard miss">
       <h4>Giving helium 8</h4>
@@ -582,7 +580,6 @@ input[type=text].num{width:9.6em;font-size:17px;padding:7px 10px}
       <button type="button" class="tab" role="tab" data-k="draw" aria-selected="true">Draw it</button>
       <button type="button" class="tab" role="tab" data-k="name" aria-selected="false">Name it</button>
       <button type="button" class="tab" role="tab" data-k="lv" aria-selected="false">Levels and valence</button>
-      <button type="button" class="tab" role="tab" data-k="arr" aria-selected="false">Electron arrangement</button>
       <button type="button" class="tab" role="tab" data-k="mix" aria-selected="false">Mix it up</button>
     </div>
     <div class="p-tag" id="p-tag"></div>
@@ -596,10 +593,6 @@ input[type=text].num{width:9.6em;font-size:17px;padding:7px 10px}
     <div id="p-f-lv">
       <div class="field wl"><label for="p-lv">Occupied levels</label><input type="text" id="p-lv" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="Type a number"></div>
       <div class="field wl"><label for="p-va">Valence electrons</label><input type="text" id="p-va" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="Type a number"></div>
-    </div>
-    <div class="field" id="p-f-arr">
-      <label for="p-arr">Arrangement</label>
-      <input type="text" class="wide" id="p-arr" autocomplete="off" spellcheck="false" placeholder="Numbers with dashes">
     </div>
     <p class="typing-tip" id="p-tip"></p>
     <div class="btn-row">
@@ -621,15 +614,15 @@ input[type=text].num{width:9.6em;font-size:17px;padding:7px 10px}
 
   <div class="next">
     <div>
-      <div class="nt">Next: The Periodic Table and Ions</div>
-      <p>See how atoms gain or lose valence electrons to get a full outer level, and how the periodic table predicts the ions they form.</p>
+      <div class="nt">Next: Electron Configuration</div>
+      <p>Split each energy level into s and p sublevels and write electron configurations like 1s² 2s² 2p⁶ 3s¹.</p>
     </div>
-    <a href="/chemistry/atomic-structure-and-nomenclature/periodic-table-and-ions/">Go to page 4 &#8594;</a>
+    <a href="/chemistry/atomic-structure-and-nomenclature/electron-configuration/">Go to page 4 &#8594;</a>
   </div>
 </section>
 
 <footer>
-  <p>Energy levels, Bohr diagrams, electron arrangements and valence electrons for elements 1 to 20. Neutron counts use the most common isotope, found by rounding the standard atomic mass (two decimal places). The practice problems are generated fresh every time.</p>
+  <p>Energy levels, Bohr diagrams and valence electrons for elements 1 to 20. Neutron counts use the most common isotope, found by rounding the standard atomic mass (two decimal places). The practice problems are generated fresh every time.</p>
   <p><a href="/chemistry/atomic-structure-and-nomenclature/">← Unit 2 — Atomic Structure and Nomenclature</a></p>
 </footer>
 
@@ -661,7 +654,7 @@ function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').r
 
 /*CORE-START*/
 /* =========================================================
-   core: elements, electron arrangements, problems, judging (no DOM)
+   core: elements, electrons per level, problems, judging (no DOM)
    ========================================================= */
 /* symbol, name, standard atomic weight to 2 decimals ; (n) = mass number of a long-lived isotope, no stable isotopes */
 var EL_DATA = 'H,Hydrogen,1.01;He,Helium,4.00;Li,Lithium,6.94;Be,Beryllium,9.01;B,Boron,10.81;C,Carbon,12.01;N,Nitrogen,14.01;O,Oxygen,16.00;F,Fluorine,19.00;Ne,Neon,20.18;Na,Sodium,22.99;Mg,Magnesium,24.31;Al,Aluminum,26.98;Si,Silicon,28.09;P,Phosphorus,30.97;S,Sulfur,32.06;Cl,Chlorine,35.45;Ar,Argon,39.95;K,Potassium,39.10;Ca,Calcium,40.08;Sc,Scandium,44.96;Ti,Titanium,47.87;V,Vanadium,50.94;Cr,Chromium,52.00;Mn,Manganese,54.94;Fe,Iron,55.85;Co,Cobalt,58.93;Ni,Nickel,58.69;Cu,Copper,63.55;Zn,Zinc,65.38;Ga,Gallium,69.72;Ge,Germanium,72.63;As,Arsenic,74.92;Se,Selenium,78.97;Br,Bromine,79.90;Kr,Krypton,83.80;Rb,Rubidium,85.47;Sr,Strontium,87.62;Y,Yttrium,88.91;Zr,Zirconium,91.22;Nb,Niobium,92.91;Mo,Molybdenum,95.95;Tc,Technetium,(98);Ru,Ruthenium,101.07;Rh,Rhodium,102.91;Pd,Palladium,106.42;Ag,Silver,107.87;Cd,Cadmium,112.41;In,Indium,114.82;Sn,Tin,118.71;Sb,Antimony,121.76;Te,Tellurium,127.60;I,Iodine,126.90;Xe,Xenon,131.29;Cs,Cesium,132.91;Ba,Barium,137.33;La,Lanthanum,138.91;Ce,Cerium,140.12;Pr,Praseodymium,140.91;Nd,Neodymium,144.24;Pm,Promethium,(145);Sm,Samarium,150.36;Eu,Europium,151.96;Gd,Gadolinium,157.25;Tb,Terbium,158.93;Dy,Dysprosium,162.50;Ho,Holmium,164.93;Er,Erbium,167.26;Tm,Thulium,168.93;Yb,Ytterbium,173.05;Lu,Lutetium,174.97;Hf,Hafnium,178.49;Ta,Tantalum,180.95;W,Tungsten,183.84;Re,Rhenium,186.21;Os,Osmium,190.23;Ir,Iridium,192.22;Pt,Platinum,195.08;Au,Gold,196.97;Hg,Mercury,200.59;Tl,Thallium,204.38;Pb,Lead,207.2;Bi,Bismuth,208.98;Po,Polonium,(209);At,Astatine,(210);Rn,Radon,(222);Fr,Francium,(223);Ra,Radium,(226);Ac,Actinium,(227);Th,Thorium,232.04;Pa,Protactinium,231.04;U,Uranium,238.03;Np,Neptunium,(237);Pu,Plutonium,(244);Am,Americium,(243);Cm,Curium,(247);Bk,Berkelium,(247);Cf,Californium,(251);Es,Einsteinium,(252);Fm,Fermium,(257);Md,Mendelevium,(258);No,Nobelium,(259);Lr,Lawrencium,(262);Rf,Rutherfordium,(267);Db,Dubnium,(268);Sg,Seaborgium,(269);Bh,Bohrium,(270);Hs,Hassium,(269);Mt,Meitnerium,(278);Ds,Darmstadtium,(281);Rg,Roentgenium,(282);Cn,Copernicium,(285);Nh,Nihonium,(286);Fl,Flerovium,(289);Mc,Moscovium,(290);Lv,Livermorium,(293);Ts,Tennessine,(294);Og,Oganesson,(294)';
@@ -683,7 +676,7 @@ function pickC(a){ return a[Math.floor(Math.random() * a.length)]; }
 function pl(n, w){ return n + ' ' + w + (n === 1 ? '' : 's'); }
 function lname(z){ return byZ(z).name.toLowerCase(); }
 
-/* electron arrangement of n electrons (n <= 20): fill 2, 8, 8, then level 4 */
+/* electrons per level for n electrons (n <= 20): fill 2, 8, 8, then level 4 */
 function shellsOf(n){
   var out = [], left = n;
   for(var i = 0; i < 4 && left > 0; i++){
@@ -692,12 +685,10 @@ function shellsOf(n){
   }
   return out;
 }
-function arrText(sh){ return sh.join('-'); }
-/* builder state [2,8,0,1,...] -> '2-8-0-1' (trailing empty levels dropped) */
-function arrOf(sh){
-  var last = -1;
-  for(var i = 0; i < sh.length; i++) if(sh[i] > 0) last = i;
-  return last < 0 ? '0' : sh.slice(0, last + 1).join('-');
+/* [2,8,1] -> '2 in level 1, 8 in level 2 and 1 in level 3' */
+function arrWords(sh){
+  var a = sh.map(function(k, i){ return k + ' in level ' + (i + 1); });
+  return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 }
 function sumText(sh){ return sh.length > 1 ? sh.join(' + ') + ' = ' + sumArr(sh) : String(sh[0]); }
 /* '2 + 8 + 1 = 11 electrons' or '1 electron' */
@@ -738,21 +729,6 @@ function findElement(str){
   }
   if(ALT[low]) return { e:EL[ALT[low][0]], spell:!!ALT[low][1] };
   return null;
-}
-
-/* typed arrangement '2-8-1', '2, 8, 1', '2 8 1' -> [2,8,1] ; null if blank ; 'bad' if unreadable */
-function parseArr(str){
-  var s = String(str || '').trim();
-  if(!s) return null;
-  if(/[^0-9\s,\-–—−.\/·+]/.test(s)) return 'bad';
-  var parts = s.split(/[\s,\-–—−.\/·+]+/).filter(function(x){ return x !== ''; });
-  if(!parts.length) return 'bad';
-  return parts.map(Number);
-}
-function sameArr(a, b){
-  if(a.length !== b.length) return false;
-  for(var i = 0; i < a.length; i++) if(a[i] !== b[i]) return false;
-  return true;
 }
 
 /* ---- judge a built diagram: sh = electrons in levels 1-4, ps/ns = typed protons/neutrons ---- */
@@ -829,27 +805,8 @@ function judgeLV(z, a, b){
   return r;
 }
 
-/* ---- judge "electron arrangement" ---- */
-function judgeArr(z, str){
-  var t = parseArr(str);
-  if(t === null) return { code:'blank' };
-  if(t === 'bad') return { code:'unreadable' };
-  var S = shellsOf(z), sum = sumArr(t);
-  if(sameArr(t, S)) return { ok:true, code:'ok' };
-  var r = { ok:false, t:t, sum:sum };
-  if(t.length > 1 && sameArr(t.slice().reverse(), S)) r.code = 'reversed';
-  else if(t.length === 1 && t[0] === z) r.code = 'total';
-  else if(sum !== z) r.code = sum === massNum(z) ? 'mass' : 'sum';
-  else if(t[0] > 2) r.code = 'over1';
-  else if(t.length > 1 && t[1] > 8) r.code = 'over2';
-  else if(t.length > 2 && t[2] > 8) r.code = 'over3';
-  else if(t.indexOf(0) !== -1) r.code = 'zero';
-  else r.code = 'skip';
-  return r;
-}
-
 /* ---- problem generator ---- */
-var KINDS = ['draw', 'name', 'lv', 'arr'];
+var KINDS = ['draw', 'name', 'lv'];
 function makeProblem(kind, avoidZ){
   var p = { kind:kind, beyond:false, nuc:false }, z;
   if(kind === 'lv' && Math.random() < 0.3){
@@ -993,7 +950,7 @@ function faMsg(z, k){
   else m = 'Electron ' + k + ' joins <b>level ' + (L + 1) + '</b>, which still has room (' + j + ' of ' + CAPS[L] + ').';
   if(k === z){
     var sh = shellsOf(z), V = sh[sh.length - 1];
-    m += ' <b>Done: ' + nm + ' is ' + arrText(sh) + '.</b> ' + (sh.length > 1 ? 'Its outer level, level ' + sh.length + ', holds ' + pl(V, 'valence electron') + '.' : 'Its only level holds ' + pl(V, 'valence electron') + '.');
+    m += ' <b>Done: ' + nm + ' has ' + arrWords(sh) + '.</b> ' + (sh.length > 1 ? 'Its outer level, level ' + sh.length + ', holds ' + pl(V, 'valence electron') + '.' : 'Its only level holds ' + pl(V, 'valence electron') + '.');
   }
   return m;
 }
@@ -1018,7 +975,7 @@ function faRender(isNew){
     rows += '<div class="fa-row' + ((isNew ? lastLv : nextLv) === i ? ' on' : '') + '"><span>Level ' + (i + 1) + '</span><span class="c">' + k + capTxt + '</span><span class="t">' + t + '</span></div>';
   }
   el('fa-tally').innerHTML = rows;
-  el('fa-arr').innerHTML = '<small>Arrangement so far</small>' + (FA.k ? arrText(part) : '–');
+  el('fa-sum').innerHTML = '<small>Electrons placed</small>' + (FA.k ? sumText(part) : '0');
   el('fa-msg').innerHTML = faMsg(z, FA.k);
   el('fa-count').textContent = FA.k + ' of ' + z + ' electrons';
   el('fa-step').disabled = FA.k >= z;
@@ -1066,7 +1023,7 @@ function wkSteps(z){
     steps.push({ t:t, p:true, n:true, rings:L, sh:sh.slice(), act:i });
   });
   var V = full[L - 1];
-  steps.push({ t:'<b>Write the arrangement from the inside out: ' + arrText(full) + '.</b> Check: ' + sumText(full) + '. The outer level has ' + V + ', so ' + nm + ' has <b>' + pl(V, 'valence electron') + '</b>.', p:true, n:true, rings:L, sh:full.slice(), val:true });
+  steps.push({ t:'<b>Check the total: ' + sumText(full) + ' electrons</b>, one for each proton. That’s ' + arrWords(full) + '. The outer level has ' + V + ', so ' + nm + ' has <b>' + pl(V, 'valence electron') + '</b>.', p:true, n:true, rings:L, sh:full.slice(), val:true });
   return steps;
 }
 function wkRender(){
@@ -1117,7 +1074,7 @@ function Builder(host, opts){
       host.querySelector('.lv-b[data-lv="' + j + '"][data-d="1"]').disabled = sh[j] >= 18;
     }
     var tot = sumArr(sh);
-    el(id + '-sum').innerHTML = tot ? 'Total: <b>' + pl(tot, 'electron') + '</b> · arrangement <b>' + arrOf(sh) + '</b>' : 'No electrons yet.';
+    el(id + '-sum').innerHTML = tot ? 'Total: <b>' + pl(tot, 'electron') + '</b>' : 'No electrons yet.';
   }
   function change(lv, d){
     var v = sh[lv] + d;
@@ -1149,7 +1106,7 @@ function Builder(host, opts){
 var ORD = ['level 1', 'level 2', 'level 3', 'level 4'];
 function diagramSummary(z){
   var e = byZ(z), sh = shellsOf(z);
-  return e.name + ': ' + z + ' protons, ' + neutronsOf(z) + ' neutrons, and ' + z + ' electrons arranged ' + arrText(sh) + '.';
+  return e.name + ': ' + z + ' protons, ' + neutronsOf(z) + ' neutrons, and ' + z + ' electrons: ' + arrWords(sh) + '.';
 }
 function issueMsg(z, it){
   var e = byZ(z), A = massNum(z), N = A - z;
@@ -1183,7 +1140,7 @@ function diagramFeedback(z, r){
 }
 function diagramAnswer(z){
   var e = byZ(z), A = massNum(z), sh = shellsOf(z);
-  return '<b>Answer: ' + diagramSummary(z) + '</b> Neutrons: ' + e.ms + ' rounds to ' + A + ', and ' + A + ' − ' + z + ' = ' + neutronsOf(z) + '. Electrons: ' + levelsList(sh) + '.';
+  return '<b>Answer: ' + diagramSummary(z) + '</b> Neutrons: ' + e.ms + ' rounds to ' + A + ', and ' + A + ' − ' + z + ' = ' + neutronsOf(z) + '. Electrons: fill each level before you start the next.';
 }
 
 var B1 = Builder(el('b-host'), { id:'b', onEnter:bCheck });
@@ -1208,11 +1165,10 @@ el('b-clear').addEventListener('click', function(){ B1.reset(); hideFb(el('b-fb'
 /* =========================================================
    6. elements 1-20 table
    ========================================================= */
-var MT = { mode:'arr', z:11, line:null };
+var MT = { mode:'val', z:11, line:null };
 var MT_COL = { 1:2, 2:3, 13:5, 14:6, 15:7, 16:8, 17:9, 18:10 };
 var MT_LEGEND = {
   sym:'Group numbers run across the top and period numbers run down the side. Groups 3 to 12 start at element 21, so they aren’t shown.',
-  arr:'Read across a row: the number of levels stays the same while the last number climbs by one. Read down a column: the last number stays the same.',
   lev:'Each number is how many energy levels hold electrons. Every element in a row has the same number, and it matches the period number.',
   val:'Each number is how many valence electrons the atom has. Every element in a column has the same number, except helium.'
 };
@@ -1237,7 +1193,6 @@ var MT_LEGEND = {
 })();
 function mtInfo(z){
   var sh = shellsOf(z);
-  if(MT.mode === 'arr') return arrText(sh);
   if(MT.mode === 'lev') return String(sh.length);
   if(MT.mode === 'val') return String(sh[sh.length - 1]);
   return '';
@@ -1251,8 +1206,9 @@ function mtOneHTML(z){
     note = cap(listJoin(mates)) + (mates.length > 1 ? ' are' : ' is') + ' in group ' + G + ' too, with ' + pl(V, 'valence electron') + (mates.length > 1 ? ' each.' : '.');
   }
   return '<div class="mt-one"><div class="fig">' + bohrSVG({ shells:sh, p:z, n:neutronsOf(z), valence:true, label:describe(z) }) + keyHTML() + '</div>' +
-    '<div class="mt-facts"><div class="nm">' + e.name + ', ' + e.sym + '</div><div class="ar">' + arrText(sh) + '</div>' +
+    '<div class="mt-facts"><div class="nm">' + e.name + ', ' + e.sym + '</div>' +
     '<p>' + z + ' protons · ' + neutronsOf(z) + ' neutrons · ' + z + ' electrons</p>' +
+    '<p>' + cap(levelsList(sh)) + '</p>' +
     '<p><b class="cl-lv">Period ' + periodOf(z) + '</b> → ' + pl(L, 'occupied energy level') + '</p>' +
     '<p><b class="cl-va">Group ' + G + '</b> → ' + pl(V, 'valence electron') + '</p>' +
     '<p class="aside">' + note + '</p></div></div>';
@@ -1275,7 +1231,7 @@ function mtLineHTML(line){
   }
   var figs = list.map(function(e){
     var sh = shellsOf(e.z);
-    return '<figure>' + bohrSVG({ shells:sh, nucText:e.sym, valence:true, box:4, label:e.name + ': ' + arrText(sh) }) + '<figcaption><b>' + e.name + '</b><span class="m">' + arrText(sh) + '</span></figcaption></figure>';
+    return '<figure>' + bohrSVG({ shells:sh, nucText:e.sym, valence:true, box:4, label:e.name + ': ' + levelsList(sh) }) + '<figcaption><b>' + e.name + '</b><span class="m">' + (line.t === 'g' ? pl(sh.length, 'level') : sh[sh.length - 1] + ' valence') + '</span></figcaption></figure>';
   }).join('');
   return '<p class="line-sum">' + sum + '</p><div class="lineup">' + figs + '</div>' + keyHTML();
 }
@@ -1291,7 +1247,7 @@ function mtRender(){
     b.classList.toggle('row-on', Number(b.dataset.p) === selP);
     b.classList.toggle('col-on', Number(b.dataset.g) === selG);
     b.setAttribute('aria-pressed', String(on));
-    b.setAttribute('aria-label', byZ(z).name + (MT.mode === 'arr' ? ', ' + info : MT.mode === 'lev' ? ', ' + pl(Number(info), 'level') : MT.mode === 'val' ? ', ' + pl(Number(info), 'valence electron') : ''));
+    b.setAttribute('aria-label', byZ(z).name + (MT.mode === 'lev' ? ', ' + pl(Number(info), 'level') : MT.mode === 'val' ? ', ' + pl(Number(info), 'valence electron') : ''));
   });
   each(host.querySelectorAll('.mt-gl'), function(b){
     var g = Number(b.dataset.g);
@@ -1352,7 +1308,6 @@ function pNew(){
   el('p-bld').hidden = kind !== 'draw';
   el('p-f-name').hidden = kind !== 'name';
   el('p-f-lv').hidden = kind !== 'lv';
-  el('p-f-arr').hidden = kind !== 'arr';
   el('p-tag').innerHTML = P.beyond ? '<span class="badge">Beyond element 20 · use the patterns</span>' : '';
   if(kind === 'draw'){
     prob = 'Draw a Bohr diagram for <b>' + nm + ' (' + e.sym + ')</b>. Fill in the nucleus, then add the electrons.';
@@ -1368,12 +1323,8 @@ function pNew(){
     prob = P.beyond
       ? '<b>' + e.name + ' (' + e.sym + ')</b> is element ' + z + ', too big to draw on this page. Find it on your periodic table and use the patterns. How many energy levels hold electrons in a ' + nm + ' atom, and how many valence electrons does it have?'
       : 'How many energy levels hold electrons in a <b>' + nm + ' (' + e.sym + ')</b> atom, and how many valence electrons does it have?';
-    tip = P.beyond ? 'Period (row) number → levels. Group (column) number → valence electrons.' : 'Work out the electron arrangement first if it helps.';
+    tip = P.beyond ? 'Period (row) number → levels. Group (column) number → valence electrons.' : 'Sketch the Bohr diagram first if it helps.';
     el('p-lv').value = ''; el('p-va').value = '';
-  } else {
-    prob = 'Write the electron arrangement for <b>' + nm + ' (' + e.sym + ')</b>.';
-    tip = 'One number per level, starting with level 1. Separate them with dashes, commas or spaces.';
-    el('p-arr').value = '';
   }
   el('p-prob').innerHTML = prob;
   el('p-tip').innerHTML = tip;
@@ -1400,7 +1351,7 @@ function lvMsg(z, r){
   out.push(r.lvOk ? '<b>Levels: right.</b>' : '<b>Levels:</b> ' + ({
     total:'that’s the total number of electrons. Count the levels, not the electrons.',
     group:'that’s the group number. Levels come from the period (row), not the group (column).'
-  }[r.lvCode] || (big ? 'read the period (row) number for ' + nm + ' on your periodic table. Period number = occupied levels.' : 'count the numbers in ' + nm + '’s electron arrangement, one per level. Or read its period (row) number.')));
+  }[r.lvCode] || (big ? 'read the period (row) number for ' + nm + ' on your periodic table. Period number = occupied levels.' : 'sketch ' + nm + '’s Bohr diagram and count the circles that hold electrons. Or read its period (row) number.')));
   out.push(r.vaOk ? '<b>Valence electrons: right.</b>' : '<b>Valence electrons:</b> ' + ({
     he:'helium is the exception. It’s in group 18, but its only level, level 1, is full with just 2.',
     group:'for groups 13 to 18, drop the 1. Group ' + G + ' has ' + (G - 10) + ', not ' + G + '.',
@@ -1408,28 +1359,14 @@ function lvMsg(z, r){
     zero:'every atom has valence electrons. They’re whatever is in the outermost level, even when that level is full.',
     needed:'that’s how many more it would take to fill the outer level. Count the electrons already there.',
     levels:'that’s the number of levels. Count the electrons in the outermost level instead.'
-  }[r.vaCode] || (big ? 'use the group. Groups 1 and 2 have 1 and 2 valence electrons, and groups 13 to 18 have 3 to 8.' : 'write out ' + nm + '’s electron arrangement. The last number is the valence electrons.')));
+  }[r.vaCode] || (big ? 'use the group. Groups 1 and 2 have 1 and 2 valence electrons, and groups 13 to 18 have 3 to 8.' : 'sketch ' + nm + '’s Bohr diagram. The electrons in the outermost circle are the valence electrons.')));
   return out.join('<br>');
 }
 function lvExplain(z){
   var e = byZ(z), nm = e.name.toLowerCase(), L = levelsOf(z), V = valenceOf(z), G = groupOf(z);
-  if(z <= 20) return cap(nm) + '’s arrangement is ' + arrText(shellsOf(z)) + (L === 1 ? ': 1 level, holding ' + pl(V, 'electron') + '.' : ': ' + L + ' levels, with ' + V + ' in the outer one.') + ' It’s in period ' + L + ', group ' + G + '.';
+  if(z <= 20) return cap(nm) + ' has ' + arrWords(shellsOf(z)) + (L === 1 ? ': 1 level, holding ' + pl(V, 'electron') + '.' : ': ' + L + ' levels, with ' + V + ' in the outer one.') + ' It’s in period ' + L + ', group ' + G + '.';
   var mate = samePeriod3(G);
   return cap(nm) + ' is in period ' + L + ', so ' + pl(L, 'level') + ', and group ' + G + ', so ' + V + ' valence electrons, the same as ' + mate.name.toLowerCase() + '.';
-}
-function arrMsg(z, r){
-  var nm = lname(z);
-  switch(r.code){
-    case 'reversed': return '<b>Backward.</b> Start with level 1, the level closest to the nucleus, and work outward.';
-    case 'total':    return '<b>That’s the total.</b> Split the ' + z + ' electrons into levels: level 1 first, then level 2, and so on.';
-    case 'mass':     return '<b>Your levels add up to ' + r.sum + ', the mass number.</b> Electrons match protons: ' + nm + ' has ' + z + '.';
-    case 'sum':      return '<b>Your levels add up to ' + r.sum + ', but ' + nm + ' has ' + z + ' electrons.</b> A neutral atom has one electron for each proton.';
-    case 'over1':    return '<b>Level 1 holds only 2.</b> Put 2 there, then move out to level 2.';
-    case 'over2':    return '<b>Level 2 holds only 8.</b> Once it has 8, move out to level 3.';
-    case 'over3':    return '<b>Level 3 takes 8, then level 4 starts.</b> For elements up to 20, electrons 19 and 20 go in level 4.';
-    case 'zero':     return '<b>Don’t write empty levels.</b> Fill each level in order, and stop when you run out of electrons.';
-  }
-  return '<b>Fill each level before you start the next.</b> Your arrangement starts a new level while an inner one still has room.';
 }
 
 function pCheck(){
@@ -1456,12 +1393,6 @@ function pCheck(){
     if(r.code === 'unreadable'){ setFb(fb, 'hint', 'Type a whole number in each box.'); return; }
     ok = r.ok;
     html = ok ? '<b>Correct: ' + pl(levelsOf(z), 'level') + ' and ' + pl(valenceOf(z), 'valence electron') + '.</b> ' + lvExplain(z) : lvMsg(z, r);
-  } else {
-    r = judgeArr(z, el('p-arr').value);
-    if(r.code === 'blank'){ setFb(fb, 'hint', 'Type the arrangement first.'); return; }
-    if(r.code === 'unreadable'){ setFb(fb, 'hint', 'Type just numbers, one per level, separated by dashes, commas or spaces.'); return; }
-    ok = r.ok;
-    html = ok ? '<b>Correct: ' + arrText(shellsOf(z)) + '.</b> ' + (shellsOf(z).length > 1 ? 'Check: ' + eCount(shellsOf(z)) + '.' : cap(e.name.toLowerCase()) + '’s ' + pl(z, 'electron') + (z > 1 ? ' fill' : ' sits in') + ' level 1.') : arrMsg(z, r);
   }
   if(!P.scored){ P.scored = true; pScore.add(ok); }
   if(ok) P.done = true;
@@ -1475,13 +1406,12 @@ function pShow(){
   if(P.kind === 'draw'){ B2.fill(z); html = diagramAnswer(z); }
   else if(P.kind === 'name'){ el('p-name').value = e.name; html = '<b>Answer: ' + e.name + ', ' + e.sym + '.</b> ' + eCount(sh) + ', so ' + pl(z, 'proton') + '.'; }
   else if(P.kind === 'lv'){ el('p-lv').value = levelsOf(z); el('p-va').value = valenceOf(z); html = '<b>Answer: ' + pl(levelsOf(z), 'level') + ' and ' + pl(valenceOf(z), 'valence electron') + '.</b> ' + lvExplain(z); }
-  else { el('p-arr').value = arrText(sh); html = '<b>Answer: ' + arrText(sh) + '.</b> ' + cap(levelsList(sh)) + '.'; }
   setFb(el('p-fb'), 'hint', html);
 }
 el('p-check').addEventListener('click', pCheck);
 el('p-show').addEventListener('click', pShow);
 el('p-new').addEventListener('click', pNew);
-['p-name', 'p-lv', 'p-va', 'p-arr'].forEach(function(id){
+['p-name', 'p-lv', 'p-va'].forEach(function(id){
   el(id).addEventListener('keydown', function(e){ if(e.key === 'Enter') pCheck(); });
 });
 tabs(el('p-tabs'), function(b){ pKind = b.dataset.k; P = null; pNew(); });
@@ -1505,34 +1435,34 @@ var QUIZ = [
     opts:['Level 1, the level closest to the nucleus','The level farthest from the nucleus','Whichever level has the most room','All the levels fill at the same time'],
     ans:0,
     why:'Lower levels are closer to the nucleus and have less energy, so electrons fill them first. Level 1 fills, then level 2, and so on outward.' },
-  { stem:'What is the electron arrangement of aluminum (atomic number 13)?',
-    opts:['3-8-2','2-11','2-8-3','2-8-2-1'],
+  { stem:'You’re drawing a Bohr diagram of aluminum (atomic number 13). How many electrons go in each level?',
+    opts:['3 in level 1, 8 in level 2, 2 in level 3','2 in level 1, 11 in level 2','2 in level 1, 8 in level 2, 3 in level 3','2 in level 1, 8 in level 2, 2 in level 3, 1 in level 4'],
     ans:2,
-    why:'13 electrons: 2 fill level 1, 8 fill level 2, and the last 3 go in level 3. 3-8-2 is written backward. 2-11 overfills level 2, which holds 8. 2-8-2-1 starts level 4 before level 3 is full.' },
+    why:'13 electrons: 2 fill level 1, 8 fill level 2, and the last 3 go in level 3. Level 1 holds only 2, and level 2 holds only 8. Level 4 can’t start until level 3 has 8.' },
   { stem:'Phosphorus has atomic number 15 and atomic mass 30.97. What goes in the nucleus of its Bohr diagram?',
     opts:['15 p, 15 n','15 p, 31 n','31 p, 16 n','15 p, 16 n'],
     ans:3,
     why:'Protons = atomic number = 15. Round 30.97 to 31 to get the mass number, then neutrons = 31 − 15 = 16. 31 counts protons and neutrons together, not neutrons alone.' },
-  { stem:'A Bohr diagram has electrons arranged 2-8-6. Which element is it?',
+  { stem:'A Bohr diagram shows 2 electrons in level 1, 8 in level 2 and 6 in level 3. Which element is it?',
     opts:['Oxygen','Carbon','Sulfur','Argon'],
     ans:2,
-    why:'2 + 8 + 6 = 16 electrons, so the atom has 16 protons: sulfur. Oxygen also has 6 valence electrons, but only 2 levels (2-6). Carbon has 6 electrons in all, and argon is 2-8-8.' },
+    why:'2 + 8 + 6 = 16 electrons, so the atom has 16 protons: sulfur. Oxygen also has 6 valence electrons, but only 2 levels. Carbon has 6 electrons in all, and argon has 8 in level 3.' },
   { stem:'How many valence electrons does a chlorine atom have?',
     opts:['17','7','8','3'],
     ans:1,
-    why:'Chlorine is 2-8-7, so its outer level holds 7. It’s in group 17, and for groups 13 to 18 you drop the 1. 17 is all of its electrons, and 3 is its number of levels.' },
+    why:'Chlorine’s 17 electrons put 2 in level 1, 8 in level 2 and 7 in level 3, so its outer level holds 7. It’s in group 17, and for groups 13 to 18 you drop the 1. 17 is all of its electrons, and 3 is its number of levels.' },
   { stem:'Potassium has 19 electrons. Where does the 19th electron go?',
     opts:['Level 3, which then holds 9','Level 1, because it’s closest to the nucleus','Level 2, because it holds the most','Level 4, because level 3 already has 8'],
     ans:3,
-    why:'For the first 20 elements, level 3 takes 8 electrons. Once it has 8, the next electron starts level 4. Potassium is 2-8-8-1.' },
+    why:'For the first 20 elements, level 3 takes 8 electrons. Once it has 8, the next electron starts level 4. Potassium has 1 electron in level 4.' },
   { stem:'Calcium is in period 4 and group 2. Without drawing it, how many energy levels hold electrons, and how many valence electrons does it have?',
     opts:['4 levels and 2 valence electrons','2 levels and 4 valence electrons','4 levels and 20 valence electrons','2 levels and 2 valence electrons'],
     ans:0,
-    why:'The period (row) number is the number of occupied levels: 4. Group 2 elements have 2 valence electrons. Check: calcium is 2-8-8-2.' },
+    why:'The period (row) number is the number of occupied levels: 4. Group 2 elements have 2 valence electrons. Check: calcium’s 20 electrons fill levels 1, 2 and 3 with 18 and put the last 2 in level 4.' },
   { stem:'Why do neon and argon almost never react?',
     opts:['Their nuclei have no neutrons','Their outer energy level is full','They have only one energy level','They have no electrons in their outer level'],
     ans:1,
-    why:'Neon (2-8) and argon (2-8-8) are noble gases. Their outer level is full with 8, which is very stable, so they have no need to gain or lose electrons.' },
+    why:'Neon and argon are noble gases. Each has an outer level full with 8 (level 2 for neon, level 3 for argon), which is very stable, so they have no need to gain or lose electrons.' },
   { stem:'Bromine is element 35, too big to draw on this page. It’s in group 17, the same column as chlorine. How many valence electrons does a bromine atom have?',
     opts:['35','17','7','4'],
     ans:2,
