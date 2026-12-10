@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 1 Practice Exam — Matter and Measurement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#131E1D; --ink2:#3B4A48; --mute:#5F6D6B;
+  --wash:#E3E9E8; --card:#FBFCFB; --line:#C9D3D1; --line-soft:#E0E7E6;
+  --water:#12727F; --water-dk:#0B4E58; --water-lite:#BFDEE2;
+  --brass:#9A6E22; --brass-lite:#F5E9CF;
+  --ok:#26694A; --ok-bg:#E4F0E8;
+  --no:#A93A2A; --no-bg:#F7E6E2;
+  --lcd-ink:#BFEFD0;
+  --display:"Instrument Serif",Georgia,serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wash);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+
+.bar{position:sticky;top:0;z-index:50;background:rgba(227,233,232,.93);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:880px;margin:0 auto;padding:10px 20px;display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap}
+.bar-title{font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.bar-sub{font-family:var(--mono);font-size:11.5px;color:var(--mute);letter-spacing:.02em}
+.bar-score{font-family:var(--mono);font-size:12px;color:var(--water-dk);font-variant-numeric:tabular-nums}
+.bar button.ref-btn{margin-left:auto;font-size:12px;padding:5px 10px}
+.ref-panel{border-top:1px solid var(--line);background:var(--wash);max-height:min(64vh,560px);overflow:auto}
+.ref-panel-in{max-width:880px;margin:0 auto;padding:6px 20px 16px}
+
+header.hero{padding:64px 0 36px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--water-dk)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(42px,7.4vw,74px);line-height:1;margin:16px 0 0;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--water-dk)}
+.lede{font-size:clamp(18px,2.3vw,21px);max-width:50ch;color:var(--ink2);margin:20px 0 0}
+
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:28px 0 0}
+@media (max-width:820px){ .how{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:480px){ .how{grid-template-columns:1fr} }
+.how div{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px 16px;font-size:15px;color:var(--ink2)}
+.how b{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--water-dk);font-weight:500;margin-bottom:4px}
+
+.jump{display:flex;gap:8px;flex-wrap:wrap;padding:28px 0 8px}
+.jump a{font-family:var(--mono);font-size:12px;text-decoration:none;color:var(--ink2);border:1px solid var(--line);background:var(--card);border-radius:3px;padding:5px 10px}
+.jump a:hover{border-color:var(--water);color:var(--water-dk)}
+
+section{padding:40px 0 16px;border-top:1px solid var(--line);scroll-margin-top:56px}
+.sec-head{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
+.tasktag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--water-dk);background:var(--water-lite);border-radius:2px;padding:3px 7px;white-space:nowrap}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,4.4vw,40px);line-height:1.08;margin:0;letter-spacing:-.01em}
+.sec-link{font-size:14.5px;color:var(--mute);margin:6px 0 0}
+p{margin:14px 0}
+a{color:var(--water-dk)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.smallprint{font-size:14.5px;color:var(--mute)}
+
+/* one card per question */
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:20px 22px;margin:18px 0;scroll-margin-top:64px}
+.qcard.right{border-left:3px solid var(--ok)}
+.qcard.wrong{border-left:3px solid var(--no)}
+.qhead{display:flex;gap:10px;align-items:baseline;margin-bottom:6px}
+.qnum{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--water-dk);white-space:nowrap}
+.qkind{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-left:auto;white-space:nowrap}
+.qcard.frq .qkind{color:var(--brass)}
+.stem{font-weight:500;margin:0 0 12px;line-height:1.75}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:10px 14px;font-family:var(--body);font-size:16px;cursor:pointer;line-height:1.7}
+.opt:hover{border-color:var(--water);background:#fff;color:var(--ink)}
+.opt .letter{font-family:var(--mono);font-size:13px;color:var(--mute);margin-right:8px}
+.opt.picked-yes{background:var(--ok-bg);border-color:var(--ok)}
+.opt.picked-no{background:var(--no-bg);border-color:var(--no)}
+.opt.reveal{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.opt[disabled]{cursor:default;opacity:.94}
+
+/* answer choices that are pictures */
+.opts.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.opt.fig{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 8px 10px}
+.opt.fig .letter{align-self:flex-start;margin:0}
+.opt.fig svg{display:block;width:100%;max-width:160px;height:auto}
+@media (max-width:640px){ .opts.figs{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+/* a figure in the question */
+.qfig{margin:0 0 14px}
+.qfig svg{display:block;width:100%;height:auto}
+.qfig.glass svg{max-width:220px}
+.qfig.ruler svg{max-width:620px}
+
+/* answer choices written as factor-label setups */
+.ifrac{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;vertical-align:middle;font-family:var(--mono);font-size:14.5px;font-variant-numeric:tabular-nums;line-height:1.5}
+.ifrac>span{padding:1px 6px;white-space:nowrap}
+.ifrac>span:first-child{border-bottom:2px solid var(--ink)}
+.ichain{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:var(--mono);font-size:14.5px;font-variant-numeric:tabular-nums;vertical-align:middle}
+.ichain .x{color:var(--mute)}
+.ichain .ifrac{font-size:13.5px}
+.opt .ifrac{font-size:15px}
+.opt.opt-row{display:flex;align-items:center}
+.opt.opt-row .letter{flex:none}
+.opt.opt-row .ichain{flex:1 1 auto;min-width:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+button{font-family:var(--mono);font-size:13px;letter-spacing:.03em;cursor:pointer;background:var(--ink);color:#F6F8F7;border:1px solid var(--ink);border-radius:3px;padding:9px 15px}
+button:hover{background:var(--water-dk);border-color:var(--water-dk)}
+button.ghost{background:transparent;color:var(--ink2);border-color:var(--line)}
+button.ghost:hover{background:var(--line-soft);color:var(--ink);border-color:var(--water)}
+button[disabled]{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2.5px solid var(--water);outline-offset:2px}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+
+input[type=text]{font-family:var(--mono);font-size:18px;font-variant-numeric:tabular-nums;border:1px solid #93A5A2;border-radius:3px;padding:8px 10px;background:#fff;color:var(--ink);box-shadow:inset 0 1px 3px rgba(19,30,29,.12);max-width:100%}
+input[type=text][disabled]{background:var(--line-soft);color:var(--ink2)}
+input.num{width:150px}
+.field{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.field label{font-size:15px;color:var(--ink2);min-width:150px}
+.unit-tag{font-family:var(--mono);font-size:15px;color:var(--mute)}
+::placeholder{font-family:var(--body);font-style:italic;font-size:14.5px;color:#7F8D8B;opacity:1}
+.typing-tip{font-size:14px;color:var(--mute);margin:8px 0 0}
+.typing-tip kbd{font-family:var(--mono);font-size:13px;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:3px;padding:1px 5px}
+
+/* number × 10^power */
+.sci{display:inline-flex;align-items:flex-start;gap:6px}
+.sci input.ca{width:118px}
+.sci .x10{font-family:var(--mono);font-size:18px;color:var(--ink2);padding-top:10px;white-space:nowrap}
+.sci input.ce{width:74px;font-size:15px;padding:5px 8px;margin-top:-7px}
+.sci input.ce::placeholder{font-size:13.5px}
+
+/* classify each sample */
+.sort{display:flex;flex-direction:column;gap:8px}
+.sort-row{display:flex;gap:8px 14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:3px;padding:8px 12px}
+.sort-row label{flex:1 1 260px;min-width:0;font-size:16px}
+.sort-row .letter{font-family:var(--mono);font-size:13px;color:var(--mute);margin-right:8px}
+.sort-row.ok{border-color:var(--ok);background:var(--ok-bg)}
+.sort-row.no{border-color:var(--no);background:var(--no-bg)}
+select{font-family:var(--body);font-size:15.5px;color:var(--ink);background:#fff;border:1px solid #93A5A2;border-radius:3px;padding:7px 8px;max-width:100%}
+select[disabled]{color:var(--ink2);opacity:1}
+ul.rowfb{margin:8px 0 0;padding-left:20px}
+ul.rowfb li{margin:5px 0}
+ul.rowfb li.y::marker{color:var(--ok)}
+ul.rowfb li.n::marker{color:var(--no)}
+
+.fb{margin-top:14px;padding:12px 15px;border-radius:3px;font-size:15.5px;display:none;line-height:1.7}
+.fb.show{display:block}
+.fb.good{background:var(--ok-bg);border-left:3px solid var(--ok);color:#1B4E36}
+.fb.bad{background:var(--no-bg);border-left:3px solid var(--no);color:#7E2A1D}
+.fb.hint{background:var(--line-soft);border-left:3px solid var(--water);color:var(--ink2)}
+.fb b{font-weight:600}
+.fb p{margin:0}
+.fb p+p,.fb ul+p{margin-top:8px}
+.work{font-family:var(--mono);font-size:14.5px;line-height:1.7;margin:8px 0 0;padding:8px 12px;background:rgba(255,255,255,.6);border-radius:3px;color:var(--ink)}
+.work div+div{margin-top:6px}
+.work-lab{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin:10px 0 0}
+
+/* reference panel */
+.ref-h{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin:14px 0 2px}
+.ref-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0 28px}
+@media (max-width:760px){ .ref-grid{grid-template-columns:1fr} }
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.ref-t{font-size:14px;margin:4px 0 6px}
+table.ref-t th,table.ref-t td{padding:4px 12px 4px 0}
+table.ref-t td.n{font-family:var(--mono);font-size:13.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.ref-t tr.key td:first-child{font-weight:600}
+.formula{font-family:var(--mono);font-size:15px;background:#fff;border:1px solid var(--line);border-radius:3px;padding:10px 12px;margin:6px 0}
+.ref-note{font-size:13.5px;color:var(--mute);margin:4px 0}
+
+/* results */
+.results{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px;margin:24px 0}
+.big-score{font-family:var(--mono);font-size:clamp(34px,7vw,52px);font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+.big-score small{font-size:.38em;color:var(--mute);font-weight:400;margin-left:8px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:18px 0 6px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line-soft)}
+th{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);font-weight:500}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td .tag-ok{color:var(--ok);font-weight:600}
+td .tag-no{color:var(--no);font-weight:600}
+
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:14.5px}
+.next{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;background:var(--ink);color:#EDF2F1;border-radius:4px;padding:22px 24px;margin:34px 0 0}
+.next p{margin:0;font-size:16px;color:#C3D0CE}
+.next .nt{font-family:var(--display);font-size:26px;color:#fff;margin:0 0 4px}
+.next a{font-family:var(--mono);font-size:13px;text-decoration:none;background:#F6F8F7;color:var(--ink);border-radius:3px;padding:10px 16px;white-space:nowrap}
+.next a:hover{background:var(--water-lite)}
+
+@media (max-width:600px){
+  body{font-size:16px}
+  .bar-sub{display:none}
+  .bar-score{width:100%}
+  .qcard{padding:16px}
+  .results{padding:16px}
+  .field label{min-width:auto;flex:1 1 100%}
+  th,td{padding:7px 6px}
+  .sort-row select{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:no-preference){
+  .fb.show{animation:pop .18s ease-out}
+  @keyframes pop{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+
+<nav class="bar" aria-label="Exam">
+  <div class="bar-in">
+    <span class="bar-title">Unit 1 Practice Exam</span>
+    <span class="bar-sub">31 questions · all five topics</span>
+    <button type="button" class="ghost ref-btn" id="ref-btn" aria-expanded="false" aria-controls="ref-panel">Reference</button>
+    <span class="bar-score" id="bar-score" aria-live="polite"></span>
+  </div>
+  <div class="ref-panel" id="ref-panel" hidden>
+    <div class="ref-panel-in">
+      <div class="ref-grid">
+        <div>
+          <div class="ref-h">Metric prefixes</div>
+          <div class="tscroll">
+            <table class="ref-t">
+              <thead><tr><th>Prefix</th><th>Symbol</th><th>Means</th><th>Example</th></tr></thead>
+              <tbody>
+                <tr><td>giga</td><td>G</td><td class="n">10<sup>9</sup></td><td class="n">1 Gm = 1,000,000,000 m</td></tr>
+                <tr><td>mega</td><td>M</td><td class="n">10<sup>6</sup></td><td class="n">1 Mg = 1,000,000 g</td></tr>
+                <tr class="key"><td>kilo</td><td>k</td><td class="n">10<sup>3</sup></td><td class="n">1 km = 1000 m</td></tr>
+                <tr><td>hecto</td><td>h</td><td class="n">10<sup>2</sup></td><td class="n">1 hL = 100 L</td></tr>
+                <tr><td>deka</td><td>da</td><td class="n">10<sup>1</sup></td><td class="n">1 dam = 10 m</td></tr>
+                <tr><td>(base unit)</td><td>m, g, L, s</td><td class="n">1</td><td>meter, gram, liter, second</td></tr>
+                <tr><td>deci</td><td>d</td><td class="n">10<sup>−1</sup></td><td class="n">1 L = 10 dL</td></tr>
+                <tr class="key"><td>centi</td><td>c</td><td class="n">10<sup>−2</sup></td><td class="n">1 m = 100 cm</td></tr>
+                <tr class="key"><td>milli</td><td>m</td><td class="n">10<sup>−3</sup></td><td class="n">1 g = 1000 mg</td></tr>
+                <tr class="key"><td>micro</td><td>μ</td><td class="n">10<sup>−6</sup></td><td class="n">1 m = 1,000,000 μm</td></tr>
+                <tr class="key"><td>nano</td><td>n</td><td class="n">10<sup>−9</sup></td><td class="n">1 s = 1,000,000,000 ns</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <div class="ref-h">Given equalities</div>
+          <div class="tscroll">
+            <table class="ref-t">
+              <thead><tr><th>Equality</th><th>Sig figs</th></tr></thead>
+              <tbody>
+                <tr><td class="n">1 in = 2.54 cm</td><td>Exact</td></tr>
+                <tr><td class="n">1 lb = 453.6 g</td><td>4 (rounded)</td></tr>
+                <tr><td class="n">1 mi = 1.609 km</td><td>4 (rounded)</td></tr>
+                <tr><td class="n">1 gal = 3.785 L</td><td>4 (rounded)</td></tr>
+                <tr><td class="n">1 qt = 0.946 L</td><td>3 (rounded)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ref-h">Percent error</div>
+          <div class="formula">% error = |measured − accepted| ÷ accepted × 100</div>
+          <p class="ref-note">The accepted value is treated as exact, and the 100 is exact.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Unit 1 · Practice exam</div>
+  <h1>All of Unit 1, in <em>one</em> sitting.</h1>
+  <p class="lede">Thirty-one questions covering all five topics, from classifying matter to scientific notation. Most are multiple choice, and each part ends with a free-response problem. Every answer is checked as soon as you give it, with an explanation, so you’ll know exactly what to go back and study.</p>
+  <div class="how">
+    <div><b>Have out</b>A calculator and scratch paper. The Reference button at the top opens the metric prefixes, the English–metric equalities and the percent error formula.</div>
+    <div><b>Multiple choice</b>26 questions. Click an answer. You get one try, then it shows the right answer and why.</div>
+    <div><b>Free response</b>5 problems, one at the end of each part. Enter your answer and press Check. You get one check, then you see the full solution. Where significant figures are the point, they count. If the checker can’t read what you typed, that try doesn’t count.</div>
+    <div><b>At the end</b>Your score by topic, with a link to the page to review for anything you missed. Your answers stay saved in this browser until you clear them.</div>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Jump to a topic" id="jump"></nav>
+
+<div id="exam"></div>
+
+<section id="results">
+  <div class="sec-head"><span class="tasktag">Your results</span><h2>How you did</h2></div>
+  <div class="results">
+    <div class="big-score" id="r-total"></div>
+    <p class="smallprint" id="r-note" style="margin-bottom:0"></p>
+    <table>
+      <thead><tr><th>Topic</th><th>Correct</th><th>Next step</th></tr></thead>
+      <tbody id="r-body"></tbody>
+    </table>
+    <div class="btn-row">
+      <button type="button" class="ghost" id="r-reset">Clear my answers and start over</button>
+    </div>
+  </div>
+
+  <div class="next">
+    <div>
+      <div class="nt">Unit 1 — Matter and Measurement</div>
+      <p>Go back to any topic page to review and practice more.</p>
+    </div>
+    <a href="/chemistry/matter-and-measurement/">&#8592; Back to Unit 1</a>
+  </div>
+</section>
+
+<footer>
+  <p>Unit 1 practice exam: classifying matter, reading instruments, significant figures in calculations, density and percent error, unit conversions and scientific notation. English–metric equalities are the ones given on the Unit Conversions page, and accepted values in percent error are treated as exact.</p>
+  <p><a href="/chemistry/matter-and-measurement/scientific-notation/">&#8592; Page 5: Scientific Notation</a> &nbsp;·&nbsp; <a href="/chemistry/matter-and-measurement/">Unit 1 — Matter and Measurement</a></p>
+</footer>
+
+</div><!-- /wrap -->
+
+<script>
+/* =========================================================
+   helpers
+   ========================================================= */
+function el(id){ return document.getElementById(id); }
+function each(list, fn){ Array.prototype.forEach.call(list, fn); }
+function setFb(node,kind,html){ node.className = 'fb show ' + kind; node.innerHTML = html; }
+function hideFb(node){ node.className = 'fb'; node.innerHTML = ''; }
+var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/*CORE-START*/
+/* =========================================================
+   core: numbers, significant figures, judging (no DOM)
+   ========================================================= */
+function nudge(v){ return v === 0 ? 0 : v + Math.sign(v)*Math.abs(v)*1e-12; }
+function fixed(x, dp){ var f = Math.pow(10, dp); return (Math.round(nudge(x*f))/f).toFixed(dp); }
+function plural(n, w){ return n + ' ' + w + (n === 1 ? '' : 's'); }
+function same(a, b){ return Math.abs(a - b) <= Math.abs(b)*1e-9 + 1e-15; }
+/* round x to n significant figures, as a number */
+function roundSF(x, n){
+  if(x === 0) return 0;
+  var e = Math.floor(Math.log10(Math.abs(x))), f = Math.pow(10, n - 1 - e);
+  return Math.round(nudge(x*f))/f;
+}
+/* cut to n significant figures without rounding */
+function truncSF(x, n){
+  var e = Math.floor(Math.log10(Math.abs(x))), f = Math.pow(10, n - 1 - e);
+  return Math.floor(Math.abs(x)*f + 1e-9)/f;
+}
+function decimalsOf(s){ var i = s.indexOf('.'); return i === -1 ? 0 : s.length - i - 1; }
+/* significant figures in a typed number ; trailing zeros with no decimal point don't count unless it's × 10ⁿ */
+function sigCount(mant, sci){
+  var s = mant.replace(/^[+-]/, ''), hasDot = s.indexOf('.') !== -1;
+  var d = s.replace('.', ''), i = d.search(/[1-9]/);
+  if(i === -1) return 1;
+  d = d.slice(i);
+  if(!hasDot && !sci) d = d.replace(/0+$/, '');
+  return d.length;
+}
+/* '9.0', '13.6 km/L', '1.7e21', '1.7 x 10^21' -> { v, mant, hasExp, sf, dp } or null */
+var NUM_RE = /^([-+]?(?:\d+\.?\d*|\.\d+))\s*(?:[eE]\s*([-+]?\d+)|[x×*·]\s*10\s*(?:\^|\*\*)\s*\(?\s*([-+]?\d+)\s*\)?)?(.*)$/;
+function readNum(str){
+  var s = String(str == null ? '' : str).replace(/,/g, '').replace(/[−–]/g, '-').trim();
+  var m = NUM_RE.exec(s);
+  if(!m) return null;
+  var rest = m[4].trim();
+  if(rest && !/^[A-Za-zµμ%°]/.test(rest)) return null;
+  var mant = m[1].replace(/^\+/, ''), ex = m[2] != null ? m[2] : m[3], hasExp = ex != null;
+  var v = parseFloat(mant + 'e' + (hasExp ? ex : '0'));
+  if(!isFinite(v)) return null;
+  return { v:v, mant:mant, hasExp:hasExp, sf:sigCount(mant, hasExp), dp:decimalsOf(mant.replace(/^-/, '')) };
+}
+/* [coefficient] × 10^[exponent] in two boxes ; the first box also takes 1.7e21 when the second is empty */
+function readSciBoxes(a, e){
+  a = String(a == null ? '' : a).trim();
+  e = String(e == null ? '' : e).replace(/[−–]/g, '-').replace(/\s+/g, '').replace(/^\+/, '');
+  if(a === '') return { why:'empty' };
+  var g = readNum(a);
+  if(!g) return { why:'num' };
+  if(e === '') return g;
+  if(!/^-?\d+$/.test(e)) return { why:'pow' };
+  if(g.hasExp) return { why:'both' };
+  return { v:parseFloat(g.mant + 'e' + e), mant:g.mant, hasExp:true, sf:sigCount(g.mant, true), dp:g.dp };
+}
+function findTrap(q, fn){ return (q.traps || []).filter(fn)[0]; }
+var PLACE = ['ones', 'tenths', 'hundredths', 'thousandths', 'ten-thousandths'];
+
+/* every judge returns { soft:html } for input it can't use (that try doesn't count), or { ok, note } */
+
+/* reading an instrument: a small margin on the estimated digit, none on how many decimal places */
+function judgeRead(q, raw){
+  var g = readNum(raw);
+  if(!g || g.hasExp || g.v < 0) return { soft:'Type the reading as a number, using digits and a decimal point.' };
+  var want = q.dp, near = Math.abs(g.v - q.val) <= q.tol + 1e-9;
+  if(near && g.dp === want) return { ok:true };
+  if(g.dp < want && Math.abs(g.v - q.val) <= q.minor + 1e-9)
+    return { ok:false, note:'<b>You left out the estimated digit.</b> You stopped at the last digit you could see. Marks every ' + q.minor + ' ' + q.unit + ' make the ' + PLACE[want - 1] + ' certain, so you estimate one more place, the ' + PLACE[want] + '.' };
+  if(g.dp > want && Math.abs(parseFloat(fixed(g.v, want)) - q.val) <= q.tol + 1e-9)
+    return { ok:false, note:'<b>Too many digits.</b> Marks every ' + q.minor + ' ' + q.unit + ' let you estimate the ' + PLACE[want] + ' place and no further, so the reading gets ' + plural(want, 'decimal place') + '.' };
+  var t = findTrap(q, function(t){ return Math.abs(g.v - t.v) <= q.tol + 1e-9; });
+  if(t) return { ok:false, note:t.m };
+  return { ok:false, note:'Find the two marks the bottom of the meniscus sits between, then judge how far it is from one to the next.' };
+}
+
+/* a calculation where significant figures are the point: the value AND the digit count must be right */
+function judgeSf(q, raw){
+  var g = readNum(raw);
+  if(!g || g.v <= 0) return { soft:'Type your answer as a number. The unit is already there.' };
+  var n = q.sf, want = roundSF(q.ans, n);
+  if(same(g.v, want) && g.sf === n) return { ok:true };
+  if(same(g.v, want))
+    return { ok:false, note:'<b>Right value, wrong number of digits.</b> You wrote ' + plural(g.sf, 'significant digit') + ', and this answer gets ' + n + '.' +
+      (/\.\d*0$/.test(want.toPrecision(n)) ? ' The final zero is a real digit, so it has to be written.' : '') };
+  if(g.sf > n && Math.abs(g.v - q.ans) <= Math.abs(q.ans)*1e-4)
+    return { ok:false, note:'<b>That’s the calculator’s answer, not yours.</b> It claims more precision than the measurements support. Round it to ' + plural(n, 'significant digit') + '.' };
+  if(g.sf === n && same(g.v, truncSF(q.ans, n)))
+    return { ok:false, note:'<b>Right place, but you cut without rounding.</b> Look at the first digit you drop: 5 or more rounds the last digit you keep up.' };
+  if(g.sf <= 12 && same(g.v, roundSF(q.ans, g.sf)))
+    return { ok:false, note:'<b>The arithmetic is right, but the digit count isn’t.</b> You rounded to ' + plural(g.sf, 'significant digit') + ', but the measurements support ' + n + '.' };
+  var t = findTrap(q, function(t){ return Math.abs(g.v - t.v) <= Math.abs(t.v)*0.02; });
+  return { ok:false, note:t ? t.m : '' };
+}
+
+/* a conversion: right within 1% (or half a unit in the last place), like the Unit Conversions page ; sig figs get a note */
+function judgeNum(q, raw){
+  var g = readNum(raw);
+  if(!g) return { soft:'Type a number in the box. The unit is already there.' };
+  var A = q.ans, half = 0.5*Math.pow(10, Math.floor(Math.log10(Math.abs(A))) - q.sf + 1);
+  if(Math.abs(g.v - A) <= Math.max(Math.abs(A)*0.01, half)*(1 + 1e-9)){
+    var note = '';
+    if(g.sf !== q.sf) note = 'Your value is right. Now check the significant figures: ' + q.sfWhy;
+    else if(!same(g.v, roundSF(A, q.sf))) note = 'Close enough to count, but the correctly rounded answer is ' + q.answer + '. If you rounded partway through, keep every digit until the last step.';
+    return { ok:true, note:note };
+  }
+  var t = findTrap(q, function(t){ return Math.abs(g.v - t.v) <= Math.abs(t.v)*0.01; });
+  return { ok:false, note:t ? t.m : '' };
+}
+
+/* the digits are right but the power of ten is off */
+function powerTip(x, ans){
+  if(!(x > 0) || !(ans > 0)) return '';
+  var k = Math.round(Math.log10(x / ans));
+  if(k === 0 || Math.abs(x / Math.pow(10, k) - ans) > ans*0.03) return '';
+  return 'The digits are right, but your answer is ' + (Math.abs(k) === 1 ? '10' : '10<sup>' + Math.abs(k) + '</sup>') + ' times too ' + (k > 0 ? 'big' : 'small') + '. Check the exponent.';
+}
+/* scientific notation, like the Scientific Notation page: right value, proper form, right sig figs */
+function judgeSci(q, a, e){
+  var g = readSciBoxes(a, e);
+  if(g.why === 'empty') return { soft:'Type your answer first: the coefficient in the first box and the exponent in the small box.' };
+  if(g.why === 'num') return { soft:'Type just the coefficient in the first box, like <kbd>6.02</kbd>. The exponent goes in the small box.' };
+  if(g.why === 'pow') return { soft:'The small box takes a whole number for the exponent, with a minus sign if it’s negative.' };
+  if(g.why === 'both') return { soft:'You put a power of ten in both boxes. Type the coefficient in the first box and the exponent in the small box.' };
+  if(!(g.v > 0)) return { soft:'Type your answer as a positive number.' };
+  var n = q.sf, want = roundSF(q.ans, n), c = Math.abs(parseFloat(g.mant)), proper = c >= 1 && c < 10;
+  if(same(g.v, want)){
+    if(!g.hasExp) return { ok:false, note:'<b>Right value, but not in scientific notation.</b> Write it as a coefficient times a power of ten, with the exponent in the small box.' };
+    if(!proper) return { ok:false, note:'<b>Right value, but not in proper form.</b> The coefficient has to be at least 1 and less than 10. Move its decimal point and change the exponent to make up for it.' };
+    if(g.sf !== n) return { ok:false, note:'<b>Right value, wrong number of significant figures.</b> You wrote ' + plural(g.sf, 'significant figure') + ', and this answer gets ' + n + '. ' + q.sfWhy };
+    return { ok:true };
+  }
+  if(g.sf > n && same(roundSF(g.v, n), want))
+    return { ok:false, note:'<b>Right digits, but round to ' + plural(n, 'significant figure') + '.</b> ' + q.sfWhy + (proper ? '' : ' Also, the coefficient has to be at least 1 and less than 10.') };
+  var t = findTrap(q, function(t){ return Math.abs(g.v - t.v) <= Math.abs(t.v)*0.03; });
+  if(t) return { ok:false, note:t.m };
+  return { ok:false, note:powerTip(g.v, q.ans) };
+}
+
+/* classify each sample: picks are choice indices, -1 for none */
+function judgeSort(q, picks){
+  if(picks.some(function(p){ return p < 0; })) return { soft:'Choose a classification for every sample first.' };
+  var rows = q.rows.map(function(r, ri){ return picks[ri] === r.ans; });
+  return { ok:rows.every(Boolean), rows:rows };
+}
+
+/* =========================================================
+   drawing (same figures as the unit pages)
+   ========================================================= */
+function fr(top, bottom){ return '<span class="ifrac"><span>' + top + '</span><span class="sr"> over </span><span>' + bottom + '</span></span>'; }
+function chain(start, fracs, end){
+  return '<span class="ichain"><span>' + start + '</span>' + fracs.map(function(f){ return '<span class="x">×</span>' + f; }).join('') +
+    (end ? '<span class="x">=</span><span>' + end + '</span>' : '') + '</span>';
+}
+
+/* particle boxes, from Classifying Matter: each color is an element, touching atoms are bonded */
+var ATOM = [
+  { n:'teal',  f:'#2A8C99', s:'#0B4E58', r:10 },
+  { n:'white', f:'#FFFFFF', s:'#4A5856', r:7.5 },
+  { n:'gold',  f:'#E3B34A', s:'#8A611A', r:11 },
+  { n:'red',   f:'#D0533E', s:'#8B2E20', r:9 },
+  { n:'black', f:'#3A4644', s:'#131E1D', r:9.5 }
+];
+var BOND = 0.86, BOX = 200;
+/* species: shape mono | di | AB | lin3 | bent3 | tri4 ; c = central atom color ; d = outer atom color */
+function speciesAtoms(sp){
+  var a = [{ c:sp.c, x:0, y:0 }], rc = ATOM[sp.c].r;
+  function lig(col, ang){ var d = (rc + ATOM[col].r)*BOND; a.push({ c:col, x:Math.cos(ang)*d, y:Math.sin(ang)*d }); }
+  if(sp.shape === 'di') lig(sp.c, 0);
+  else if(sp.shape === 'AB') lig(sp.d, 0);
+  else if(sp.shape === 'lin3'){ lig(sp.d, 0); lig(sp.d, Math.PI); }
+  else if(sp.shape === 'bent3'){ lig(sp.d, Math.PI/2 - 0.91); lig(sp.d, Math.PI/2 + 0.91); }
+  else if(sp.shape === 'tri4'){ lig(sp.d, -Math.PI/2); lig(sp.d, Math.PI/6); lig(sp.d, 5*Math.PI/6); }
+  var mx = 0, my = 0;
+  a.forEach(function(p){ mx += p.x; my += p.y; });
+  mx /= a.length; my /= a.length;
+  a.forEach(function(p){ p.x -= mx; p.y -= my; });
+  return a;
+}
+function dist(a, b){ var dx = a.x - b.x, dy = a.y - b.y; return Math.sqrt(dx*dx + dy*dy); }
+function fits(atoms, parts, gap){
+  for(var i = 0; i < parts.length; i++)
+    for(var j = 0; j < parts[i].atoms.length; j++)
+      for(var k = 0; k < atoms.length; k++){
+        var p = parts[i].atoms[j], q = atoms[k];
+        if(dist(p, q) < ATOM[p.c].r + ATOM[q.c].r + gap) return false;
+      }
+  return true;
+}
+/* scatter the particles in the box without letting separate particles touch */
+function placeAll(groups, R, gap){
+  gap = gap == null ? 7 : gap;
+  var parts = [];
+  for(var attempt = 0; attempt < 60; attempt++){
+    var ok = true; parts = [];
+    for(var g = 0; g < groups.length && ok; g++){
+      var base = speciesAtoms(groups[g].sp), rad = 0;
+      base.forEach(function(a){ rad = Math.max(rad, Math.sqrt(a.x*a.x + a.y*a.y) + ATOM[a.c].r); });
+      for(var k = 0; k < groups[g].n && ok; k++){
+        var placed = false;
+        for(var tries = 0; tries < 400 && !placed; tries++){
+          var cx = rad + 6 + R()*(BOX - 2*rad - 12), cy = rad + 6 + R()*(BOX - 2*rad - 12), th = R()*Math.PI*2;
+          var cs = Math.cos(th), sn = Math.sin(th);
+          var atoms = base.map(function(a){ return { c:a.c, x:cx + a.x*cs - a.y*sn, y:cy + a.x*sn + a.y*cs }; });
+          if(fits(atoms, parts, gap)){ parts.push({ g:g, atoms:atoms }); placed = true; }
+        }
+        if(!placed) ok = false;
+      }
+    }
+    if(ok) return parts;
+  }
+  return null;
+}
+function seeded(seed){
+  return function(){
+    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+    var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function diagramSVG(d){
+  var parts = placeAll(d.g, seeded(d.seed)) || [];
+  var s = '<svg viewBox="0 0 200 200" role="img" aria-label="' + d.label + '">';
+  s += '<rect x="1.5" y="1.5" width="197" height="197" rx="8" fill="#fff" stroke="#9FB0AD" stroke-width="3"/>';
+  parts.forEach(function(p){
+    for(var i = p.atoms.length - 1; i >= 0; i--){
+      var a = p.atoms[i], A = ATOM[a.c];
+      s += '<circle class="at" cx="' + a.x.toFixed(1) + '" cy="' + a.y.toFixed(1) + '" r="' + A.r + '" fill="' + A.f + '" stroke="' + A.s + '" stroke-width="1.6"/>';
+      if(a.c !== 1) s += '<circle cx="' + (a.x - A.r*0.33).toFixed(1) + '" cy="' + (a.y - A.r*0.33).toFixed(1) + '" r="' + (A.r*0.27).toFixed(1) + '" fill="#fff" opacity=".35"/>';
+    }
+  });
+  return s + '</svg>';
+}
+
+/* a close-up of a graduated cylinder, from Taking Measurements ; the bottom of the meniscus sits at s.val */
+function drawGlass(s){
+  var W = 240, H = 320, top = 26, bot = 296, xL = 74, xR = 176, t = s.t;
+  var y = function(v){ return bot - (v - s.low)/(s.high - s.low) * (bot - top); };
+  var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Close-up of a ' + t.name + ' with water in it">';
+  svg += '<defs>' +
+    '<linearGradient id="fadeTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBFCFB"/><stop offset="1" stop-color="#FBFCFB" stop-opacity="0"/></linearGradient>' +
+    '<linearGradient id="fadeBot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBFCFB" stop-opacity="0"/><stop offset="1" stop-color="#FBFCFB"/></linearGradient>' +
+    '<linearGradient id="glassSheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0B4E58" stop-opacity=".10"/><stop offset=".18" stop-color="#0B4E58" stop-opacity="0"/>' +
+    '<stop offset=".82" stop-color="#0B4E58" stop-opacity="0"/><stop offset="1" stop-color="#0B4E58" stop-opacity=".10"/></linearGradient></defs>';
+  var body = 'M' + xL + ',' + (top-14) + ' L' + xL + ',' + (bot+16) + ' L' + xR + ',' + (bot+16) + ' L' + xR + ',' + (top-14) + ' Z';
+  var yBot = y(s.val), yEdge = yBot - 6, yCtl = yEdge + 12;
+  svg += '<path d="' + body + '" fill="#F2F7F7"/>';
+  svg += '<path d="M' + xL + ',' + yEdge + ' L' + xL + ',' + (bot+16) + ' L' + xR + ',' + (bot+16) + ' L' + xR + ',' + yEdge +
+         ' Q' + ((xL+xR)/2) + ',' + yCtl + ' ' + xL + ',' + yEdge + ' Z" fill="#BFDEE2"/>';
+  svg += '<path d="M' + xL + ',' + yEdge + ' Q' + ((xL+xR)/2) + ',' + yCtl + ' ' + xR + ',' + yEdge + '" fill="none" stroke="#0B4E58" stroke-width="2.2"/>';
+  var n = Math.round((s.high - s.low)/t.minor);
+  for(var i = 0; i <= n; i++){
+    var v = parseFloat((s.low + i*t.minor).toFixed(4)), yy = y(v);
+    var ratio = v / t.labelEvery, isLabel = Math.abs(ratio - Math.round(ratio)) < 1e-6, len = isLabel ? 30 : 15;
+    svg += '<line x1="' + (xL+1) + '" y1="' + yy + '" x2="' + (xL+1+len) + '" y2="' + yy + '" stroke="#3B4A48" stroke-width="' + (isLabel ? 1.9 : 1.1) + '" opacity="' + (isLabel ? .95 : .6) + '"/>';
+    if(isLabel) svg += '<text x="' + (xL-9) + '" y="' + (yy+5) + '" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="15" fill="#131E1D">' + v + '</text>';
+  }
+  svg += '<path d="' + body + '" fill="url(#glassSheen)" stroke="#5F6D6B" stroke-width="1.6"/>';
+  svg += '<rect x="0" y="0" width="' + W + '" height="34" fill="url(#fadeTop)"/>';
+  svg += '<rect x="0" y="' + (H-30) + '" width="' + W + '" height="30" fill="url(#fadeBot)"/>';
+  svg += '<text x="' + (xR+8) + '" y="' + (top+4) + '" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5F6D6B">mL</text>';
+  return svg + '</svg>';
+}
+
+/* a centimeter ruler marked every millimeter, from Taking Measurements, cut to s.max cm so it stays readable on a phone */
+function drawRuler(s){
+  var W = 540, H = 168, x0 = 30, x1 = 500, yTop = 78;
+  var px = function(cm){ return x0 + cm/s.max * (x1 - x0); };
+  var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="A ' + s.obj + ' lying along a centimeter ruler, starting at the zero mark">';
+  var oy = 26, oh = 40;
+  svg += '<rect x="' + px(0) + '" y="' + oy + '" width="' + (px(s.len) - px(0)) + '" height="' + oh + '" rx="2" fill="#9A6E22" fill-opacity=".22" stroke="#9A6E22" stroke-width="1.7"/>';
+  svg += '<text x="' + (px(0)+9) + '" y="' + (oy+25) + '" font-family="IBM Plex Mono, monospace" font-size="16" fill="#7A5718">' + s.obj + '</text>';
+  svg += '<rect x="' + (x0-22) + '" y="' + yTop + '" width="' + (x1-x0+44) + '" height="72" rx="3" fill="#F2F7F7" stroke="#5F6D6B" stroke-width="1.4"/>';
+  for(var i = 0; i <= s.max*10; i++){
+    var X = px(i/10), isCm = i % 10 === 0, isHalf = i % 5 === 0, len = isCm ? 34 : (isHalf ? 22 : 14);
+    svg += '<line x1="' + X + '" y1="' + yTop + '" x2="' + X + '" y2="' + (yTop+len) + '" stroke="#131E1D" stroke-width="' + (isCm ? 1.9 : 1) + '" opacity="' + (isCm ? .95 : .62) + '"/>';
+    if(isCm) svg += '<text x="' + X + '" y="' + (yTop+55) + '" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="18" fill="#131E1D">' + (i/10) + '</text>';
+  }
+  svg += '<text x="' + (x1+14) + '" y="' + (yTop+55) + '" font-family="IBM Plex Mono, monospace" font-size="12" fill="#5F6D6B">cm</text>';
+  return svg + '</svg>';
+}
+
+/* =========================================================
+   the exam
+   Questions are fixed so the class can go over them together.
+   If you change a question, bump STORE so old saved answers
+   don't land on the wrong question.
+   type 'mc'   : opts, ans (index), why ; optional fig, figOpts (pictures as choices)
+   type 'sort' : rows [{ t, ans, why }], choices, why
+   type 'read' : an instrument reading: val, tol, dp, minor, fig ; label, unit, answer, work, why, traps
+   type 'sf'   : value and sig figs must both be right: ans (full value), sf ; label, unit, answer, work, why, traps
+   type 'num'  : within 1%, sig figs get a note: ans, sf, sfWhy ; label, unit, answer, work, why, traps
+   type 'sci'  : [coefficient] × 10^[exponent], proper form and sig figs: ans, sf, sfWhy ; label, unit, answer, work, why, traps
+   traps: common wrong answers, each with a note on the mistake
+   ========================================================= */
+var STORE = 'jc-chem-u1-exam-v1';
+var TOPICS = [
+  { key:'cls',  name:'Classifying Matter',            page:'Page 1', url:'/chemistry/matter-and-measurement/classifying-matter/' },
+  { key:'meas', name:'Taking Measurements',           page:'Page 2', url:'/chemistry/matter-and-measurement/taking-measurements/' },
+  { key:'calc', name:'Calculating With Measurements', page:'Page 3', url:'/chemistry/matter-and-measurement/calculating-with-measurements/' },
+  { key:'conv', name:'Unit Conversions',              page:'Page 4', url:'/chemistry/matter-and-measurement/unit-conversions/' },
+  { key:'sci',  name:'Scientific Notation',           page:'Page 5', url:'/chemistry/matter-and-measurement/scientific-notation/' }
+];
+
+var PD_BOXES = [
+  { g:[{ sp:{ shape:'di', c:3 }, n:6 }], seed:11,
+    label:'Box A: pairs of bonded red atoms, all alike' },
+  { g:[{ sp:{ shape:'di', c:3 }, n:3 }, { sp:{ shape:'di', c:1 }, n:5 }], seed:7,
+    label:'Box B: pairs of bonded red atoms mixed with pairs of bonded white atoms' },
+  { g:[{ sp:{ shape:'bent3', c:3, d:1 }, n:6 }], seed:5,
+    label:'Box C: identical molecules, each one red atom bonded to two white atoms' },
+  { g:[{ sp:{ shape:'AB', c:0, d:2 }, n:4 }, { sp:{ shape:'mono', c:2 }, n:4 }], seed:9,
+    label:'Box D: molecules of one teal atom bonded to one gold atom, mixed with single gold atoms' }
+];
+var CYL = { t:{ name:'10 mL graduated cylinder', minor:0.1, labelEvery:1 }, low:7, high:8, val:7.36 };
+var CLIP = { obj:'paper clip', len:4.3, max:5 };
+
+var EXAM = [
+  /* ---------------- classifying matter ---------------- */
+  { topic:'cls', type:'mc', figOpts:true, pd:PD_BOXES,
+    stem:'Each color is a different element, and atoms that touch are bonded. Which box shows a pure <i>compound</i>?',
+    opts:PD_BOXES.map(diagramSVG),
+    ans:2,
+    why:'In box C every particle is the same, and each one is two different elements bonded together. One kind of particle, made of different atoms, is a compound. Box A is the tempting one, but it’s an element: each pair is two atoms of the <i>same</i> element, like O<sub>2</sub>. Bonded atoms alone don’t make a compound. Box B has two kinds of particles, red pairs and white pairs, so it’s a mixture of two elements, like hydrogen and oxygen gas in a balloon before they react. Box D also has two kinds of particles, a compound and an element, so it’s a mixture too.' },
+  { topic:'cls', type:'mc',
+    stem:'A clear, colorless liquid looks exactly the same all the way through. When you gently heat a sample of it, the water evaporates and white crystals are left in the dish. What is the liquid?',
+    opts:['An element','A compound','A homogeneous mixture','A heterogeneous mixture'],
+    ans:2,
+    why:'Heating only evaporated the water, a physical change, and it left behind a second substance, the white solid. Anything you can separate by physical means is a mixture, and since this one looks the same all the way through, it’s homogeneous. “A compound” is the trap: the liquid looks pure, but uniform mixtures like salt water look pure too. It isn’t heterogeneous, because you can’t see separate parts.' },
+  { topic:'cls', type:'mc',
+    stem:'Which statement describes a <i>chemical change</i>?',
+    opts:['Gasoline is flammable.','The gasoline in a car’s engine burned.','Gasoline evaporates quickly at room temperature.','Some spilled gasoline evaporated.'],
+    ans:1,
+    why:'A change is something that actually happens to a sample, and a chemical change makes new substances: burning turns gasoline into carbon dioxide and water. “Gasoline is flammable” is about burning too, but it describes what gasoline <i>can</i> do, so it’s a chemical property, not a change. Evaporating quickly is a physical property, and the spill that evaporated is a physical change, because the vapor is still gasoline.' },
+  { topic:'cls', type:'mc',
+    stem:'Which observation is the best evidence that a chemical change happened?',
+    opts:['Water bubbles when it’s heated to 100 °C.','Sugar seems to disappear when it’s stirred into tea.','A drop of food coloring turns a glass of water blue.','Two clear solutions are mixed, and a cloudy yellow solid forms.'],
+    ans:3,
+    why:'A solid that forms when two liquids are mixed, a precipitate, is a sign that a new substance formed. The others only look like evidence. The bubbles in boiling water are water vapor, still H<sub>2</sub>O. Dissolved sugar is still sugar: evaporate the tea and you get it back. Food coloring changes the color by mixing, not by making anything new. Evidence only counts if a new substance forms.' },
+  { topic:'cls', type:'mc',
+    stem:'Dry ice, solid carbon dioxide, turns directly into a gas without melting first. What is this change?',
+    opts:['Sublimation, a physical change','Sublimation, a chemical change','Evaporation, a physical change','Condensation, a chemical change'],
+    ans:0,
+    why:'Going straight from solid to gas is sublimation. It’s a physical change, like every change of state: the gas is still carbon dioxide, CO<sub>2</sub>, and only the spacing and motion of the particles changed. A gas appearing doesn’t make it chemical, because no new substance formed. Evaporation is liquid to gas, and condensation is gas to liquid.' },
+  { topic:'cls', type:'mc',
+    stem:'Which method can separate pure water, H<sub>2</sub>O, into hydrogen and oxygen?',
+    opts:['Filtration','Distillation','Evaporation','None of these. It takes a chemical change.'],
+    ans:3,
+    why:'Water is a compound: hydrogen and oxygen chemically bonded. Physical methods only separate the parts of a mixture, which aren’t bonded. Distillation is the tempting choice, but distilling water just boils it and condenses it again, so you still have H<sub>2</sub>O. Filtration and evaporation can’t split it either. Breaking a compound into its elements takes a chemical change.' },
+  { topic:'cls', type:'sort',
+    stem:'Classify each sample as an element, a compound, a homogeneous mixture or a heterogeneous mixture. All five must be right for this problem to count.',
+    choices:['Element','Compound','Homogeneous mixture','Heterogeneous mixture'],
+    rows:[
+      { t:'Nitrogen gas, N<sub>2</sub>', ans:0,
+        why:'Element. Each molecule has two atoms, but both are nitrogen. A compound needs two or more <i>different</i> elements.' },
+      { t:'Dry ice, solid carbon dioxide, CO<sub>2</sub>', ans:1,
+        why:'Compound. Carbon and oxygen are chemically combined in a fixed 1 : 2 ratio, which is why it has a formula.' },
+      { t:'14-karat gold jewelry (gold melted together with other metals)', ans:2,
+        why:'Homogeneous mixture. The metals are blended evenly, so it looks the same all the way through, but it isn’t pure gold. The amounts can vary, which is what the karat number tells you.' },
+      { t:'Iron filings stirred into sulfur powder', ans:3,
+        why:'Heterogeneous mixture. You can see gray specks and yellow powder, and a magnet pulls the iron right back out. Iron and sulfur only form a compound if they react.' },
+      { t:'Tap water', ans:2,
+        why:'Homogeneous mixture. Tap water is mostly H<sub>2</sub>O, but it has minerals dissolved in it. Only pure (distilled) water is the compound H<sub>2</sub>O.' }
+    ],
+    why:'Two questions sort any sample. Can it be separated into different substances by physical means? If yes, it’s a mixture, and it’s homogeneous if it’s uniform all the way through. If no, it’s a pure substance: one element symbol in its formula means an element, and two or more different symbols mean a compound.' },
+
+  /* ---------------- taking measurements ---------------- */
+  { topic:'meas', type:'mc',
+    stem:'What is the length of the paper clip? The ruler is marked every millimeter (0.1 cm).',
+    fig:drawRuler(CLIP), figClass:'ruler',
+    opts:['4 cm','4.3 cm','4.30 cm','4.300 cm'],
+    ans:2,
+    why:'Millimeter marks make the tenths of a centimeter certain, and you estimate one more place, the hundredths. The end of the clip sits right on the 4.3 cm line, so your estimate for the hundredths is 0: 4.30 cm. That zero is a measurement. 4.3 cm is the tempting answer, but it drops the estimated digit. 4.300 cm claims a digit this ruler can’t give, and 4 cm reads only the centimeter marks.' },
+  { topic:'meas', type:'mc',
+    stem:'A beaker is marked every 10 mL. The water level is between the 40 mL and 50 mL marks, a little past halfway. Which recording follows the one-estimated-digit rule?',
+    opts:['40 mL','46 mL','46.0 mL','46.00 mL'],
+    ans:1,
+    why:'Marks every 10 mL make the tens place certain, so you estimate the ones place: about 46 mL. Writing 46.0 mL claims you could judge tenths of a milliliter on a scale whose marks are 10 mL apart. That would take a graduated cylinder. 40 mL stops at the last mark and leaves out the estimated digit.' },
+  { topic:'meas', type:'mc',
+    stem:'Which measurement has exactly <i>three</i> significant digits?',
+    opts:['0.00450 g','4500 m','4.050 mL','45.00 s'],
+    ans:0,
+    why:'0.00450 g has three: 4, 5 and the final 0. The leading zeros are placeholders, and the trailing zero counts because there’s a decimal point. 4500 m has only two, because trailing zeros with no decimal point are read as placeholders. 4.050 mL and 45.00 s each have four: a zero between nonzero digits counts, and so does a trailing zero after a decimal point.' },
+  { topic:'meas', type:'mc',
+    stem:'A digital balance displays <span class="mono">3.080 g</span>. Which digit is the estimated (uncertain) one?',
+    opts:['The 3','The 8','The final 0','None of them. A digital reading has no uncertainty.'],
+    ans:2,
+    why:'With a digital instrument you write down every digit it shows, trailing zeros included, and the last digit shown is the uncertain one. The balance did the estimating for you. Digital readings still have uncertainty: this one can’t tell 3.080 g from 3.081 g for certain. And the final zero isn’t decoration. Dropping it would throw away a digit the balance measured.' },
+  { topic:'meas', type:'mc',
+    stem:'A sample’s true mass is 5.00 g. Four students each mass it three times. Which set of results is <i>precise but not accurate</i>?',
+    opts:['5.01 g, 4.99 g, 5.00 g','4.70 g, 5.32 g, 5.01 g','5.40 g, 4.61 g, 5.82 g','4.62 g, 4.61 g, 4.62 g'],
+    ans:3,
+    why:'Precision is how closely repeated measurements agree. Accuracy is how close they are to the true value. 4.62, 4.61 and 4.62 g agree within 0.01 g, so they’re precise, but they’re all about 0.38 g low, so they aren’t accurate. A balance that was never zeroed does exactly this. 5.01, 4.99 and 5.00 g are precise and accurate. 4.70, 5.32 and 5.01 g average 5.01 g, close to the true value, but they’re spread over more than half a gram, so they aren’t precise. 5.40, 4.61 and 5.82 g are neither.' },
+  { topic:'meas', type:'read',
+    stem:'Read the volume in this 10 mL graduated cylinder. It’s marked every 0.1 mL.',
+    fig:drawGlass(CYL), figClass:'glass',
+    label:'Volume', unit:'mL', val:CYL.val, tol:0.025, dp:2, minor:0.1,
+    answer:'7.36 mL',
+    work:[ 'The labeled lines are 7 mL and 8 mL, with ten spaces between them, so each mark is 0.1 mL.',
+           'The bottom of the meniscus is between 7.3 and 7.4 mL, a little past halfway: about 7.36 mL.',
+           'Certain digits: 7.3. Estimated digit: the 6 in the hundredths place.' ],
+    why:'Marks every 0.1 mL make the tenths certain, so you estimate the hundredths, and the reading has two decimal places. Estimates vary a little from person to person, so any reading from 7.34 to 7.38 mL counts, but it has to have two decimal places. Read at eye level, from the bottom of the curve.',
+    traps:[
+      { v:7.64, m:'Read the scale from the bottom up. The numbers increase going up the cylinder, so count up from the 7 mL line.' }
+    ] },
+
+  /* ---------------- calculating with measurements ---------------- */
+  { topic:'calc', type:'mc',
+    stem:'A metal block measures 4.20 cm × 2.15 cm × 1.8 cm. What is its volume?',
+    opts:['16 cm³','16.3 cm³','16.254 cm³','20 cm³'],
+    ans:0,
+    why:'Volume is multiplication, so the answer gets as many significant digits as the input with the fewest. 1.8 cm has only two, so 16.254 rounds to 16 cm³. 16.3 cm³ keeps three digits, as if the two careful measurements could make up for the weak one, and 16.254 cm³ is just the calculator’s output. 20 cm³ cuts to one digit and throws away a real one.' },
+  { topic:'calc', type:'mc',
+    stem:'An empty beaker has a mass of 52.36 g. With a sample of sand in it, the mass is 61.4 g. What is the mass of the sand?',
+    opts:['9.04 g','9.040 g','9.0 g','9 g'],
+    ans:2,
+    why:'Subtraction follows the decimal-place rule, not the significant-digit rule. 61.4 g stops at the tenths place, so the answer does too: 61.4 − 52.36 = 9.04, which rounds to 9.0 g. 9.04 g is the trap: it counts significant digits (three in each measurement) instead of decimal places. 9 g drops the zero in the tenths place, which is a real digit here.' },
+  { topic:'calc', type:'mc',
+    stem:'You count exactly 25 identical paper clips and find that their total mass is 12.47 g. What is the mass of one paper clip?',
+    opts:['0.50 g','0.5 g','0.499 g','0.4988 g'],
+    ans:3,
+    why:'You counted the clips, so 25 is an exact number, and exact numbers never limit your digits. 12.47 g has four significant digits, so the answer gets four: 12.47 ÷ 25 = 0.4988 g. 0.50 g treats the 25 as a two-digit measurement. Massing a batch and dividing is a precision upgrade, and rounding off those digits throws the upgrade away.' },
+  { topic:'calc', type:'mc',
+    stem:'A student finds the density of aluminum to be 2.85 g/cm³. The accepted value is 2.70 g/cm³ (treat it as exact). What is the percent error?',
+    opts:['5.3%','5.6%','5.56%','−5.6%'],
+    ans:1,
+    why:'% error = |measured − accepted| ÷ accepted × 100. The difference is |2.85 − 2.70| = 0.15 g/cm³, and after that subtraction it has only two significant digits. Then 0.15 ÷ 2.70 × 100 = 5.555…, which rounds to 5.6%. 5.56% keeps three digits, but the subtraction left only two. 5.3% divides by the measured value instead of the accepted one. And percent error is never negative, because of the absolute value.' },
+  { topic:'calc', type:'mc',
+    stem:'Your calculator shows <span class="mono">7.996</span> for a density that should have three significant digits. What do you report?',
+    opts:['8.00 g/mL','8.0 g/mL','8 g/mL','7.99 g/mL'],
+    ans:0,
+    why:'Keep three digits, 7.99, then look at the first digit you drop. It’s a 6, so round up: 7.99 becomes 8.00, and both zeros stay, because they’re how you show three significant digits. 7.99 g/mL cuts without rounding. 8 g/mL and 8.0 g/mL drop zeros the rounding left behind.' },
+  { topic:'calc', type:'sf',
+    stem:'A metal sample has a mass of 45.82 g. A graduated cylinder holds 20.0 mL of water. When the metal is dropped in, the water level rises to 25.1 mL. What is the density of the metal?',
+    label:'Density', unit:'g/mL', ans:45.82/5.1, sf:2,
+    answer:'9.0 g/mL',
+    work:[ 'Volume of the metal: 25.1 mL − 20.0 mL = 5.1 mL. Subtracting keeps the tenths place, so the volume has only 2 significant digits.',
+           'Density = mass ÷ volume = 45.82 g ÷ 5.1 mL = 8.984… g/mL',
+           'The fewest significant digits is 2, from the 5.1 mL, so the density rounds to 9.0 g/mL.' ],
+    why:'The trap is the subtraction. Both cylinder readings have three significant digits, but their difference, 5.1 mL, has only two, and that’s what limits the division. The zero in 9.0 is a real digit: 9 g/mL would claim only one.',
+    traps:[
+      { v:45.82/25.1, m:'You divided by the final water level. The metal’s volume is how much the level rose: 25.1 − 20.0 = 5.1 mL.' },
+      { v:45.82/20.0, m:'You divided by the starting water level. The metal’s volume is how much the level rose: 25.1 − 20.0 = 5.1 mL.' },
+      { v:5.1/45.82,  m:'You divided volume by mass. Density is mass ÷ volume.' }
+    ] },
+
+  /* ---------------- unit conversions ---------------- */
+  { topic:'conv', type:'mc',
+    stem:'Which equality is correct?',
+    opts:['1 m = 1000 cm','1 mg = 10 μg','1 kg = 1000 mg','1 μs = 1000 ns'],
+    ans:3,
+    why:'Micro is 10<sup>−6</sup> and nano is 10<sup>−9</sup>, three steps apart on the metric staircase, so 1 μs = 1000 ns. 1 m = 1000 cm mixes up centi and milli: 1 m = 100 cm. 1 mg = 10 μg treats milli to micro as one step, but they’re three steps apart, so 1 mg = 1000 μg. And kilo to milli is six steps, so 1 kg = 1,000,000 mg.' },
+  { topic:'conv', type:'mc',
+    stem:'Which setup correctly converts 3.5 hours to seconds?',
+    opts:[ chain('3.5 h', [fr('60 min','1 h'), fr('60 s','1 min')]),
+           chain('3.5 h', [fr('1 h','60 min'), fr('1 min','60 s')]),
+           chain('3.5 h', [fr('60 min','1 h'), fr('1 min','60 s')]),
+           chain('3.5 h', [fr('60 s','1 h')]) ],
+    ans:0,
+    why:'Each factor needs the unit you have on the bottom so it cancels. Hours cancel with (60 min / 1 h), then minutes cancel with (60 s / 1 min), leaving seconds: 3.5 × 60 × 60 = 12,600 s, or 1.3 × 10<sup>4</sup> s with two significant figures. The second setup has both factors upside down, so nothing cancels. The third flips only the second factor and ends up in min²/s. The last uses a false equality: 1 h is 3600 s, not 60 s.' },
+  { topic:'conv', type:'mc',
+    stem:'A box has a volume of 0.0350 m³. What is its volume in cubic centimeters?',
+    opts:['3.50 cm³','3.50 × 10<sup>4</sup> cm³','350 cm³','35.0 cm³'],
+    ans:1,
+    why:'A cubic meter is 100 cm on each side, so 1 m³ = (100 cm)³ = 1,000,000 cm³. Then 0.0350 m³ × (1,000,000 cm³ / 1 m³) = 35,000 cm³, or 3.50 × 10<sup>4</sup> cm³ with three significant figures. 3.50 cm³ uses 100 without cubing it, and 350 cm³ squares it instead of cubing it. 35.0 cm³ uses 1000, but 1 m³ is 1000 <i>liters</i>, not 1000 cm³.' },
+  { topic:'conv', type:'mc',
+    stem:'A pencil is 7.0 inches long. What is its length in centimeters? (1 in = 2.54 cm, exact)',
+    opts:['2.8 cm','17.78 cm','18 cm','17.8 cm'],
+    ans:2,
+    why:'7.0 in × (2.54 cm / 1 in) = 17.78 cm. The inch is defined as exactly 2.54 cm, so 2.54 doesn’t limit your digits. 7.0 has two significant figures, so the answer gets two: 18 cm. 17.8 cm treats 2.54 like a three-digit measurement. 2.8 cm divides by the factor. Sense check: a centimeter is smaller than an inch, so there should be more centimeters than inches.' },
+  { topic:'conv', type:'mc',
+    stem:'Mercury has a density of 13.6 g/mL. What volume do 125 g of mercury take up?',
+    opts:['9.19 mL','9.191 mL','0.109 mL','1.70 × 10<sup>3</sup> mL'],
+    ans:0,
+    why:'Mass to volume, so use the density upside down, with grams on the bottom: 125 g × (1 mL / 13.6 g) = 9.19 mL. 1.70 × 10<sup>3</sup> mL multiplies by the density, which leaves g²/mL instead of mL. 0.109 mL divides the density by the mass, the inverse of the right answer. 9.191 mL has four significant figures, but 13.6 and 125 each have three. Sense check: mercury is much denser than water, so 125 g takes up much less than 125 mL.' },
+  { topic:'conv', type:'num',
+    stem:'A car’s gas mileage is 32.0 miles per gallon. What is it in kilometers per liter? (1 mi = 1.609 km, 1 gal = 3.785 L)',
+    label:'Gas mileage', unit:'km/L', ans:32.0*1.609/3.785, sf:3,
+    sfWhy:'32.0 has 3 significant figures and both given equalities have 4, so the answer gets 3: 13.6 km/L.',
+    answer:'13.6 km/L',
+    work:[ chain(fr('32.0 mi','1 gal'), [fr('1.609 km','1 mi'), fr('1 gal','3.785 L')], '13.6 km/L'),
+           'Miles cancel on top and gallons cancel on the bottom: 32.0 × 1.609 ÷ 3.785 = 13.603…',
+           '32.0 has 3 significant figures and both equalities have 4, so the answer gets 3: 13.6 km/L.' ],
+    why:'A rate has two units to change. Convert the top (miles to kilometers) and the bottom (gallons to liters) one factor at a time. To change the bottom unit, the factor needs gallons on <i>top</i> so they cancel.',
+    traps:[
+      { v:32.0*1.609*3.785, m:'You multiplied by 3.785. To cancel gallons on the bottom of the rate, the factor needs gallons on top: (1 gal / 3.785 L).' },
+      { v:32.0*1.609,       m:'That’s kilometers per <i>gallon</i>. You converted the top but not the bottom. Divide by 3.785 to change gallons to liters.' },
+      { v:32.0/3.785,       m:'That’s <i>miles</i> per liter. You converted the bottom but not the top. Multiply by 1.609 to change miles to kilometers.' },
+      { v:32.0/1.609/3.785, m:'You divided by 1.609. To change miles to kilometers, use (1.609 km / 1 mi), with miles on the bottom.' },
+      { v:32.0*3.785/1.609, m:'Both factors are upside down. Miles are on top of the rate, so the first factor needs miles on the bottom. Gallons are on the bottom, so the second factor needs gallons on top.' }
+    ] },
+
+  /* ---------------- scientific notation ---------------- */
+  { topic:'sci', type:'mc',
+    stem:'What is 0.0006080 in scientific notation?',
+    opts:['6.08 × 10<sup>−4</sup>','60.80 × 10<sup>−5</sup>','6.080 × 10<sup>−4</sup>','6.080 × 10<sup>4</sup>'],
+    ans:2,
+    why:'Move the decimal point 4 places right to get 6.080, a coefficient between 1 and 10. The number started below 1, so the exponent is negative: 6.080 × 10<sup>−4</sup>. The final zero was measured, so it stays in the coefficient, and 6.08 × 10<sup>−4</sup> loses it. 6.080 × 10<sup>4</sup> has the wrong sign: a positive exponent would make the number 60,800. 60.80 × 10<sup>−5</sup> has the right value, but its coefficient isn’t between 1 and 10.' },
+  { topic:'sci', type:'mc',
+    stem:'What is 4.07 × 10<sup>−3</sup> in standard notation?',
+    opts:['0.00407','0.000407','0.0407','4070'],
+    ans:0,
+    why:'A negative exponent makes the number small: move the decimal point 3 places left and fill the empty places with zeros, giving 0.00407. 0.000407 is the trap: it puts three zeros after the decimal point, but the exponent counts how far the decimal point moves, not how many zeros you see. 0.0407 moves it only 2 places, and 4070 moves it right, as if the exponent were positive.' },
+  { topic:'sci', type:'mc',
+    stem:'Rewrite 0.0360 × 10<sup>5</sup> in proper scientific notation.',
+    opts:['3.60 × 10<sup>7</sup>','3.6 × 10<sup>3</sup>','36.0 × 10<sup>2</sup>','3.60 × 10<sup>3</sup>'],
+    ans:3,
+    why:'Move the decimal point 2 places right to get 3.60. That makes the coefficient 100 times bigger, so the exponent goes down by 2: 5 − 2 = 3. (LARS: right, subtract.) 3.60 × 10<sup>7</sup> adds instead of subtracting, which makes the number 10,000 times too big. 3.6 × 10<sup>3</sup> drops a zero: the final zero in 0.0360 was measured, so the answer keeps three significant figures. 36.0 × 10<sup>2</sup> has the right value, but it isn’t in proper form.' },
+  { topic:'sci', type:'mc',
+    stem:'A hiking trail is measured as 4500 m long, to the nearest 10 m. Which proper scientific notation shows that precision?',
+    opts:['4.5 × 10<sup>3</sup> m','4.50 × 10<sup>3</sup> m','4.500 × 10<sup>3</sup> m','45.0 × 10<sup>2</sup> m'],
+    ans:1,
+    why:'Measured to the nearest 10 m, the 4, the 5 and the zero in the tens place are all real, so there are three significant figures. In scientific notation every digit in the coefficient counts, so write three: 4.50 × 10<sup>3</sup> m. 4.5 × 10<sup>3</sup> m claims only the nearest 100 m, and 4.500 × 10<sup>3</sup> m claims the nearest meter. 45.0 × 10<sup>2</sup> m has three significant figures, but its coefficient isn’t between 1 and 10.' },
+  { topic:'sci', type:'mc',
+    stem:'What is (3.0 × 10<sup>4</sup>) × (5.0 × 10<sup>−7</sup>), in proper scientific notation?',
+    opts:['15 × 10<sup>−3</sup>','1.5 × 10<sup>−4</sup>','1.5 × 10<sup>−2</sup>','1.5 × 10<sup>−28</sup>'],
+    ans:2,
+    why:'Multiply the coefficients, 3.0 × 5.0 = 15, and add the exponents, 4 + (−7) = −3, giving 15 × 10<sup>−3</sup>. That isn’t proper form, so fix it: moving the decimal point 1 place left adds 1 to the exponent, giving 1.5 × 10<sup>−2</sup>. Each number has two significant figures, so the answer has two. 15 × 10<sup>−3</sup> stops before fixing the form, 1.5 × 10<sup>−4</sup> fixes it in the wrong direction, and 1.5 × 10<sup>−28</sup> multiplies the exponents instead of adding them.' },
+  { topic:'sci', type:'sci',
+    stem:'One molecule of water has a mass of 2.99 × 10<sup>−23</sup> g. A drop of water has a mass of 0.050 g. How many water molecules are in the drop?',
+    label:'Water molecules', unit:'molecules', ans:0.050/2.99e-23, sf:2,
+    sfWhy:'0.050 g has only 2 significant figures, so the answer gets 2.',
+    answer:'1.7 × 10<sup>21</sup> molecules',
+    work:[ 'Molecules = mass of the drop ÷ mass of one molecule',
+           'Write the drop’s mass in scientific notation: 0.050 g = 5.0 × 10<sup>−2</sup> g',
+           'Coefficients: 5.0 ÷ 2.99 = 1.672… Exponents: −2 − (−23) = 21. That gives 1.672 × 10<sup>21</sup>, already in proper form.',
+           '0.050 has 2 significant figures, so round to 1.7 × 10<sup>21</sup> molecules.' ],
+    why:'Dividing the total mass by the mass of one molecule tells you how many molecules there are. On a calculator, type 0.050 ÷ 2.99 EE −23. If you type × 10 ^ −23 instead of using EE, put the whole number in parentheses. The answer is huge, which makes sense: one molecule is incredibly light.',
+    traps:[
+      { v:0.050/2.99*1e-23, m:'You got 10<sup>−25</sup>. Either the exponents were added instead of subtracted, or the calculator divided by 2.99 and then multiplied by 10<sup>−23</sup>. When you divide, subtract the exponents: −2 − (−23) = 21. On a calculator, use EE or parentheses.' },
+      { v:0.050/2.99e-23/1e42, m:'The exponent has the wrong sign. Subtracting a negative is adding: −2 − (−23) = −2 + 23 = 21.' },
+      { v:2.99e-23/0.050, m:'You divided upside down: the mass of one molecule by the mass of the drop. To count molecules, divide the drop’s mass by the mass of one molecule.' },
+      { v:0.050*2.99e-23, m:'You multiplied. To find how many molecules, divide the total mass by the mass of one molecule.' }
+    ] }
+];
+/*CORE-END*/
+
+/* =========================================================
+   reference panel
+   ========================================================= */
+function setRef(open){
+  el('ref-panel').hidden = !open;
+  el('ref-btn').setAttribute('aria-expanded', String(open));
+  el('ref-btn').textContent = open ? 'Close reference' : 'Reference';
+}
+el('ref-btn').addEventListener('click', function(){ setRef(el('ref-panel').hidden); });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !el('ref-panel').hidden){ setRef(false); el('ref-btn').focus(); } });
+
+/* =========================================================
+   running the exam
+   ========================================================= */
+var STATE = [];   // per question: null (not answered) | true | false
+var SAVED = {};   // per answered question: { o }, { s }, { v } or { v, e }, kept in localStorage
+var KIND_LABEL = { mc:'Multiple choice', sort:'Free response', read:'Free response', sf:'Free response', num:'Free response', sci:'Free response' };
+var LETTERS = 'ABCD', ROWL = 'abcde';
+
+function save(){ try { localStorage.setItem(STORE, JSON.stringify(SAVED)); } catch(e){} }
+function load(){ try { var s = JSON.parse(localStorage.getItem(STORE) || '{}'); return s && typeof s === 'object' ? s : {}; } catch(e){ return {}; } }
+function forget(){ try { localStorage.removeItem(STORE); } catch(e){} }
+
+var INPUT_ATTRS = ' autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"';
+var TIPS = {
+  sort:'Choose a classification for each sample, then press Check.',
+  read:'Type the reading exactly as you’d write it in your lab notebook: every certain digit plus one estimated digit.',
+  sf:'Round to the right number of significant figures. Trailing zeros count, so type them if they belong. The unit is already there.',
+  num:'Type just the number; the unit is already there.',
+  sci:'Put the coefficient in the first box and the exponent in the small box. For 6.02 × 10<sup>23</sup>, type <kbd>6.02</kbd> and <kbd>23</kbd>. Proper form and significant figures both count.'
+};
+function inputHtml(q, i){
+  var id = 'q' + i, h;
+  if(q.type === 'mc'){
+    return '<div class="opts' + (q.figOpts ? ' figs' : '') + '">' + q.opts.map(function(o, oi){
+      var cls = q.figOpts ? ' fig' : (/ichain/.test(o) ? ' opt-row' : '');
+      return '<button type="button" class="opt' + cls + '" data-q="' + i + '" data-o="' + oi + '"><span class="letter">' + LETTERS[oi] + '</span>' + o + '</button>';
+    }).join('') + '</div>';
+  }
+  if(q.type === 'sort'){
+    h = '<div class="sort">' + q.rows.map(function(r, ri){
+      return '<div class="sort-row" id="' + id + '-r' + ri + '"><label for="' + id + '-s' + ri + '"><span class="letter">' + ROWL[ri] + '</span>' + r.t + '</label>' +
+        '<select id="' + id + '-s' + ri + '"><option value="">Choose one</option>' +
+        q.choices.map(function(c, ci){ return '<option value="' + ci + '">' + c + '</option>'; }).join('') + '</select></div>';
+    }).join('') + '</div>';
+  } else {
+    h = '<div class="field"><label for="' + id + '-in">' + q.label + '</label>';
+    if(q.type === 'sci'){
+      h += '<span class="sci"><input type="text" class="ca" id="' + id + '-in" inputmode="decimal"' + INPUT_ATTRS + ' placeholder="Coefficient">' +
+        '<span class="x10">× 10</span><input type="text" class="ce" id="' + id + '-e"' + INPUT_ATTRS + ' placeholder="exponent" aria-label="Exponent (power of ten)"></span>';
+    } else {
+      h += '<input type="text" class="num" id="' + id + '-in" inputmode="decimal"' + INPUT_ATTRS + ' placeholder="Type a number">';
+    }
+    h += '<span class="unit-tag">' + q.unit + '</span></div>';
+  }
+  return h + '<p class="typing-tip">' + TIPS[q.type] + '</p><div class="btn-row"><button type="button" class="chk" data-q="' + i + '">Check</button></div>';
+}
+
+function buildExam(){
+  var html = '', n = 0;
+  TOPICS.forEach(function(t, ti){
+    html += '<section id="t-' + t.key + '"><div class="sec-head"><span class="tasktag">Part ' + (ti + 1) + '</span><h2>' + t.name + '</h2></div>' +
+      '<p class="sec-link">Review: <a href="' + t.url + '">' + t.page + ': ' + t.name + '</a></p>';
+    EXAM.forEach(function(q, i){
+      if(q.topic !== t.key) return;
+      n++;
+      html += '<div class="qcard' + (q.type === 'mc' ? '' : ' frq') + '" id="card' + i + '"><div class="qhead"><span class="qnum">Question ' + n + '</span><span class="qkind">' + KIND_LABEL[q.type] + '</span></div>' +
+        '<p class="stem">' + q.stem + '</p>' + (q.fig ? '<div class="qfig ' + q.figClass + '">' + q.fig + '</div>' : '') +
+        inputHtml(q, i) + '<div class="fb" id="q' + i + '-fb" aria-live="polite"></div></div>';
+    });
+    html += '</section>';
+  });
+  el('exam').innerHTML = html;
+  el('jump').innerHTML = TOPICS.map(function(t){ return '<a href="#t-' + t.key + '">' + t.name + '</a>'; }).join('') + '<a href="#results">Results</a>';
+  STATE = EXAM.map(function(){ return null; });
+  SAVED = {};
+
+  each(document.querySelectorAll('.opt'), function(b){ b.addEventListener('click', function(){ answerMc(Number(b.dataset.q), Number(b.dataset.o)); }); });
+  each(document.querySelectorAll('.chk'), function(b){ b.addEventListener('click', function(){ check(Number(b.dataset.q)); }); });
+  EXAM.forEach(function(q, i){
+    each(el('card' + i).querySelectorAll('input'), function(inp){
+      inp.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); check(i); } });
+    });
+  });
+  updateScore();
+}
+
+function finish(i, ok, html, answer){
+  STATE[i] = ok;
+  var card = el('card' + i);
+  card.classList.add(ok ? 'right' : 'wrong');
+  each(card.querySelectorAll('input, select, .chk'), function(x){ x.disabled = true; });
+  setFb(el('q' + i + '-fb'), ok ? 'good' : 'bad', html);
+  SAVED[i] = answer;
+  save();
+  updateScore();
+}
+function hint(i, html){ setFb(el('q' + i + '-fb'), 'hint', html + ' This try doesn’t count.'); }
+
+function answerMc(i, oi){
+  if(STATE[i] !== null) return;
+  var q = EXAM[i], ok = oi === q.ans, btns = el('card' + i).querySelectorAll('.opt');
+  each(btns, function(b, bi){
+    b.disabled = true;
+    if(bi === q.ans) b.classList.add('reveal');
+  });
+  btns[oi].classList.add(ok ? 'picked-yes' : 'picked-no');
+  finish(i, ok, '<p><b>' + (ok ? 'Correct.' : 'Not this one. The answer is ' + LETTERS[q.ans] + '.') + '</b> ' + q.why + '</p>', { o:oi });
+}
+
+function checkSort(i){
+  var q = EXAM[i];
+  var picks = q.rows.map(function(r, ri){ var v = el('q' + i + '-s' + ri).value; return v === '' ? -1 : Number(v); });
+  var j = judgeSort(q, picks);
+  if(j.soft){ hint(i, j.soft); return; }
+  var right = j.rows.filter(Boolean).length;
+  j.rows.forEach(function(good, ri){ el('q' + i + '-r' + ri).classList.add(good ? 'ok' : 'no'); });
+  var list = '<ul class="rowfb">' + q.rows.map(function(r, ri){
+    return '<li class="' + (j.rows[ri] ? 'y' : 'n') + '"><b>' + ROWL[ri] + '. ' + r.t + '</b>: ' +
+      (j.rows[ri] ? '' : 'you chose ' + q.choices[picks[ri]].toLowerCase() + '. ') + r.why + '</li>';
+  }).join('') + '</ul>';
+  finish(i, j.ok, '<p><b>' + (j.ok ? 'Correct: all five are right.' : right + ' of ' + q.rows.length + ' are right. All five have to be right for this problem to count.') + '</b></p>' +
+    list + '<p>' + q.why + '</p>', { s:picks });
+}
+
+function check(i){
+  var q = EXAM[i];
+  if(STATE[i] !== null || q.type === 'mc') return;
+  if(q.type === 'sort'){ checkSort(i); return; }
+  var raw = el('q' + i + '-in').value, pw = q.type === 'sci' ? el('q' + i + '-e').value : '';
+  var j = q.type === 'read' ? judgeRead(q, raw) : q.type === 'sf' ? judgeSf(q, raw) : q.type === 'num' ? judgeNum(q, raw) : judgeSci(q, raw, pw);
+  if(j.soft){ hint(i, j.soft); return; }
+  var head = q.type === 'read'
+    ? (j.ok ? 'Good reading. This one is about ' + q.answer + '.' : 'Not quite. This one reads about ' + q.answer + '.')
+    : (j.ok ? 'Correct: ' + q.answer + '.' : 'Not quite. The answer is ' + q.answer + '.');
+  finish(i, j.ok,
+    '<p><b>' + head + '</b>' + (j.note ? ' ' + j.note : '') + '</p>' +
+    '<div class="work-lab">' + (q.type === 'read' ? 'How to read it' : 'Worked solution') + '</div><div class="work">' + q.work.map(function(w){ return '<div>' + w + '</div>'; }).join('') + '</div>' +
+    '<p>' + q.why + '</p>',
+    q.type === 'sci' ? { v:raw, e:pw } : { v:raw });
+}
+
+function updateScore(){
+  var done = STATE.filter(function(s){ return s !== null; }).length;
+  var right = STATE.filter(function(s){ return s === true; }).length;
+  el('bar-score').textContent = done + ' of ' + EXAM.length + ' answered · ' + right + ' correct';
+  el('r-total').innerHTML = right + '<small>of ' + EXAM.length + ' correct</small>';
+  el('r-note').textContent = done === EXAM.length
+    ? 'You’ve answered every question. ' + Math.round(right / EXAM.length * 100) + '% overall.'
+    : done + ' of ' + EXAM.length + ' answered so far. Unanswered questions aren’t counted as wrong.';
+  el('r-body').innerHTML = TOPICS.map(function(t){
+    var idx = [];
+    EXAM.forEach(function(q, i){ if(q.topic === t.key) idx.push(i); });
+    var a = idx.filter(function(i){ return STATE[i] !== null; }).length;
+    var c = idx.filter(function(i){ return STATE[i] === true; }).length;
+    var step;
+    if(a < idx.length) step = '<span class="smallprint">' + (idx.length - a) + ' still to answer</span>';
+    else if(c === idx.length) step = '<span class="tag-ok">Solid</span>';
+    else step = '<span class="tag-no">Review</span> <a href="' + t.url + '">' + t.page + ': ' + t.name + '</a>';
+    return '<tr><td><a href="#t-' + t.key + '">' + t.name + '</a></td><td class="n">' + c + ' of ' + idx.length + '</td><td>' + step + '</td></tr>';
+  }).join('');
+}
+
+/* put back answers saved in this browser, by answering them again */
+function restore(){
+  var s = load();
+  EXAM.forEach(function(q, i){
+    var a = s[i];
+    if(!a || typeof a !== 'object') return;
+    if(q.type === 'mc'){
+      if(typeof a.o === 'number' && a.o >= 0 && a.o < q.opts.length) answerMc(i, a.o);
+    } else if(q.type === 'sort'){
+      if(!Array.isArray(a.s) || a.s.length !== q.rows.length) return;
+      a.s.forEach(function(p, ri){ el('q' + i + '-s' + ri).value = (typeof p === 'number' && p >= 0 && p < q.choices.length) ? String(p) : ''; });
+      check(i);
+      if(STATE[i] === null){
+        q.rows.forEach(function(r, ri){ el('q' + i + '-s' + ri).value = ''; });
+        hideFb(el('q' + i + '-fb'));
+      }
+    } else if(typeof a.v === 'string'){
+      el('q' + i + '-in').value = a.v;
+      if(q.type === 'sci') el('q' + i + '-e').value = typeof a.e === 'string' ? a.e : '';
+      check(i);
+      if(STATE[i] === null){
+        el('q' + i + '-in').value = '';
+        if(q.type === 'sci') el('q' + i + '-e').value = '';
+        hideFb(el('q' + i + '-fb'));
+      }
+    }
+  });
+}
+
+el('r-reset').addEventListener('click', function(){
+  if(STATE.some(function(s){ return s !== null; }) && !window.confirm('Clear all of your answers and start the exam over?')) return;
+  forget();
+  buildExam();
+  window.scrollTo({ top: el('exam').offsetTop - 80, behavior: REDUCED ? 'auto' : 'smooth' });
+});
+
+buildExam();
+restore();
+</script>
+</body>
+</html>
