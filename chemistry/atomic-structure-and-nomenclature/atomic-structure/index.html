@@ -578,7 +578,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
 
   <h3>Neutral atoms: electrons = protons</h3>
   <p>Each proton is +1 and each electron is −1. When the numbers match, the charges cancel and the atom has no overall charge. So a <b>neutral atom has the same number of electrons as protons</b>. A neutral chlorine atom has 17 protons (+17) and 17 electrons (−17), for a total charge of 0.</p>
-  <div class="note"><b>What if they don’t match?</b> An atom that gains or loses electrons ends up with a charge and is called an <b>ion</b>. Ions are on page 4. Every atom on this page is neutral.</div>
+  <div class="note"><b>What if they don’t match?</b> An atom that gains or loses electrons ends up with a charge and is called an <b>ion</b>. Ions are on page 5. Every atom on this page is neutral.</div>
 
   <h3>Look up any element</h3>
   <p>Click an element to see its atomic number and what that tells you.</p>
@@ -1353,7 +1353,7 @@ var WP = [
   ['Was discovered by James Chadwick in 1932', 'n', 'Chadwick found the neutron, the last of the three to be discovered.'],
   ['Adding one makes a different element', 'p', 'One more proton means a new atomic number, so a new element.'],
   ['Adding one makes a different isotope of the same element', 'n', 'Neutrons change the mass number but not the element.'],
-  ['Adding or removing one turns an atom into an ion', 'e', 'Gaining or losing electrons gives an atom a charge. Ions are on page 4.'],
+  ['Adding or removing one turns an atom into an ion', 'e', 'Gaining or losing electrons gives an atom a charge. Ions are on page 5.'],
   ['Is in the nucleus and has no charge', 'n', 'Neutrons sit in the nucleus with the protons, but they’re neutral.'],
   ['Is in the nucleus and has a positive charge', 'p', 'Protons are in the nucleus, and each one is +1.'],
   ['A neutral atom has exactly as many of these as protons', 'e', 'Equal numbers of protons (+) and electrons (−) cancel out.'],
@@ -1519,7 +1519,7 @@ function abRender(){
   else if(k === 'e') lines.push('<b>Electrons don’t change the element or the mass number.</b> They only change the charge.');
   else if(k === 'start') lines.push(E.sym === 'Tc' ? 'A neutral atom of ' + hy + '.' : 'A neutral atom of ' + hy + ', the most common isotope of ' + nm + '.');
   if(q === 0) lines.push('<b>Neutral atom:</b> ' + plural(p, 'proton') + ' (+' + p + ') and ' + plural(e, 'electron') + ' (−' + e + ') cancel out.');
-  else lines.push('<b>This is an ion, not a neutral atom.</b> ' + cap(plural(p, 'proton')) + ' and ' + plural(e, 'electron') + ' give an overall charge of ' + chargeText(q) + '. Ions are on page 4. For a neutral atom, make the electrons match the protons.');
+  else lines.push('<b>This is an ion, not a neutral atom.</b> ' + cap(plural(p, 'proton')) + ' and ' + plural(e, 'electron') + ' give an overall charge of ' + chargeText(q) + '. Ions are on page 5. For a neutral atom, make the electrons match the protons.');
   setFb(el('ab-msg'), q === 0 ? 'hint' : 'bad', lines.join('<br>'));
   abStatusHTML(el('ab-status'), E.sym, A);
   abGoalCheck();
