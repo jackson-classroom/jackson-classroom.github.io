@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 2 Practice Exam — Atomic Structure and Nomenclature</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#131E1D; --ink2:#3B4A48; --mute:#5F6D6B;
+  --wash:#E3E9E8; --card:#FBFCFB; --line:#C9D3D1; --line-soft:#E0E7E6;
+  --water:#12727F; --water-dk:#0B4E58; --water-lite:#BFDEE2;
+  --brass:#9A6E22; --brass-lite:#F5E9CF;
+  --ok:#26694A; --ok-bg:#E4F0E8;
+  --no:#A93A2A; --no-bg:#F7E6E2;
+  --lcd-ink:#BFEFD0;
+  --display:"Instrument Serif",Georgia,serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wash);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+
+.bar{position:sticky;top:0;z-index:50;background:rgba(227,233,232,.93);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:880px;margin:0 auto;padding:10px 20px;display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap}
+.bar-title{font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.bar-sub{font-family:var(--mono);font-size:11.5px;color:var(--mute);letter-spacing:.02em}
+.bar-score{font-family:var(--mono);font-size:12px;color:var(--water-dk);font-variant-numeric:tabular-nums}
+.bar button.pt-btn{margin-left:auto;font-size:12px;padding:5px 10px}
+.pt-panel{border-top:1px solid var(--line);background:var(--wash);max-height:min(64vh,560px);overflow:auto}
+.pt-panel-in{max-width:880px;margin:0 auto;padding:6px 20px 16px}
+
+header.hero{padding:64px 0 36px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--water-dk)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(42px,7.4vw,74px);line-height:1;margin:16px 0 0;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--water-dk)}
+.lede{font-size:clamp(18px,2.3vw,21px);max-width:50ch;color:var(--ink2);margin:20px 0 0}
+
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:28px 0 0}
+@media (max-width:820px){ .how{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:480px){ .how{grid-template-columns:1fr} }
+.how div{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px 16px;font-size:15px;color:var(--ink2)}
+.how b{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--water-dk);font-weight:500;margin-bottom:4px}
+
+.jump{display:flex;gap:8px;flex-wrap:wrap;padding:28px 0 8px}
+.jump a{font-family:var(--mono);font-size:12px;text-decoration:none;color:var(--ink2);border:1px solid var(--line);background:var(--card);border-radius:3px;padding:5px 10px}
+.jump a:hover{border-color:var(--water);color:var(--water-dk)}
+
+section{padding:40px 0 16px;border-top:1px solid var(--line);scroll-margin-top:56px}
+.sec-head{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
+.tasktag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--water-dk);background:var(--water-lite);border-radius:2px;padding:3px 7px;white-space:nowrap}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,4.4vw,40px);line-height:1.08;margin:0;letter-spacing:-.01em}
+.sec-link{font-size:14.5px;color:var(--mute);margin:6px 0 0}
+p{margin:14px 0}
+a{color:var(--water-dk)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.smallprint{font-size:14.5px;color:var(--mute)}
+
+/* one card per question */
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:20px 22px;margin:18px 0;scroll-margin-top:64px}
+.qcard.right{border-left:3px solid var(--ok)}
+.qcard.wrong{border-left:3px solid var(--no)}
+.qhead{display:flex;gap:10px;align-items:baseline;margin-bottom:6px}
+.qnum{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--water-dk);white-space:nowrap}
+.qkind{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-left:auto;white-space:nowrap}
+.qcard.frq .qkind{color:var(--brass)}
+.stem{font-weight:500;margin:0 0 12px;line-height:1.75}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:10px 14px;font-family:var(--body);font-size:16px;cursor:pointer;line-height:1.7}
+.opt:hover{border-color:var(--water);background:#fff;color:var(--ink)}
+.opt .letter{font-family:var(--mono);font-size:13px;color:var(--mute);margin-right:8px}
+.opt.picked-yes{background:var(--ok-bg);border-color:var(--ok)}
+.opt.picked-no{background:var(--no-bg);border-color:var(--no)}
+.opt.reveal{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.opt[disabled]{cursor:default;opacity:.94}
+
+button{font-family:var(--mono);font-size:13px;letter-spacing:.03em;cursor:pointer;background:var(--ink);color:#F6F8F7;border:1px solid var(--ink);border-radius:3px;padding:9px 15px}
+button:hover{background:var(--water-dk);border-color:var(--water-dk)}
+button.ghost{background:transparent;color:var(--ink2);border-color:var(--line)}
+button.ghost:hover{background:var(--line-soft);color:var(--ink);border-color:var(--water)}
+button[disabled]{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2.5px solid var(--water);outline-offset:2px}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+
+input[type=text]{font-family:var(--mono);font-size:18px;font-variant-numeric:tabular-nums;border:1px solid #93A5A2;border-radius:3px;padding:8px 10px;background:#fff;color:var(--ink);box-shadow:inset 0 1px 3px rgba(19,30,29,.12);max-width:100%}
+input[type=text][disabled]{background:var(--line-soft);color:var(--ink2)}
+input[type=text].miss{border-color:var(--no);box-shadow:inset 0 0 0 1px var(--no)}
+input.num{width:150px}
+input.sm{width:96px}
+input.fx-in{width:240px}
+input.arr-in{width:210px}
+input.nm-in{width:330px}
+.field{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.field label{font-size:15px;color:var(--ink2);min-width:150px}
+.unit-tag{font-family:var(--mono);font-size:15px;color:var(--mute)}
+::placeholder{font-family:var(--body);font-style:italic;font-size:14.5px;color:#7F8D8B;opacity:1}
+.typing-tip{font-size:14px;color:var(--mute);margin:8px 0 0}
+.typing-tip kbd{font-family:var(--mono);font-size:13px;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:3px;padding:1px 5px}
+.fx-prev{font-size:14.5px;color:var(--mute);min-height:1.6em}
+.fx-prev b{font-family:var(--body);font-size:20px;font-weight:600;color:var(--ink)}
+
+/* protons, neutrons, electrons */
+.pne{display:flex;gap:10px 18px;flex-wrap:wrap}
+.pne .cell{display:flex;flex-direction:column;gap:4px}
+.pne label{font-size:14.5px;color:var(--ink2)}
+
+/* a small data table inside a question */
+table.dtab{width:auto;margin:0 0 16px;font-size:15px}
+table.dtab th,table.dtab td{padding:5px 14px 5px 0}
+
+.fb{margin-top:14px;padding:12px 15px;border-radius:3px;font-size:15.5px;display:none;line-height:1.7}
+.fb.show{display:block}
+.fb.good{background:var(--ok-bg);border-left:3px solid var(--ok);color:#1B4E36}
+.fb.bad{background:var(--no-bg);border-left:3px solid var(--no);color:#7E2A1D}
+.fb.hint{background:var(--line-soft);border-left:3px solid var(--water);color:var(--ink2)}
+.fb b{font-weight:600}
+.fb p{margin:0}
+.fb p+p{margin-top:8px}
+.work{font-family:var(--mono);font-size:14.5px;line-height:1.7;margin:8px 0 0;padding:8px 12px;background:rgba(255,255,255,.6);border-radius:3px;color:var(--ink)}
+.work div+div{margin-top:6px}
+.work-lab{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin:10px 0 0}
+
+/* chemistry text */
+.eq{font-family:var(--mono);font-size:1.02em}
+.st{font-size:.68em;color:var(--mute);font-weight:400}
+.co{color:var(--water-dk)}
+.opx{color:var(--mute);margin:0 .05em}
+.nw{white-space:nowrap}
+.inl{font-family:var(--mono);font-size:1.02em;white-space:nowrap}
+.nuc{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:.6em;line-height:1.04;vertical-align:.56em;margin:0 .08em 0 .12em;font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* reference: periodic table and ion list */
+.ref-h{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin:14px 0 2px}
+.tile{position:relative;width:118px;height:136px;background:#fff;border:2px solid var(--ink);border-radius:5px;font-family:var(--body);text-align:center}
+.tile .tz{position:absolute;top:8px;left:11px;font-family:var(--mono);font-size:16px;color:var(--ink2);line-height:1.1}
+.tile .ts{display:block;font-size:44px;font-weight:600;line-height:1;padding-top:32px}
+.tile .tn{display:block;font-size:14px;color:var(--ink2);margin-top:4px}
+.tile .tm{display:inline-block;font-family:var(--mono);font-size:16px;color:var(--ok);background:var(--ok-bg);border-radius:3px;padding:0 6px;margin-top:4px}
+.pt-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;margin-top:6px}
+.pt{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));grid-template-rows:auto repeat(7,auto) 10px auto auto;gap:2px;min-width:640px}
+.pt .chg{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--water-dk);text-align:center;align-self:end;padding-bottom:1px}
+.pt .el{font-family:var(--mono);padding:3px 0 2px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:2px;text-align:center;line-height:1.15;letter-spacing:0;min-width:0}
+.pt .el:hover{border-color:var(--water);background:#F2F8F8;color:var(--ink)}
+.pt .el .z{display:block;font-size:8.5px;color:var(--mute)}
+.pt .el .s{display:block;font-family:var(--body);font-weight:600;font-size:13.5px}
+.pt .el .m{display:block;font-size:8.5px;color:var(--ink2)}
+.pt .el.rad{background:#EEF2F1}
+.pt .el.rad .s{color:var(--ink2)}
+.pt .el.on,.pt .el.on:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.pt .el.on .z,.pt .el.on .m{color:var(--lcd-ink)}
+.pt .gap{font-family:var(--mono);font-size:9px;color:var(--mute);display:flex;align-items:center;justify-content:center;border:1px dashed var(--line);border-radius:2px;text-align:center;line-height:1.1}
+.pt-detail{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.pt-facts{font-size:15.5px;min-width:0}
+.pt-facts .mm{font-family:var(--mono);font-size:clamp(22px,4vw,28px);font-weight:500;color:var(--ok)}
+.pt-facts p{margin:6px 0}
+.ions{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0 22px;font-size:15px;margin-top:6px}
+.ions div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px dotted var(--line);padding:4px 0}
+.ions .f{font-family:var(--mono);white-space:nowrap}
+
+/* results */
+.results{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px;margin:24px 0}
+.big-score{font-family:var(--mono);font-size:clamp(34px,7vw,52px);font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+.big-score small{font-size:.38em;color:var(--mute);font-weight:400;margin-left:8px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:18px 0 6px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line-soft)}
+th{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);font-weight:500}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td .tag-ok{color:var(--ok);font-weight:600}
+td .tag-no{color:var(--no);font-weight:600}
+
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:14.5px}
+.next{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;background:var(--ink);color:#EDF2F1;border-radius:4px;padding:22px 24px;margin:34px 0 0}
+.next p{margin:0;font-size:16px;color:#C3D0CE}
+.next .nt{font-family:var(--display);font-size:26px;color:#fff;margin:0 0 4px}
+.next a{font-family:var(--mono);font-size:13px;text-decoration:none;background:#F6F8F7;color:var(--ink);border-radius:3px;padding:10px 16px;white-space:nowrap}
+.next a:hover{background:var(--water-lite)}
+
+@media (max-width:600px){
+  body{font-size:16px}
+  .bar-sub{display:none}
+  .bar-score{width:100%}
+  .qcard{padding:16px}
+  .results{padding:16px}
+  .field label{min-width:auto;flex:1 1 100%}
+  .pt-detail{grid-template-columns:1fr}
+  th,td{padding:7px 6px}
+  input.nm-in{width:100%}
+}
+@media (prefers-reduced-motion:no-preference){
+  .fb.show{animation:pop .18s ease-out}
+  @keyframes pop{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+
+<nav class="bar" aria-label="Exam">
+  <div class="bar-in">
+    <span class="bar-title">Unit 2 Practice Exam</span>
+    <span class="bar-sub">31 questions · all seven topics</span>
+    <button type="button" class="ghost pt-btn" id="pt-btn" aria-expanded="false" aria-controls="pt-panel">Periodic table &amp; ions</button>
+    <span class="bar-score" id="bar-score" aria-live="polite"></span>
+  </div>
+  <div class="pt-panel" id="pt-panel" hidden>
+    <div class="pt-panel-in" id="pt-host"></div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Unit 2 · Practice exam</div>
+  <h1>All of Unit 2, in <em>one</em> sitting.</h1>
+  <p class="lede">Thirty-one questions covering all seven topics, from the parts of the atom to naming any compound. Most are multiple choice, and each part ends with a free-response problem. Every answer is checked as soon as you give it, with an explanation, so you’ll know exactly what to go back and study.</p>
+  <div class="how">
+    <div><b>Have out</b>Your Chem Ref sheet and a calculator. The Periodic table &amp; ions button at the top opens a periodic table with the group charges, plus your class list of polyatomic ions.</div>
+    <div><b>Multiple choice</b>24 questions. Click an answer. You get one try, then it shows the right answer and why.</div>
+    <div><b>Free response</b>7 problems, one at the end of each part. Work it out on paper, type your answer, and press Check. You get one check, then you see the full worked solution. If the checker can’t read what you typed, that try doesn’t count.</div>
+    <div><b>At the end</b>Your score by topic, with a link to the page to review for anything you missed. Your answers stay saved in this browser until you clear them.</div>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Jump to a topic" id="jump"></nav>
+
+<div id="exam"></div>
+
+<section id="results">
+  <div class="sec-head"><span class="tasktag">Your results</span><h2>How you did</h2></div>
+  <div class="results">
+    <div class="big-score" id="r-total"></div>
+    <p class="smallprint" id="r-note" style="margin-bottom:0"></p>
+    <table>
+      <thead><tr><th>Topic</th><th>Correct</th><th>Next step</th></tr></thead>
+      <tbody id="r-body"></tbody>
+    </table>
+    <div class="btn-row">
+      <button type="button" class="ghost" id="r-reset">Clear my answers and start over</button>
+    </div>
+  </div>
+
+  <div class="next">
+    <div>
+      <div class="nt">Unit 2 — Atomic Structure and Nomenclature</div>
+      <p>Go back to any topic page to review and practice more.</p>
+    </div>
+    <a href="/chemistry/atomic-structure-and-nomenclature/">&#8592; Back to Unit 2</a>
+  </div>
+</section>
+
+<footer>
+  <p>Unit 2 practice exam: models of the atom, isotopes, average atomic mass, Bohr diagrams, the periodic table and ions, and naming ionic and covalent compounds. Atomic masses are standard atomic weights rounded to two decimal places.</p>
+  <p><a href="/chemistry/atomic-structure-and-nomenclature/covalent-compounds/">&#8592; Page 7: Covalent Compounds and Naming Review</a> &nbsp;·&nbsp; <a href="/chemistry/atomic-structure-and-nomenclature/">Unit 2 — Atomic Structure and Nomenclature</a></p>
+</footer>
+
+</div><!-- /wrap -->
+
+<script>
+/* =========================================================
+   helpers
+   ========================================================= */
+function el(id){ return document.getElementById(id); }
+function each(list, fn){ Array.prototype.forEach.call(list, fn); }
+function setFb(node,kind,html){ node.className = 'fb show ' + kind; node.innerHTML = html; }
+function hideFb(node){ node.className = 'fb'; node.innerHTML = ''; }
+
+/*CORE-START*/
+/* =========================================================
+   core: elements, numbers, arrangements, names and formulas (no DOM)
+   ========================================================= */
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+function gcd(a, b){ a = Math.abs(a); b = Math.abs(b); while(b){ var t = b; b = a % b; a = t; } return a; }
+function plainDigits(s){ return String(s).replace(/[₀-₉]/g, function(ch){ return String(ch.charCodeAt(0) - 0x2080); }); }
+
+/* symbol, name, standard atomic weight to 2 decimals ; (n) = mass number of a long-lived isotope, no stable isotopes */
+var EL_DATA = 'H,Hydrogen,1.01;He,Helium,4.00;Li,Lithium,6.94;Be,Beryllium,9.01;B,Boron,10.81;C,Carbon,12.01;N,Nitrogen,14.01;O,Oxygen,16.00;F,Fluorine,19.00;Ne,Neon,20.18;Na,Sodium,22.99;Mg,Magnesium,24.31;Al,Aluminum,26.98;Si,Silicon,28.09;P,Phosphorus,30.97;S,Sulfur,32.06;Cl,Chlorine,35.45;Ar,Argon,39.95;K,Potassium,39.10;Ca,Calcium,40.08;Sc,Scandium,44.96;Ti,Titanium,47.87;V,Vanadium,50.94;Cr,Chromium,52.00;Mn,Manganese,54.94;Fe,Iron,55.85;Co,Cobalt,58.93;Ni,Nickel,58.69;Cu,Copper,63.55;Zn,Zinc,65.38;Ga,Gallium,69.72;Ge,Germanium,72.63;As,Arsenic,74.92;Se,Selenium,78.97;Br,Bromine,79.90;Kr,Krypton,83.80;Rb,Rubidium,85.47;Sr,Strontium,87.62;Y,Yttrium,88.91;Zr,Zirconium,91.22;Nb,Niobium,92.91;Mo,Molybdenum,95.95;Tc,Technetium,(98);Ru,Ruthenium,101.07;Rh,Rhodium,102.91;Pd,Palladium,106.42;Ag,Silver,107.87;Cd,Cadmium,112.41;In,Indium,114.82;Sn,Tin,118.71;Sb,Antimony,121.76;Te,Tellurium,127.60;I,Iodine,126.90;Xe,Xenon,131.29;Cs,Cesium,132.91;Ba,Barium,137.33;La,Lanthanum,138.91;Ce,Cerium,140.12;Pr,Praseodymium,140.91;Nd,Neodymium,144.24;Pm,Promethium,(145);Sm,Samarium,150.36;Eu,Europium,151.96;Gd,Gadolinium,157.25;Tb,Terbium,158.93;Dy,Dysprosium,162.50;Ho,Holmium,164.93;Er,Erbium,167.26;Tm,Thulium,168.93;Yb,Ytterbium,173.05;Lu,Lutetium,174.97;Hf,Hafnium,178.49;Ta,Tantalum,180.95;W,Tungsten,183.84;Re,Rhenium,186.21;Os,Osmium,190.23;Ir,Iridium,192.22;Pt,Platinum,195.08;Au,Gold,196.97;Hg,Mercury,200.59;Tl,Thallium,204.38;Pb,Lead,207.2;Bi,Bismuth,208.98;Po,Polonium,(209);At,Astatine,(210);Rn,Radon,(222);Fr,Francium,(223);Ra,Radium,(226);Ac,Actinium,(227);Th,Thorium,232.04;Pa,Protactinium,231.04;U,Uranium,238.03;Np,Neptunium,(237);Pu,Plutonium,(244);Am,Americium,(243);Cm,Curium,(247);Bk,Berkelium,(247);Cf,Californium,(251);Es,Einsteinium,(252);Fm,Fermium,(257);Md,Mendelevium,(258);No,Nobelium,(259);Lr,Lawrencium,(262);Rf,Rutherfordium,(267);Db,Dubnium,(268);Sg,Seaborgium,(269);Bh,Bohrium,(270);Hs,Hassium,(269);Mt,Meitnerium,(278);Ds,Darmstadtium,(281);Rg,Roentgenium,(282);Cn,Copernicium,(285);Nh,Nihonium,(286);Fl,Flerovium,(289);Mc,Moscovium,(290);Lv,Livermorium,(293);Ts,Tennessine,(294);Og,Oganesson,(294)';
+var ELEMENTS = EL_DATA.split(';').map(function(r, i){
+  var p = r.split(','), br = p[2].charAt(0) === '(';
+  return { sym:p[0], name:p[1], z:i + 1, ms:p[2], M:parseFloat(br ? p[2].slice(1) : p[2]), br:br };
+});
+var EL = {};
+ELEMENTS.forEach(function(e){ EL[e.sym] = e; });
+
+/* chemistry text */
+function fx(f){ return esc(f).replace(/([A-Za-z\)\]])(\d+)/g, '$1<sub>$2</sub>'); }
+function chg(q){ var a = Math.abs(q); return (a === 1 ? '' : a) + (q > 0 ? '+' : '−'); }
+function ionHTML(f, q){ return fx(f) + '<sup>' + chg(q) + '</sup>'; }
+
+/* ---- numbers: '28.09', '28.09 amu', '72.1%' -> number or NaN ---- */
+function parseNum(str){
+  var s = String(str == null ? '' : str).replace(/,/g,'').replace(/[−–]/g,'-').trim();
+  var m = /^([-+]?(?:\d+\.?\d*|\.\d+))\s*(?:[eE]\s*([-+]?\d+)|[x×*·]\s*10\s*(?:\^|\*\*)\s*\(?\s*([-+]?\d+)\s*\)?)?(.*)$/.exec(s);
+  if(!m) return NaN;
+  var rest = m[4].trim();
+  if(rest && !/^[A-Za-z%µ]/.test(rest)) return NaN;
+  return parseFloat(m[1] + 'e' + (m[2] || m[3] || '0'));
+}
+/* q.tolAbs: averages within 0.02 amu, like page 2 */
+function within(x, v, q){
+  if(!isFinite(x)) return false;
+  var tol = q.tolAbs != null ? q.tolAbs + 1e-9 : Math.abs(v) * 0.01 + 1e-12;
+  return Math.abs(x - v) <= tol;
+}
+
+/* ---- Bohr arrangements, same reader as page 3: '2-8-1', '2, 8, 1', '2 8 1' -> [2,8,1] ; null if blank ; 'bad' if unreadable ---- */
+function parseArr(str){
+  var s = String(str || '').trim();
+  if(!s) return null;
+  if(/[^0-9\s,\-–—−.\/·+]/.test(s)) return 'bad';
+  var parts = s.split(/[\s,\-–—−.\/·+]+/).filter(function(x){ return x !== ''; });
+  if(!parts.length) return 'bad';
+  return parts.map(Number);
+}
+function sameArr(a, b){
+  if(a.length !== b.length) return false;
+  for(var i = 0; i < a.length; i++) if(a[i] !== b[i]) return false;
+  return true;
+}
+
+/* ---- ions and compounds: the same data and checking rules as page 7 ---- */
+var PREFIX = ['', 'mono', 'di', 'tri', 'tetra', 'penta', 'hexa', 'hepta', 'octa', 'nona', 'deca'];
+var ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+function romanVal(r){ var i = ROMAN.indexOf(String(r).toUpperCase()); return i > 0 ? i : 0; }
+/* nonmetals and metalloids: name, name as the second element (-ide), kind */
+var NM = {
+  H:['hydrogen','hydride','nonmetal'], B:['boron','boride','metalloid'], C:['carbon','carbide','nonmetal'],
+  Si:['silicon','silicide','metalloid'], N:['nitrogen','nitride','nonmetal'], P:['phosphorus','phosphide','nonmetal'],
+  As:['arsenic','arsenide','metalloid'], O:['oxygen','oxide','nonmetal'], S:['sulfur','sulfide','nonmetal'],
+  Se:['selenium','selenide','nonmetal'], Te:['tellurium','telluride','metalloid'], F:['fluorine','fluoride','nonmetal'],
+  Cl:['chlorine','chloride','nonmetal'], Br:['bromine','bromide','nonmetal'], I:['iodine','iodide','nonmetal']
+};
+var METAL = { Li:'lithium', Na:'sodium', K:'potassium', Ag:'silver', Mg:'magnesium', Ca:'calcium', Sr:'strontium',
+  Ba:'barium', Zn:'zinc', Cd:'cadmium', Al:'aluminum', Fe:'iron', Cu:'copper', Pb:'lead', Sn:'tin', Cr:'chromium',
+  Co:'cobalt', Ni:'nickel', Mn:'manganese', Hg:'mercury', Au:'gold' };
+var FIXED_Q = { Li:1, Na:1, K:1, Ag:1, Mg:2, Ca:2, Sr:2, Ba:2, Zn:2, Cd:2, Al:3 };
+/* metals named with a Roman numeral, and their common charges */
+var MULTI = { Fe:[2,3], Cu:[1,2], Pb:[2,4], Sn:[2,4], Cr:[2,3], Co:[2,3], Ni:[2], Mn:[2,4], Hg:[1,2], Au:[1,3] };
+/* the class polyatomic ion list: name, formula, charge */
+var POLY = [['ammonium','NH4',1],['acetate','C2H3O2',-1],['arsenate','AsO4',-3],['borate','BO3',-3],['bromate','BrO3',-1],
+  ['bicarbonate','HCO3',-1],['carbonate','CO3',-2],['perchlorate','ClO4',-1],['chlorate','ClO3',-1],['chlorite','ClO2',-1],
+  ['hypochlorite','ClO',-1],['chromate','CrO4',-2],['dichromate','Cr2O7',-2],['cyanide','CN',-1],['hydroxide','OH',-1],
+  ['iodate','IO3',-1],['nitrate','NO3',-1],['nitrite','NO2',-1],['oxalate','C2O4',-2],['permanganate','MnO4',-1],
+  ['peroxide','O2',-2],['phosphate','PO4',-3],['phosphite','PO3',-3],['silicate','SiO3',-2],['bisulfate','HSO4',-1],
+  ['sulfate','SO4',-2],['sulfite','SO3',-2],['thiosulfate','S2O3',-2],['tartrate','C4H4O6',-2]];
+var PI = {};
+POLY.forEach(function(p){ PI[p[0]] = { name:p[0], f:p[1], q:p[2] }; });
+var MONO_AN = { fluoride:'F', chloride:'Cl', bromide:'Br', iodide:'I', oxide:'O', sulfide:'S', nitride:'N', phosphide:'P' };
+var MONO_Q = { F:1, Cl:1, Br:1, I:1, O:2, S:2, N:3, P:3 };
+var MONO_KEYS = ['fluoride','chloride','bromide','iodide','oxide','sulfide','nitride','phosphide'];
+
+function catOf(sym, q){
+  if(sym === 'NH4') return { key:'ammonium', name:'ammonium', word:'ammonium', f:'NH4', q:1, poly:true, amm:true, multi:false };
+  var m = !!MULTI[sym];
+  if(!q) q = FIXED_Q[sym];
+  var nm = m ? METAL[sym] + '(' + ROMAN[q] + ')' : METAL[sym];
+  return { key:nm, name:nm, word:METAL[sym], sym:sym, f:sym, q:q, poly:false, amm:false, multi:m };
+}
+function anOf(key){
+  if(PI[key]) return { key:key, f:PI[key].f, q:-PI[key].q, poly:true };
+  var s = MONO_AN[key];
+  return { key:key, f:s, sym:s, q:MONO_Q[s], poly:false };
+}
+function unit(f, n, poly){ return n === 1 ? f : (poly ? '(' + f + ')' + n : f + n); }
+/* criss-cross and reduce */
+function mkIon(cat, an){
+  var g = gcd(cat.q, an.q), nc = an.q / g, na = cat.q / g;
+  return { kind:'ion', cat:cat, an:an, nc:nc, na:na, f:unit(cat.f, nc, cat.poly) + unit(an.f, na, an.poly), name:cat.name + ' ' + an.key };
+}
+function covWord1(a, n){ return (n > 1 ? PREFIX[n] : '') + NM[a][0]; }
+function covWord2(b, n){ var p = PREFIX[n], ide = NM[b][1]; if(ide === 'oxide' && /[ao]$/.test(p)) p = p.slice(0, -1); return p + ide; }
+function mkCov(a, n1, b, n2){
+  return { kind:'cov', a:a, n1:n1, b:b, n2:n2, f:a + (n1 > 1 ? n1 : '') + b + (n2 > 1 ? n2 : ''), name:covWord1(a, n1) + ' ' + covWord2(b, n2) };
+}
+
+/* formulas: parentheses kept, so Ca(OH)2 and CaO2H2 read differently */
+function parseF(str){
+  var s = plainDigits(str).replace(/\s+/g, ''), i = 0;
+  if(!s) return { ok:false, err:'nothing in it' };
+  function num(){
+    var m = /^\d+/.exec(s.slice(i));
+    if(!m) return 1;
+    i += m[0].length;
+    var n = parseInt(m[0], 10);
+    if(n === 0) throw 'a subscript of 0';
+    if(m[0].charAt(0) === '0') throw 'a subscript that starts with 0. If you meant the letter O, type a capital O';
+    return n;
+  }
+  function group(depth){
+    var items = [];
+    while(i < s.length){
+      var ch = s.charAt(i);
+      if(ch === '(' || ch === '['){
+        var close = ch === '(' ? ')' : ']';
+        i++;
+        var inner = group(depth + 1);
+        if(s.charAt(i) !== close) throw (s.charAt(i) ? 'brackets that don’t match' : 'a parenthesis that never closes');
+        i++;
+        if(!inner.length) throw 'empty parentheses';
+        items.push({ g:inner, n:num() });
+      } else if(ch === ')' || ch === ']'){
+        if(depth === 0) throw 'an extra closing parenthesis';
+        return items;
+      } else if(/[A-Z]/.test(ch)){
+        var sym = ch; i++;
+        if(/[a-z]/.test(s.charAt(i))){ sym += s.charAt(i); i++; }
+        if(!EL[sym]) throw '“' + sym + '”, which isn’t an element symbol';
+        items.push({ el:sym, n:num() });
+      } else if(/[a-z]/.test(ch)){
+        throw 'a lowercase “' + ch + '”. Element symbols start with a capital letter';
+      } else if(/\d/.test(ch)){
+        throw 'a number in front. Leave out coefficients and type just the formula';
+      } else {
+        throw 'the character “' + ch + '”';
+      }
+    }
+    if(depth > 0) throw 'a parenthesis that never closes';
+    return items;
+  }
+  try {
+    var items = group(0), counts = {};
+    (function add(list, k){
+      list.forEach(function(o){ if(o.el) counts[o.el] = (counts[o.el] || 0) + o.n * k; else add(o.g, o.n * k); });
+    })(items, 1);
+    return { ok:true, items:items, counts:counts, canon:canonOf(items) };
+  } catch(e){
+    return { ok:false, err:String(e) };
+  }
+}
+function canonOf(items){
+  return items.map(function(o){
+    if(o.el) return o.el + (o.n > 1 ? o.n : '');
+    var inner = canonOf(o.g);
+    return o.n > 1 ? '(' + inner + ')' + o.n : inner;
+  }).join('');
+}
+function countsOf(f){ return parseF(f).counts; }
+function sameCounts(a, b){
+  var ka = Object.keys(a), kb = Object.keys(b);
+  return ka.length === kb.length && ka.every(function(s){ return a[s] === b[s]; });
+}
+/* b is a whole-number multiple (k > 1) of a -> k, else 0 */
+function multipleOf(a, b){
+  var ka = Object.keys(a);
+  if(ka.length !== Object.keys(b).length || !ka.every(function(s){ return b[s]; })) return 0;
+  var k = b[ka[0]] / a[ka[0]];
+  return k > 1 && Math.round(k) === k && ka.every(function(s){ return a[s] * k === b[s]; }) ? k : 0;
+}
+function addCounts(a, b, n){ var o = {}, k; for(k in a) o[k] = (o[k] || 0) + a[k]; for(k in b) o[k] = (o[k] || 0) + b[k] * n; return o; }
+/* got = nc x cation + na x anion ? -> { nc, na } */
+function decompose(got, catF, anF){
+  var cc = countsOf(catF), ac = countsOf(anF);
+  for(var nc = 1; nc <= 8; nc++){
+    for(var na = 1; na <= 8; na++){
+      var c = {}, k;
+      for(k in cc) c[k] = cc[k] * nc;
+      c = addCounts(c, ac, na);
+      if(sameCounts(c, got)) return { nc:nc, na:na };
+    }
+  }
+  return null;
+}
+
+/* ---- reading names ---- */
+var BASE = {};
+(function(){
+  var s;
+  for(s in METAL) BASE[METAL[s]] = { t:'el', sym:s };
+  for(s in NM){ BASE[NM[s][0]] = { t:'el', sym:s }; BASE[NM[s][1]] = { t:'ide', sym:s }; }
+  POLY.forEach(function(p){ BASE[p[0]] = { t:'poly', key:p[0] }; });
+  BASE.ammonia = { t:'ammonia' };
+  BASE.flourine = { t:'el', sym:'F', spell:'fluorine' };
+  BASE.flouride = { t:'ide', sym:'F', spell:'fluoride' };
+  BASE.sulphur = { t:'el', sym:'S', spell:'sulfur' };
+  BASE.sulphide = { t:'ide', sym:'S', spell:'sulfide' };
+  BASE.sulphate = { t:'poly', key:'sulfate', spell:'sulfate' };
+  BASE.sulphite = { t:'poly', key:'sulfite', spell:'sulfite' };
+  BASE.bisulphate = { t:'poly', key:'bisulfate', spell:'bisulfate' };
+  BASE.thiosulphate = { t:'poly', key:'thiosulfate', spell:'thiosulfate' };
+  BASE.phosphorous = { t:'el', sym:'P', spell:'phosphorus' };
+  BASE.aluminium = { t:'el', sym:'Al', spell:'aluminum' };
+})();
+var FULL_PRE = [[10,'deca'],[9,'nona'],[8,'octa'],[7,'hepta'],[6,'hexa'],[5,'penta'],[4,'tetra'],[3,'tri'],[2,'di'],[1,'mono']];
+/* 'tetroxide' -> { pre:4, b:{t:'ide',sym:'O'}, vowel:'' } ; vowel: 'kept' = tetraoxide, 'dropped' = a vowel dropped somewhere other than before oxide */
+function matchBase(core){
+  if(BASE[core]) return { pre:0, b:BASE[core], vowel:'' };
+  var i, P, rest;
+  for(i = 0; i < FULL_PRE.length; i++){
+    P = FULL_PRE[i][1];
+    if(core.indexOf(P) === 0){
+      rest = core.slice(P.length);
+      if(BASE[rest]) return { pre:FULL_PRE[i][0], b:BASE[rest], vowel:(/[ao]$/.test(P) && rest === 'oxide') ? 'kept' : '' };
+    }
+  }
+  for(i = 0; i < FULL_PRE.length; i++){
+    P = FULL_PRE[i][1];
+    if(!/[ao]$/.test(P)) continue;
+    var D = P.slice(0, -1);
+    if(core.indexOf(D) === 0){
+      rest = core.slice(D.length);
+      if(/^[aeiou]/.test(rest) && BASE[rest]) return { pre:FULL_PRE[i][0], b:BASE[rest], vowel:rest === 'oxide' ? '' : 'dropped' };
+    }
+  }
+  return null;
+}
+function parseWord(w){
+  var m = /^([a-z]+)(?:\(([a-z]+)\))?$/.exec(w);
+  if(!m) return null;
+  var rom = null;
+  if(m[2] != null){ rom = romanVal(m[2]); if(!rom) return null; }
+  var hit = matchBase(m[1]);
+  if(!hit) return null;
+  hit.roman = rom;
+  return hit;
+}
+var UNI_ROMAN = { 'Ⅰ':'i','Ⅱ':'ii','Ⅲ':'iii','Ⅳ':'iv','Ⅴ':'v','Ⅵ':'vi','Ⅶ':'vii','Ⅷ':'viii','ⅰ':'i','ⅱ':'ii','ⅲ':'iii','ⅳ':'iv','ⅴ':'v','ⅵ':'vi','ⅶ':'vii','ⅷ':'viii' };
+/* lower case, single spaces, 'iron (III)' -> 'iron(iii)' */
+function normName(raw){
+  var s = String(raw == null ? '' : raw).replace(/[ⅠⅡⅢⅣⅤⅥⅦⅧⅰⅱⅲⅳⅴⅵⅶⅷ]/g, function(c){ return UNI_ROMAN[c]; }).toLowerCase();
+  s = s.replace(/[‐‑–—\-]/g, '');
+  s = s.replace(/\s*\(\s*/g, '(').replace(/\s*\)\s*/g, ') ');
+  return s.replace(/\s+/g, ' ').trim();
+}
+/* -> { soft } | { w1, w2 } | { one } */
+function readName(raw){
+  var s = normName(raw);
+  if(!s) return { soft:'Type your answer first.' };
+  if(/\(\s*\d+\s*\)/.test(s)) return { soft:'Write a metal’s charge as a Roman numeral in parentheses, like <b>copper(II)</b>, not copper(2).' };
+  if(/\d/.test(s)) return { soft:'This one asks for a <b>name</b>, in words. Formulas go the other way.' };
+  if(/[^a-z() ]/.test(s)) return { soft:'Use only letters, spaces and parentheses in a name.' };
+  var words = s.split(' ');
+  if(words.length === 3 && /^[ivx]+$/.test(words[1]) && romanVal(words[1])) return { soft:'Put the Roman numeral in parentheses right after the metal, like <b>' + esc(words[0]) + '(' + words[1].toUpperCase() + ')</b>.' };
+  if(words.length === 2){
+    var a = parseWord(words[0]), b = parseWord(words[1]);
+    if(a && b) return { w1:a, w2:b };
+  }
+  var t = s.replace(/ /g, '');
+  for(var k = 1; k < t.length; k++){
+    var a2 = parseWord(t.slice(0, k)), b2 = parseWord(t.slice(k));
+    if(a2 && b2) return { w1:a2, w2:b2 };
+  }
+  var one = parseWord(t);
+  if(one) return { one:one };
+  /* three or more readable words, like "nitrogen tetrahydrogen chloride": judge the first and last, never accept */
+  if(words.length > 2 && words.every(function(w){ return parseWord(w); })) return { w1:parseWord(words[0]), w2:parseWord(words[words.length - 1]), extra:true };
+  var bad = words.filter(function(w){ return !parseWord(w); })[0];
+  return { soft:bad ? 'I can’t read “' + esc(bad) + '.” Check the spelling.' : 'I can’t read that name. Check the spelling.' };
+}
+
+/* ---- explanations ---- */
+function bad(code, msg){ return { ok:false, code:code, msg:msg }; }
+function elKind(sym){ return NM[sym] ? NM[sym][2] : 'metal'; }
+function countText(c){
+  return c.n1 + ' ' + NM[c.a][0] + ' atom' + (c.n1 > 1 ? 's' : '') + ' and ' + c.n2 + ' ' + NM[c.b][0] + ' atom' + (c.n2 > 1 ? 's' : '');
+}
+function typeWhy(c){
+  if(c.kind === 'cov'){
+    var mt = [c.a, c.b].filter(function(s){ return elKind(s) === 'metalloid'; });
+    if(mt.length){
+      var other = mt[0] === c.a ? c.b : c.a;
+      return mt[0] + ' (' + NM[mt[0]][0] + ') is a metalloid, and metalloids count with the nonmetals here. ' + other + ' (' + NM[other][0] + ') is a nonmetal. They share electrons: <b>covalent</b>.';
+    }
+    return c.a + ' (' + NM[c.a][0] + ') and ' + c.b + ' (' + NM[c.b][0] + ') are both nonmetals. Neither gives up electrons, so they share: <b>covalent</b>.';
+  }
+  if(c.cat.amm) return fx('NH4') + ' is <b>ammonium</b>, a polyatomic ion. Anything with a polyatomic ion is named as <b>ionic</b>, even when every element in it is a nonmetal.';
+  if(c.an.poly) return c.cat.sym + ' (' + c.cat.word + ') is a metal, and ' + fx(c.an.f) + ' is ' + c.an.key + ', a polyatomic ion: <b>ionic</b>.';
+  return c.cat.sym + ' (' + c.cat.word + ') is a metal and ' + c.an.sym + ' (' + NM[c.an.sym][0] + ') is a nonmetal. The metal gives electrons to the nonmetal: <b>ionic</b>.';
+}
+function multiText(cat){
+  if(cat.sym === 'Ni') return 'Nickel is a transition metal, and its name always carries a Roman numeral.';
+  return cap(cat.word) + ' can be ' + MULTI[cat.sym].map(function(q){ return q + '+'; }).join(' or ') + ', so the name has to say which.';
+}
+function partialCalc(c){
+  var an = c.an, cat = c.cat;
+  return 'Each ' + fx(an.f) + ' ion is ' + chg(-an.q) + ', and the formula has ' + c.na + ' of them: ' + (c.na * an.q) + '− in all. ' +
+    (c.nc === 1 ? 'The one ' + cat.sym + ' ion must balance that.' : 'The ' + c.nc + ' ' + cat.sym + ' ions must add up to ' + (c.nc * cat.q) + '+.');
+}
+
+/* ---- judging a typed formula: { soft } | { ok:true } | { ok:false, msg } ---- */
+function capsTip(){ return '<b>Check your capital letters.</b> Each element symbol starts with a capital, and a second letter is lowercase. Co is cobalt, but CO is carbon and oxygen.'; }
+function judgeFormula(c, raw){
+  var s = plainDigits(String(raw == null ? '' : raw)).replace(/\s+/g, '');
+  if(!s) return { soft:'Type your answer first.' };
+  var rn = readName(raw);
+  if((rn.w1 || rn.one) && !/\d/.test(s)) return { soft:'This one asks for a <b>formula</b>, with symbols and numbers. Type subscripts as plain numbers.' };
+  if(/[+^−]/.test(s) || /[A-Za-z0-9)]-/.test(s)) return { soft:'Leave the charges out. A formula shows only symbols and subscripts.' };
+  var p = parseF(s), lowerEq = s.toLowerCase() === c.f.toLowerCase();
+  if(!p.ok) return { soft:lowerEq ? capsTip() : 'That formula has ' + p.err + '.' };
+  if(p.canon === c.f) return { ok:true };
+  if(lowerEq) return { soft:capsTip() };
+  var want = countsOf(c.f);
+  return c.kind === 'cov' ? covFormulaWhy(c, p, want) : ionFormulaWhy(c, p, s, want);
+}
+function covFormulaWhy(c, p, want){
+  var got = p.counts, A = c.a, B = c.b, n1 = c.n1, n2 = c.n2, nA = NM[A][0], nB = NM[B][0];
+  if(sameCounts(got, want)) return bad('order', 'Right atoms, but write them in the order the name gives them: ' + nA + ' first, then ' + nB + '.');
+  if(Object.keys(got).sort().join(',') !== [A, B].sort().join(','))
+    return bad('elements', 'Check the symbols. ' + cap(nA) + ' is ' + A + ' and ' + nB + ' is ' + B + '.');
+  if(multipleOf(got, want))
+    return bad('reducedCov', '<b>Don’t reduce a molecular formula.</b> The prefixes give the actual number of atoms in one molecule: ' + countText(c) + '. ' + fx(p.canon) + ' would be a different molecule.');
+  if(got[A] === n2 && got[B] === n1 && n1 !== n2)
+    return bad('crossed', '<b>Don’t cross anything over.</b> A covalent compound has no charges to criss-cross. Each prefix is the subscript of its own element: ' + countText(c) + '.');
+  var out = [];
+  if(got[A] !== n1) out.push(n1 === 1 ? 'No prefix on ' + nA + ' means just one ' + nA + ' atom.' : '<b>' + PREFIX[n1] + '</b> means ' + n1 + ', so you need ' + n1 + ' ' + A + ' atoms.');
+  if(got[B] !== n2) out.push('<b>' + PREFIX[n2] + '</b> means ' + n2 + ', so you need ' + n2 + ' ' + B + ' atom' + (n2 > 1 ? 's' : '') + '.');
+  return bad('count', out.join(' '));
+}
+function ionFormulaWhy(c, p, s, want){
+  var got = p.counts, cat = c.cat, an = c.an, CI = ionHTML(cat.f, cat.q), AI = ionHTML(an.f, -an.q);
+  var polys = [], needF = null, needN = 0;
+  if(cat.poly) polys.push(cat.f);
+  if(an.poly) polys.push(an.f);
+  if(cat.poly && c.nc > 1){ needF = cat.f; needN = c.nc; }
+  if(an.poly && c.na > 1){ needF = an.f; needN = c.na; }
+  if(sameCounts(got, want)){
+    var broken = polys.filter(function(f){ return s.indexOf(f) === -1; })[0];
+    if(!broken && s.indexOf(cat.f) !== 0) return bad('order', 'Right atoms, but write the cation first: ' + CI + ', then ' + AI + '.');
+    var gf = broken || needF || polys[0];
+    return bad('group', '<b>Keep each polyatomic ion in one piece.</b> Write ' + fx(gf) + ' just as it is on your ion list' + (needF ? ', with parentheses around it and the number of ions outside' : '') + '.');
+  }
+  if(needF && s.replace(/[()\[\]]/g, '') === c.f.replace(/[()]/g, ''))
+    return bad('parens', '<b>Use parentheses.</b> Without them, the ' + needN + ' only multiplies the last element. Put parentheses around ' + fx(needF) + ' and write the ' + needN + ' outside.');
+  var k = multipleOf(want, got);
+  if(k) return bad('unreduced', '<b>Reduce it.</b> An ionic formula shows the simplest whole-number ratio of ions. Every number here can be divided by ' + k + '.');
+  var d = decompose(got, cat.f, an.f);
+  if(d && d.nc * cat.q !== d.na * an.q){
+    if(cat.multi && (d.nc === cat.q || d.na === cat.q))
+      return bad('romanSub', '<b>The Roman numeral is a charge, not a subscript.</b> ' + cat.name + ' means ' + CI + '. Balance that charge against ' + AI + ' to find how many of each ion you need.');
+    return bad('charge', '<b>The charges don’t add up to zero.</b> ' + d.nc + ' × ' + CI + ' is ' + (d.nc * cat.q) + '+, but ' + d.na + ' × ' + AI + ' is ' + (d.na * an.q) + '−. ' +
+      (cat.multi ? 'The (' + ROMAN[cat.q] + ') means ' + CI + '. ' : '') + 'Find the smallest numbers of each ion that balance.');
+  }
+  var keys = MONO_KEYS.concat(POLY.filter(function(x){ return x[2] < 0; }).map(function(x){ return x[0]; }));
+  for(var i = 0; i < keys.length; i++){
+    if(keys[i] === an.key) continue;
+    var o = anOf(keys[i]);
+    if(decompose(got, cat.f, o.f)) return bad('wrongIon', 'That formula has ' + ionHTML(o.f, -o.q) + ', which is <b>' + o.key + '</b>. ' + cap(an.key) + ' is ' + AI + '.');
+  }
+  return bad('other', '<b>Not quite.</b> The ions are ' + CI + ' and ' + AI + '. Balance their charges, and use parentheses if you need more than one polyatomic ion.');
+}
+
+/* ---- judging a typed name: { soft } | { ok:true, notes } | { ok:false, msg } ---- */
+function expW(c){
+  if(c.kind === 'cov') return [{ t:'el', sym:c.a, pre:c.n1 > 1 ? c.n1 : 0, roman:null }, { t:'ide', sym:c.b, pre:c.n2, roman:null }];
+  var w1 = c.cat.amm ? { t:'poly', key:'ammonium', pre:0, roman:null } : { t:'el', sym:c.cat.sym, pre:0, roman:c.cat.multi ? c.cat.q : null };
+  var w2 = c.an.poly ? { t:'poly', key:c.an.key, pre:0, roman:null } : { t:'ide', sym:c.an.sym, pre:0, roman:null };
+  return [w1, w2];
+}
+function baseEq(w, e){ return w.b.t === e.t && (e.t === 'poly' ? w.b.key === e.key : w.b.sym === e.sym); }
+function nameNotes(c, w1, w2){
+  var n = [], word2 = c.name.split(' ')[1];
+  [w1, w2].forEach(function(w){ if(w.b.spell) n.push('Watch the spelling: <b>' + w.b.spell + '</b>.'); });
+  if(w2.vowel === 'kept') n.push('Accepted. The class form drops the vowel before oxide: <b>' + word2 + '</b>.');
+  if(w1.vowel === 'dropped' || w2.vowel === 'dropped') n.push('Accepted. The class form keeps the vowel here: <b>' + c.name + '</b>. The a or o only drops before “oxide.”');
+  return n;
+}
+function judgeName(c, raw){
+  var r = readName(raw);
+  if(r.soft) return { soft:r.soft };
+  if(r.one){
+    var w = r.one;
+    if(w.b.t === 'poly' && PI[w.b.key].f === c.f)
+      return bad('ionAsCompound', fx(c.f) + ' here is a whole compound, not an ion. ' + typeWhy(c) + ' Name it with prefixes.');
+    return { soft:'A compound’s name has two parts: the first element or cation, then the second element or anion.' };
+  }
+  var E = expW(c), w1 = r.w1, w2 = r.w2, b1 = baseEq(w1, E[0]), b2 = baseEq(w2, E[1]);
+  if(b1 && b2 && w1.pre === E[0].pre && w2.pre === E[1].pre && w1.roman === E[0].roman && w2.roman == null)
+    return r.extra ? bad('extraWords', 'A compound’s name has just two parts: the first element or cation, then the second element or anion. Take out the extra word.') : { ok:true, notes:nameNotes(c, w1, w2) };
+  if(!b1 && !b2 && baseEq(w1, E[1]) && baseEq(w2, E[0]))
+    return bad('order', 'Those parts are in the wrong order. ' + (c.kind === 'cov' ? 'Name the elements in the order they appear in the formula.' : 'The cation comes first, then the anion.'));
+  return c.kind === 'cov' ? covNameWhy(c, w1, w2, E, b1, b2) : ionNameWhy(c, w1, w2, E, b1, b2);
+}
+function covNameWhy(c, w1, w2, E, b1, b2){
+  var A = c.a, B = c.b, nA = NM[A][0], nB = NM[B][0], F = fx(c.f);
+  if(w1.roman || w2.roman) return bad('romanCov', '<b>No Roman numerals in covalent names.</b> A Roman numeral gives a metal ion’s charge. ' + F + ' is two nonmetals, so there are no ions. Use prefixes to count the atoms instead.');
+  if(!b2 && w2.b.t === 'el' && w2.b.sym === B) return bad('ideEnding', 'The second element’s name changes its ending to <b>-ide</b>: ' + nB + ' becomes ' + NM[B][1] + '.');
+  if(!b1 && w1.b.t === 'ide' && w1.b.sym === A) return bad('firstPlain', 'The first element keeps its plain name, ' + nA + '. Only the second element gets the -ide ending.');
+  if(!b1 || !b2) return bad('elements', 'Check the elements. ' + F + ' contains ' + A + ', which is ' + nA + ', and ' + B + ', which is ' + nB + '.');
+  var p1 = w1.pre, p2 = w2.pre, n1 = c.n1, n2 = c.n2, e1 = p1 || 1;
+  if(p1 === 1 && n1 === 1) return bad('monoFirst', '<b>No “mono” on the first element.</b> When there’s just one atom of the first element, use its plain name: ' + nA + ', not mono' + nA + '.' + (p2 !== n2 ? ' Then check the second prefix too.' : ''));
+  if(p1 === 0 && p2 === 0 && !(n1 === 1 && n2 === 1))
+    return bad('noPrefixes', '<b>Covalent names need prefixes.</b> That’s how you’d name an ionic compound. ' + typeWhy(c) + ' The name has to count the atoms: ' + countText(c) + '.');
+  for(var k = 2; k <= 5; k++){
+    if(p2 > 0 && e1 * k === n1 && p2 * k === n2){
+      return bad('reducedName', 'That’s the name of ' + fx(mkCov(A, e1, B, p2).f) + ', a different molecule. Count every atom in ' + F + ': ' + countText(c) + '. A molecular formula is never reduced, so its name isn’t either.');
+    }
+  }
+  if(e1 === n2 && p2 === n1 && n1 !== n2) return bad('swappedPrefixes', '<b>The prefixes are swapped.</b> Each prefix counts the element it’s attached to: ' + countText(c) + '.');
+  var out = [];
+  if(p1 !== E[0].pre){
+    if(n1 === 1) out.push('There’s only one ' + nA + ' atom, so ' + nA + ' gets no prefix.');
+    else if(p1 === 0) out.push('There are ' + n1 + ' ' + nA + ' atoms, so the first element needs a prefix too.');
+    else out.push('<b>' + PREFIX[p1] + '</b> means ' + p1 + ', but there are ' + n1 + ' ' + nA + ' atoms.');
+  }
+  if(p2 !== n2){
+    if(p2 === 0) out.push(n2 === 1 ? '<b>The second element always gets a prefix</b>, even when there’s only one atom of it: mono.' : 'There are ' + n2 + ' ' + nB + ' atoms, so the second element needs a prefix.');
+    else out.push('<b>' + PREFIX[p2] + '</b> means ' + p2 + ', but there ' + (n2 === 1 ? 'is only 1 ' + nB + ' atom' : 'are ' + n2 + ' ' + nB + ' atoms') + '.');
+  }
+  return bad('prefixCount', out.join(' '));
+}
+function ionNameWhy(c, w1, w2, E, b1, b2){
+  var cat = c.cat, an = c.an, CI = ionHTML(cat.f, cat.q), AI = ionHTML(an.f, -an.q);
+  if(b1 && b2 && (w1.pre || w2.pre))
+    return bad('prefixIonic', '<b>No prefixes in ionic names.</b> ' + typeWhy(c) + ' The charges already decide how many of each ion there are, so the name just names the ions' + (cat.multi ? ', with a Roman numeral for the metal’s charge' : '') + '.');
+  if(w2.roman) return bad('romanAnion', 'Only the metal gets a Roman numeral. An anion’s charge never changes, so it doesn’t need one.');
+  if(!b1){
+    if(w1.b.t === 'ammonia') return bad('ammonia', '<b>Ammonium, not ammonia.</b> NH<sub>4</sub><sup>+</sup> is the ammonium ion. Ammonia is NH<sub>3</sub>, a neutral molecule.');
+    if(cat.amm && w1.b.t === 'el' && (w1.b.sym === 'N' || w1.b.sym === 'H')) return bad('ammParts', '<b>NH<sub>4</sub> is one ion, ammonium.</b> Don’t name its atoms one by one. Use the name from your polyatomic ion list.');
+    return bad('cation', 'Check the cation. ' + fx(cat.f) + ' is ' + cat.word + '.');
+  }
+  if(cat.multi && w1.roman == null) return bad('needRoman', '<b>Add a Roman numeral.</b> ' + multiText(cat) + ' Work out its charge from the anion. ' + partialCalc(c));
+  if(cat.multi && w1.roman !== cat.q){
+    if(w1.roman === c.nc && c.nc !== cat.q) return bad('romanCount', '<b>The Roman numeral is the charge, not the number of ' + cat.word + ' atoms.</b> ' + partialCalc(c));
+    return bad('romanWrong', '<b>Check the charge.</b> ' + partialCalc(c));
+  }
+  if(!cat.multi && w1.roman != null) return bad('romanFixed', '<b>No Roman numeral for ' + cat.word + '.</b> ' + (cat.amm ? 'Ammonium is always ' + CI + '.' : cap(cat.word) + ' only ever forms ' + CI + ', so its charge is never in doubt.'));
+  if(!b2){
+    var w = w2.b;
+    if(an.poly){
+      if(w.t === 'ide' || w.t === 'el') return bad('polyIde', '<b>' + fx(an.f) + ' is a polyatomic ion.</b> Use its name from your ion list, not an -ide ending.');
+      if(w.t === 'poly'){
+        var o = PI[w.key];
+        if(Object.keys(countsOf(o.f)).sort().join() === Object.keys(countsOf(an.f)).sort().join())
+          return bad('polyFamily', 'That’s <b>' + o.name + '</b>, ' + ionHTML(o.f, o.q) + '. This compound has ' + AI + '. Watch the number of oxygens and the ending.');
+        return bad('polyOther', 'Check your ion list. ' + ionHTML(o.f, o.q) + ' is ' + o.name + ', but this compound has ' + AI + '.');
+      }
+    } else {
+      if(w.t === 'el' && w.sym === an.sym) return bad('ideNeeded', 'The anion’s name ends in <b>-ide</b>: ' + NM[an.sym][0] + ' becomes ' + NM[an.sym][1] + '.');
+      if(w.t === 'poly'){ var o2 = PI[w.key]; return bad('notPoly', '<b>There’s no polyatomic ion here.</b> ' + an.sym + ' by itself is a one-atom ion, so its name ends in -ide. ' + cap(o2.name) + ' would be ' + ionHTML(o2.f, o2.q) + '.'); }
+    }
+    return bad('anion', 'Check the anion. ' + (an.poly ? fx(an.f) + ' is on your polyatomic ion list.' : an.sym + ' is ' + NM[an.sym][0] + ', and as an ion its name ends in -ide.'));
+  }
+  return bad('other', '<b>Not quite.</b> Name the cation, then the anion.');
+}
+
+/* ---- the exam's free-response checkers: vals = what's typed in each box ---- */
+/* -> { soft:html } for input the checker can't use, or { ok, note, marks } */
+var JUDGE = {
+  num: function(q, vals){
+    var x = parseNum(vals[0]);
+    if(isNaN(x)) return { soft:'Type a number in the box. The unit is already there.' };
+    if(within(x, q.ans, q)) return { ok:true };
+    var t = (q.traps || []).filter(function(tr){ return within(x, tr.v, q); })[0];
+    return { ok:false, note:t ? t.m : '' };
+  },
+  pne: function(q, vals){
+    var keys = ['p', 'n', 'e'], got = {}, i, s;
+    for(i = 0; i < 3; i++){
+      s = String(vals[i] == null ? '' : vals[i]).trim();
+      if(!s) return { soft:'Fill in all three boxes: protons, neutrons and electrons.' };
+      if(!/^\d+(\.\d+)?$/.test(s)) return { soft:'Type just a number in each box, like <kbd>12</kbd>.' };
+      got[keys[i]] = parseFloat(s);
+    }
+    var marks = {}, notes = [], WORD = { p:'proton', n:'neutron', e:'electron' };
+    keys.forEach(function(k){
+      var v = got[k];
+      marks[k] = v === q.ans[k];
+      if(marks[k]) return;
+      var t = ((q.traps || {})[k] || []).filter(function(tr){ return tr.v === v; })[0];
+      var m = t ? t.m : v !== Math.round(v) ? 'Particles come in whole numbers. You can’t have part of a ' + WORD[k] + '.' : q.gen[k];
+      if(notes.indexOf(m) === -1) notes.push(m);
+    });
+    return { ok:marks.p && marks.n && marks.e, marks:[marks.p, marks.n, marks.e], note:notes.join(' ') };
+  },
+  arr: function(q, vals){
+    var a = parseArr(vals[0]);
+    if(a === null) return { soft:'Type your answer first.' };
+    if(a === 'bad') return { soft:'Type only the number of electrons in each level, with dashes between them, like <kbd>2-8-1</kbd>.' };
+    if(sameArr(a, q.ans)) return { ok:true };
+    var t = (q.traps || []).filter(function(tr){ return tr.a === a.join('-'); })[0];
+    if(t) return { ok:false, note:t.m };
+    var sum = a.reduce(function(x, y){ return x + y; }, 0);
+    if(sameArr(a.slice().reverse(), q.ans)) return { ok:false, note:'Start with level 1, the level closest to the nucleus, and work outward.' };
+    if(sum === q.A) return { ok:false, note:'Your levels add up to ' + q.A + ', the mass number. That counts protons and neutrons. A neutral atom has as many electrons as protons: ' + q.Z + '.' };
+    if(sum !== q.Z) return { ok:false, note:'Your levels add up to ' + sum + ' electrons, but a neutral ' + q.elName + ' atom has ' + q.Z + '.' };
+    if(a[0] > 2) return { ok:false, note:'Level 1 is small. It holds 2 electrons, never more.' };
+    if(a.slice(1).some(function(n){ return n > 8; })) return { ok:false, note:'For elements 1 to 20, levels 2 and 3 each take 8. Then the next electron starts a new level.' };
+    return { ok:false, note:'Fill each level completely before you start the next one: 2, then 8, then 8.' };
+  },
+  name: function(q, vals){
+    var r = judgeName(q.cmp, vals[0]);
+    if(r.soft) return { soft:r.soft };
+    return r.ok ? { ok:true, note:(r.notes || []).join(' ') } : { ok:false, note:r.msg.replace(/^<b>Not quite\.<\/b> /, '') };
+  },
+  formula: function(q, vals){
+    var r = judgeFormula(q.cmp, vals[0]);
+    if(r.soft) return { soft:r.soft };
+    return r.ok ? { ok:true } : { ok:false, note:r.msg.replace(/^<b>Not quite\.<\/b> /, '') };
+  }
+};
+/*CORE-END*/
+
+/* =========================================================
+   rendering chemistry
+   ========================================================= */
+/* 'Na2CO3' -> Na<sub>2</sub>CO<sub>3</sub> */
+function fHtml(f){ return esc(f).replace(/(\d+)/g, '<sub>$1</sub>'); }
+/* 'Fe2O3(s)' -> html */
+function termHtml(t){
+  var m = /^(\d*)(.+?)(?:\((s|l|g|aq)\))?$/.exec(t.trim());
+  if(!m) return esc(t);
+  return (m[1] ? '<span class="co">' + m[1] + '</span>' : '') + fHtml(m[2]) + (m[3] ? '<span class="st">(' + m[3] + ')</span>' : '');
+}
+/* [[formula]] */
+function fmt(s){
+  return String(s).replace(/\[\[([^\]]+)\]\]/g, function(_, x){ return '<span class="eq nw">' + termHtml(x) + '</span>'; });
+}
+/* nuclear symbol: mass number over atomic number, then the symbol and any charge */
+function nuc(A, Z, sym, q){
+  return '<span class="inl"><span class="nuc"><span>' + A + '</span><span>' + Z + '</span></span>' + sym + (q ? '<sup>' + chg(q) + '</sup>' : '') + '</span>';
+}
+function ion(f, q){ return '<span class="nw">' + ionHTML(f, q) + '</span>'; }
+function ION(sym, q, an){ return mkIon(catOf(sym, q), anOf(an)); }
+function COV(a, n1, b, n2){ return mkCov(a, n1, b, n2); }
+
+/* =========================================================
+   the exam
+   Questions are fixed so the class can go over them together.
+   If you change a question, bump STORE so old saved answers
+   don't land on the wrong question.
+   type 'mc'      : opts, ans (index), why
+   type 'num'     : label, unit, ans, tolAbs, answer, work, why, traps [{ v, m }] ; optional data (a table)
+   type 'pne'     : ans { p, n, e }, answer, work, why, traps { p:[{ v, m }], n, e }, gen { p, n, e } (fallback notes)
+   type 'arr'     : label, ans [levels], Z, A, elName, answer, work, why, traps [{ a:'2-8-9', m }]
+   type 'name'    : cmp (a compound), answer, work, why  (names checked like page 7)
+   type 'formula' : cmp (a compound), answer, work, why  (formulas checked like page 7)
+   ========================================================= */
+var STORE = 'jc-chem-u2-exam-v1';
+var BASEURL = '/chemistry/atomic-structure-and-nomenclature/';
+var TOPICS = [
+  { key:'atom',  name:'Atomic Structure',                    short:'Atomic Structure',    page:'Page 1', url:BASEURL + 'atomic-structure/' },
+  { key:'avg',   name:'Average Atomic Mass',                 short:'Average Atomic Mass', page:'Page 2', url:BASEURL + 'average-atomic-mass/' },
+  { key:'bohr',  name:'Electrons and the Bohr Model',        short:'Bohr Model',          page:'Page 3', url:BASEURL + 'bohr-model/' },
+  { key:'ions',  name:'The Periodic Table and Ions',         short:'Periodic Table and Ions', page:'Page 4', url:BASEURL + 'periodic-table-and-ions/' },
+  { key:'ionic', name:'Ionic Compounds',                     short:'Ionic Compounds',     page:'Page 5', url:BASEURL + 'ionic-compounds/' },
+  { key:'poly',  name:'Polyatomic Ions',                     short:'Polyatomic Ions',     page:'Page 6', url:BASEURL + 'polyatomic-ions/' },
+  { key:'cov',   name:'Covalent Compounds and Naming Review', short:'Covalent Compounds', page:'Page 7', url:BASEURL + 'covalent-compounds/' }
+];
+
+var EXAM = [
+  /* ---------------- atomic structure ---------------- */
+  { topic:'atom', type:'mc',
+    stem:'Which scientist is matched with the right discovery?',
+    opts:['John Dalton: discovered the electron','J. J. Thomson: discovered the neutron','Ernest Rutherford: discovered the nucleus','James Chadwick: showed that atoms are solid spheres that can’t be split'],
+    ans:2,
+    why:'Rutherford’s gold foil experiment (1911) found the tiny, dense, positive nucleus. The others are mixed up. Dalton (1803) pictured atoms as solid spheres that can’t be split. Thomson (1897) discovered the electron. Chadwick (1932) discovered the neutron.' },
+  { topic:'atom', type:'mc',
+    stem:'In Rutherford’s gold foil experiment, most alpha particles went straight through the foil, but a few bounced almost straight back. Which picture of the atom explains both results?',
+    opts:['Solid spheres packed together with no space between them','A ball of positive charge with electrons scattered through it','Mostly empty space, with a tiny, dense, negative nucleus','Mostly empty space, with a tiny, dense, positive nucleus'],
+    ans:3,
+    why:'Most particles passing straight through means an atom is mostly empty space. A few bouncing back means there’s something tiny, dense and positive in it: positive charges push each other away, so only a small, heavy, positive core could turn a fast, positive alpha particle around. The plum pudding model, a ball of positive charge with electrons in it, was the prediction. Its charge is spread out, so nothing in it could bounce a particle back. A negative nucleus would pull the alpha particles in, not push them back, and solid spheres would stop almost every particle.' },
+  { topic:'atom', type:'mc',
+    stem:'Which nuclear symbol shows a neutral atom with 16 protons, 18 neutrons and 16 electrons?',
+    opts:[nuc(34, 16, 'S'), nuc(16, 34, 'S'), nuc(50, 16, 'S'), nuc(34, 18, 'Ar')],
+    ans:0,
+    why:'The atomic number, on the bottom, is the number of protons: 16, which makes it sulfur. The mass number, on top, is protons + neutrons: 16 + 18 = 34. The second symbol has the numbers switched. The 50 adds in the electrons too, but electrons are far too light to count in the mass number. And 18 neutrons don’t make it argon: only the number of protons decides the element.' },
+  { topic:'atom', type:'mc',
+    stem:'Which atom is an isotope of potassium-39?',
+    opts:['An atom with 20 protons and 19 neutrons','An atom with 19 protons and 21 neutrons','An atom with 20 protons and 20 neutrons','An atom with 39 protons and 20 neutrons'],
+    ans:1,
+    why:'Potassium is element 19, so every potassium atom has 19 protons, and potassium-39 has 39 − 19 = 20 neutrons. An isotope has the same number of protons and a different number of neutrons: 19 protons and 21 neutrons is potassium-40. The atom with 20 protons and 19 neutrons has the same mass number, 39, but 20 protons makes it calcium. The one with 20 protons and 20 neutrons matches the neutrons, but it’s calcium too. And 39 is the mass number, not the number of protons.' },
+  { topic:'atom', type:'pne',
+    stem:'Strontium-90 is a radioactive isotope made in nuclear reactors. How many protons, neutrons and electrons are in a neutral atom of strontium-90?',
+    ans:{ p:38, n:52, e:38 }, answer:'38 protons, 52 neutrons and 38 electrons',
+    work:[ 'Protons: strontium’s atomic number is 38, so 38 protons.',
+           'Neutrons: mass number − protons = 90 − 38 = 52 neutrons.',
+           'Electrons: a neutral atom has as many electrons as protons, 38.' ],
+    why:'The 90 in strontium-90 is the mass number: protons and neutrons together. The 87.62 on the periodic table is the average atomic mass of all of strontium’s isotopes, so you don’t use it for one isotope.',
+    traps:{
+      p:[ { v:90, m:'The number of protons is the atomic number, 38. The 90 is the mass number.' },
+          { v:52, m:'The number of protons is the atomic number, 38. Subtracting gives the neutrons.' } ],
+      n:[ { v:90,  m:'The number in the name is the mass number, protons and neutrons together. Subtract the protons: 90 − 38 = 52 neutrons.' },
+          { v:50,  m:'You used the periodic table’s 87.62, which is an average over all of strontium’s isotopes. This isotope’s mass number is 90, from its name: 90 − 38 = 52 neutrons.' },
+          { v:128, m:'Neutrons = mass number − protons. You added: 90 + 38.' },
+          { v:38,  m:'Neutrons aren’t always equal to protons. Neutrons = mass number − protons = 90 − 38 = 52.' } ],
+      e:[ { v:90, m:'In a neutral atom, electrons match protons: 38. The mass number counts only what’s in the nucleus.' },
+          { v:52, m:'In a neutral atom, electrons match protons, not neutrons: 38.' } ]
+    },
+    gen:{ p:'Protons = atomic number = 38.', n:'Neutrons = mass number − protons = 90 − 38 = 52.', e:'In a neutral atom, electrons = protons = 38.' } },
+
+  /* ---------------- average atomic mass ---------------- */
+  { topic:'avg', type:'mc',
+    stem:'Antimony has two isotopes. Antimony-121 (120.904 amu) makes up 57.2% of antimony atoms, and antimony-123 (122.904 amu) makes up 42.8%. Without calculating, where must antimony’s average atomic mass land?',
+    opts:['Between the two masses, closer to 120.904 amu','Between the two masses, closer to 122.904 amu','Exactly halfway between them, at 121.904 amu','Below 120.904 amu, because the lighter isotope is more common'],
+    ans:0,
+    why:'An average atomic mass always lands between the lightest and heaviest isotope masses, pulled toward the more common isotope. Antimony-121 is more common, so the average is closer to 120.904 amu. (The periodic table gives 121.76.) Closer to 122.904 amu would mean antimony-123 is the more common one. Exactly halfway would mean the two are equally common. And no mix of isotopes can average out lighter than the lightest one.' },
+  { topic:'avg', type:'mc',
+    stem:'Lithium is 7.59% lithium-6 (6.015 amu) and 92.41% lithium-7 (7.016 amu). What is lithium’s average atomic mass?',
+    opts:['6.52 amu','6.92 amu','6.94 amu','694.00 amu'],
+    ans:2,
+    why:'Change each percent to a decimal, multiply by the isotope’s mass, and add: 6.015(0.0759) + 7.016(0.9241) = 0.457 + 6.483 = 6.94 amu. 6.52 amu is a plain average, as if the two isotopes were equally common. 6.92 amu uses the mass numbers 6 and 7 instead of the isotope masses. 694.00 amu uses the percents as plain numbers without dividing by 100.' },
+  { topic:'avg', type:'mc',
+    stem:'Rubidium has two natural isotopes: rubidium-85 (84.912 amu) and rubidium-87 (86.909 amu). Its average atomic mass is 85.47 amu. What is the percent abundance of rubidium-85?',
+    opts:['27.9%','50.0%','72.1%','76.5%'],
+    ans:2,
+    why:'Let x be the fraction of rubidium-85. The other isotope is the rest, 1 − x. So 85.47 = 84.912x + 86.909(1 − x). Multiply out: 85.47 = 86.909 − 1.997x, so x = 1.439 ÷ 1.997 = 0.721, or 72.1%. Sense check: 85.47 is closer to 85 than to 87, so rubidium-85 should be the more common one. 27.9% is the abundance of rubidium-87. 76.5% uses the mass numbers 85 and 87 instead of the isotope masses. 50.0% would put the average halfway, at 85.91 amu.' },
+  { topic:'avg', type:'num',
+    stem:'Silicon, the element in computer chips, has three natural isotopes. What is silicon’s average atomic mass? Round to two decimal places.',
+    data:'<table class="dtab"><thead><tr><th>Isotope</th><th>Mass</th><th>Abundance</th></tr></thead><tbody>' +
+         '<tr><td>silicon-28</td><td class="n">27.977 amu</td><td class="n">92.23%</td></tr>' +
+         '<tr><td>silicon-29</td><td class="n">28.976 amu</td><td class="n">4.68%</td></tr>' +
+         '<tr><td>silicon-30</td><td class="n">29.974 amu</td><td class="n">3.09%</td></tr></tbody></table>',
+    label:'Average atomic mass', unit:'amu',
+    ans:28.08546, tolAbs:0.02, answer:'28.09 amu',
+    tip:'Round to two decimal places, like the periodic table. The unit is already there.',
+    work:[ 'Percents to decimals: 0.9223, 0.0468 and 0.0309. They add up to 1.',
+           '27.977(0.9223) + 28.976(0.0468) + 29.974(0.0309)',
+           '= 25.8032 + 1.3561 + 0.9262 = 28.0855',
+           'Round to two decimal places: 28.09 amu' ],
+    why:'Sense check: the answer lands between 27.977 and 29.974 amu, very close to silicon-28, because 92% of silicon atoms are silicon-28. It matches the 28.09 on the periodic table.',
+    traps:[
+      { v:28.97567, m:'That’s a plain average of the three masses. It treats the isotopes as equally common. Weight each mass by its abundance instead.' },
+      { v:28.1086,  m:'You used the mass numbers 28, 29 and 30. Use each isotope’s mass in amu: 27.977, 28.976 and 29.974.' },
+      { v:2808.546, m:'Your answer is 100 times too big. Change each percent to a decimal first: 92.23% is 0.9223.' },
+      { v:9.36182,  m:'You divided by 3 at the end. The decimals already do the averaging, so just add the products.' },
+      { v:27.15926, m:'You left out silicon-30. Every isotope counts, and an average lighter than the lightest isotope is impossible.' },
+      { v:26.72941, m:'You left out silicon-29. Every isotope counts, and an average lighter than the lightest isotope is impossible.' }
+    ] },
+
+  /* ---------------- Bohr model ---------------- */
+  { topic:'bohr', type:'mc',
+    stem:'A neutral atom has 3 valence electrons, and they are in its third energy level. Which element is it?',
+    opts:['Lithium','Boron','Aluminum','Gallium'],
+    ans:2,
+    why:'Fill the levels: 2 in level 1, 8 in level 2, then 3 in level 3. That’s 2-8-3, or 13 electrons: aluminum. Lithium has only 3 electrons in all (2-1). Boron (2-3) has 3 valence electrons, but they’re in level 2, since boron is in period 2. Gallium is in group 13 too, but it’s in period 4, so its valence electrons are in level 4.' },
+  { topic:'bohr', type:'mc',
+    stem:'Sulfur is in period 3 and group 16. How many valence electrons does a sulfur atom have, and how many energy levels hold its electrons?',
+    opts:['16 valence electrons in 3 levels','6 valence electrons in 3 levels','3 valence electrons in 6 levels','8 valence electrons in 3 levels'],
+    ans:1,
+    why:'Sulfur’s 16 electrons are arranged 2-8-6. The period number gives the levels, 3. For groups 13 to 18, drop the 1 from the group number to get the valence electrons: group 16 has 6. 16 is the group number, and it’s also sulfur’s total number of electrons, but valence electrons are only the ones in the outer level. 3 and 6 swap the period and the group. 8 would be a full outer level, which only the noble gases have.' },
+  { topic:'bohr', type:'mc',
+    stem:'A student uses the periodic table to draw a Bohr diagram of a sodium atom (atomic number 11, atomic mass 22.99). Which diagram is right?',
+    opts:['Nucleus: 11 p and 23 n. Electrons: 2-8-1','Nucleus: 11 p and 11.99 n. Electrons: 2-8-1','Nucleus: 11 p and 12 n. Electrons: 2-7-2','Nucleus: 11 p and 12 n. Electrons: 2-8-1'],
+    ans:3,
+    why:'Protons = atomic number = 11. Round the atomic mass to get the mass number, 23, then subtract the protons: 23 − 11 = 12 neutrons. A neutral atom has 11 electrons: 2 in level 1, 8 in level 2, and the last 1 in level 3. 23 neutrons uses the whole mass number. 11.99 skips the rounding, and you can’t have part of a neutron. 2-7-2 starts level 3 before level 2 is full.' },
+  { topic:'bohr', type:'arr',
+    stem:'Write the electron arrangement for a neutral atom of potassium-39.',
+    label:'Electron arrangement', ans:[2, 8, 8, 1], Z:19, A:39, elName:'potassium', answer:'2-8-8-1',
+    work:[ 'Potassium is element 19, so a neutral atom has 19 electrons. The 39 is the mass number, which counts protons and neutrons, not electrons.',
+           'Level 1 holds 2, level 2 holds 8, and level 3 takes 8: 2 + 8 + 8 = 18.',
+           'The 19th electron starts level 4: 2-8-8-1.' ],
+    why:'Check it: 2 + 8 + 8 + 1 = 19. It fits the periodic table too: potassium is in period 4, so its electrons fill 4 levels, and it’s in group 1, so it has 1 valence electron.',
+    traps:[
+      { a:'2-8-9', m:'For elements 1 to 20, level 3 takes 8. Then the next electron starts level 4.' },
+      { a:'2-17',  m:'Level 2 holds 8. Fill it, then move out to level 3, then level 4.' },
+      { a:'2-8-8', m:'That’s only 18 electrons. Potassium has 19, so the last one starts level 4.' },
+      { a:'1-8-8-2', m:'Start with level 1, the level closest to the nucleus, and work outward. Level 1 holds 2.' }
+    ] },
+
+  /* ---------------- periodic table and ions ---------------- */
+  { topic:'ions', type:'mc',
+    stem:'Which statement about the periodic table is true?',
+    opts:['Bromine is a halogen, and on its own it exists as [[Br2]] molecules.','Elements in the same period have the same number of valence electrons.','Hydrogen is an alkali metal, because it sits at the top of group 1.','Calcium is an alkali metal, like sodium and potassium.'],
+    ans:0,
+    why:'Bromine is in group 17, the halogens, and it’s one of the seven diatomic elements, so on its own it’s Br<sub>2</sub>. Elements in the same group, not the same period, have the same number of valence electrons. Hydrogen sits in group 1 because it has 1 valence electron, but it’s a nonmetal gas, not an alkali metal. Calcium is in group 2: it’s an alkaline earth metal.' },
+  { topic:'ions', type:'mc',
+    stem:'Which ion is written correctly for the ion that its element normally forms?',
+    opts:[ion('N', 3), ion('Cl2', -1), ion('Se', -6), ion('Al', 3)],
+    ans:3,
+    why:'Aluminum is a metal in group 13. It loses its 3 valence electrons, so it forms Al<sup>3+</sup>. Nitrogen is a nonmetal, so it gains 3 electrons, and gaining electrons makes an ion negative: N<sup>3−</sup>. The 2 in Cl<sub>2</sub> is only for chlorine gas. A chloride ion is one atom, Cl<sup>−</sup>. Selenium has 6 valence electrons, but it only needs to gain 2 more to reach 8, so it forms Se<sup>2−</sup>.' },
+  { topic:'ions', type:'mc',
+    stem:'What is the name of the ' + ion('S', -2) + ' ion?',
+    opts:['Sulfur ion','Sulfide ion','Sulfate ion','Sulfite ion'],
+    ans:1,
+    why:'A one-atom anion takes the root of the element’s name and ends in -ide: sulfur becomes sulfide. Only cations keep the element’s name, like the sodium ion. Sulfate (SO<sub>4</sub><sup>2−</sup>) and sulfite (SO<sub>3</sub><sup>2−</sup>) are polyatomic ions that contain oxygen.' },
+  { topic:'ions', type:'mc',
+    stem:'An ion has 20 protons, 20 neutrons and 18 electrons. Which symbol represents it?',
+    opts:[nuc(40, 20, 'Ca', 2), nuc(40, 20, 'Ca', -2), nuc(38, 18, 'Ar', 2), nuc(40, 18, 'Ar')],
+    ans:0,
+    why:'20 protons makes it calcium, whatever its electrons are doing. Mass number = 20 + 20 = 40. It has 2 fewer electrons than protons, so its charge is 2+. The 2− has the sign backward: fewer electrons than protons leaves a positive charge. The argon symbols use the 18 electrons to pick the element, but only the number of protons decides the element. Argon has 18 protons.' },
+  { topic:'ions', type:'pne',
+    stem:'Phosphorus-31 is the only stable isotope of phosphorus. How many protons, neutrons and electrons are in the ion that a phosphorus-31 atom forms?',
+    ans:{ p:15, n:16, e:18 }, answer:'15 protons, 16 neutrons and 18 electrons, in P<sup>3−</sup>',
+    work:[ 'Protons: phosphorus is element 15, so 15 protons. Forming an ion never changes them.',
+           'Neutrons: 31 − 15 = 16. Forming an ion doesn’t change these either.',
+           'The ion: phosphorus is in group 15, with 5 valence electrons. It gains 3 to reach 8, so it forms P<sup>3−</sup>.',
+           'Electrons: 15 + 3 = 18.' ],
+    why:'Only the electrons change when an ion forms. A negative charge means more electrons than protons: P<sup>3−</sup> has 3 extra.',
+    traps:{
+      p:[ { v:18, m:'Forming an ion never changes the protons. Phosphorus always has 15.' },
+          { v:31, m:'The number of protons is the atomic number, 15. The 31 is the mass number.' } ],
+      n:[ { v:31, m:'31 is the mass number, protons and neutrons together. Neutrons = 31 − 15 = 16.' },
+          { v:46, m:'Neutrons = mass number − protons. You added: 31 + 15.' },
+          { v:13, m:'Use protons, not electrons, to find the neutrons: 31 − 15 = 16.' } ],
+      e:[ { v:12, m:'Phosphorus is a nonmetal, so it gains electrons. Losing 3 would make P<sup>3+</sup>. The ion is P<sup>3−</sup>, with 15 + 3 = 18 electrons.' },
+          { v:15, m:'That’s a neutral atom. The ion P<sup>3−</sup> has gained 3 electrons: 15 + 3 = 18.' },
+          { v:20, m:'Phosphorus has 5 valence electrons, but it only gains 3 more to reach 8. The ion is P<sup>3−</sup>, with 18 electrons.' },
+          { v:10, m:'Phosphorus doesn’t lose its 5 valence electrons. It’s a nonmetal: it gains 3 to reach 8, making P<sup>3−</sup> with 18 electrons.' } ]
+    },
+    gen:{ p:'Protons = atomic number = 15, in an atom or an ion.', n:'Neutrons = mass number − protons = 31 − 15 = 16.', e:'Phosphorus forms P<sup>3−</sup>: 3 more electrons than protons, 15 + 3 = 18.' } },
+
+  /* ---------------- ionic compounds ---------------- */
+  { topic:'ionic', type:'mc',
+    stem:'Aluminum reacts with oxygen to form aluminum oxide, [[Al2O3]]. What happens to the electrons?',
+    opts:['Each O atom gives 2 electrons to an Al atom, making the oxygen positive.','The Al and O atoms share pairs of electrons, so no ions form.','Each Al atom loses 3 electrons and each O atom gains 3, so the ions pair up 1 : 1.','Each Al atom loses 3 electrons and each O atom gains 2, so 2 Al atoms give 6 electrons to 3 O atoms.'],
+    ans:3,
+    why:'Aluminum is a metal, so it loses electrons: 3 each, making Al<sup>3+</sup>. Oxygen is a nonmetal, so it gains: 2 each, making O<sup>2−</sup>. Every electron lost has to be gained, and 6 is the smallest number that both 3 and 2 go into: 2 Al atoms lose 6 and 3 O atoms gain 6. That’s why the formula is Al<sub>2</sub>O<sub>3</sub>. Nonmetals don’t give their electrons to metals, sharing is what two nonmetals do, and oxygen needs only 2 more electrons to fill its outer level, not 3.' },
+  { topic:'ionic', type:'mc',
+    stem:'What is the formula for manganese(IV) oxide?',
+    opts:['[[Mn4O]]','[[MnO]]','[[Mn2O4]]','[[MnO2]]'],
+    ans:3,
+    why:'(IV) means each manganese ion is Mn<sup>4+</sup>. Oxide is O<sup>2−</sup>, so it takes two oxide ions to balance one Mn<sup>4+</sup>: MnO<sub>2</sub>. Criss-crossing gives Mn<sub>2</sub>O<sub>4</sub>, but a formula unit is the lowest whole-number ratio, so it reduces to MnO<sub>2</sub>. Mn<sub>4</sub>O uses the Roman numeral as a subscript. MnO is manganese(II) oxide: one O<sup>2−</sup> balances only a 2+ ion.' },
+  { topic:'ionic', type:'mc',
+    stem:'What is the name of [[AgBr]]?',
+    opts:['silver(I) bromide','silver bromide','silver bromine','monosilver monobromide'],
+    ans:1,
+    why:'Silver only ever forms Ag<sup>+</sup>, so like zinc and aluminum it gets no Roman numeral, even though it’s a transition metal. The anion’s name ends in -ide: bromine becomes bromide. Prefixes like mono- are only for compounds of two nonmetals. In an ionic compound the charges already set the ratio.' },
+  { topic:'ionic', type:'name',
+    stem:'Chromium forms a green compound, [[Cr2O3]], that is used as a pigment in paint. What is its name?',
+    cmp:ION('Cr', 3, 'oxide'), answer:'chromium(III) oxide',
+    work:[ 'Cr is a metal and O is a nonmetal, so it’s ionic. Chromium can be 2+ or 3+, so the name needs a Roman numeral.',
+           'Start from the anion: 3 O<sup>2−</sup> ions make 6− in all.',
+           'The 2 chromium ions must make 6+, so each one is 3+: chromium(III).',
+           'Oxygen becomes oxide: chromium(III) oxide.' ],
+    why:'The Roman numeral is the charge of one chromium ion, not the number of chromium ions in the formula.' },
+
+  /* ---------------- polyatomic ions ---------------- */
+  { topic:'poly', type:'mc',
+    stem:'Phosphate is ' + ion('PO4', -3) + '. What is phosphite?',
+    opts:[ion('PO3', -3), ion('PO3', -2), ion('PO5', -3), ion('P', -3)],
+    ans:0,
+    why:'An -ite ion has one fewer oxygen than its -ate partner, and the same charge: PO<sub>3</sub><sup>3−</sup>. Taking away an oxygen atom doesn’t change the charge, so PO<sub>3</sub><sup>2−</sup> is wrong. PO<sub>5</sub><sup>3−</sup> adds an oxygen instead of taking one away. P<sup>3−</sup> is phosphide, a single phosphorus atom.' },
+  { topic:'poly', type:'mc',
+    stem:'A chromium compound used to tan leather has the formula [[Cr2(SO4)3]]. What is its name?',
+    opts:['chromium(II) sulfate','chromium(III) sulfite','chromium(III) sulfate','chromium(VI) sulfate'],
+    ans:2,
+    why:'Start from the anion. Sulfate is SO<sub>4</sub><sup>2−</sup>, and there are 3 of them: 6− in all. The 2 chromium ions share 6+, so each one is 3+: chromium(III) sulfate. Chromium(II) reads the subscript 2 as the charge, but the 2 counts chromium ions. Chromium(VI) gives one ion the whole 6+. And SO<sub>4</sub><sup>2−</sup> is sulfate. Sulfite has one fewer oxygen, SO<sub>3</sub><sup>2−</sup>.' },
+  { topic:'poly', type:'mc',
+    stem:'How many hydrogen atoms are in one formula unit of ammonium phosphate, [[(NH4)3PO4]]?',
+    opts:['3','4','7','12'],
+    ans:3,
+    why:'The 3 after the parentheses multiplies everything inside: 3 ammonium ions × 4 H each = 12 H. 4 counts only one ammonium ion, and 7 adds the 4 and the 3 instead of multiplying. 3 is the number of ammonium ions, not hydrogen atoms.' },
+  { topic:'poly', type:'formula',
+    stem:'Write the formula for tin(IV) sulfate.',
+    cmp:ION('Sn', 4, 'sulfate'), answer:'[[Sn(SO4)2]]',
+    work:[ 'The ions: (IV) means Sn<sup>4+</sup>, and sulfate is SO<sub>4</sub><sup>2−</sup>.',
+           'Balance the charges: one Sn<sup>4+</sup> takes two SO<sub>4</sub><sup>2−</sup>, since 2 × 2− = 4−. Criss-crossing gives Sn<sub>2</sub>(SO<sub>4</sub>)<sub>4</sub>, which reduces to 1 : 2.',
+           'Two sulfate ions need parentheses: Sn(SO<sub>4</sub>)<sub>2</sub>.' ],
+    why:'Reduce the number of ions, never the subscripts inside an ion: SO<sub>4</sub> stays SO<sub>4</sub>. And the parentheses matter: typed without them, SnSO42 would mean one sulfur atom and 42 oxygen atoms.' },
+
+  /* ---------------- covalent compounds and naming review ---------------- */
+  { topic:'cov', type:'mc',
+    stem:'Which compound is covalent?',
+    opts:['[[NH4Cl]]','[[PCl3]]','[[Al2O3]]','[[KNO3]]'],
+    ans:1,
+    why:'Phosphorus and chlorine are both nonmetals, so they share electrons: PCl<sub>3</sub> is covalent. NH<sub>4</sub>Cl is made only of nonmetals, but NH<sub>4</sub><sup>+</sup> is the ammonium ion, and anything with a polyatomic ion is ionic. Al<sub>2</sub>O<sub>3</sub> has a metal, and KNO<sub>3</sub> has a metal and a polyatomic ion.' },
+  { topic:'cov', type:'mc',
+    stem:'What is the formula for dinitrogen tetrafluoride?',
+    opts:['[[NF2]]','[[N4F2]]','[[N2F4]]','[[NF4]]'],
+    ans:2,
+    why:'In a covalent name, each prefix is the subscript of its own element: di- means 2 N and tetra- means 4 F, so N<sub>2</sub>F<sub>4</sub>. NF<sub>2</sub> reduces the formula, but a molecular formula counts the real atoms in one molecule, so it’s never reduced. N<sub>4</sub>F<sub>2</sub> crosses the numbers over as if there were charges. NF<sub>4</sub> ignores the di- on nitrogen.' },
+  { topic:'cov', type:'mc',
+    stem:'What is the name of [[SO3]]?',
+    opts:['sulfur trioxide','monosulfur trioxide','sulfur(VI) oxide','sulfur oxide'],
+    ans:0,
+    why:'Sulfur and oxygen are both nonmetals, so use prefixes. One atom of the first element gets no prefix at all: sulfur, not monosulfur. Three oxygens: trioxide. A Roman numeral gives a metal ion’s charge, and a molecule has no ions, so sulfur(VI) oxide is wrong in this class. Sulfur oxide doesn’t say how many oxygens there are: SO<sub>2</sub> is a sulfur oxide too.' },
+  { topic:'cov', type:'mc',
+    stem:'Which formula is matched with its correct name?',
+    opts:['[[MgCl2]]: magnesium dichloride','[[CuSO4]]: copper(II) sulfate','[[N2O]]: nitrogen dioxide','[[NH4OH]]: ammonia hydroxide'],
+    ans:1,
+    why:'CuSO<sub>4</sub> has a metal and a polyatomic ion, so it’s ionic. Sulfate is SO<sub>4</sub><sup>2−</sup>, so the one copper ion is 2+: copper(II) sulfate. MgCl<sub>2</sub> is ionic, so it gets no prefixes: magnesium chloride. N<sub>2</sub>O has 2 nitrogens and 1 oxygen: dinitrogen monoxide. Nitrogen dioxide is NO<sub>2</sub>. And NH<sub>4</sub><sup>+</sup> is ammonium. Ammonia is NH<sub>3</sub>, a neutral molecule.' },
+  { topic:'cov', type:'name',
+    stem:'What is the name of [[Cl2O7]]?',
+    cmp:COV('Cl', 2, 'O', 7), answer:'dichlorine heptoxide',
+    work:[ 'Cl and O are both nonmetals, so it’s covalent: name it with prefixes.',
+           'First element: 2 chlorine atoms, so dichlorine.',
+           'Second element: 7 oxygen atoms, so hepta- + oxide. Drop the a before oxide: heptoxide.',
+           'Name: dichlorine heptoxide' ],
+    why:'Covalent names never get Roman numerals, and their formulas are never reduced. The prefixes count the atoms in one molecule.' }
+];
+/*EXAM-END*/
+
+/* =========================================================
+   reference panel: periodic table with group charges, and the ion list
+   ========================================================= */
+var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var GROUP_CHG = { 1:'1+', 2:'2+', 13:'3+', 15:'3−', 16:'2−', 17:'1−' };
+function ptPos(z){
+  if(z === 1) return [1, 1];
+  if(z === 2) return [1, 18];
+  if(z <= 10) return [2, z <= 4 ? z - 2 : z + 8];
+  if(z <= 18) return [3, z <= 12 ? z - 10 : z];
+  if(z <= 36) return [4, z - 18];
+  if(z <= 54) return [5, z - 36];
+  if(z <= 56) return [6, z - 54];
+  if(z <= 71) return [9, z - 54];
+  if(z <= 86) return [6, z - 68];
+  if(z <= 88) return [7, z - 86];
+  if(z <= 103) return [10, z - 86];
+  return [7, z - 100];
+}
+function tileHTML(e){
+  return '<div class="tile" aria-hidden="true"><span class="tz">' + e.z + '</span><span class="ts">' + e.sym + '</span><span class="tn">' + e.name + '</span><span class="tm">' + e.ms + '</span></div>';
+}
+function ptFacts(e){
+  if(e.br) return '<p><b>' + e.name + '</b> has no stable isotopes. The number in parentheses, ' + e.ms + ', is the mass number of a long-lived isotope, not an average. You won’t need these.</p>';
+  return '<div class="mm">' + e.ms + ' amu</div><p><b>' + e.name + '</b>, atomic number ' + e.z + ': every ' + e.name.toLowerCase() + ' atom has ' + e.z + ' protons.</p><p class="smallprint">' + e.ms + ' amu is the average atomic mass of all of its isotopes.</p>';
+}
+function buildRef(host){
+  var cells = '';
+  Object.keys(GROUP_CHG).forEach(function(g){ cells += '<div class="chg" style="grid-row:1;grid-column:' + g + '">' + GROUP_CHG[g] + '</div>'; });
+  ELEMENTS.forEach(function(e){
+    var p = ptPos(e.z);
+    cells += '<button type="button" class="el' + (e.br ? ' rad' : '') + '" data-s="' + e.sym + '" style="grid-row:' + (p[0] + 1) + ';grid-column:' + p[1] + '" aria-label="' + e.name + ', atomic number ' + e.z + (e.br ? ', no stable isotopes' : ', ' + e.ms + ' amu') + '">' +
+      '<span class="z">' + e.z + '</span><span class="s">' + e.sym + '</span><span class="m">' + e.ms + '</span></button>';
+  });
+  cells += '<div class="gap" style="grid-row:7;grid-column:3">57–71</div><div class="gap" style="grid-row:8;grid-column:3">89–103</div>';
+  host.innerHTML = '<div class="ref-h">Periodic table, with the group charges on top</div>' +
+    '<div class="pt-scroll"><div class="pt">' + cells + '</div></div>' +
+    '<div class="pt-detail" aria-live="polite"><p class="smallprint" style="margin:0">Click an element to see its atomic number and average atomic mass. The table scrolls sideways on a phone.</p></div>' +
+    '<div class="ref-h">Polyatomic ions</div>' +
+    '<div class="ions">' + POLY.map(function(p){ return '<div><span>' + p[0] + '</span><span class="f">' + ionHTML(p[1], p[2]) + '</span></div>'; }).join('') + '</div>';
+  var detail = host.querySelector('.pt-detail');
+  each(host.querySelectorAll('.el'), function(b){
+    b.addEventListener('click', function(){
+      each(host.querySelectorAll('.el'), function(o){ o.classList.toggle('on', o === b); });
+      detail.innerHTML = tileHTML(EL[b.dataset.s]) + '<div class="pt-facts">' + ptFacts(EL[b.dataset.s]) + '</div>';
+    });
+  });
+}
+function setPT(open){
+  var panel = el('pt-panel'), host = el('pt-host'), btn = el('pt-btn');
+  if(open && !host.dataset.built){ buildRef(host); host.dataset.built = '1'; }
+  panel.hidden = !open;
+  btn.setAttribute('aria-expanded', String(open));
+  btn.textContent = open ? 'Close reference' : 'Periodic table & ions';
+}
+el('pt-btn').addEventListener('click', function(){ setPT(el('pt-panel').hidden); });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !el('pt-panel').hidden){ setPT(false); el('pt-btn').focus(); } });
+
+/* =========================================================
+   building and grading
+   ========================================================= */
+var STATE = [];   // per question: null (not answered) | true | false
+var SAVED = {};   // per answered question: { o } or { v:[typed values] }, kept in localStorage
+var LETTERS = 'ABCD';
+
+function save(){ try { localStorage.setItem(STORE, JSON.stringify(SAVED)); } catch(e){} }
+function load(){ try { var s = JSON.parse(localStorage.getItem(STORE) || '{}'); return s && typeof s === 'object' ? s : {}; } catch(e){ return {}; } }
+function forget(){ try { localStorage.removeItem(STORE); } catch(e){} }
+
+var INPUT_ATTRS = ' autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"';
+function inputHtml(q, i){
+  var id = 'q' + i, h, tip;
+  if(q.type === 'mc'){
+    return '<div class="opts">' + q.opts.map(function(o, oi){
+      return '<button type="button" class="opt" data-q="' + i + '" data-o="' + oi + '"><span class="letter">' + LETTERS[oi] + '</span>' + fmt(o) + '</button>';
+    }).join('') + '</div>';
+  }
+  if(q.type === 'pne'){
+    h = '<div class="pne">' + [['p', 'Protons'], ['n', 'Neutrons'], ['e', 'Electrons']].map(function(b){
+      return '<div class="cell"><label for="' + id + '-' + b[0] + '">' + b[1] + '</label><input type="text" class="sm" id="' + id + '-' + b[0] + '" inputmode="numeric"' + INPUT_ATTRS + ' placeholder="Number"></div>';
+    }).join('') + '</div>';
+    tip = 'Type a whole number in each box.';
+  } else {
+    h = '<div class="field"><label for="' + id + '-in">' + (q.label || (q.type === 'name' ? 'Name' : 'Formula')) + '</label>';
+    if(q.type === 'formula'){
+      h += '<input type="text" class="fx-in" id="' + id + '-in"' + INPUT_ATTRS + ' placeholder="Type a formula"><span class="fx-prev" id="' + id + '-prev" aria-hidden="true"></span>';
+      tip = 'Type subscripts as plain numbers and leave out the charges, like <kbd>Ca(OH)2</kbd> for calcium hydroxide.';
+    } else if(q.type === 'name'){
+      h += '<input type="text" class="nm-in" id="' + id + '-in"' + INPUT_ATTRS + ' placeholder="Type a name">';
+      tip = 'Capital letters don’t matter. If a name needs a Roman numeral, put it in parentheses, like <kbd>iron(III)</kbd>.';
+    } else if(q.type === 'arr'){
+      h += '<input type="text" class="arr-in" id="' + id + '-in" inputmode="numeric"' + INPUT_ATTRS + ' placeholder="Type an arrangement">';
+      tip = 'Give the electrons in each level from the inside out, with dashes between, like <kbd>2-8-1</kbd>. Spaces or commas work too.';
+    } else {
+      h += '<input type="text" class="num" id="' + id + '-in" inputmode="decimal"' + INPUT_ATTRS + ' placeholder="Type a number"><span class="unit-tag">' + q.unit + '</span>';
+      tip = q.tip || 'The unit is already there.';
+    }
+    h += '</div>';
+  }
+  return h + '<p class="typing-tip">' + tip + '</p><div class="btn-row"><button type="button" class="chk" data-q="' + i + '">Check</button></div>';
+}
+function inputsOf(i){ return el('card' + i).querySelectorAll('input'); }
+
+/* live preview of a typed formula, with subscripts */
+function prettyTyped(v){
+  var s = plainDigits(v).replace(/\s+/g, '');
+  return s && parseF(s).ok ? fx(s) : '';
+}
+
+function buildExam(){
+  var html = '', n = 0;
+  TOPICS.forEach(function(t, ti){
+    html += '<section id="t-' + t.key + '"><div class="sec-head"><span class="tasktag">Part ' + (ti + 1) + '</span><h2>' + t.name + '</h2></div>' +
+      '<p class="sec-link">Review: <a href="' + t.url + '">' + t.page + ': ' + t.name + '</a></p>';
+    EXAM.forEach(function(q, i){
+      if(q.topic !== t.key) return;
+      n++;
+      html += '<div class="qcard' + (q.type === 'mc' ? '' : ' frq') + '" id="card' + i + '"><div class="qhead"><span class="qnum">Question ' + n + '</span><span class="qkind">' + (q.type === 'mc' ? 'Multiple choice' : 'Free response') + '</span></div>' +
+        '<p class="stem">' + fmt(q.stem) + '</p>' + (q.data || '') + inputHtml(q, i) + '<div class="fb" id="q' + i + '-fb" aria-live="polite"></div></div>';
+    });
+    html += '</section>';
+  });
+  el('exam').innerHTML = html;
+  el('jump').innerHTML = TOPICS.map(function(t){ return '<a href="#t-' + t.key + '">' + t.short + '</a>'; }).join('') + '<a href="#results">Results</a>';
+  STATE = EXAM.map(function(){ return null; });
+  SAVED = {};
+
+  each(document.querySelectorAll('.opt'), function(b){ b.addEventListener('click', function(){ answerMc(Number(b.dataset.q), Number(b.dataset.o)); }); });
+  each(document.querySelectorAll('.chk'), function(b){ b.addEventListener('click', function(){ check(Number(b.dataset.q)); }); });
+  EXAM.forEach(function(q, i){
+    each(inputsOf(i), function(inp){
+      inp.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); check(i); } });
+    });
+    if(q.type === 'formula'){
+      var inp = el('q' + i + '-in'), out = el('q' + i + '-prev');
+      inp.addEventListener('input', function(){ var h = prettyTyped(inp.value); out.innerHTML = h ? 'reads as <b>' + h + '</b>' : ''; });
+    }
+  });
+  updateScore();
+}
+
+function finish(i, ok, html, answer){
+  STATE[i] = ok;
+  var card = el('card' + i);
+  card.classList.add(ok ? 'right' : 'wrong');
+  each(card.querySelectorAll('input, .chk'), function(x){ x.disabled = true; });
+  setFb(el('q' + i + '-fb'), ok ? 'good' : 'bad', html);
+  SAVED[i] = answer;
+  save();
+  updateScore();
+}
+function hint(i, html){ setFb(el('q' + i + '-fb'), 'hint', html + ' This try doesn’t count.'); }
+
+function answerMc(i, oi){
+  if(STATE[i] !== null) return;
+  var q = EXAM[i], ok = oi === q.ans, btns = el('card' + i).querySelectorAll('.opt');
+  each(btns, function(b, bi){
+    b.disabled = true;
+    if(bi === q.ans) b.classList.add('reveal');
+  });
+  btns[oi].classList.add(ok ? 'picked-yes' : 'picked-no');
+  finish(i, ok, '<p><b>' + (ok ? 'Correct.' : 'Not this one. The answer is ' + LETTERS[q.ans] + '.') + '</b> ' + fmt(q.why) + '</p>', { o:oi });
+}
+
+function check(i){
+  var q = EXAM[i];
+  if(STATE[i] !== null || q.type === 'mc') return;
+  var boxes = inputsOf(i), vals = Array.prototype.map.call(boxes, function(x){ return x.value; });
+  var r = JUDGE[q.type](q, vals);
+  if(r.soft){ hint(i, r.soft); return; }
+  if(r.marks) each(boxes, function(b, bi){ b.classList.toggle('miss', !r.marks[bi]); });
+  else if(!r.ok) boxes[0].classList.add('miss');
+  var head = r.ok ? 'Correct: ' + q.answer + '.' : 'Not quite. The answer is ' + q.answer + '.';
+  finish(i, r.ok,
+    '<p><b>' + fmt(head) + '</b>' + (r.note ? ' ' + fmt(r.note) : '') + '</p>' +
+    '<div class="work-lab">Worked solution</div><div class="work">' + q.work.map(function(w){ return '<div>' + fmt(w) + '</div>'; }).join('') + '</div>' +
+    '<p>' + fmt(q.why) + '</p>',
+    { v:vals });
+}
+
+function updateScore(){
+  var done = STATE.filter(function(s){ return s !== null; }).length;
+  var right = STATE.filter(function(s){ return s === true; }).length;
+  el('bar-score').textContent = done + ' of ' + EXAM.length + ' answered · ' + right + ' correct';
+  el('r-total').innerHTML = right + '<small>of ' + EXAM.length + ' correct</small>';
+  el('r-note').textContent = done === EXAM.length
+    ? 'You’ve answered every question. ' + Math.round(right / EXAM.length * 100) + '% overall.'
+    : done + ' of ' + EXAM.length + ' answered so far. Unanswered questions aren’t counted as wrong.';
+  el('r-body').innerHTML = TOPICS.map(function(t){
+    var idx = [];
+    EXAM.forEach(function(q, i){ if(q.topic === t.key) idx.push(i); });
+    var a = idx.filter(function(i){ return STATE[i] !== null; }).length;
+    var c = idx.filter(function(i){ return STATE[i] === true; }).length;
+    var step;
+    if(a < idx.length) step = '<span class="smallprint">' + (idx.length - a) + ' still to answer</span>';
+    else if(c === idx.length) step = '<span class="tag-ok">Solid</span>';
+    else step = '<span class="tag-no">Review</span> <a href="' + t.url + '">' + t.page + ': ' + t.name + '</a>';
+    return '<tr><td><a href="#t-' + t.key + '">' + t.name + '</a></td><td class="n">' + c + ' of ' + idx.length + '</td><td>' + step + '</td></tr>';
+  }).join('');
+}
+
+/* put back answers saved in this browser, by answering them again */
+function restore(){
+  var s = load();
+  EXAM.forEach(function(q, i){
+    var a = s[i];
+    if(!a || typeof a !== 'object') return;
+    if(q.type === 'mc'){
+      if(typeof a.o === 'number' && a.o >= 0 && a.o < q.opts.length) answerMc(i, a.o);
+      return;
+    }
+    if(!Array.isArray(a.v)) return;
+    var boxes = inputsOf(i);
+    each(boxes, function(b, bi){ b.value = typeof a.v[bi] === 'string' ? a.v[bi] : ''; });
+    check(i);
+    if(STATE[i] === null){
+      each(boxes, function(b){ b.value = ''; });
+      hideFb(el('q' + i + '-fb'));
+    } else if(q.type === 'formula'){
+      var h = prettyTyped(boxes[0].value);
+      el('q' + i + '-prev').innerHTML = h ? 'reads as <b>' + h + '</b>' : '';
+    }
+  });
+}
+
+el('r-reset').addEventListener('click', function(){
+  if(STATE.some(function(s){ return s !== null; }) && !window.confirm('Clear all of your answers and start the exam over?')) return;
+  forget();
+  buildExam();
+  window.scrollTo({ top: el('exam').offsetTop - 80, behavior: REDUCED ? 'auto' : 'smooth' });
+});
+
+buildExam();
+restore();
+</script>
+</body>
+</html>
