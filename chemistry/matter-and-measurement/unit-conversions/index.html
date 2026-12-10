@@ -257,7 +257,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
 <nav class="bar">
   <div class="bar-in">
     <span class="bar-title">Unit Conversions</span>
-    <span class="bar-sub">Metric prefixes · factor-label method · rates, areas and volumes</span>
+    <span class="bar-sub">Metric prefixes · factor-label method · rates</span>
   </div>
 </nav>
 
@@ -660,10 +660,10 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
 
   <div class="next">
     <div>
-      <div class="nt">Next: Scientific Notation</div>
-      <p>Write very large and very small numbers as a number times a power of ten, and enter them on your calculator.</p>
+      <div class="nt">Coming up: Scientific Notation</div>
+      <p>Go back to any Unit 1 page to review measurement, significant figures and conversions.</p>
     </div>
-    <a href="/chemistry/matter-and-measurement/scientific-notation/">Go to page 5 &#8594;</a>
+    <a href="/chemistry/matter-and-measurement/">&#8592; Back to Unit 1</a>
   </div>
 </section>
 
@@ -1015,7 +1015,7 @@ function makeProblem(kind, prev){
               chain:b.chain, after:b.after, end:b.end, answer:A, sf:sf, fm:fm, limits:limits };
     p.text = problemText(p);
     /* builder options: the equalities in the chain plus a distractor, each both ways up */
-    var ids = tpl.eqs.concat(tpl.dist || autoDist(tpl)).filter(function(id, i, a){ return a.indexOf(id) === i; });
+    var ids = tpl.eqs.concat(tpl.dist || (kind === 'rates' ? [] : autoDist(tpl))).filter(function(id, i, a){ return a.indexOf(id) === i; });
     p.opts = [];
     shuffle(ids).forEach(function(id){
       var e = extra[id] || EQT[id];
@@ -1236,7 +1236,7 @@ var ST_ROWS = (function(){
   rows.H = y + 6;
   return rows;
 })();
-function stSym(p){ return ST_NAMED[String(p)][1] + ST.base; }
+function stSym(p){ var n = ST_NAMED[String(p)]; return n ? n[1] + ST.base : '× 10' + supText(p) + ' ' + ST.base; }
 function stName(p){ var n = ST_NAMED[String(p)][0]; return p === 0 ? ST_BASE[ST.base] : n + ST_BASE[ST.base]; }
 function stDraw(){
   var W = 140, s = '<svg viewBox="0 0 330 ' + ST_ROWS.H + '" role="img" aria-label="Metric staircase from giga at the top to nano at the bottom">';
@@ -1384,7 +1384,7 @@ function cubeSVG(d){
   }
   s += '<polygon points="' + pts([X, Y, X + DX, Y + DY, X + S + DX, Y + DY, X + S + DX, Y + S + DY, X + S, Y + S, X, Y + S]) + '" fill="none" stroke="#131E1D" stroke-width="1.5"/>';
   s += ln(X, Y, X + S, Y, '#131E1D', 1.2) + ln(X + S, Y, X + S, Y + S, '#131E1D', 1.2) + ln(X + S, Y, X + S + DX, Y + DY, '#131E1D', 1.2);
-  s += tx(X + S / 2, Y + S + 22, '10 cm') + tx(X - 8, Y + S / 2 + 4, '10 cm', 'end') + tx(X + S + DX / 2 + 8, Y + DY / 2 + 6, '10 cm', 'start');
+  s += tx(X + S / 2, Y + S + 22, '10 cm') + tx(X - 8, Y + S / 2 + 4, '10 cm', 'end') + tx(X + DX / 2 - 6, Y + DY / 2 - 6, '10 cm', 'end');
   return s + '</svg>';
 }
 var CUBE_TEXT = {
