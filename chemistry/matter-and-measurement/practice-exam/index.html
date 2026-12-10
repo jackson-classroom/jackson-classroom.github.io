@@ -634,7 +634,7 @@ var CLIP = { obj:'paper clip', len:4.3, max:5 };
 var EXAM = [
   /* ---------------- classifying matter ---------------- */
   { topic:'cls', type:'mc', figOpts:true, pd:PD_BOXES,
-    stem:'Each color is a different element, and atoms that touch are bonded. Which box shows a <i>compound</i>?',
+    stem:'Each color is a different element, and atoms that touch are bonded. Which box shows a pure <i>compound</i>?',
     opts:PD_BOXES.map(diagramSVG),
     ans:2,
     why:'In box C every particle is the same, and each one is two different elements bonded together. One kind of particle, made of different atoms, is a compound. Box A is the tempting one, but it’s an element: each pair is two atoms of the <i>same</i> element, like O<sub>2</sub>. Bonded atoms alone don’t make a compound. Box B has two kinds of particles, red pairs and white pairs, so it’s a mixture of two elements, like hydrogen and oxygen gas in a balloon before they react. Box D also has two kinds of particles, a compound and an element, so it’s a mixture too.' },
@@ -816,7 +816,7 @@ var EXAM = [
     stem:'What is 4.07 × 10<sup>−3</sup> in standard notation?',
     opts:['0.00407','0.000407','0.0407','4070'],
     ans:0,
-    why:'A negative exponent makes the number small: move the decimal point 3 places left and fill the empty places with zeros, giving 0.00407. 0.000407 is the trap: it puts three zeros in front of the 4, but the exponent counts how far the decimal point moves, not how many zeros you see. 0.0407 moves it only 2 places, and 4070 moves it right, as if the exponent were positive.' },
+    why:'A negative exponent makes the number small: move the decimal point 3 places left and fill the empty places with zeros, giving 0.00407. 0.000407 is the trap: it puts three zeros after the decimal point, but the exponent counts how far the decimal point moves, not how many zeros you see. 0.0407 moves it only 2 places, and 4070 moves it right, as if the exponent were positive.' },
   { topic:'sci', type:'mc',
     stem:'Rewrite 0.0360 × 10<sup>5</sup> in proper scientific notation.',
     opts:['3.60 × 10<sup>7</sup>','3.6 × 10<sup>3</sup>','36.0 × 10<sup>2</sup>','3.60 × 10<sup>3</sup>'],
@@ -879,7 +879,7 @@ var TIPS = {
   sort:'Choose a classification for each sample, then press Check.',
   read:'Type the reading exactly as you’d write it in your lab notebook: every certain digit plus one estimated digit.',
   sf:'Round to the right number of significant figures. Trailing zeros count, so type them if they belong. The unit is already there.',
-  num:'Type just the number; the unit is already there. Round to the right number of significant figures.',
+  num:'Type just the number; the unit is already there.',
   sci:'Put the coefficient in the first box and the exponent in the small box. For 6.02 × 10<sup>23</sup>, type <kbd>6.02</kbd> and <kbd>23</kbd>. Proper form and significant figures both count.'
 };
 function inputHtml(q, i){
