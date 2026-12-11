@@ -92,7 +92,26 @@ input[type=text].miss{border-color:var(--no);box-shadow:inset 0 0 0 1px var(--no
 input.num{width:150px}
 input.sm{width:96px}
 input.fx-in{width:240px}
-input.arr-in{width:210px}
+input.cfg-in{width:460px}
+.cfg-prev{font-size:14.5px;color:var(--mute);margin:8px 0 0;min-height:1.6em}
+.cfg-prev .mono,.cfg{font-family:var(--mono)}
+.cfg-prev .mono{color:var(--water-dk);font-size:16px}
+.tm{white-space:nowrap}
+.fb ul{margin:6px 0 0;padding-left:20px}
+.fb li{margin:4px 0}
+.read-as{display:block;margin-top:8px;font-size:14.5px;opacity:.9}
+.opt .bsvg{display:block;width:180px;max-width:100%;height:auto;margin:4px auto 0}
+@media (min-width:601px){ .opts.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))} }
+.b-ring{fill:none;stroke:#93A5A2;stroke-width:1.6}
+.b-nuc{fill:#EEF2F1;stroke:#93A5A2;stroke-width:1.5}
+.b-nt{font-family:var(--mono);font-size:14px;font-weight:600;fill:var(--ink);text-anchor:middle}
+.b-e{fill:var(--water-dk);stroke:#fff;stroke-width:1.2}
+.od{display:inline-flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-end;vertical-align:middle}
+.od-g{display:flex;flex-direction:column;align-items:center;gap:3px}
+.od-bx{display:flex}
+.od-b{width:32px;height:30px;border:1.5px solid var(--ink2);margin-left:-1.5px;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1;background:#fff;letter-spacing:-2px}
+.od-b:first-child{margin-left:0}
+.od-l{font-family:var(--mono);font-size:12.5px;color:var(--ink2)}
 input.nm-in{width:330px}
 .field{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
 .field label{font-size:15px;color:var(--ink2);min-width:150px}
@@ -1362,13 +1381,13 @@ var INPUT_ATTRS = ' autocomplete="off" autocapitalize="off" autocorrect="off" sp
 function inputHtml(q, i){
   var id = 'q' + i, h, tip;
   if(q.type === 'mc'){
-    return '<div class="opts">' + q.opts.map(function(o, oi){
+    return '<div class="opts' + (q.grid ? ' grid' : '') + '">' + q.opts.map(function(o, oi){
       return '<button type="button" class="opt" data-q="' + i + '" data-o="' + oi + '"><span class="letter">' + LETTERS[oi] + '</span>' + fmt(o) + '</button>';
     }).join('') + '</div>';
   }
   if(q.type === 'pne'){
-    h = '<div class="pne">' + [['p', 'Protons'], ['n', 'Neutrons'], ['e', 'Electrons']].map(function(b){
-      return '<div class="cell"><label for="' + id + '-' + b[0] + '">' + b[1] + '</label><input type="text" class="sm" id="' + id + '-' + b[0] + '" inputmode="numeric"' + INPUT_ATTRS + ' placeholder="Number"></div>';
+    h = '<div class="pne">' + boxesOf(q).map(function(b){
+      return '<div class="cell"><label for="' + id + '-' + b.k + '">' + b.label + '</label><input type="text" class="sm" id="' + id + '-' + b.k + '" inputmode="numeric"' + INPUT_ATTRS + ' placeholder="Number"></div>';
     }).join('') + '</div>';
     tip = 'Type a whole number in each box.';
   } else {
@@ -1379,16 +1398,22 @@ function inputHtml(q, i){
     } else if(q.type === 'name'){
       h += '<input type="text" class="nm-in" id="' + id + '-in"' + INPUT_ATTRS + ' placeholder="Type a name">';
       tip = 'Capital letters don’t matter. If a name needs a Roman numeral, put it in parentheses, like <kbd>iron(III)</kbd>.';
-    } else if(q.type === 'arr'){
-      h += '<input type="text" class="arr-in" id="' + id + '-in" inputmode="numeric"' + INPUT_ATTRS + ' placeholder="Type an arrangement">';
-      tip = 'Give the electrons in each level from the inside out, with dashes between, like <kbd>2-8-1</kbd>. Spaces or commas work too.';
+    } else if(q.type === 'cfg'){
+      h += '<input type="text" class="cfg-in" id="' + id + '-in"' + INPUT_ATTRS + ' placeholder="Type a configuration">';
+      tip = 'For each sublevel, type the level, the letter, then the number of electrons. <kbd>2p6</kbd>, <kbd>2p^6</kbd> and <kbd>2p⁶</kbd> all work.';
     } else {
       h += '<input type="text" class="num" id="' + id + '-in" inputmode="decimal"' + INPUT_ATTRS + ' placeholder="Type a number"><span class="unit-tag">' + q.unit + '</span>';
       tip = q.tip || 'The unit is already there.';
     }
     h += '</div>';
+    if(q.type === 'cfg') h += '<p class="cfg-prev" id="' + id + '-prev" aria-live="polite"></p>';
   }
   return h + '<p class="typing-tip">' + tip + '</p><div class="btn-row"><button type="button" class="chk" data-q="' + i + '">Check</button></div>';
+}
+/* live preview of a typed configuration, like page 4 */
+function cfgPreview(inp, out){
+  var P = parseConfig(inp.value);
+  out.innerHTML = P.code === 'ok' && P.terms.length ? 'Reads as <span class="mono">' + cfgHTML(P.terms) + '</span>' : '';
 }
 function inputsOf(i){ return el('card' + i).querySelectorAll('input'); }
 
@@ -1425,6 +1450,10 @@ function buildExam(){
     if(q.type === 'formula'){
       var inp = el('q' + i + '-in'), out = el('q' + i + '-prev');
       inp.addEventListener('input', function(){ var h = prettyTyped(inp.value); out.innerHTML = h ? 'reads as <b>' + h + '</b>' : ''; });
+    }
+    if(q.type === 'cfg'){
+      var cin = el('q' + i + '-in'), cout = el('q' + i + '-prev');
+      cin.addEventListener('input', function(){ cfgPreview(cin, cout); });
     }
   });
   updateScore();
@@ -1510,6 +1539,8 @@ function restore(){
     } else if(q.type === 'formula'){
       var h = prettyTyped(boxes[0].value);
       el('q' + i + '-prev').innerHTML = h ? 'reads as <b>' + h + '</b>' : '';
+    } else if(q.type === 'cfg'){
+      cfgPreview(boxes[0], el('q' + i + '-prev'));
     }
   });
 }
