@@ -1161,7 +1161,7 @@ var EXAM = [
     stem:'Which is the correct electron configuration for a neutral aluminum atom (element 13)?',
     opts:[cfs('1s2 2s2 2p8 3s1'), cfs('1s2 2s2 3s2 3p6 4s1'), cfs('1s2 2s2 2p6 3s2 3p1'), cfs('1s2 2s2 2p6 3s2 3p3')],
     ans:2,
-    why:'Aluminum has 13 electrons. Go down the filling order: 1s, 2s, 2p and 3s hold 2 + 2 + 6 + 2 = 12, so the 13th goes into 3p: ' + cfs('1s2 2s2 2p6 3s2 3p1') + '. The first choice puts 8 electrons in 2p, but a p sublevel holds only 6. The second adds up to 13 but skips 2p, which has to fill before 3s. The last one adds up to 15: it’s phosphorus. Aluminum does have 3 valence electrons, but they’re split between 3s and 3p, 2 + 1.' },
+    why:'Aluminum has 13 electrons. Go down the filling order: 1s, 2s, 2p and 3s hold 2 + 2 + 6 + 2 = 12, so the 13th goes into 3p: ' + cfs('1s2 2s2 2p6 3s2 3p1') + '. The first choice puts 8 electrons in 2p, but a p sublevel holds only 6. The second adds up to 13 but skips 2p, which has to fill before 3s, so its last electrons land in 3p and 4s instead. The last one adds up to 15: it’s phosphorus. Aluminum does have 3 valence electrons, but they’re split between 3s and 3p, 2 + 1.' },
   { topic:'ec', type:'mc',
     stem:'Which orbital diagram is correct for a neutral oxygen atom (element 8)?',
     opts:[od('1s:ud 2s:ud 2p:ud,ud,-'), od('1s:ud 2s:ud 2p:uu,u,u'), od('1s:ud 2s:- 2p:ud,ud,ud'), od('1s:ud 2s:ud 2p:ud,u,u')],
