@@ -306,6 +306,34 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
 .badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brass);background:var(--brass-lite);border:1px solid #E3CFA2;border-radius:2px;padding:3px 8px}
 .p-cfg{font-family:var(--mono);font-size:clamp(19px,3.6vw,25px);font-weight:500;color:var(--water-dk);margin:12px 0 0;line-height:1.5}
 
+/* ---------- orbital diagrams ---------- */
+.ob-d{display:flex;flex-wrap:wrap;gap:14px 16px;align-items:flex-start}
+.ob-g{display:flex;flex-direction:column;align-items:center}
+.ob-boxes{display:flex}
+.ob-b{display:flex;align-items:center;justify-content:center;width:38px;height:38px;margin-left:-1.5px;padding:0;background:#fff;color:var(--ink);border:1.5px solid #7F928F;border-radius:0;font-family:var(--mono);font-size:19px;font-weight:600;letter-spacing:-.08em;line-height:1}
+.ob-boxes .ob-b:first-child{margin-left:0}
+button.ob-b:hover{background:#F2F8F8;color:var(--ink);border-color:#7F928F}
+button.ob-b:focus-visible{position:relative;z-index:1}
+.ob-g.hl .ob-b{background:#EAF4F5;border-color:var(--water)}
+.ob-lab{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--ink2);margin-top:4px}
+.sl .ob-b{width:30px;height:28px;font-size:15px}
+.ob-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:16px}
+.ob-tl{font-size:14.5px;color:var(--ink2);margin-right:4px}
+.tab[aria-pressed="true"]{background:var(--ink);color:#F6F8F7;border-color:var(--ink)}
+.ob-mini{display:inline-flex;vertical-align:middle}
+.ob-mini i{display:inline-block;min-width:30px;height:26px;line-height:23px;border:1.5px solid #7F928F;margin-left:-1.5px;text-align:center;font-style:normal;font-family:var(--mono);font-weight:600;letter-spacing:-.08em;background:#fff;color:var(--ink)}
+.ob-mini i:first-child{margin-left:0}
+.rulecard .ob-mini i{min-width:26px;height:24px;line-height:21px;font-size:14px}
+.cno-r{display:grid;grid-template-columns:11em minmax(0,1fr);gap:18px;align-items:center;padding:14px 0;border-bottom:1px dashed var(--line)}
+.cno-r:first-child{padding-top:0}
+.cno-r:last-child{border-bottom:none;padding-bottom:0}
+.cno-r .nm{font-family:var(--display);font-size:26px;line-height:1.1}
+.cno-r .cf2{font-family:var(--mono);font-size:14px;color:var(--water-dk)}
+.cno-r .un{font-size:14px;color:var(--ink2);margin-top:2px}
+.b-target{font-size:16.5px;margin:0 0 14px}
+.fl-h{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+@media (max-width:600px){ .cno-r{grid-template-columns:1fr;gap:8px} }
+
 @media (max-width:700px){
   .dg-wrap{grid-template-columns:1fr}
   .dg{margin:0 auto}
@@ -330,6 +358,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
   @keyframes pop{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
   .b-e.new{animation:epop .35s ease-out;transform-box:fill-box;transform-origin:center}
   .slot.new{animation:epop .35s ease-out}
+  .ob-b.new span{display:inline-block;animation:epop .35s ease-out}
   @keyframes epop{from{opacity:0;transform:scale(2.2)}to{opacity:1;transform:none}}
 }
 </style>
@@ -339,7 +368,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
 <nav class="bar">
   <div class="bar-in">
     <span class="bar-title">Electron Configuration</span>
-    <span class="bar-sub">Sublevels · filling order · writing configurations</span>
+    <span class="bar-sub">Sublevels · configurations · orbital diagrams</span>
   </div>
 </nav>
 
@@ -372,6 +401,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
   <a href="#sublevels">Sublevels</a>
   <a href="#notation">Reading one</a>
   <a href="#order">Filling order</a>
+  <a href="#orbitals">Orbital diagrams</a>
   <a href="#write">Writing one</a>
   <a href="#table">Periodic table</a>
   <a href="#bohr">Back to Bohr</a>
@@ -457,6 +487,46 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
   <p>The chart keeps going past 4p, but for this class you’ll mostly stop at krypton. There’s a second way to get the same order straight from the periodic table. You’ll see it after you write a few.</p>
 </section>
 
+<!-- ============ ORBITALS ============ -->
+<section id="orbitals">
+  <div class="sec-head"><span class="tasktag">The picture</span><h2>Orbital diagrams</h2></div>
+  <p>Each sublevel is made of smaller spaces called <b>orbitals</b>. One orbital holds at most 2 electrons. That’s where the sublevel sizes come from.</p>
+  <div class="rulebox four">
+    <div class="rulecard bs"><div class="op"><span class="ob-mini"><i></i></span></div><h4>s: 1 orbital</h4><p>1 box × 2 electrons = 2.</p></div>
+    <div class="rulecard bp"><div class="op"><span class="ob-mini"><i></i><i></i><i></i></span></div><h4>p: 3 orbitals</h4><p>3 boxes × 2 electrons = 6.</p></div>
+    <div class="rulecard bd"><div class="op"><span class="ob-mini"><i></i><i></i><i></i><i></i><i></i></span></div><h4>d: 5 orbitals</h4><p>5 boxes × 2 = 10. A step further.</p></div>
+  </div>
+  <p>An <b>orbital diagram</b> draws one box for each orbital, labeled with its sublevel, in filling order. Each electron is an arrow. Three rules tell you where the arrows go.</p>
+  <div class="rulebox">
+    <div class="rulecard"><div class="op">Lowest first</div><h4>Same filling order</h4><p>Fill the boxes sublevel by sublevel, in the same order as the configuration: 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p.</p></div>
+    <div class="rulecard"><div class="op">↑↓</div><h4>Two per box, opposite ways</h4><p>A box holds at most 2 electrons, and they point opposite ways. The first is drawn ↑ and the second ↓. Two electrons in one orbital must spin opposite ways: that’s the Pauli exclusion principle.</p></div>
+    <div class="rulecard"><div class="op">↑ ↑ ↑</div><h4>One each before pairing</h4><p>When a sublevel has more than one box, put one ↑ in every box before any box gets a second electron. This is called Hund’s rule.</p></div>
+  </div>
+  <p>Think of people getting on a bus with empty double seats. Nobody sits next to a stranger until every double seat already has one person in it. Electrons in a p sublevel act the same way.</p>
+
+  <h3>Carbon, nitrogen and oxygen</h3>
+  <p>These three show the rule. Watch the 2p boxes. Carbon’s two 2p electrons take separate boxes. Nitrogen’s three put one in every box. Only oxygen’s fourth 2p electron pairs up.</p>
+  <div class="card">
+    <div class="card-label"><span>One per box before pairing</span></div>
+    <div id="cno"></div>
+  </div>
+  <p>The diagram always matches the configuration. Count the arrows above each label and you get that sublevel’s superscript: oxygen’s 2p boxes hold 4 arrows, and its configuration ends in 2p<sup>4</sup>. An electron alone in a box is called <b>unpaired</b>. Oxygen has 2 unpaired electrons.</p>
+
+  <h3>Build one</h3>
+  <p>Click a box to add electrons: each click goes empty, then ↑, then ↑↓, then empty again. To draw the arrows your own way, switch to <b>Add ↑</b> or <b>Add ↓</b>.</p>
+  <div class="card">
+    <div class="card-label"><span>Orbital diagram builder</span><span class="score" id="ob-count"></span></div>
+    <p class="b-target" id="ob-target"></p>
+    <div id="ob-host"></div>
+    <div class="btn-row">
+      <button type="button" id="ob-check">Check</button>
+      <button type="button" class="ghost" id="ob-show">Show answer</button>
+      <button type="button" class="ghost" id="ob-new">New element</button>
+    </div>
+    <div class="fb" id="ob-fb" aria-live="polite"></div>
+  </div>
+</section>
+
 <!-- ============ WRITE ============ -->
 <section id="write">
   <div class="sec-head"><span class="tasktag">The method</span><h2>Writing a configuration</h2></div>
@@ -484,7 +554,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
   <p>Phosphorus is <b class="mono cf">1s2 2s2 2p6 3s2 3p3</b>. Check: 2 + 2 + 6 + 2 + 3 = 15.</p>
 
   <h3>Watch it fill</h3>
-  <p>Pick any element up to krypton. Add electrons one at a time and watch the configuration grow. The Bohr diagram shows the same electrons sorted only by level.</p>
+  <p>Pick any element up to krypton. Add electrons one at a time and watch the configuration grow. The boxes show the orbital diagram, one arrow per electron. The Bohr diagram shows the same electrons sorted only by level.</p>
   <div class="card">
     <div class="card-label"><span>Fill it in</span><span class="score" id="fl-count"></span></div>
     <div class="fa-top">
@@ -638,6 +708,18 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
       <div class="right cf">S: 3s2 3p4 → 6 valence electrons</div>
     </div>
     <div class="rulecard miss">
+      <h4>Pairing up too soon</h4>
+      <p>In a p sublevel, every box gets one ↑ before any box gets a second electron.</p>
+      <div class="wrong">N 2p: <span class="ob-mini"><i>↑↓</i><i>↑</i><i></i></span></div>
+      <div class="right">N 2p: <span class="ob-mini"><i>↑</i><i>↑</i><i>↑</i></span></div>
+    </div>
+    <div class="rulecard miss">
+      <h4>Two arrows the same way</h4>
+      <p>Two electrons in one box always point opposite ways.</p>
+      <div class="wrong">He 1s: <span class="ob-mini"><i>↑↑</i></span></div>
+      <div class="right">He 1s: <span class="ob-mini"><i>↑↓</i></span></div>
+    </div>
+    <div class="rulecard miss">
       <h4>A step further: the d level number</h4>
       <p>The d-block runs one level behind its row. In row 4, the d sublevel is 3d.</p>
       <div class="wrong cf">Fe: 1s2 2s2 2p6 3s2 3p6 4s2 4d6</div>
@@ -659,6 +741,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
       <button type="button" class="tab" role="tab" data-k="name" aria-selected="false">Name the element</button>
       <button type="button" class="tab" role="tab" data-k="vl" aria-selected="false">Valence and level</button>
       <button type="button" class="tab" role="tab" data-k="last" aria-selected="false">Last sublevel</button>
+      <button type="button" class="tab" role="tab" data-k="orb" aria-selected="false">Orbital diagram</button>
       <button type="button" class="tab" role="tab" data-k="mix" aria-selected="false">Mix it up</button>
     </div>
     <div class="p-tag" id="p-tag"></div>
@@ -680,6 +763,11 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
       <label for="p-last">Last sublevel</label>
       <input type="text" id="p-last" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a sublevel">
     </div>
+    <div id="p-f-orb" style="margin-top:16px"><div id="p-orb"></div></div>
+    <div class="field wl" id="p-f-unp">
+      <label for="p-un">Unpaired electrons</label>
+      <input type="text" id="p-un" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="Type a number">
+    </div>
     <p class="typing-tip" id="p-tip"></p>
     <div class="btn-row">
       <button type="button" id="p-check">Check</button>
@@ -695,7 +783,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
 <!-- ============ CHECK ============ -->
 <section id="check">
   <div class="sec-head"><h2>Check yourself</h2></div>
-  <p>Ten questions on sublevels, the filling order, and reading configurations.</p>
+  <p>Ten questions on sublevels, the filling order, configurations and orbital diagrams.</p>
   <div class="card" id="quiz"></div>
 
   <div class="next">
@@ -708,7 +796,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
 </section>
 
 <footer>
-  <p>Sublevels, the filling order, and electron configurations for elements 1 to 36, with the s and p sublevels up front and the d-block as a step further. Chromium (24) and copper (29) are left out of the widgets and practice on purpose. The practice problems are generated fresh every time.</p>
+  <p>Sublevels, the filling order, electron configurations and orbital diagrams for elements 1 to 36, with the s and p sublevels up front and the d-block as a step further. Chromium (24) and copper (29) are left out of the widgets and practice on purpose. The practice problems are generated fresh every time.</p>
   <p><a href="/chemistry/atomic-structure-and-nomenclature/">← Unit 2 — Atomic Structure and Nomenclature</a></p>
 </footer>
 
@@ -874,6 +962,24 @@ function noSubMsg(x){
   if(LET.indexOf(x.l) >= x.n) return 'There’s no <b>' + x.sub + '</b> sublevel. Level ' + x.n + ' has only ' + subsOfLevel(x.n) + '.';
   return 'No atom has electrons in <b>' + x.sub + '</b>. The filling order stops at 7p.';
 }
+/* filling order: every sublevel before the last one used has to be full ; cnt = { '2p':4, ... } */
+function fillIssues(cnt){
+  var out = [], i;
+  var lastUsed = -1;
+  for(i = 0; i < ORDER.length; i++) if(cnt[ORDER[i]] > 0) lastUsed = i;
+  for(i = 0; i < lastUsed; i++){
+    var sb = ORDER[i], have = cnt[sb] || 0, cp = CAP[sb.charAt(1)];
+    if(have >= cp) continue;
+    var dSub = (Number(sb.charAt(0)) - 1) + 'd';
+    if(sb.charAt(1) === 's' && cnt[dSub] > 0 && ORDER.indexOf(dSub) > i)
+      out.push({ code:'sBeforeD', html:'<b>' + sb + '</b> fills before <b>' + dSub + '</b>. ' + sb + ' is a little lower in energy, so it gets its 2 electrons first' + (have ? '.' : ', and you left it out.') });
+    else if(have === 0)
+      out.push({ code:'skip', html:'You skipped <b>' + sb + '</b>. In the filling order it comes ' + (i ? 'right after ' + ORDER[i - 1] : 'first') + ', so it has to fill before anything later.' });
+    else
+      out.push({ code:'notfull', html:'<b>' + sb + '</b> has only ' + have + ' of its ' + cp + ' electrons, but you went on to later sublevels. Fill ' + sb + ' all the way first.' });
+  }
+  return out;
+}
 /* codes: blank shorthand bad nolevel noletter nocount bigcount (can't read) ; ok ; hint (order or 0 only) ; wrong */
 function judgeConfig(z, str){
   var P = parseConfig(str);
@@ -890,20 +996,7 @@ function judgeConfig(z, str){
     if(x.e > CAP[x.l]) over.push({ code:'over', html:'<b>' + x.sub + '<sup>' + x.e + '</sup></b> is too many. ' + cap(art(x.l)) + ' ' + x.l + ' sublevel holds at most ' + CAP[x.l] + ' electrons.' });
     cnt[x.sub] = (cnt[x.sub] || 0) + x.e;
   }
-  /* filling order: everything before the last used sublevel has to be full */
-  var lastUsed = -1;
-  for(i = 0; i < ORDER.length; i++) if(cnt[ORDER[i]] > 0) lastUsed = i;
-  for(i = 0; i < lastUsed; i++){
-    var sb = ORDER[i], have = cnt[sb] || 0, cp = CAP[sb.charAt(1)];
-    if(have >= cp) continue;
-    var dSub = (Number(sb.charAt(0)) - 1) + 'd';
-    if(sb.charAt(1) === 's' && cnt[dSub] > 0 && ORDER.indexOf(dSub) > i)
-      fill.push({ code:'sBeforeD', html:'<b>' + sb + '</b> fills before <b>' + dSub + '</b>. ' + sb + ' is a little lower in energy, so it gets its 2 electrons first' + (have ? '.' : ', and you left it out.') });
-    else if(have === 0)
-      fill.push({ code:'skip', html:'You skipped <b>' + sb + '</b>. In the filling order it comes ' + (i ? 'right after ' + ORDER[i - 1] : 'first') + ', so it has to fill before anything later.' });
-    else
-      fill.push({ code:'notfull', html:'<b>' + sb + '</b> has only ' + have + ' of its ' + cp + ' electrons, but you went on to later sublevels. Fill ' + sb + ' all the way first.' });
-  }
+  fill = fillIssues(cnt);
   if(total !== z){
     var m = 'Your superscripts add up to <b>' + total + '</b>, but ' + nm + ' has <b>' + z + '</b> electrons, one for each proton.';
     if(!nosub.length && !over.length && !fill.length && !dup.length && covered(total) && cfgPlain(configOf(total)) === cfgPlain(t)) m += ' What you wrote is the configuration of ' + lname(total) + '.';
@@ -984,8 +1077,66 @@ function judgeLast(z, str){
   return r;
 }
 
+/* ---- orbital diagrams: one box per orbital ; a box is '' (empty), 'u' (↑) or 'ud' (↑↓).
+   A student can also make 'd', 'du', 'uu', 'udu' and so on with the Add ↑ / Add ↓ tools. ---- */
+var ORB = { s:1, p:3, d:5, f:7 };
+function fillBoxes(l, e){
+  var k = ORB[l], b = [], j;
+  for(j = 0; j < k; j++) b.push('');
+  for(j = 0; j < e; j++){ if(j < k) b[j] = 'u'; else b[j - k] += 'd'; }
+  return b;
+}
+function orbitalsOf(n){ return configOf(n).map(function(t){ return { sub:t.sub, boxes:fillBoxes(t.l, t.e) }; }); }
+function unpairedOf(z){ var u = 0; orbitalsOf(z).forEach(function(g){ g.boxes.forEach(function(b){ if(b.length === 1) u++; }); }); return u; }
+function arrowsOf(s){ return String(s).replace(/u/g, '↑').replace(/d/g, '↓'); }
+/* sublevels a builder shows: through the element's last sublevel, plus the next one (up to 4p) */
+function shownSubs(z){ return ORDER.slice(0, Math.min(ORDER.indexOf(lastTerm(z).sub) + 2, 8)); }
+/* boxes = { '1s':['ud'], '2s':['ud'], '2p':['u','u',''], ... } -> code blank | ok | hint (arrow drawing only) | wrong */
+function judgeOrb(z, boxes){
+  var cnt = {}, total = 0, boxIss = [], hund = [], soft = [];
+  ORDER.forEach(function(sub){
+    var arr = boxes[sub];
+    if(!arr) return;
+    var e = 0, over = false, same = false, ups = 0, downs = 0, down1 = false, pair = false, empty = false;
+    arr.forEach(function(b){
+      e += b.length;
+      if(b.length > 2) over = true;
+      else if(b === 'uu' || b === 'dd') same = true;
+      if(b === 'u') ups++;
+      if(b === 'd') downs++;
+      if(b === 'd' || b === 'du') down1 = true;
+      if(b.length >= 2) pair = true;
+      if(!b.length) empty = true;
+    });
+    cnt[sub] = e; total += e;
+    if(over) boxIss.push({ code:'over2', html:'A box holds at most 2 electrons, but one of your <b>' + sub + '</b> boxes has more.' });
+    if(same) boxIss.push({ code:'same', html:'In <b>' + sub + '</b>, two electrons share a box pointing the same way. Two in one box always point opposite ways: ↑↓.' });
+    if(ups && downs) boxIss.push({ code:'mixed', html:'In <b>' + sub + '</b>, the single electrons point different ways. Single electrons in a sublevel all point the same way, so draw each one as ↑.' });
+    else if(down1 && !soft.length) soft.push({ code:'downFirst', html:'Draw the first electron in each box as ↑. A box with one electron gets ↑, and a pair is ↑↓.' });
+    if(pair && empty && arr.length > 1) hund.push({ code:'hund', html:'In <b>' + sub + '</b>, you paired up electrons while another ' + sub + ' box is still empty. Put one ↑ in every box first, then pair.' });
+  });
+  if(!total) return { code:'blank' };
+  var tot = total !== z ? [{ code:'total', html:'Your diagram has <b>' + total + '</b> electrons, but ' + lname(z) + ' has <b>' + z + '</b>, one for each proton.' }] : [];
+  var hard = boxIss.concat(fillIssues(cnt), hund, tot);
+  if(hard.length) return { code:'wrong', issues:hard.concat(soft), total:total };
+  if(soft.length) return { code:'hint', issues:soft, total:total };
+  return { code:'ok', total:total };
+}
+function judgeUnp(z, str){
+  var s = String(str || '').trim();
+  if(!s) return { code:'blank' };
+  if(!/^\d+$/.test(s)) return { code:'unreadable' };
+  var v = Number(s), T = lastTerm(z);
+  if(v === unpairedOf(z)) return { code:'ok', ok:true, v:v };
+  var r = { code:'wrong', ok:false, v:v };
+  if(v === T.e) r.why = 'allLast';
+  else if(v === valenceOf(z)) r.why = 'valence';
+  else if(v === z) r.why = 'total';
+  return r;
+}
+
 /* ---- problems ---- */
-var KINDS = ['write', 'name', 'vl', 'last'];
+var KINDS = ['write', 'name', 'vl', 'last', 'orb'];
 function pickZ(pool, avoid){
   var z, tries = 0;
   do { z = pickC(pool); tries++; } while(z === avoid && tries < 20);
@@ -995,6 +1146,7 @@ function makeProblem(kind, avoid){
   var p = { kind:kind };
   if(kind === 'vl'){ p.z = pickZ(SPZ, avoid); p.from = Math.random() < 0.5 ? 'cfg' : 'el'; }
   else p.z = pickZ(Math.random() < (kind === 'last' ? 0.25 : 0.15) ? DBZ : SPZ, avoid);
+  if(kind === 'orb') p.sub = Math.random() < 0.6 ? 'build' : 'unp';
   p.db = blockOf(p.z) === 'd';
   return p;
 }
@@ -1190,6 +1342,85 @@ el('dg-all').addEventListener('click', function(){ DG.i = ORDER.length - 1; dgRe
 el('dg-reset').addEventListener('click', function(){ DG.i = -1; dgRender(); });
 
 /* =========================================================
+   4b. orbital diagrams
+   ========================================================= */
+function boxHTML(s, cls){ return '<span class="ob-b' + (cls ? ' ' + cls : '') + '"><span>' + arrowsOf(s) + '</span></span>'; }
+function boxesWords(b){ return b.map(function(s){ return s === 'ud' ? 'up and down' : (s === 'u' ? 'up' : 'empty'); }).join(', '); }
+function orbHTML(groups, hl){
+  return '<div class="ob-d" role="img" aria-label="Orbital diagram. ' + groups.map(function(g){ return g.sub + ': ' + boxesWords(g.boxes); }).join('; ') + '.">' + groups.map(function(g){
+    return '<div class="ob-g' + (g.sub === hl ? ' hl' : '') + '"><div class="ob-boxes">' + g.boxes.map(function(b){ return boxHTML(b); }).join('') + '</div><span class="ob-lab">' + g.sub + '</span></div>';
+  }).join('') + '</div>';
+}
+function miniBoxes(b){ return '<span class="ob-mini">' + b.map(function(s){ return '<i>' + arrowsOf(s) + '</i>'; }).join('') + '</span>'; }
+var CNO_NOTE = { 6:'Two 2p electrons take two separate boxes.', 7:'Three 2p electrons: one in every box.', 8:'The fourth 2p electron finally pairs up.' };
+el('cno').innerHTML = [6, 7, 8].map(function(z){
+  return '<div class="cno-r"><div><div class="nm">' + byZ(z).name + '</div><div class="cf2">' + cfgHTML(configOf(z)) + '</div><div class="un">' + CNO_NOTE[z] + ' ' + cap(pl(unpairedOf(z), 'unpaired electron')) + '.</div></div>' + orbHTML(orbitalsOf(z), '2p') + '</div>';
+}).join('');
+
+/* clickable orbital diagram */
+function OrbBuilder(host, opts){
+  var st = { subs:[], b:{}, mode:'cycle' };
+  host.innerHTML = '<div class="ob-tools" role="group" aria-label="What a click on a box does"><span class="ob-tl">Click a box to:</span>' +
+    '<button type="button" class="tab" data-m="cycle" aria-pressed="true">Cycle</button><button type="button" class="tab" data-m="u" aria-pressed="false">Add ↑</button>' +
+    '<button type="button" class="tab" data-m="d" aria-pressed="false">Add ↓</button><button type="button" class="ghost small" data-m="clear">Clear</button></div><div class="ob-d ob-live"></div>';
+  var live = host.querySelector('.ob-live');
+  function word(c){ return c === 'u' ? 'up' : 'down'; }
+  function boxLabel(sub, i, s){ return sub + ' box ' + (i + 1) + ': ' + (s ? s.split('').map(word).join(' ') : 'empty'); }
+  function draw(){
+    live.innerHTML = st.subs.map(function(sub){
+      return '<div class="ob-g"><div class="ob-boxes">' + st.b[sub].map(function(s, i){
+        return '<button type="button" class="ob-b" data-sub="' + sub + '" data-i="' + i + '" aria-label="' + boxLabel(sub, i, s) + '"><span>' + arrowsOf(s) + '</span></button>';
+      }).join('') + '</div><span class="ob-lab">' + sub + '</span></div>';
+    }).join('');
+    each(live.querySelectorAll('.ob-b'), function(b){ b.addEventListener('click', function(){ hit(b); }); });
+  }
+  function hit(b){
+    var sub = b.dataset.sub, i = Number(b.dataset.i), s = st.b[sub][i];
+    if(st.mode === 'cycle') s = s === '' ? 'u' : (s === 'u' ? 'ud' : '');
+    else s = s.length >= 3 ? '' : s + st.mode;
+    st.b[sub][i] = s;
+    b.innerHTML = '<span>' + arrowsOf(s) + '</span>';
+    b.setAttribute('aria-label', boxLabel(sub, i, s));
+    if(opts.onChange) opts.onChange();
+  }
+  function blank(){ st.b = {}; st.subs.forEach(function(sub){ st.b[sub] = fillBoxes(sub.charAt(1), 0); }); }
+  each(host.querySelectorAll('.ob-tools button'), function(t){
+    t.addEventListener('click', function(){
+      if(t.dataset.m === 'clear'){ blank(); draw(); if(opts.onChange) opts.onChange(); return; }
+      st.mode = t.dataset.m;
+      each(host.querySelectorAll('.ob-tools .tab'), function(o){ o.setAttribute('aria-pressed', String(o === t)); });
+    });
+  });
+  return {
+    set:function(z){ st.subs = shownSubs(z); blank(); draw(); },
+    get:function(){ return st.b; },
+    fill:function(z){ blank(); orbitalsOf(z).forEach(function(g){ st.b[g.sub] = g.boxes.slice(); }); draw(); }
+  };
+}
+function orbFeedback(z, r){
+  if(r.code === 'blank') return { kind:'hint', html:'Click the boxes to add electrons first.' };
+  if(r.code === 'hint') return { kind:'hint', html:'<b>Almost.</b> ' + issuesHTML(r.issues) };
+  if(r.code === 'wrong') return { kind:'bad', html:'<b>Not yet.</b> ' + issuesHTML(r.issues) };
+  return { kind:'good', html:'<b>Correct.</b> It matches ' + cfgHTML(configOf(z)) + '. ' + cap(lname(z)) + ' has ' + pl(unpairedOf(z), 'unpaired electron') + '.' };
+}
+function arrowCount(b){ var n = 0; for(var k in b) b[k].forEach(function(x){ n += x.length; }); return n; }
+function pickTarget(not){ var z; do { z = pick(Math.random() < 0.85 ? SPZ : DBZ); } while(z === not); return z; }
+var OB = { z:15 };
+var OBB = OrbBuilder(el('ob-host'), { onChange:obCount });
+function obCount(){ el('ob-count').textContent = arrowCount(OBB.get()) + ' of ' + OB.z + ' electrons drawn'; }
+function obSet(z){
+  OB.z = z; OBB.set(z);
+  el('ob-target').innerHTML = 'Draw the orbital diagram for <b>' + nameSym(z) + '</b>, element ' + z + '.' + (blockOf(z) === 'd' ? ' <span class="badge">A step further · d-block</span>' : '');
+  hideFb(el('ob-fb')); obCount();
+}
+el('ob-check').addEventListener('click', function(){ var f = orbFeedback(OB.z, judgeOrb(OB.z, OBB.get())); setFb(el('ob-fb'), f.kind, f.html); });
+el('ob-show').addEventListener('click', function(){
+  OBB.fill(OB.z); obCount();
+  setFb(el('ob-fb'), 'hint', '<b>' + cap(nameSym(OB.z)) + ':</b> ' + cfgHTML(configOf(OB.z)) + '. ' + cap(pl(unpairedOf(OB.z), 'unpaired electron')) + '.');
+});
+el('ob-new').addEventListener('click', function(){ obSet(pickTarget(OB.z)); });
+
+/* =========================================================
    5. fill it in (stepper)
    ========================================================= */
 var FL = { z:16, k:0, timer:null };
@@ -1197,14 +1428,15 @@ function flMsg(z, k){
   var nm = lname(z);
   if(k === 0) return 'Press <b>Play</b>, or add one electron at a time. ' + cap(nm) + ' has <b>' + pl(z, 'electron') + '</b> to place.';
   var part = configOf(k), t = part[part.length - 1], cp = CAP[t.l], m;
-  if(k === 1) m = 'Electron 1 goes into <b>1s</b>, the lowest-energy sublevel.';
+  if(k === 1) m = 'Electron 1 goes into the <b>1s</b> box as ↑. 1s is the lowest-energy sublevel.';
   else if(t.e === 1){
-    if(t.sub === '4s') m = '3p is full, so electron 19 starts <b>4s</b>. 4s is a little lower in energy than 3d, so it comes first.';
-    else if(t.sub === '3d') m = '4s is full, so electron 21 goes into <b>3d</b>. That’s back in level 3, so level 3 now has more than 8.';
-    else m = ORDER[ORDER.indexOf(t.sub) - 1] + ' is full, so electron ' + k + ' starts <b>' + t.sub + '</b>' + (t.l === 's' ? ', the first sublevel of level ' + t.n + '.' : '.');
+    if(t.sub === '4s') m = '3p is full, so electron 19 starts <b>4s</b>, as ↑. 4s is a little lower in energy than 3d, so it comes first.';
+    else if(t.sub === '3d') m = '4s is full, so electron 21 goes into the first <b>3d</b> box, as ↑. That’s back in level 3, so level 3 now has more than 8.';
+    else m = ORDER[ORDER.indexOf(t.sub) - 1] + ' is full, so electron ' + k + ' starts <b>' + t.sub + '</b>, as ↑.' + (t.l === 's' ? ' It’s the first sublevel of level ' + t.n + '.' : '');
   }
-  else if(t.e === cp) m = 'Electron ' + k + ' fills <b>' + t.sub + '</b>. It has all ' + cp + ' it can hold.';
-  else m = 'Electron ' + k + ' joins <b>' + t.sub + '</b>, which has room for ' + (cp - t.e) + ' more.';
+  else if(t.e <= ORB[t.l]) m = 'Electron ' + k + ' goes into an empty <b>' + t.sub + '</b> box as ↑. Every ' + t.sub + ' box gets one before any pair up.';
+  else m = 'Electron ' + k + ' pairs up in ' + (ORB[t.l] > 1 ? 'a' : 'the') + ' <b>' + t.sub + '</b> box, pointing down (↓)' + (t.e === ORB[t.l] + 1 && ORB[t.l] > 1 ? ', because every ' + t.sub + ' box already has one.' : '.');
+  if(t.e === cp && t.e > 1) m += ' ' + t.sub + ' is now full.';
   if(k === z) m += ' <b>Done: ' + nm + ' is ' + cfgHTML(part) + '.</b> The superscripts add up to ' + z + ', and the last sublevel is ' + t.sub + '.';
   return m;
 }
@@ -1219,10 +1451,10 @@ function flRender(isNew){
     valence:FL.k === z && blockOf(z) !== 'd',
     label:'Bohr diagram of ' + lname(z) + ' with ' + pl(FL.k, 'electron') + ' placed so far' + (FL.k ? ': ' + levelsWords(sh) : '') + '.'
   });
-  el('fl-subs').innerHTML = full.map(function(t, i){
-    var have = part[i] ? part[i].e : 0, cp = CAP[t.l];
-    var newIdx = isNew && lt && lt.sub === t.sub ? have - 1 : -1;
-    return '<div class="sl b-' + t.l + (act && act.sub === t.sub ? ' on' : '') + '"><span class="nm">' + t.sub + '</span>' + slotsHTML(cp, have, newIdx) + '<span class="ct">' + have + ' of ' + cp + '</span></div>';
+  el('fl-subs').innerHTML = '<span class="fl-h">Orbital diagram</span>' + full.map(function(t, i){
+    var have = part[i] ? part[i].e : 0, cp = CAP[t.l], nb = ORB[t.l];
+    var nIdx = isNew && lt && lt.sub === t.sub ? (have <= nb ? have - 1 : have - 1 - nb) : -1;
+    return '<div class="sl b-' + t.l + (act && act.sub === t.sub ? ' on' : '') + '"><span class="nm">' + t.sub + '</span><span class="ob-boxes" aria-hidden="true">' + fillBoxes(t.l, have).map(function(b, j){ return boxHTML(b, j === nIdx ? 'new' : ''); }).join('') + '</span><span class="ct">' + have + ' of ' + cp + '</span></div>';
   }).join('');
   el('fl-lv').innerHTML = '<span class="h">Bohr levels so far</span>' + fsh.map(function(x, i){ return 'Level ' + (i + 1) + ': <b>' + (sh[i] || 0) + '</b>'; }).join(' · ');
   el('fl-cfg').innerHTML = '<small>Configuration so far</small>' + (FL.k ? cfgHTML(part) : '–');
@@ -1399,6 +1631,7 @@ function buildPT(host){
   });
 }
 var pScore = Score(el('p-score'));
+var PB = OrbBuilder(el('p-orb'), {});
 var pKind = 'write', P = null;
 function pNew(){
   var kind = pKind === 'mix' ? pick(KINDS) : pKind;
@@ -1409,6 +1642,8 @@ function pNew(){
   el('p-f-name').hidden = kind !== 'name';
   el('p-f-vl').hidden = kind !== 'vl';
   el('p-f-last').hidden = kind !== 'last';
+  el('p-f-orb').hidden = !(kind === 'orb' && P.sub === 'build');
+  el('p-f-unp').hidden = !(kind === 'orb' && P.sub === 'unp');
   el('p-cfg').hidden = !showCfg;
   el('p-cfg').innerHTML = showCfg ? cfgHTML(c) : '';
   el('p-tag').innerHTML = P.db ? '<span class="badge">A step further · d-block</span>' : '';
@@ -1425,6 +1660,16 @@ function pNew(){
       : 'For a <b>' + nameSym(z) + '</b> atom, what is the highest occupied energy level, and how many valence electrons does it have?';
     tip = P.from === 'cfg' ? 'The level is the biggest level number. Valence electrons are all the electrons in that level.' : 'Write the configuration first if it helps.';
     el('p-lv').value = ''; el('p-va').value = '';
+  } else if(kind === 'orb'){
+    if(P.sub === 'build'){
+      prob = 'Draw the orbital diagram for <b>' + nameSym(z) + '</b>.';
+      tip = 'Fill the sublevels in order. In each sublevel, put one ↑ in every box before pairing. Press <b>Check</b> when you’re done.';
+      PB.set(z);
+    } else {
+      prob = 'How many unpaired electrons does a <b>' + nameSym(z) + '</b> atom have?';
+      tip = 'Picture the boxes of the last sublevel: one ↑ in each before any pair up. Count the boxes with a single arrow.';
+      el('p-un').value = '';
+    }
   } else {
     prob = 'Which sublevel does the last electron of <b>' + nameSym(z) + '</b> go into?';
     tip = 'Type the level number and the letter. It’s the label in the element’s box on your Chem Ref, so you can check yourself there.';
@@ -1468,6 +1713,17 @@ function vlMsg(z, r){
   } else parts.push('The valence electrons are right.');
   return parts.join(' ');
 }
+function unpExplain(z){
+  var T = lastTerm(z), b = fillBoxes(T.l, T.e), u = unpairedOf(z);
+  return 'Every sublevel before ' + T.sub + ' is full, so those electrons are all paired. ' + T.sub + '<sup>' + T.e + '</sup> fills its ' + (ORB[T.l] === 1 ? '1 box' : ORB[T.l] + ' boxes') + ' as ' + miniBoxes(b) + ', so ' + pl(u, 'unpaired electron') + '.';
+}
+function unpMsg(z, r){
+  var T = lastTerm(z);
+  if(r.why === 'allLast') return 'That’s every electron in ' + T.sub + ', but some of them are paired. Draw the ' + T.sub + ' boxes and count the ones with a single arrow.';
+  if(r.why === 'valence') return 'That’s the number of valence electrons. Unpaired means alone in a box.';
+  if(r.why === 'total') return 'That’s every electron in the atom. Only an electron alone in a box is unpaired.';
+  return 'Draw the boxes for the last sublevel. Put one ↑ in each box before pairing, then count the boxes with just one arrow.';
+}
 function lastExplain(z){
   var T = lastTerm(z), b = blockOf(z);
   return cap(lname(z)) + ' is in the ' + b + '-block in row ' + periodOf(z) + ', and its configuration ends in ' + T.sub + '<sup>' + T.e + '</sup>.';
@@ -1507,6 +1763,17 @@ function pCheck(){
     if(r.code === 'unreadable'){ setFb(fb, 'hint', 'Type a whole number in each box.'); return; }
     ok = r.ok;
     html = ok ? '<b>Correct: level ' + topLevel(c) + ' and ' + pl(valenceOf(z), 'valence electron') + '.</b> ' + vlExplain(z) : vlMsg(z, r);
+  } else if(P.kind === 'orb' && P.sub === 'build'){
+    r = judgeOrb(z, PB.get());
+    var g = orbFeedback(z, r);
+    if(g.kind === 'hint'){ setFb(fb, 'hint', g.html); return; }
+    ok = r.code === 'ok'; html = g.html;
+  } else if(P.kind === 'orb'){
+    r = judgeUnp(z, el('p-un').value);
+    if(r.code === 'blank'){ setFb(fb, 'hint', 'Type the number of unpaired electrons first.'); return; }
+    if(r.code === 'unreadable'){ setFb(fb, 'hint', 'Type a whole number.'); return; }
+    ok = r.ok;
+    html = ok ? '<b>Correct: ' + pl(unpairedOf(z), 'unpaired electron') + '.</b> ' + unpExplain(z) : unpMsg(z, r);
   } else {
     r = judgeLast(z, el('p-last').value);
     if(r.code === 'blank'){ setFb(fb, 'hint', 'Type a sublevel first: a level number and a letter.'); return; }
@@ -1527,13 +1794,15 @@ function pShow(){
   if(P.kind === 'write'){ el('p-in').value = cfgText(c); el('p-prev').innerHTML = ''; html = '<b>Answer: ' + cfgHTML(c) + '.</b> Fill in order until all ' + z + ' electrons are placed: ' + sumExpr(c) + '.'; }
   else if(P.kind === 'name'){ el('p-name').value = e.name; html = '<b>Answer: ' + e.name + ', ' + e.sym + '.</b> ' + sumExpr(c) + ', so the atomic number is ' + z + '.'; }
   else if(P.kind === 'vl'){ el('p-lv').value = topLevel(c); el('p-va').value = valenceOf(z); html = '<b>Answer: level ' + topLevel(c) + ' and ' + pl(valenceOf(z), 'valence electron') + '.</b> ' + vlExplain(z); }
+  else if(P.kind === 'orb' && P.sub === 'build'){ PB.fill(z); html = '<b>Answer shown in the boxes.</b> It matches ' + cfgHTML(c) + ', with ' + pl(unpairedOf(z), 'unpaired electron') + '.'; }
+  else if(P.kind === 'orb'){ el('p-un').value = unpairedOf(z); html = '<b>Answer: ' + pl(unpairedOf(z), 'unpaired electron') + '.</b> ' + unpExplain(z); }
   else { el('p-last').value = lastTerm(z).sub; html = '<b>Answer: ' + lastTerm(z).sub + '.</b> ' + lastExplain(z); }
   setFb(el('p-fb'), 'hint', html);
 }
 el('p-check').addEventListener('click', pCheck);
 el('p-show').addEventListener('click', pShow);
 el('p-new').addEventListener('click', pNew);
-['p-in', 'p-name', 'p-lv', 'p-va', 'p-last'].forEach(function(id){
+['p-in', 'p-name', 'p-lv', 'p-va', 'p-last', 'p-un'].forEach(function(id){
   el(id).addEventListener('keydown', function(e){ if(e.key === 'Enter') pCheck(); });
 });
 el('p-in').addEventListener('input', function(){ preview(el('p-in'), el('p-prev')); });
@@ -1551,14 +1820,14 @@ el('p-ptbtn').addEventListener('click', function(){
    ========================================================= */
 function cf(s){ return '<span class="c">' + s.replace(/(\d[spdf])(\d{1,2})/g, '$1<sup>$2</sup>') + '</span>'; }
 var QUIZ = [
-  { stem:'How many electrons can one p sublevel hold?',
-    opts:['2','6','8','10'],
+  { stem:'Nitrogen is ' + cf('1s2 2s2 2p3') + '. Which drawing of its three 2p boxes is right?',
+    opts:[miniBoxes(['ud','u','']), miniBoxes(['u','u','u']), miniBoxes(['u','d','u']), miniBoxes(['uu','u',''])],
     ans:1,
-    why:'An s sublevel holds 2, a p holds 6, a d holds 10 and an f holds 14. 8 is all of level 2 together: 2 in 2s plus 6 in 2p.' },
-  { stem:'Which of these sublevels does not exist?',
-    opts:[cf('2p'), cf('3d'), cf('1p'), cf('4s')],
+    why:'Each of the 3 boxes gets one ↑ before any box gets a second electron, so nitrogen’s three 2p electrons sit one per box. Single electrons in a sublevel all point the same way, and two electrons in one box point opposite ways, never ↑↑.' },
+  { stem:'Oxygen is ' + cf('1s2 2s2 2p4') + '. How many unpaired electrons does it have?',
+    opts:['4','6','2','0'],
     ans:2,
-    why:'Level 1 is small. It has only one sublevel, 1s. The p sublevels start in level 2 and the d sublevels start in level 3, so 2p, 3d and 4s are all real.' },
+    why:'The 2p boxes fill ↑ ↑ ↑ first, then the fourth electron pairs up: ↑↓ ↑ ↑. That leaves 2 boxes with a single electron. 4 counts every 2p electron, and 6 counts all of oxygen’s valence electrons.' },
   { stem:'In the piece ' + cf('3p4') + ', what does the 4 tell you?',
     opts:['There are 4 electrons in the 3p sublevel','The atom has 4 energy levels','3p is the fourth sublevel to fill','Multiply by 3: there are 12 electrons in 3p'],
     ans:0,
@@ -1620,6 +1889,7 @@ dgRender();
 flRender(false);
 btSelect(BT.z);
 cnRender();
+obSet(OB.z);
 pNew();
 </script>
 </body>
