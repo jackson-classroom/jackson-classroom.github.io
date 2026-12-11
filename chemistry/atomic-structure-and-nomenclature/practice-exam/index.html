@@ -202,7 +202,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
 <nav class="bar" aria-label="Exam">
   <div class="bar-in">
     <span class="bar-title">Unit 2 Practice Exam</span>
-    <span class="bar-sub">31 questions · all seven topics</span>
+    <span class="bar-sub">36 questions · all eight topics</span>
     <button type="button" class="ghost pt-btn" id="pt-btn" aria-expanded="false" aria-controls="pt-panel">Periodic table &amp; ions</button>
     <span class="bar-score" id="bar-score" aria-live="polite"></span>
   </div>
@@ -216,11 +216,11 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
 <header class="hero">
   <div class="eyebrow">Unit 2 · Practice exam</div>
   <h1>All of Unit 2, in <em>one</em> sitting.</h1>
-  <p class="lede">Thirty-one questions covering all seven topics, from the parts of the atom to naming any compound. Most are multiple choice, and each part ends with a free-response problem. Every answer is checked as soon as you give it, with an explanation, so you’ll know exactly what to go back and study.</p>
+  <p class="lede">Thirty-six questions covering all eight topics, from the parts of the atom to naming any compound. Most are multiple choice, and each part ends with a free-response problem. Every answer is checked as soon as you give it, with an explanation, so you’ll know exactly what to go back and study.</p>
   <div class="how">
     <div><b>Have out</b>Your Chem Ref sheet and a calculator. The Periodic table &amp; ions button at the top opens a periodic table with the group charges, plus your class list of polyatomic ions.</div>
-    <div><b>Multiple choice</b>24 questions. Click an answer. You get one try, then it shows the right answer and why.</div>
-    <div><b>Free response</b>7 problems, one at the end of each part. Work it out on paper, type your answer, and press Check. You get one check, then you see the full worked solution. If the checker can’t read what you typed, that try doesn’t count.</div>
+    <div><b>Multiple choice</b>28 questions. Click an answer. You get one try, then it shows the right answer and why.</div>
+    <div><b>Free response</b>8 problems, one at the end of each part. Work it out on paper, type your answer, and press Check. You get one check, then you see the full worked solution. If the checker can’t read what you typed, that try doesn’t count.</div>
     <div><b>At the end</b>Your score by topic, with a link to the page to review for anything you missed. Your answers stay saved in this browser until you clear them.</div>
   </div>
 </header>
@@ -253,8 +253,8 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
 </section>
 
 <footer>
-  <p>Unit 2 practice exam: models of the atom, isotopes, average atomic mass, Bohr diagrams, the periodic table and ions, and naming ionic and covalent compounds. Atomic masses are standard atomic weights rounded to two decimal places.</p>
-  <p><a href="/chemistry/atomic-structure-and-nomenclature/covalent-compounds/">&#8592; Page 7: Covalent Compounds and Naming Review</a> &nbsp;·&nbsp; <a href="/chemistry/atomic-structure-and-nomenclature/">Unit 2 — Atomic Structure and Nomenclature</a></p>
+  <p>Unit 2 practice exam: models of the atom, isotopes, average atomic mass, Bohr diagrams, electron configurations and orbital diagrams, the periodic table and ions, and naming ionic and covalent compounds. Atomic masses are standard atomic weights rounded to two decimal places.</p>
+  <p><a href="/chemistry/atomic-structure-and-nomenclature/covalent-compounds/">&#8592; Page 8: Covalent Compounds and Naming Review</a> &nbsp;·&nbsp; <a href="/chemistry/atomic-structure-and-nomenclature/">Unit 2 — Atomic Structure and Nomenclature</a></p>
 </footer>
 
 </div><!-- /wrap -->
@@ -270,7 +270,7 @@ function hideFb(node){ node.className = 'fb'; node.innerHTML = ''; }
 
 /*CORE-START*/
 /* =========================================================
-   core: elements, numbers, arrangements, names and formulas (no DOM)
+   core: elements, numbers, electron configurations, names and formulas (no DOM)
    ========================================================= */
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
@@ -307,22 +307,151 @@ function within(x, v, q){
   return Math.abs(x - v) <= tol;
 }
 
-/* ---- Bohr arrangements, same reader as page 3: '2-8-1', '2, 8, 1', '2 8 1' -> [2,8,1] ; null if blank ; 'bad' if unreadable ---- */
-function parseArr(str){
-  var s = String(str || '').trim();
-  if(!s) return null;
-  if(/[^0-9\s,\-–—−.\/·+]/.test(s)) return 'bad';
-  var parts = s.split(/[\s,\-–—−.\/·+]+/).filter(function(x){ return x !== ''; });
-  if(!parts.length) return 'bad';
-  return parts.map(Number);
+/* ---- electron configurations: the same filling order, reader and checker as page 4 (Electron Configuration) ---- */
+var ORDER = ['1s','2s','2p','3s','3p','4s','3d','4p','5s','4d','5p','6s','4f','5d','6p','7s','5f','6d','7p'];
+var CAP = { s:2, p:6, d:10, f:14 };
+var LET = 'spdf';
+var MAXZ = 36;
+var SKIP = { 24:1, 29:1 };   /* chromium and copper: left out on purpose */
+function lname(z){ return ELEMENTS[z - 1].name.toLowerCase(); }
+function listJoin(a){ return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+function art(l){ return (l === 's' || l === 'f') ? 'an' : 'a'; }
+function covered(z){ return z >= 1 && z <= MAXZ && !SKIP[z]; }
+function mkTerm(sub, e){ return { sub:sub, n:Number(sub.charAt(0)), l:sub.charAt(1), e:e }; }
+function configOf(n){
+  var out = [], left = n;
+  for(var i = 0; i < ORDER.length && left > 0; i++){
+    var k = Math.min(CAP[ORDER[i].charAt(1)], left);
+    out.push(mkTerm(ORDER[i], k));
+    left -= k;
+  }
+  return out;
 }
-function sameArr(a, b){
-  if(a.length !== b.length) return false;
-  for(var i = 0; i < a.length; i++) if(a[i] !== b[i]) return false;
-  return true;
+var SUPS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+function cfgTermHTML(t){ return '<span class="tm">' + t.sub + '<sup>' + t.e + '</sup></span>'; }
+function cfgHTML(c){ return c.map(cfgTermHTML).join(' '); }
+function cfgPlain(c){ return c.map(function(t){ return t.sub + t.e; }).join(' '); }
+function subsOfLevel(n){ var a = []; for(var i = 0; i < Math.min(n, 4); i++) a.push(n + LET.charAt(i)); return listJoin(a); }
+/* ---- reading what a student typed ----
+   accepts 1s2 2s2, 1s^2, 1s², any case, commas, extra or missing spaces (1s22s22p6) */
+function normCfg(str){
+  var s = String(str == null ? '' : str);
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, function(m){
+    return '^' + m.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function(c){ return String(SUPS.indexOf(c)); }) + ' ';
+  });
+  s = s.toLowerCase().replace(/ /g, ' ').replace(/[,;+·•\-–—\/|.]/g, ' ');
+  return s.replace(/\^+/g, '^');
 }
+function parseConfig(str){
+  var s = normCfg(str);
+  if(!s.trim()) return { code:'blank' };
+  if(/[\[\]()]/.test(s)) return { code:'shorthand' };
+  var badCh = s.match(/[^0-9spdf^\s]/);
+  if(badCh) return { code:'bad', ch:badCh[0] };
+  /* glue "2p 6" and "2 p6" back together ; spaces between terms stay */
+  s = s.replace(/([spdf^])\s+(?=[\d^])/g, '$1').replace(/(\d)\s+(?=[spdf])/g, '$1').replace(/\^+/g, '^');
+  var chunks = s.trim().split(/\s+/), terms = [];
+  for(var ci = 0; ci < chunks.length; ci++){
+    var c = chunks[ci], i = 0;
+    while(i < c.length){
+      var ch = c.charAt(i);
+      if(ch === '^') return { code:'bad', ch:'^' };
+      if(LET.indexOf(ch) >= 0) return { code:'nolevel', at:c.slice(i, i + 3) };
+      var n = Number(ch); i++;
+      var nx = c.charAt(i);
+      if(LET.indexOf(nx) < 0 || nx === '') return { code:'noletter', at:c.slice(Math.max(0, i - 1), i + 2) };
+      var l = nx; i++;
+      if(c.charAt(i) === '^') i++;
+      var j = i;
+      while(j < c.length && /\d/.test(c.charAt(j))) j++;
+      var run = c.slice(i, j);
+      /* a digit right before a letter is the next sublevel's level number */
+      if(j < c.length && LET.indexOf(c.charAt(j)) >= 0 && run.length){ run = run.slice(0, -1); j--; }
+      if(!run) return { code:'nocount', sub:n + l };
+      if(run.length > 2) return { code:'bigcount', ch:run };
+      terms.push({ sub:n + l, n:n, l:l, e:Number(run) });
+      i = j;
+    }
+  }
+  return { code:'ok', terms:terms };
+}
+function noSubMsg(x){
+  if(x.n === 0) return 'There’s no level 0. Levels are numbered from 1, starting next to the nucleus.';
+  if(x.n > 7) return 'No atom has electrons in level ' + x.n + '. The levels in use run from 1 to 7.';
+  if(LET.indexOf(x.l) >= x.n) return 'There’s no <b>' + x.sub + '</b> sublevel. Level ' + x.n + ' has only ' + subsOfLevel(x.n) + '.';
+  return 'No atom has electrons in <b>' + x.sub + '</b>. The filling order stops at 7p.';
+}
+/* codes: blank shorthand bad nolevel noletter nocount bigcount (can't read) ; ok ; hint (order or 0 only) ; wrong */
+function judgeConfig(z, str){
+  var P = parseConfig(str);
+  if(P.code !== 'ok') return P;
+  var t = P.terms, nm = lname(z), cnt = {}, seen = {}, total = 0, i;
+  var nosub = [], over = [], dup = [], zero = [], fill = [], soft = [], tot = [];
+  for(i = 0; i < t.length; i++){
+    var x = t[i];
+    total += x.e;
+    if(ORDER.indexOf(x.sub) < 0){ nosub.push({ code:'nosub', html:noSubMsg(x) }); continue; }
+    if(seen[x.sub] === 1) dup.push({ code:'dup', html:'You wrote <b>' + x.sub + '</b> more than once. Put all of a sublevel’s electrons into one piece.' });
+    seen[x.sub] = (seen[x.sub] || 0) + 1;
+    if(x.e === 0) zero.push({ code:'zero', html:'Leave out a sublevel with no electrons, like <b>' + x.sub + '<sup>0</sup></b>.' });
+    if(x.e > CAP[x.l]) over.push({ code:'over', html:'<b>' + x.sub + '<sup>' + x.e + '</sup></b> is too many. ' + cap(art(x.l)) + ' ' + x.l + ' sublevel holds at most ' + CAP[x.l] + ' electrons.' });
+    cnt[x.sub] = (cnt[x.sub] || 0) + x.e;
+  }
+  /* filling order: everything before the last used sublevel has to be full */
+  var lastUsed = -1;
+  for(i = 0; i < ORDER.length; i++) if(cnt[ORDER[i]] > 0) lastUsed = i;
+  for(i = 0; i < lastUsed; i++){
+    var sb = ORDER[i], have = cnt[sb] || 0, cp = CAP[sb.charAt(1)];
+    if(have >= cp) continue;
+    var dSub = (Number(sb.charAt(0)) - 1) + 'd';
+    if(sb.charAt(1) === 's' && cnt[dSub] > 0 && ORDER.indexOf(dSub) > i)
+      fill.push({ code:'sBeforeD', html:'<b>' + sb + '</b> fills before <b>' + dSub + '</b>. ' + sb + ' is a little lower in energy, so it gets its 2 electrons first' + (have ? '.' : ', and you left it out.') });
+    else if(have === 0)
+      fill.push({ code:'skip', html:'You skipped <b>' + sb + '</b>. In the filling order it comes ' + (i ? 'right after ' + ORDER[i - 1] : 'first') + ', so it has to fill before anything later.' });
+    else
+      fill.push({ code:'notfull', html:'<b>' + sb + '</b> has only ' + have + ' of its ' + cp + ' electrons, but you went on to later sublevels. Fill ' + sb + ' all the way first.' });
+  }
+  if(total !== z){
+    var m = 'Your superscripts add up to <b>' + total + '</b>, but ' + nm + ' has <b>' + z + '</b> electrons, one for each proton.';
+    if(!nosub.length && !over.length && !fill.length && !dup.length && covered(total) && cfgPlain(configOf(total)) === cfgPlain(t)) m += ' What you wrote is the configuration of ' + lname(total) + '.';
+    tot.push({ code:'total', html:m });
+  }
+  var hard = nosub.concat(over, fill, tot, dup);
+  if(!hard.length){
+    for(i = 1; i < t.length; i++){
+      if(ORDER.indexOf(t[i].sub) < ORDER.indexOf(t[i - 1].sub)){
+        soft.push({ code:'order', html:'You have the right sublevels and numbers, but write them in filling order: <b>' + t[i].sub + '</b> comes before <b>' + t[i - 1].sub + '</b>.' });
+        break;
+      }
+    }
+  }
+  soft = zero.concat(soft);
+  if(hard.length) return { code:'wrong', issues:hard.concat(soft), terms:t, total:total };
+  if(soft.length) return { code:'hint', issues:soft, terms:t, total:total };
+  return { code:'ok', terms:t, total:total };
+}
+function issuesHTML(iss){
+  if(iss.length === 1) return iss[0].html;
+  return '<ul>' + iss.slice(0, 3).map(function(x){ return '<li>' + x.html + '</li>'; }).join('') + '</ul>';
+}
+function readAs(r){ return '<span class="read-as">I read your answer as <span class="mono">' + cfgHTML(r.terms) + '</span>.</span>'; }
+/* page 4's hint messages, for answers that can't be read or are only out of order: these tries don't count */
+function cfgSoft(r){
+  switch(r.code){
+    case 'blank':     return 'Type a configuration first.';
+    case 'shorthand': return 'Write out every sublevel, starting from 1s, without brackets or parentheses.';
+    case 'nolevel':   return 'Each sublevel needs its level number in front of the letter, like 2p or 3s. Check “' + esc(r.at) + '”.';
+    case 'noletter':  return 'After each level number comes a sublevel letter: s, p, d or f. Check “' + esc(r.at) + '”.';
+    case 'nocount':   return 'Put the number of electrons right after <b>' + r.sub + '</b>, as a plain number or after a ^.';
+    case 'bigcount':  return 'No sublevel holds more than 14 electrons, so “' + esc(r.ch) + '” can’t be one count. Put a space between sublevels.';
+    case 'bad':       return /[a-z]/.test(r.ch) ? 'Only the letters s, p, d and f belong in a configuration. I can’t use “' + esc(r.ch) + '”.' : 'I can’t read “' + esc(r.ch) + '”. Use level numbers, the letters s, p, d and f, and electron counts.';
+  }
+  return '<b>Almost.</b> ' + issuesHTML(r.issues);
+}
+/* '1s2 2s2 2p6' -> html with superscripts */
+function cfs(s){ return '<span class="cfg">' + cfgHTML(s.split(' ').map(function(x){ return mkTerm(x.slice(0, 2), Number(x.slice(2))); })) + '</span>'; }
 
-/* ---- ions and compounds: the same data and checking rules as page 7 ---- */
+/* ---- ions and compounds: the same data and checking rules as page 8 ---- */
 var PREFIX = ['', 'mono', 'di', 'tri', 'tetra', 'penta', 'hexa', 'hepta', 'octa', 'nona', 'deca'];
 var ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 function romanVal(r){ var i = ROMAN.indexOf(String(r).toUpperCase()); return i > 0 ? i : 0; }
@@ -738,6 +867,8 @@ function ionNameWhy(c, w1, w2, E, b1, b2){
 
 /* ---- the exam's free-response checkers: vals = what's typed in each box ---- */
 /* -> { soft:html } for input the checker can't use, or { ok, note, marks } */
+var PNE_BOXES = [{ k:'p', label:'Protons', w:'a proton' }, { k:'n', label:'Neutrons', w:'a neutron' }, { k:'e', label:'Electrons', w:'an electron' }];
+function boxesOf(q){ return q.boxes || PNE_BOXES; }
 var JUDGE = {
   num: function(q, vals){
     var x = parseNum(vals[0]);
@@ -746,39 +877,32 @@ var JUDGE = {
     var t = (q.traps || []).filter(function(tr){ return within(x, tr.v, q); })[0];
     return { ok:false, note:t ? t.m : '' };
   },
+  /* number boxes: protons, neutrons and electrons by default, or q.boxes */
   pne: function(q, vals){
-    var keys = ['p', 'n', 'e'], got = {}, i, s;
-    for(i = 0; i < 3; i++){
+    var B = boxesOf(q), got = {}, i, s;
+    for(i = 0; i < B.length; i++){
       s = String(vals[i] == null ? '' : vals[i]).trim();
-      if(!s) return { soft:'Fill in all three boxes: protons, neutrons and electrons.' };
+      if(!s) return { soft:q.boxes ? 'Fill in every box.' : 'Fill in all three boxes: protons, neutrons and electrons.' };
       if(!/^\d+(\.\d+)?$/.test(s)) return { soft:'Type just a number in each box, like <kbd>12</kbd>.' };
-      got[keys[i]] = parseFloat(s);
+      got[B[i].k] = parseFloat(s);
     }
-    var marks = {}, notes = [], WORD = { p:'proton', n:'neutron', e:'electron' };
-    keys.forEach(function(k){
-      var v = got[k];
-      marks[k] = v === q.ans[k];
-      if(marks[k]) return;
-      var t = ((q.traps || {})[k] || []).filter(function(tr){ return tr.v === v; })[0];
-      var m = t ? t.m : v !== Math.round(v) ? 'Particles come in whole numbers. You can’t have part of a ' + WORD[k] + '.' : q.gen[k];
+    var marks = [], notes = [];
+    B.forEach(function(b){
+      var v = got[b.k], ok = v === q.ans[b.k];
+      marks.push(ok);
+      if(ok) return;
+      var t = ((q.traps || {})[b.k] || []).filter(function(tr){ return tr.v === v; })[0];
+      var m = t ? t.m : v !== Math.round(v) ? 'Use whole numbers. You can’t have part of ' + b.w + '.' : q.gen[b.k];
       if(notes.indexOf(m) === -1) notes.push(m);
     });
-    return { ok:marks.p && marks.n && marks.e, marks:[marks.p, marks.n, marks.e], note:notes.join(' ') };
+    return { ok:marks.every(Boolean), marks:marks, note:notes.join(' ') };
   },
-  arr: function(q, vals){
-    var a = parseArr(vals[0]);
-    if(a === null) return { soft:'Type your answer first.' };
-    if(a === 'bad') return { soft:'Type only the number of electrons in each level, with dashes between them, like <kbd>2-8-1</kbd>.' };
-    if(sameArr(a, q.ans)) return { ok:true };
-    var t = (q.traps || []).filter(function(tr){ return tr.a === a.join('-'); })[0];
-    if(t) return { ok:false, note:t.m };
-    var sum = a.reduce(function(x, y){ return x + y; }, 0);
-    if(sameArr(a.slice().reverse(), q.ans)) return { ok:false, note:'Start with level 1, the level closest to the nucleus, and work outward.' };
-    if(sum === q.A) return { ok:false, note:'Your levels add up to ' + q.A + ', the mass number. That counts protons and neutrons. A neutral atom has as many electrons as protons: ' + q.Z + '.' };
-    if(sum !== q.Z) return { ok:false, note:'Your levels add up to ' + sum + ' electrons, but a neutral ' + q.elName + ' atom has ' + q.Z + '.' };
-    if(a[0] > 2) return { ok:false, note:'Level 1 is small. It holds 2 electrons, never more.' };
-    if(a.slice(1).some(function(n){ return n > 8; })) return { ok:false, note:'For elements 1 to 20, levels 2 and 3 each take 8. Then the next electron starts a new level.' };
-    return { ok:false, note:'Fill each level completely before you start the next one: 2, then 8, then 8.' };
+  /* an electron configuration, read and checked like page 4 */
+  cfg: function(q, vals){
+    var r = judgeConfig(q.Z, vals[0]);
+    if(r.code === 'ok') return { ok:true };
+    if(r.code === 'wrong') return { ok:false, note:issuesHTML(r.issues) + readAs(r) };
+    return { soft:cfgSoft(r) };
   },
   name: function(q, vals){
     var r = judgeName(q.cmp, vals[0]);
@@ -816,6 +940,52 @@ function ion(f, q){ return '<span class="nw">' + ionHTML(f, q) + '</span>'; }
 function ION(sym, q, an){ return mkIon(catOf(sym, q), anOf(an)); }
 function COV(a, n1, b, n2){ return mkCov(a, n1, b, n2); }
 
+/* small Bohr diagram, drawn like the Bohr model and electron configuration pages.
+   o: p, n, shells [electrons in level 1, 2, ...], box (rings to make room for), label (read aloud) */
+var R_NUC = 25, R_STEP = 23;
+function ringR(i){ return R_NUC + R_STEP * (i + 1); }
+/* angles (radians, 0 = top, clockwise) for k electrons: top, bottom, right, left, then a second one beside each */
+function eAngles(k, r){
+  var out = [], i;
+  if(k > 8){ for(i = 0; i < k; i++) out.push(2 * Math.PI * i / k); return out; }
+  var base = [0, Math.PI, Math.PI / 2, 3 * Math.PI / 2], d = 7.5 / r;
+  for(i = 0; i < k; i++){
+    var paired = i >= 4 || k > i + 4;
+    out.push(base[i % 4] + (paired ? (i < 4 ? -d : d) : 0));
+  }
+  return out;
+}
+function bohrSVG(o){
+  var sh = o.shells, box = Math.max(o.box || 0, sh.length), half = ringR(box - 1) + 13, c = half, i, j;
+  var f = function(x){ return x.toFixed(1); };
+  var s = '<svg class="bsvg" viewBox="0 0 ' + 2 * half + ' ' + 2 * half + '" role="img" aria-label="' + esc(o.label) + '">';
+  for(i = 0; i < sh.length; i++) s += '<circle class="b-ring" cx="' + c + '" cy="' + c + '" r="' + ringR(i) + '"/>';
+  s += '<circle class="b-nuc" cx="' + c + '" cy="' + c + '" r="' + R_NUC + '"/>' +
+       '<text class="b-nt" x="' + c + '" y="' + (c - 3) + '">' + o.p + ' p</text><text class="b-nt" x="' + c + '" y="' + (c + 13) + '">' + o.n + ' n</text>';
+  for(i = 0; i < sh.length; i++){
+    var r = ringR(i), angs = eAngles(sh[i], r);
+    for(j = 0; j < angs.length; j++) s += '<circle class="b-e" cx="' + f(c + r * Math.sin(angs[j])) + '" cy="' + f(c - r * Math.cos(angs[j])) + '" r="5.6"/>';
+  }
+  return s + '</svg>';
+}
+function bohrOpt(p, n, sh){
+  var words = sh.map(function(k, i){ return k + (i ? ' in level ' : (k === 1 ? ' electron in level ' : ' electrons in level ')) + (i + 1); }).join(', ');
+  return bohrSVG({ p:p, n:n, shells:sh, box:3, label:'Nucleus with ' + p + ' protons and ' + n + ' neutrons. ' + words + '.' });
+}
+
+/* orbital diagram: '1s:ud 2s:ud 2p:ud,u,u' ; u = ↑, d = ↓, - = empty box */
+function od(spec){
+  var said = { u:'up', d:'down' }, read = [];
+  var h = spec.split(' ').map(function(g){
+    var p = g.split(':'), boxes = p[1].split(',');
+    read.push(p[0] + ': ' + boxes.map(function(b){ return b === '-' ? 'empty' : b.split('').map(function(a){ return said[a]; }).join(' and '); }).join(', '));
+    return '<span class="od-g"><span class="od-bx">' + boxes.map(function(b){
+      return '<span class="od-b">' + b.replace(/-/g, '').replace(/u/g, '↑').replace(/d/g, '↓') + '</span>';
+    }).join('') + '</span><span class="od-l">' + p[0] + '</span></span>';
+  }).join('');
+  return '<span class="od" role="img" aria-label="' + esc(read.join('. ') + '.') + '">' + h + '</span>';
+}
+
 /* =========================================================
    the exam
    Questions are fixed so the class can go over them together.
@@ -824,20 +994,23 @@ function COV(a, n1, b, n2){ return mkCov(a, n1, b, n2); }
    type 'mc'      : opts, ans (index), why
    type 'num'     : label, unit, ans, tolAbs, answer, work, why, traps [{ v, m }] ; optional data (a table)
    type 'pne'     : ans { p, n, e }, answer, work, why, traps { p:[{ v, m }], n, e }, gen { p, n, e } (fallback notes)
-   type 'arr'     : label, ans [levels], Z, A, elName, answer, work, why, traps [{ a:'2-8-9', m }]
-   type 'name'    : cmp (a compound), answer, work, why  (names checked like page 7)
-   type 'formula' : cmp (a compound), answer, work, why  (formulas checked like page 7)
+                    optional boxes [{ k, label, w }] for other whole-number boxes, with ans, traps and gen keyed by k
+   type 'cfg'     : label, Z, answer, work, why  (configurations checked like page 4)
+   type 'name'    : cmp (a compound), answer, work, why  (names checked like page 8)
+   type 'formula' : cmp (a compound), answer, work, why  (formulas checked like page 8)
+   mc may set grid:true to lay its options out two across on wide screens
    ========================================================= */
-var STORE = 'jc-chem-u2-exam-v1';
+var STORE = 'jc-chem-u2-exam-v2';
 var BASEURL = '/chemistry/atomic-structure-and-nomenclature/';
 var TOPICS = [
   { key:'atom',  name:'Atomic Structure',                    short:'Atomic Structure',    page:'Page 1', url:BASEURL + 'atomic-structure/' },
   { key:'avg',   name:'Average Atomic Mass',                 short:'Average Atomic Mass', page:'Page 2', url:BASEURL + 'average-atomic-mass/' },
   { key:'bohr',  name:'Electrons and the Bohr Model',        short:'Bohr Model',          page:'Page 3', url:BASEURL + 'bohr-model/' },
-  { key:'ions',  name:'The Periodic Table and Ions',         short:'Periodic Table and Ions', page:'Page 4', url:BASEURL + 'periodic-table-and-ions/' },
-  { key:'ionic', name:'Ionic Compounds',                     short:'Ionic Compounds',     page:'Page 5', url:BASEURL + 'ionic-compounds/' },
-  { key:'poly',  name:'Polyatomic Ions',                     short:'Polyatomic Ions',     page:'Page 6', url:BASEURL + 'polyatomic-ions/' },
-  { key:'cov',   name:'Covalent Compounds and Naming Review', short:'Covalent Compounds', page:'Page 7', url:BASEURL + 'covalent-compounds/' }
+  { key:'ec',    name:'Electron Configuration',              short:'Electron Configuration', page:'Page 4', url:BASEURL + 'electron-configuration/' },
+  { key:'ions',  name:'The Periodic Table and Ions',         short:'Periodic Table and Ions', page:'Page 5', url:BASEURL + 'periodic-table-and-ions/' },
+  { key:'ionic', name:'Ionic Compounds',                     short:'Ionic Compounds',     page:'Page 6', url:BASEURL + 'ionic-compounds/' },
+  { key:'poly',  name:'Polyatomic Ions',                     short:'Polyatomic Ions',     page:'Page 7', url:BASEURL + 'polyatomic-ions/' },
+  { key:'cov',   name:'Covalent Compounds and Naming Review', short:'Covalent Compounds', page:'Page 8', url:BASEURL + 'covalent-compounds/' }
 ];
 
 var EXAM = [
@@ -893,10 +1066,10 @@ var EXAM = [
     ans:2,
     why:'Change each percent to a decimal, multiply by the isotope’s mass, and add: 6.015(0.0759) + 7.016(0.9241) = 0.457 + 6.483 = 6.94 amu. 6.52 amu is a plain average, as if the two isotopes were equally common. 6.92 amu uses the mass numbers 6 and 7 instead of the isotope masses. 694.00 amu uses the percents as plain numbers without dividing by 100.' },
   { topic:'avg', type:'mc',
-    stem:'Rubidium has two natural isotopes: rubidium-85 (84.912 amu) and rubidium-87 (86.909 amu). Its average atomic mass is 85.47 amu. What is the percent abundance of rubidium-85?',
-    opts:['27.9%','50.0%','72.1%','76.5%'],
-    ans:2,
-    why:'Let x be the fraction of rubidium-85. The other isotope is the rest, 1 − x. So 85.47 = 84.912x + 86.909(1 − x). Multiply out: 85.47 = 86.909 − 1.997x, so x = 1.439 ÷ 1.997 = 0.721, or 72.1%. Sense check: 85.47 is closer to 85 than to 87, so rubidium-85 should be the more common one. 27.9% is the abundance of rubidium-87. 76.5% uses the mass numbers 85 and 87 instead of the isotope masses. 50.0% would put the average halfway, at 85.91 amu.' },
+    stem:'Boron has two natural isotopes. Boron-10 (10.013 amu) makes up 19.9% of boron atoms, and boron-11 makes up the rest. Boron’s average atomic mass is 10.81 amu. What is the mass of a boron-11 atom?',
+    opts:['8.82 amu','11.61 amu','14.02 amu','11.01 amu'],
+    ans:3,
+    why:'Boron-11 is the rest: 100% − 19.9% = 80.1%, or 0.801. Write the average with m for the missing mass: 10.81 = 10.013(0.199) + m(0.801). Multiply out the part you know: 10.013 × 0.199 = 1.993. Subtract it from the average: 10.81 − 1.993 = 8.817. Then divide: m = 8.817 ÷ 0.801 = 11.01 amu. Sense check: the average, 10.81, is much closer to 11 than to 10 because about 4 out of 5 boron atoms are boron-11. 8.82 amu skips the last step, dividing by 0.801, and a boron-11 atom’s mass has to be close to its mass number, 11. 11.61 amu treats the two isotopes as equally common, like a plain average. 14.02 amu swaps the two abundances.' },
   { topic:'avg', type:'num',
     stem:'Silicon, the element in computer chips, has three natural isotopes. What is silicon’s average atomic mass? Round to two decimal places.',
     data:'<table class="dtab"><thead><tr><th>Isotope</th><th>Mass</th><th>Abundance</th></tr></thead><tbody>' +
@@ -925,30 +1098,73 @@ var EXAM = [
     stem:'A neutral atom has 3 valence electrons, and they are in its third energy level. Which element is it?',
     opts:['Lithium','Boron','Aluminum','Gallium'],
     ans:2,
-    why:'Fill the levels: 2 in level 1, 8 in level 2, then 3 in level 3. That’s 2-8-3, or 13 electrons: aluminum. Lithium has only 3 electrons in all (2-1). Boron (2-3) has 3 valence electrons, but they’re in level 2, since boron is in period 2. Gallium is in group 13 too, but it’s in period 4, so its valence electrons are in level 4.' },
+    why:'Fill the levels: 2 in level 1, 8 in level 2, then 3 in level 3. That’s 2 + 8 + 3 = 13 electrons: aluminum. Lithium has only 3 electrons in all, with just 1 of them in level 2. Boron has 3 valence electrons, but they’re in level 2, since boron is in period 2. Gallium is in group 13 too, but it’s in period 4, so its valence electrons are in level 4.' },
   { topic:'bohr', type:'mc',
     stem:'Sulfur is in period 3 and group 16. How many valence electrons does a sulfur atom have, and how many energy levels hold its electrons?',
     opts:['16 valence electrons in 3 levels','6 valence electrons in 3 levels','3 valence electrons in 6 levels','8 valence electrons in 3 levels'],
     ans:1,
-    why:'Sulfur’s 16 electrons are arranged 2-8-6. The period number gives the levels, 3. For groups 13 to 18, drop the 1 from the group number to get the valence electrons: group 16 has 6. 16 is the group number, and it’s also sulfur’s total number of electrons, but valence electrons are only the ones in the outer level. 3 and 6 swap the period and the group. 8 would be a full outer level, which only the noble gases (other than helium) have.' },
-  { topic:'bohr', type:'mc',
+    why:'Sulfur’s Bohr diagram has 2 electrons in level 1, 8 in level 2 and 6 in level 3. The period number gives the levels, 3. For groups 13 to 18, drop the 1 from the group number to get the valence electrons: group 16 has 6. 16 is the group number, and it’s also sulfur’s total number of electrons, but valence electrons are only the ones in the outer level. 3 and 6 swap the period and the group. 8 would be a full outer level, which only the noble gases (other than helium) have.' },
+  { topic:'bohr', type:'mc', grid:true,
     stem:'A student uses the periodic table to draw a Bohr diagram of a sodium atom (atomic number 11, atomic mass 22.99). Which diagram is right?',
-    opts:['Nucleus: 11 p and 23 n. Electrons: 2-8-1','Nucleus: 11 p and 11.99 n. Electrons: 2-8-1','Nucleus: 11 p and 12 n. Electrons: 2-7-2','Nucleus: 11 p and 12 n. Electrons: 2-8-1'],
+    opts:[bohrOpt(11, 23, [2, 8, 1]), bohrOpt(11, 12, [2, 7, 2]), bohrOpt(11, 12, [2, 8, 1]), bohrOpt(11, 12, [2, 9])],
+    ans:2,
+    why:'Protons = atomic number = 11. Round the atomic mass to get the mass number, 23, then subtract the protons: 23 − 11 = 12 neutrons. A neutral atom has 11 electrons: 2 in level 1, 8 in level 2, and the last 1 in level 3. Diagram A puts the whole mass number, 23, in the nucleus as neutrons. Diagram B starts level 3 before level 2 is full: level 2 has only 7. Diagram D crowds 9 electrons into level 2, but level 2 holds 8.' },
+  { topic:'bohr', type:'pne',
+    stem:'Sketch a Bohr diagram for a neutral atom of potassium-39 on paper. Then use your diagram to fill in each box.',
+    boxes:[ { k:'n', label:'Neutrons in the nucleus', w:'a neutron' }, { k:'lv', label:'Levels that hold electrons', w:'a level' },
+            { k:'l3', label:'Electrons in level 3', w:'an electron' }, { k:'va', label:'Valence electrons', w:'an electron' } ],
+    ans:{ n:20, lv:4, l3:8, va:1 }, answer:'20 neutrons, 4 levels with electrons, 8 electrons in level 3 and 1 valence electron',
+    work:[ 'Potassium is element 19: 19 protons, and a neutral atom has 19 electrons. Neutrons: 39 − 19 = 20.',
+           'Level 1 holds 2 and level 2 holds 8. Level 3 takes 8: that’s 2 + 8 + 8 = 18 electrons so far.',
+           'The 19th electron starts level 4. So 4 levels hold electrons, level 3 has 8, and the 1 electron in level 4 is the only valence electron.' ],
+    why:'It fits the periodic table: potassium is in period 4, so its electrons fill 4 levels, and it’s in group 1, so it has 1 valence electron.',
+    traps:{
+      n:[ { v:39, m:'The 39 is the mass number, protons and neutrons together. Neutrons = 39 − 19 = 20.' },
+          { v:19, m:'19 is the number of protons. Neutrons = mass number − protons = 39 − 19 = 20.' },
+          { v:58, m:'Neutrons = mass number − protons. You added: 39 + 19.' } ],
+      lv:[ { v:3,  m:'For elements 1 to 20, level 3 takes only 8, so the 19th electron has to start level 4. Potassium is in period 4: 4 levels.' },
+           { v:1,  m:'1 is potassium’s group number. The number of levels that hold electrons matches the period, 4.' },
+           { v:19, m:'19 is the number of electrons. Count the levels that hold them: 4.' } ],
+      l3:[ { v:9,  m:'For elements 1 to 20, level 3 takes 8. Then the next electron starts level 4.' },
+           { v:1,  m:'Level 3 fills with 8 first. The 19th electron, the last one, is the one in level 4.' },
+           { v:18, m:'18 is the total in levels 1, 2 and 3 together. Level 3 alone holds 8.' } ],
+      va:[ { v:9,  m:'Level 3 stops at 8 here, so it isn’t the outer level. The 19th electron is alone in level 4: 1 valence electron.' },
+           { v:8,  m:'Level 3 has 8, but it isn’t the outer level. The outer level is level 4, with 1 electron.' },
+           { v:19, m:'Valence electrons are only the ones in the outer level, not all 19. Level 4 has 1.' } ]
+    },
+    gen:{ n:'Neutrons = mass number − protons = 39 − 19 = 20.',
+          lv:'Potassium’s 19 electrons fill levels 1, 2 and 3 (2 + 8 + 8 = 18), and the 19th starts level 4: 4 levels hold electrons.',
+          l3:'For elements 1 to 20, level 3 holds 8 electrons before the next level starts.',
+          va:'Valence electrons are the ones in the outer level. Potassium’s outer level, level 4, has 1.' } },
+
+  /* ---------------- electron configuration ---------------- */
+  { topic:'ec', type:'mc',
+    stem:'Which is the correct electron configuration for a neutral aluminum atom (element 13)?',
+    opts:[cfs('1s2 2s2 2p8 3s1'), cfs('1s2 2s2 3s2 3p6 4s1'), cfs('1s2 2s2 2p6 3s2 3p1'), cfs('1s2 2s2 2p6 3s2 3p3')],
+    ans:2,
+    why:'Aluminum has 13 electrons. Go down the filling order: 1s, 2s, 2p and 3s hold 2 + 2 + 6 + 2 = 12, so the 13th goes into 3p: ' + cfs('1s2 2s2 2p6 3s2 3p1') + '. The first choice puts 8 electrons in 2p, but a p sublevel holds only 6. The second adds up to 13 but skips 2p, which has to fill before 3s. The last one adds up to 15: it’s phosphorus. Aluminum does have 3 valence electrons, but they’re split between 3s and 3p, 2 + 1.' },
+  { topic:'ec', type:'mc',
+    stem:'Which orbital diagram is correct for a neutral oxygen atom (element 8)?',
+    opts:[od('1s:ud 2s:ud 2p:ud,ud,-'), od('1s:ud 2s:ud 2p:uu,u,u'), od('1s:ud 2s:- 2p:ud,ud,ud'), od('1s:ud 2s:ud 2p:ud,u,u')],
     ans:3,
-    why:'Protons = atomic number = 11. Round the atomic mass to get the mass number, 23, then subtract the protons: 23 − 11 = 12 neutrons. A neutral atom has 11 electrons: 2 in level 1, 8 in level 2, and the last 1 in level 3. 23 neutrons uses the whole mass number. 11.99 skips the rounding, and you can’t have part of a neutron. 2-7-2 starts level 3 before level 2 is full.' },
-  { topic:'bohr', type:'arr',
-    stem:'Write the electron arrangement for a neutral atom of potassium-39.',
-    label:'Electron arrangement', ans:[2, 8, 8, 1], Z:19, A:39, elName:'potassium', answer:'2-8-8-1',
-    work:[ 'Potassium is element 19, so a neutral atom has 19 electrons. The 39 is the mass number, which counts protons and neutrons, not electrons.',
-           'Level 1 holds 2, level 2 holds 8, and level 3 takes 8: 2 + 8 + 8 = 18.',
-           'The 19th electron starts level 4: 2-8-8-1.' ],
-    why:'Check it: 2 + 8 + 8 + 1 = 19. It fits the periodic table too: potassium is in period 4, so its electrons fill 4 levels, and it’s in group 1, so it has 1 valence electron.',
-    traps:[
-      { a:'2-8-9', m:'For elements 1 to 20, level 3 takes 8. Then the next electron starts level 4.' },
-      { a:'2-17',  m:'Level 2 holds 8. Fill it, then move out to level 3, then level 4.' },
-      { a:'2-8-8', m:'That’s only 18 electrons. Potassium has 19, so the last one starts level 4.' },
-      { a:'1-8-8-2', m:'Start with level 1, the level closest to the nucleus, and work outward. Level 1 holds 2.' }
-    ] },
+    why:'Oxygen has 8 electrons: 2 in 1s, 2 in 2s and 4 in 2p. In 2p, put one ↑ in each of the three boxes, then pair the fourth electron with the first: ↑↓ ↑ ↑. Diagram A pairs up two 2p boxes while the third is still empty. Each box in a sublevel gets one electron before any box gets a second (this is called Hund’s rule). Diagram B has two ↑ arrows in one box, but two electrons in the same orbital must spin opposite ways, ↑↓. Diagram C leaves 2s empty and jumps ahead to 2p, but 2s fills before 2p.' },
+  { topic:'ec', type:'mc',
+    stem:'Potassium (element 19) is ' + cfs('1s2 2s2 2p6 3s2 3p6 4s1') + ', and your Chem Ref sheet labels its box “4s.” Why does the 19th electron go into 4s instead of 3d?',
+    opts:['Level 3 is full once 3p holds 6 electrons, so the 19th electron has to start level 4.','4s is a little lower in energy than 3d, so 4s fills first.','A d sublevel can’t hold just 1 electron, so 3d waits until there are enough electrons to fill it.','Electrons always go into the sublevel with the highest level number they can reach.'],
+    ans:1,
+    why:'Electrons go into the lowest-energy sublevel that still has room, and 4s is a little lower in energy than 3d. That’s why the filling order runs 3p, 4s, 3d. Level 3 isn’t full after 3p: its 3d sublevel is still empty, and it starts filling later, at scandium (element 21). A sublevel can be partly full, like the 3p' + '<sup>3</sup> in phosphorus, so 3d isn’t waiting for enough electrons. And if electrons went to the highest level first, 2s would fill before 1s.' },
+  { topic:'ec', type:'mc',
+    stem:'A neutral atom has the electron configuration ' + cfs('1s2 2s2 2p6 3s2 3p2') + '. How many energy levels hold its electrons, and how many valence electrons does it have?',
+    opts:['3 levels and 4 valence electrons','3 levels and 2 valence electrons','5 levels and 4 valence electrons','3 levels and 14 valence electrons'],
+    ans:0,
+    why:'The highest level number in the configuration is 3, so 3 levels hold electrons, just like the 3 rings of its Bohr diagram. Valence electrons are everything in that highest level: 3s' + '<sup>2</sup> and 3p<sup>2</sup>, so 2 + 2 = 4. The atom is silicon, element 14, in period 3 and group 14. 2 valence electrons counts only the last sublevel, 3p<sup>2</sup>, and leaves out 3s<sup>2</sup>. 5 levels counts the sublevels, but 2s and 2p are both part of level 2, and 3s and 3p are both part of level 3. 14 is every electron in the atom, not just the outer ones.' },
+  { topic:'ec', type:'cfg',
+    stem:'Write the electron configuration for a neutral atom of chlorine. Write out every sublevel, starting from 1s.',
+    label:'Configuration', Z:17, answer:cfs('1s2 2s2 2p6 3s2 3p5'),
+    work:[ 'Chlorine is element 17, so a neutral atom has 17 electrons to place.',
+           '1s holds 2, 2s holds 2, 2p holds 6 and 3s holds 2: 2 + 2 + 6 + 2 = 12 placed, 5 left.',
+           '3p gets the last 5, so it’s partly full: ' + cfs('1s2 2s2 2p6 3s2 3p5') ],
+    why:'Check the sum: 2 + 2 + 6 + 2 + 5 = 17. It fits the periodic table too: chlorine is in period 3 and is the fifth element across the p-block, so its last sublevel is 3p with 5 electrons. Its valence electrons are 3s' + '<sup>2</sup> and 3p<sup>5</sup>, 2 + 5 = 7, the same 7 its Bohr diagram shows in level 3.' },
 
   /* ---------------- periodic table and ions ---------------- */
   { topic:'ions', type:'mc',
